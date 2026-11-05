@@ -28,24 +28,54 @@ categories:
 > 3. NL2SQL 越过了学术榜单的可用性拐点（BIRD 上头部方法执行准确率已站上 75%），但企业真实环境（Spider 2.0 一类基准）仍在三成上下徘徊——瓶颈从来不在"会不会写 SQL"，而在"懂不懂你的口径"。
 > 4. 真正的价值不在"看得见"的自动出图，而在"管得住"的异动归因、主动洞察与决策建议。跑通这套东西的企业，数据分析渗透率从不足三成提升到过半，取数响应从"天"级压到"秒"级。
 > 5. 落地最大的坑不是模型，是语义资产缺失——指标定义打架、数据血缘断裂、权限口径不清。先建指标平台，再上 AI 分析，顺序错了必然返工。
-## 目录
-- [一、为什么数据分析正在被 AI 重构 | Why AI Is Rewriting Analytics](#一为什么数据分析正在被-ai-重构--why-ai-is-rewriting-analytics)
-- [二、AI 数据分析的五层参考架构 | A Five-Layer Reference Architecture](#二ai-数据分析的五层参考架构--a-five-layer-reference-architecture)
-- [三、数据底座：语义层与指标平台 | The Semantic Layer as Foundation](#三数据底座语义层与指标平台--the-semantic-layer-as-foundation)
-- [四、认知内核：NL2SQL 的三代演进与三大硬伤 | Inside the Cognitive Core](#四认知内核nl2sql-的三代演进与三大硬伤--inside-the-cognitive-core)
-- [五、工具调用与 MCP 协议：数据 Agent 的"USB-C" | Tool Use & MCP](#五工具调用与-mcp-协议数据-agent-的usb-c--tool-use--mcp)
-- [六、多智能体协同：A2A 与分析流水线 | Multi-Agent Orchestration](#六多智能体协同a2a-与分析流水线--multi-agent-orchestration)
-- [七、增强分析：从"描述"到"处方" | Augmented Analytics](#七增强分析从描述到处方--augmented-analytics)
-- [八、AutoML 的智能体重生 | AutoML Reborn as Agents](#八automl-的智能体重生--automl-reborn-as-agents)
-- [九、实时分析：流批一体与秒级洞察 | Real-Time Analytics](#九实时分析流批一体与秒级洞察--real-time-analytics)
-- [十、安全与隐私：当 Agent 手里握着全公司的表 | Security & Privacy](#十安全与隐私当-agent-手里握着全公司的表--security--privacy)
-- [十一、落地案例与 ROI 账本 | Case Studies & ROI](#十一落地案例与-roi-账本--case-studies--roi)
-- [十二、十种方案横评 | A Ten-Way Comparison](#十二十种方案横评--a-ten-way-comparison)
-- [十三、按场景选型指南 | Choosing by Scenario](#十三按场景选型指南--choosing-by-scenario)
-- [十四、未来路线与六个开放问题 | Roadmap & Open Challenges](#十四未来路线与六个开放问题--roadmap--open-challenges)
+
+## 📑 目录
+
+- [一、为什么数据分析正在被 AI 重构 | Why AI Is Rewriting Analytics](#一、为什么数据分析正在被-ai-重构-why-ai-is-rewriting-analytics)
+- [二、AI 数据分析的五层参考架构 | A Five-Layer Reference Architecture](#二、ai-数据分析的五层参考架构-a-five-layer-reference-architecture)
+- [三、数据底座：语义层与指标平台 | The Semantic Layer as Foundation](#三、数据底座-语义层与指标平台-the-semantic-layer-as-foundation)
+  - [3.1 模型救不了脏数据](#_3-1-模型救不了脏数据)
+  - [3.2 语义层：从"选配"变"必配"](#_3-2-语义层-从-选配-变-必配)
+  - [3.3 指标平台：把口径变成资产](#_3-3-指标平台-把口径变成资产)
+- [四、认知内核：NL2SQL 的三代演进与三大硬伤 | Inside the Cognitive Core](#四、认知内核-nl2sql-的三代演进与三大硬伤-inside-the-cognitive-core)
+  - [4.1 三代技术演进](#_4-1-三代技术演进)
+  - [4.2 泼冷水的基准：Spider 2.0](#_4-2-泼冷水的基准-spider-2-0)
+  - [4.3 LLM 直接写 SQL 的三大硬伤](#_4-3-llm-直接写-sql-的三大硬伤)
+  - [4.4 2026 年的主流解法：神经符号混合](#_4-4-2026-年的主流解法-神经符号混合)
+  - [4.5 从"查数"到"洞察"：归因才是分水岭](#_4-5-从-查数-到-洞察-归因才是分水岭)
+- [五、工具调用与 MCP 协议：数据 Agent 的"USB-C" | Tool Use & MCP](#五、工具调用与-mcp-协议-数据-agent-的-usb-c-tool-use-mcp)
+  - [5.1 从 N×M 到 N+M](#_5-1-从-n×m-到-n-m)
+  - [5.2 数据分析场景的典型工具集](#_5-2-数据分析场景的典型工具集)
+  - [5.3 Skills：把分析方法论沉淀为资产](#_5-3-skills-把分析方法论沉淀为资产)
+- [六、多智能体协同：A2A 与分析流水线 | Multi-Agent Orchestration](#六、多智能体协同-a2a-与分析流水线-multi-agent-orchestration)
+  - [6.1 一个完整事件流：大促转化率异动的端到端处理](#_6-1-一个完整事件流-大促转化率异动的端到端处理)
+  - [6.2 主流编排范式：分层架构](#_6-2-主流编排范式-分层架构)
+- [七、增强分析：从"描述"到"处方" | Augmented Analytics](#七、增强分析-从-描述-到-处方-augmented-analytics)
+  - [7.1 分析能力的四个台阶](#_7-1-分析能力的四个台阶)
+  - [7.2 落地成熟度的五个阶段](#_7-2-落地成熟度的五个阶段)
+  - [7.3 数据故事化](#_7-3-数据故事化)
+- [八、AutoML 的智能体重生 | AutoML Reborn as Agents](#八、automl-的智能体重生-automl-reborn-as-agents)
+  - [8.1 第一代 AutoML 为什么失败](#_8-1-第一代-automl-为什么失败)
+  - [8.2 智能体化改变了什么](#_8-2-智能体化改变了什么)
+  - [8.3 效能量级（行业公开分享的典型口径）](#_8-3-效能量级-行业公开分享的典型口径)
+- [九、实时分析：流批一体与秒级洞察 | Real-Time Analytics](#九、实时分析-流批一体与秒级洞察-real-time-analytics)
+  - [9.1 从 T+1 到秒级](#_9-1-从-t-1-到秒级)
+  - [9.2 实时指标 + LLM 归因的化学反应](#_9-2-实时指标-llm-归因的化学反应)
+- [十、安全与隐私：当 Agent 手里握着全公司的表 | Security & Privacy](#十、安全与隐私-当-agent-手里握着全公司的表-security-privacy)
+  - [10.1 三类新风险](#_10-1-三类新风险)
+  - [10.2 安全设计五原则](#_10-2-安全设计五原则)
+  - [10.3 合规地图](#_10-3-合规地图)
+- [十一、落地案例与 ROI 账本 | Case Studies & ROI](#十一、落地案例与-roi-账本-case-studies-roi)
+  - [11.1 典型场景与成效](#_11-1-典型场景与成效)
+  - [11.2 ROI 的共性规律](#_11-2-roi-的共性规律)
+- [十二、十种方案横评 | A Ten-Way Comparison](#十二、十种方案横评-a-ten-way-comparison)
+- [十三、按场景选型指南 | Choosing by Scenario](#十三、按场景选型指南-choosing-by-scenario)
+- [十四、未来路线与六个开放问题 | Roadmap & Open Challenges](#十四、未来路线与六个开放问题-roadmap-open-challenges)
+  - [14.1 技术路线图](#_14-1-技术路线图)
+  - [14.2 六个开放问题](#_14-2-六个开放问题)
 - [FAQ 常见问题](#faq-常见问题)
 - [参考文献 References](#参考文献-references)
----
+
 ## 一、为什么数据分析正在被 AI 重构 | Why AI Is Rewriting Analytics
 如果说 2023 年是大模型对话元年，2024 年是 Copilot 嵌入元年，2025 年是智能体原型验证之年，那么 2026 年就是**数据分析智能体走向规模化生产**的年份。
 这件事的确定性，不来自任何单一报告，而来自一个多年未解的行业死结。企业数据消费的老问题，十年了几乎没有改善：
@@ -142,6 +172,7 @@ AI 数据分析的第一性原理，说出来一点都不性感：**垃圾进，
 - **结果校验器**：对查询结果做量级合理性检查——毛利率查出 400%，一定错了
 - **稳定性采样**：同一问题多次生成 SQL，只保留执行结果一致率高的答案，与因果发现领域的 Bootstrap 思路同源
 > 一个贴切的类比：纯 LLM 是"聪明但不熟悉你家的新实习生"，语义层是"你家账本的记账规则"，两者结合才是"既聪明又懂你家规矩的财务助理"。
+
 ### 4.5 从"查数"到"洞察"：归因才是分水岭
 查数是入口，归因才是护城河。2026 年的差异化竞争集中在**自动归因**上：
 - 对指标异动做维度下钻与贡献度分解（加法分解、乘法分解）
