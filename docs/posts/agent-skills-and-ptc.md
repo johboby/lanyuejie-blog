@@ -1,15 +1,21 @@
 ---
-title: "Agent Skills 与 PTC：让 LLM 从「会思考」到「会干活」的技能操作系统"
-date: "2026-08-17"
-description: "系统梳理 Agent Skills 开放标准、PTC 程序化工具调用、技能获取与演化、安全治理四大议题，配以可运行代码、星级横评与场景选型表。"
-reading_time: "约 60 分钟"
-tags: ["Agent Skills", "PTC", "Programmatic Tool Calling", "MCP", "LLM Agent", "Prompt Chain", "技能编排", "安全治理"]
+title: Agent Skills 与 PTC：让 LLM 从「会思考」到「会干活」的技能操作系统
+date: '2026-08-17'
+description: 系统梳理 Agent Skills 开放标准、PTC 程序化工具调用、技能获取与演化、安全治理四大议题，配以可运行代码、星级横评与场景选型表。
+reading_time: 约 60 分钟
+tags:
+  - Agent Skills
+  - PTC
+  - Programmatic Tool Calling
+  - MCP
+  - LLM Agent
+  - Prompt Chain
+  - 技能编排
+  - 安全治理
+categories:
+  - 未分类
 ---
-
-# Agent Skills 与 PTC：让 LLM 从「会思考」到「会干活」的技能操作系统
-
 > 如果说大语言模型是一颗聪明的「大脑」，那么 **Agent Skills** 就是它的职业技能包，**PTC（Programmatic Tool Calling）** 则是它编写自动化脚本的双手。两者叠加，让 LLM 从「能聊天」进化为「能交付」。
-
 ---
 
 ## 目录
@@ -28,7 +34,6 @@ tags: ["Agent Skills", "PTC", "Programmatic Tool Calling", "MCP", "LLM Agent", "
 12. [未来方向](#未来方向)
 13. [FAQ：五个最常见的问题](#faq五个最常见的问题)
 14. [参考文献](#参考文献)
-
 ---
 
 ## 先说结论
@@ -38,7 +43,6 @@ tags: ["Agent Skills", "PTC", "Programmatic Tool Calling", "MCP", "LLM Agent", "
 3. **MCP、PTC、Skills 是三个不同层级的东西**：MCP 解决「怎么连」（数据总线），Skills 解决「怎么教」（知识胶囊），PTC 解决「怎么高效执行」（代码式编排）。三者叠加才是完整的 Agent 操作系统。
 4. **技能不是越多越好**。SkillsBench 的研究给出反直觉结论：自生成的技能反而让性能下降 1.3 个百分点，人工精选的 2~3 个模块才是最优解。
 5. **安全是悬在头顶的达摩克利斯之剑**。对 42,447 个真实技能的大规模扫描发现，26.1% 至少含一个漏洞，5% 表现出明显恶意意图——「装个技能」在本质上等价于「`curl | bash`」。
-
 ---
 
 ## 为什么需要 Agent Skills：问题的本质
@@ -74,7 +78,6 @@ tags: ["Agent Skills", "PTC", "Programmatic Tool Calling", "MCP", "LLM Agent", "
 > *"When the instruction set grows, the model's attention becomes fragmented. Every token competes within the context window. The more heterogeneous the instructions, the greater the risk that irrelevant constraints dilute critical guidance."*
 
 Agent Skills 的解法不是「写更大的提示词」，而是**模块化、按需加载**——需要什么技能，就临时翻哪本手册。
-
 ---
 
 ## Agent Skills 开放标准：一个文件夹的工业革命
@@ -98,8 +101,6 @@ my-skill/
 name: refund-policy
 description: 处理电商退款请求，判断是否需要转人工
 ---
-
-# 退款处理流程
 
 ## 触发条件
 - 用户提到"退款"、"退货"、"取消订单"
@@ -146,7 +147,6 @@ Skills 的灵魂不是文件格式，而是**渐进式披露**。它把技能加
 | 加载方式 | 全量塞入上下文 | 按需调用 | 渐进式三级披露 |
 
 通俗地说：**工具是招式，技能是套路，提示词是口头提醒**。一个真正的 Agent 需要三者协同。
-
 ---
 
 ## PTC 程序化工具调用：让 LLM 写代码而不是写 JSON
@@ -246,7 +246,6 @@ PTC 省 token 的那一行魔法，也是它最大的「坑」。Dreaming.press 
 > *"If your observability or eval harness grades an agent by inspecting its tool trajectory—which tool it called, what came back, how it reacted—that trace no longer exists at the model boundary. It exists inside the sandbox."*
 
 换句话说：你的评估脚本如果靠「检查 Agent 调用了哪些工具、顺序对不对」来打分，那 PTC 会让这条轨迹**从模型边界消失**——它挪到了沙箱内部。你需要新的观测手段（比如捕获沙箱 stdout、记录脚本源码）来重建这条轨迹。
-
 ---
 
 ## MCP + PTC + Skills：三维协同的 Agent 架构
@@ -298,7 +297,6 @@ PTC 省 token 的那一行魔法，也是它最大的「坑」。Dreaming.press 
 3. **PTC 层**：Agent 写一段 Python 脚本，批量调用上述 MCP 工具抓取数据、做聚合统计、生成图表，最终只把报告正文返回给模型。
 
 三层各司其职，互不越位。
-
 ---
 
 ## 技能的获取与演化：从静态包到自进化
@@ -392,7 +390,6 @@ Memento-Skills 设计了一个 **Read-Write 反射循环**：
 |---|---|
 | 无演化机制 | 35.4% |
 | +CASCADE（GPT-5） | **93.3%** |
-
 ---
 
 ## 技能检索增强（SRA）：当技能库膨胀到 26K
@@ -451,7 +448,6 @@ SRA-Bench 是第一个针对这条流水线的分解评测基准：5400 个测�
 |---|---|---|
 | 纯 RAG | 低 | 低 |
 | RAG + Anything2Skill | **98.85%** | **94.10%** |
-
 ---
 
 ## Prompt Chain：技能之间的契约式编排
@@ -504,7 +500,6 @@ chain = PromptChain(
 | 调试难度 | 每步可观察 | 需捕获沙箱日志 |
 
 经验法则：**流程稳定 → PTC；需要动态决策 → Prompt Chain**。
-
 ---
 
 ## 安全治理：26% 的技能藏有漏洞
@@ -596,7 +591,6 @@ Cloud and SRE 的总结最精辟：
 > *"Your agent installs Markdown from the internet and runs it. We spent 20 years learning not to do that with shell scripts."*
 
 装一个技能，本质上就是 `curl | bash` 的 AI 版。**默认不信任，永远审查，沙箱运行**——这三条应该刻在每个 Agent 工程师的显示器上。
-
 ---
 
 ## 十种方法横评
@@ -615,7 +609,6 @@ Cloud and SRE 的总结最精辟：
 | **Anything2Skill** | ★★★☆☆ | ★★★☆☆ | ★★★☆☆ | ★★★★☆ | ★★★★☆ | ★★★☆☆ | ★★★☆☆ | ★★★★☆ | ★★★☆☆ |
 | **CASCADE** | ★★★☆☆ | ★★☆☆☆ | ★★☆☆☆ | ★★★★☆ | ★★★★★ | ★★★☆☆ | ★★☆☆☆ | ★★★★☆ | ★★☆☆☆ |
 | **Skillspector 扫描** | ★★★★☆ | ★★★★★ | ★★★★☆ | ★★★☆☆ | ☆☆☆☆☆ | ★★★★★ | ★★★☆☆ | ★★☆☆☆ | ★★★★★ |
-
 ---
 
 ## 按场景选型指南
@@ -636,7 +629,6 @@ Cloud and SRE 的总结最精辟：
 | **高安全敏感环境** | 静态扫描 + 沙箱 | 人工审查 | 默认不信任任何外部技能 |
 | **教育/培训 Agent** | Agent Skills 知识胶囊 | Prompt Chain 引导 | 流程固定、可解释 |
 | **快速原型验证** | 现成 Skills 市场 | 手写 SKILL.md | 速度优先 |
-
 ---
 
 ## 未来方向
@@ -665,7 +657,6 @@ Cloud and SRE 的总结最精辟：
 | **安全治理标准化** | 各平台各自为战 | 行业级技能签名/公证/漏洞披露机制 |
 | **技能质量评估** | 「自生成技能反而降分 1.3%」 | 自动化技能评测基准（SkillsBench 类） |
 | **可观测性** | PTC 把轨迹挪到沙箱内 | 沙箱级 tracing + 跨边界链路重建 |
-
 ---
 
 ## FAQ：五个最常见的问题
@@ -693,7 +684,6 @@ RAG 检索的是**知识片段**（一段文本、一条数据），被动地塞
 2. 为你的一个真实工作流手写一个技能，跑通渐进式披露。
 3. 在需要批量工具调用的场景试 PTC，测 token 节省。
 4. 接入 Skillspector，建立「安装前必扫描」的肌肉记忆。
-
 ---
 
 ## 参考文献
@@ -738,7 +728,6 @@ RAG 检索的是**知识片段**（一段文本、一条数据），被动地塞
 38. *SOTA Guide: Agent Skills for LLM Agents.* Sterlites.
 39. *What Are Agent Skills? Modular AI Agent Frameworks Explained.* DataCamp.
 40. *一文读懂 Agent Skills.* 黄大年茶思屋科技网站.
-
 ---
 
 > **一句话总结**：Agent Skills 是「知识胶囊」，PTC 是「自动化双手」，MCP 是「数据总线」——三者叠加，LLM 才真正从「会聊天」进化为「能交付」。但请记住那条铁律：**默认不信任任何从网上下载的技能，装前扫描、沙箱运行、人工审查——我们花了 20 年才学会不对 shell 脚本这么做，别在 AI 时代把教训重学一遍。**

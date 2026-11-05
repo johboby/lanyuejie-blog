@@ -1,7 +1,8 @@
 ---
-title: "Fine-Tune Your Own AI Model: Full Pipeline 2026"
-date: 2026-07-26
-description: "从数据准备到部署上线：Fine-tune专属AI模型完整流程。覆盖LoRA/QLoRA、Unsloth、SFT/DPO、评估体系、vLLM部署、RAG+FT混合架构与成本分析。"
+title: 'Fine-Tune Your Own AI Model: Full Pipeline 2026'
+date: '2026-07-26'
+description: >-
+  从数据准备到部署上线：Fine-tune专属AI模型完整流程。覆盖LoRA/QLoRA、Unsloth、SFT/DPO、评估体系、vLLM部署、RAG+FT混合架构与成本分析。
 tags:
   - Fine-tuning
   - LoRA
@@ -41,10 +42,7 @@ categories:
 - [写在最后](#写在最后)
 
 </div>
-
 ---
-
-# Fine-Tune Your Own AI Model: Full Pipeline 2026
 
 ## <span id="为什么2026年还要学微调">为什么2026年还要学微调？</span>
 
@@ -63,7 +61,6 @@ categories:
 | 分类/路由决策不够准 | ✅ 微调有效 |
 | 需要可溯源的回答（监管/合规）| ❌ RAG更合适 |
 | 推理模式特殊（如临床推理链）| ✅ 微调有效 |
-
 ---
 
 ## <span id="微调决策树你真的需要微调吗">微调决策树：你真的需要微调吗？</span>
@@ -92,7 +89,6 @@ categories:
 ```
 
 > **Menlo Ventures 2025调研**：51%生产AI系统用RAG，仅9%主要用微调，16%是真正的Agent系统。2026年默认是**RAG优先**，微调在需要时叠加 [citation:6]。
-
 ---
 
 ## <span id="完整流程图从数据到部署">完整流程图：从数据到部署</span>
@@ -145,7 +141,6 @@ categories:
 │      动态切换  生产    本地/边缘                                  │
 └──────────────────────────────────────────────────────────────────┘
 ```
-
 ---
 
 ## <span id="stage-1数据准备最关键的阶段">Stage 1：数据准备（最关键的阶段）</span>
@@ -233,7 +228,6 @@ categories:
 □ 分割：训练90% / 验证5% / 测试5%
 □ 保存为JSONL（每行一条，流式读取省内存）
 ```
-
 ---
 
 ## <span id="stage-2选择基础模型">Stage 2：选择基础模型</span>
@@ -261,7 +255,6 @@ categories:
 | 预算极低 | Qwen3-1.7B + QLoRA |
 
 > **经验法则**：选你能在手上GPU跑得起的最大模型做微调。8B是RTX 4090的甜点，32B需要A100 80G或双卡4090。
-
 ---
 
 ## <span id="stage-3训练方法选型sftdporlhf">Stage 3：训练方法选型（SFT/DPO/RLHF）</span>
@@ -302,7 +295,6 @@ categories:
 | **KTO** | 单标签(赞/踩)即可，不需配对 | 用户反馈数据 |
 | **SimPO** | 去掉参考模型，更简单 | 轻量对齐 |
 | **GRPO** | 分组相对策略优化 | 推理训练（DeepSeek-R1用）|
-
 ---
 
 ## <span id="stage-4loraqlora配置详解">Stage 4：LoRA/QLoRA配置详解</span>
@@ -322,7 +314,6 @@ categories:
 ### 核心超参数（2026最佳实践）
 
 ```yaml
-# LoRA配置（HuggingFace PEFT格式）
 lora_config:
   r: 16                    # rank（核心参数）
   lora_alpha: 32           # 通常 = 2 * r
@@ -365,7 +356,6 @@ training_config:
 | **batch_size** | 越大越好（受显存限制）| 有效batch 16-32 |
 
 > ⚠️ **精度匹配原则**：计划4-bit部署 → 用QLoRA 4-bit训练。精度不匹配会悄悄降质 [citation:1]。
-
 ---
 
 ## <span id="stage-5训练执行unsloth实战">Stage 5：训练执行（Unsloth实战）</span>
@@ -463,7 +453,6 @@ model.save_pretrained_merged("./outputs/vllm-model", tokenizer, save_method="mer
 | **grad_norm** | 稳定在1-10 | 爆炸(>100) | 梯度裁剪/clip |
 | **learning_rate** | 余弦曲线 | - | - |
 | **GPU利用率** | >85% | <50% | 增大batch/packing |
-
 ---
 
 ## <span id="stage-6评估体系">Stage 6：评估体系</span>
@@ -502,21 +491,21 @@ results = []
 for item in eval_set:
     prompt = item["instruction"]
     expected = item["output"]
-    
+
     # 生成回答
     response = generate(model, tokenizer, prompt)
-    
+
     # 自动评分
     score = {
         "exact_match": response.strip() == expected.strip(),
         "format_valid": is_valid_json(response),  # 格式检查
         "length_ok": 50 <= len(response) <= 500,   # 长度检查
     }
-    
+
     # LLM-as-Judge（主观质量）
     judge_score = llm_judge(prompt, response, expected)
     score["judge_score"] = judge_score
-    
+
     results.append(score)
 
 # 汇总
@@ -554,7 +543,6 @@ print(f"Avg judge score: {avg_judge:.2f}/5")
 □ 盲测胜率 > 60%
 □ 长尾case人工抽检（边界/恶意输入）
 ```
-
 ---
 
 ## <span id="stage-7导出与部署">Stage 7：导出与部署</span>
@@ -665,7 +653,7 @@ CMD ["bash", "/start.sh"]
 
 ```bash
 # start.sh
-#!/bin/bash
+# !/bin/bash
 python -m vllm.entrypoints.openai.api_server \
   --model /model \
   --tensor-parallel-size ${TP_SIZE:-1} \
@@ -685,7 +673,6 @@ python -m vllm.entrypoints.openai.api_server \
 | **GPU利用率** | 60-90% | <30%或>95% |
 | **显存占用** | <90% | >95% |
 | **错误率** | <1% | >5% |
-
 ---
 
 ## <span id="rag--微调混合架构">RAG + 微调混合架构</span>
@@ -733,7 +720,6 @@ python -m vllm.entrypoints.openai.api_server \
 | **Hybrid** | ~$5,710 | 各取所长 | 架构复杂 |
 
 > 100M查询/月时差距更大：RAG $643K vs 微调 $3.11M（RAG便宜79%）[citation:6]。
-
 ---
 
 ## <span id="成本全景">成本全景</span>
@@ -761,7 +747,6 @@ python -m vllm.entrypoints.openai.api_server \
 | 创业公司(MVP) | 云GPU训练 + vLLM自托管 | $1K-10K |
 | 中型生产 | Together API / Replicate | $5K-50K |
 | 大型企业 | 自研集群 + 全量微调 + RLHF | $50K-500K+ |
-
 ---
 
 ## <span id="常见翻车与对策">常见翻车与对策</span>
@@ -778,7 +763,6 @@ python -m vllm.entrypoints.openai.api_server \
 | 模型坍塌 | 纯合成数据训练 | 混合真实数据 + 人工过滤 |
 | LoRA不生效 | rank太低/target不对 | 升r到16-32、target=all-linear |
 | 多epoch反而差 | 静态数据重复过拟合 | 1-3 epoch + early stopping |
-
 ---
 
 ## <span id="faq">FAQ</span>
@@ -806,7 +790,6 @@ python -m vllm.entrypoints.openai.api_server \
 ### 6. 微调后怎么部署？三种格式怎么选？
 
 三种格式各有所长：① LoRA Adapter（100-500MB）——开发测试/多适配器切换，vLLM原生动态加载不重启；② Merged Model（8-16GB）——vLLM/TGI生产/HF分享，独立不依赖基模型；③ GGUF量化（2-4GB Q4_K_M）——CPU/Ollama/llama.cpp/边缘设备。生产推荐vLLM + Merged Model（continuous batching最大化吞吐，OpenAI兼容API开箱即用）。本地推荐Ollama + GGUF（Modelfile一行导入）。关键：训练精度=推理精度，计划4-bit部署就用QLoRA 4-bit训练 [citation:1][citation:5][citation:24]。
-
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -833,7 +816,6 @@ python -m vllm.entrypoints.openai.api_server \
 ### 最后一句话
 
 > **微调的本质不是"让模型变聪明"，是"用高质量数据把模型塑造成你需要的形状"——而数据，是你最贵的资产。**
-
 ---
 
 <div class="cta-box">
@@ -846,7 +828,6 @@ python -m vllm.entrypoints.openai.api_server \
 4. **评论区告诉我**：你打算微调什么任务？遇到什么卡点？
 
 </div>
-
 ---
 
 <hr>

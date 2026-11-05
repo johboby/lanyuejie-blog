@@ -1,15 +1,26 @@
 ---
-title: "自动 Agent 设计空间搜索：从手工调参到机器自动发现"
-date: 2026-08-18
-author: "AI Research"
-tags: ["Agent设计", "设计空间搜索", "ADAS", "AgentSquare", "MaAS", "Archon", "神经架构搜索", "元学习"]
-reading_time: "约35分钟"
+title: 自动 Agent 设计空间搜索：从手工调参到机器自动发现
+date: '2026-08-18'
+author: AI Research
+tags:
+  - Agent设计
+  - 设计空间搜索
+  - ADAS
+  - AgentSquare
+  - MaAS
+  - Archon
+  - 神经架构搜索
+  - 元学习
+reading_time: 约35分钟
+description: >-
+  大语言模型（LLM）智能体的设计长期依赖人工专家的经验与反复试错：选择哪些模块（规划、推理、工具使用、记忆）、如何编排工作流、如何配置提示词与超参数——这些决策共同构成一个庞大而复杂的**设计空间**。2024年起，研究者开始将"自动化设计"本身作为一个形式化问题，借鉴神经架构搜索（NAS）的思想，让
+  LLM 作为"…
+categories:
+  - 未分类
 ---
-
 ## 摘要
 
 大语言模型（LLM）智能体的设计长期依赖人工专家的经验与反复试错：选择哪些模块（规划、推理、工具使用、记忆）、如何编排工作流、如何配置提示词与超参数——这些决策共同构成一个庞大而复杂的**设计空间**。2024年起，研究者开始将"自动化设计"本身作为一个形式化问题，借鉴神经架构搜索（NAS）的思想，让 LLM 作为"元智能体"自动搜索、组合、优化 Agent 架构。本文系统梳理这一新兴领域——**自动 Agent 设计空间搜索（Automated Agent Design Space Search）**——的核心范式、代表性框架、搜索策略、性能预测机制与评估信号，并给出选型指南与开放挑战。
-
 ---
 
 ## 目录
@@ -32,7 +43,6 @@ reading_time: "约35分钟"
 16. 按场景选型指南
 17. 未来方向与开放挑战
 18. 常见问题
-
 ---
 
 ## 一、为什么 Agent 设计需要"自动搜索"
@@ -58,7 +68,6 @@ LLM Agent 系统通常由人类专家手动组装：选用 Chain-of-Thought 还�
 ### 1.3 评估成本：核心瓶颈
 
 评估一个 Agent 配置的真实性能极其昂贵。在 ALFWorld 上评估一个 CoT Agent 约需 **$60**（GPT-4o API 调用）[citation:6]。若搜索空间有上千候选，单次完整搜索成本可达数万美元。这催生了**性能预测器（Performance Predictor）**——用低成本代理模型替代昂贵真实评估。
-
 ---
 
 ## 二、设计空间的形式化定义
@@ -97,7 +106,6 @@ $$\min_{\pi, \mathcal{O}} \; \mathbb{E}_{(q,a)\sim D,\; G\sim Q_\phi}\big[\,-\lo
 | **Reasoning（推理）** | 执行核心推理步骤 | CoT / Self-Consistency / Debate |
 | **Tool Use（工具）** | 调用外部 API/代码 | Toolformer / 代码解释器 / 搜索 |
 | **Memory（记忆）** | 维护跨轮次状态 | 向量检索 / 结构化日志 / 工作记忆 |
-
 ---
 
 ## 三、ADAS：一切始于"元智能体编程"
@@ -144,7 +152,6 @@ ADAS 并非简单重组已知模块，而是**涌现全新设计模式** [citati
 - **收敛慢**：纯探索式搜索易陷局部最优
 
 > ADAS 是"开放式的代码搜索"，后续工作则走向"结构化、可扩展"的搜索。
-
 ---
 
 ## 四、AFlow：把工作流变成可搜索的代码图
@@ -191,7 +198,6 @@ AFlow 使用**蒙特卡洛树搜索（MCTS）** 探索工作流空间 [citation:
 
 - 搜索空间仍限于**工作流结构**，未涵盖功能模块（记忆/工具/规划）的联合优化
 - MCTS 在大规模空间中仍易陷局部最优
-
 ---
 
 ## 五、AgentSquare：模块化设计空间搜索
@@ -237,7 +243,6 @@ $$v' = \pi_p(A', d, \mathbb{P}, \mathbb{R}, \mathbb{T}, \mathbb{M}, \mathbb{E})$
 
 - 固定四槽位单 Agent 流程，**不支持新控制流**（如循环、条件分支）
 - 预测器仍依赖 LLM 推理，有一定开销
-
 ---
 
 ## 六、Archon：推理时架构搜索与贝叶斯优化
@@ -270,7 +275,6 @@ Archon 将架构搜索定义为**超参数优化问题**，用**高斯过程代�
 - 在 MT-Bench、Arena-Hard-Auto、AlpacaEval 2.0、MATH、CodeContests 上
 - **超越 GPT-4o 和 Claude 3.5 Sonnet 平均 14.1 个百分点**（全源模型）[citation:40]
 - 在 MATH 上训练成本仅 **$3.38**，而 AFlow 需 **$22.50** [citation:37]
-
 ---
 
 ## 七、MaAS：Agentic Supernet 与查询条件化
@@ -314,7 +318,6 @@ Layer 4: [CoT | ReAct | Debate | Self-Refine | Early-Exit]
 | 性能提升 | 超越手工与自动基线 **0.54%–11.82%** |
 | 跨数据集迁移 | 优秀 |
 | 跨 LLM 骨干迁移 | 优秀 |
-
 ---
 
 ## 八、AgentSwift：价值引导的分层 MCTS
@@ -350,7 +353,6 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 ### 8.4 实验结果
 
 在 7 个基准上**平均提升 8.34%** [citation:6]，覆盖推理、工具使用、代码生成等多领域。
-
 ---
 
 ## 九、RAAS：用 GRPO 稳定超级网络训练
@@ -392,7 +394,6 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 | GAIA | 20.84% | 18.06% | **+2.78** |
 
 平均 +5.41，成本仅 MaAS 的 ~94%（N=5, K=5 → 25 runs/query，每查询约 $0.31）[citation:7]。
-
 ---
 
 ## 十、AutoMaAS：自演进多智能体架构
@@ -410,7 +411,6 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 ### 10.2 实验结果
 
 在 6 个基准上**提升 1.0–7.1%**，同时**降低推理成本 3–5%** [citation:12]，并展示优秀的跨数据集与跨 LLM 迁移性。
-
 ---
 
 ## 十一、性能预测器：低成本替代昂贵评估
@@ -438,7 +438,6 @@ AgentSwift 的数据构建策略值得注意 [citation:8]：
 - **成对覆盖数组（Pairwise Covering Arrays）**：确保工作流与组件交互的全面覆盖
 - **平衡贝叶斯采样**：从搜索空间的高性能区和低性能区均衡采样
 - 使模型能泛化到未见过的设计组合
-
 ---
 
 ## 十二、学习配置：从搜索到策略
@@ -466,7 +465,6 @@ AgentSwift 的数据构建策略值得注意 [citation:8]：
 | 成本 | 每查询 $0.31 | 接近零边际成本 |
 
 > ARC 是 MaAS 的"编译版"：把搜索过程**蒸馏**成一个可直接调用的策略网络。
-
 ---
 
 ## 十三、硬件/算法协同设计中的 AgentDSE
@@ -508,7 +506,6 @@ LLM 编码智能体执行**假设-测试-精修**循环 [citation:48][citation:5
 ### 13.5 可审计轨迹
 
 与传统黑盒优化器不同，AgentDSE 生成**显式 TAO 轨迹**（Thinking-Action-Observation），让人类架构师能审查每个决策的理由 [citation:48]。
-
 ---
 
 ## 十四、递归自我改进：AIRA-Compose 与 AIRA-Design
@@ -553,7 +550,6 @@ Top 设计外推到 350M / 1B / 3B
 ### 14.6 意义
 
 > "AI research agents can autonomously discover hybrid architectures and algorithmic optimizations that rival or surpass hand-designed baselines — a step towards **recursive self-improvement**." [citation:9]
-
 ---
 
 ## 十五、十种方法横评
@@ -585,7 +581,6 @@ Top 设计外推到 350M / 1B / 3B
 | AgentSwift | 7 benchmarks | **+8.34%** | 低（价值模型） |
 | RAAS | MATH/GSM8K/HumanEval/MBPP/GAIA | **+5.41%** avg | 低（~$0.31/query） |
 | AIRA-Compose | 1B pre-training + downstream | +2.4~3.8% over Llama 3.2 | 高（大规模预训练） |
-
 ---
 
 ## 十六、按场景选型指南
@@ -606,7 +601,6 @@ Top 设计外推到 350M / 1B / 3B
 | **硬件协同设计** | AgentDSE | — | 仿真器在环 |
 | **下一代架构发现** | AIRA-Compose | AIRA-Design | 递归自我改进 |
 | **教学/研究入门** | ADAS | AFlow | 概念清晰易实现 |
-
 ---
 
 ## 十七、未来方向与开放挑战
@@ -634,7 +628,6 @@ Top 设计外推到 350M / 1B / 3B
 | **可重复性** | LLM 输出随机性导致结果不稳定 | 种子固定 + 多轮聚合 |
 | **计算成本** | 大规模搜索仍昂贵 | 价值模型 + 预测器 + 蒸馏 |
 | **理论理解** | 为什么某些结构涌现？能否预测？ | 早期探索阶段 |
-
 ---
 
 ## 十八、常见问题
@@ -666,7 +659,6 @@ Top 设计外推到 350M / 1B / 3B
 1. **从 AFlow 开始**：安装 MetaGPT，在 MATH 或 HumanEval 上跑通优化流程，理解 MCTS + 算子搜索的基本范式
 2. **接入 AgentSquare 的预测器**：用少量真实评估 + LLM 预测器加速搜索
 3. **迁移到 MaAS/ARC**：当任务量增大、需要查询自适应时，升级到超级网络 + 学习策略
-
 ---
 
 ## 参考文献
@@ -770,7 +762,6 @@ Top 设计外推到 350M / 1B / 3B
 [49] AIRA-Compose & AIRA-Design. *arXiv.org/abs/2605.15871*.
 
 [50] CoLLM-NAS: Collaborative LLM-based NAS. *arXiv:2509.26037*.
-
 ---
 
 *本文基于截至 2026 年 8 月公开资料撰写，部分预印本论文尚未经同行评审，结论可能随后续修订更新。*

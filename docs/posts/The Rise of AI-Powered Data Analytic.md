@@ -1,9 +1,26 @@
 ---
-title: "智能数据分析革命：当 AI 学会自己取数 | The Rise of AI-Powered Data Analytics"
-subtitle: "2026 数据分析智能化全景——从 ChatBI 到决策智能体 | From ChatBI to Decision Intelligence"
-date: "2026-08-21"
-reading_time: "约 35 分钟"
-tags: ["AI 数据分析", "ChatBI", "NL2SQL", "语义层", "指标平台", "MCP", "数据分析智能体", "增强分析", "AutoML", "数据治理", "实时分析"]
+title: 智能数据分析革命：当 AI 学会自己取数 | The Rise of AI-Powered Data Analytics
+subtitle: 2026 数据分析智能化全景——从 ChatBI 到决策智能体 | From ChatBI to Decision Intelligence
+date: '2026-08-21'
+reading_time: 约 35 分钟
+tags:
+  - AI 数据分析
+  - ChatBI
+  - NL2SQL
+  - 语义层
+  - 指标平台
+  - MCP
+  - 数据分析智能体
+  - 增强分析
+  - AutoML
+  - 数据治理
+  - 实时分析
+description: >-
+  **先说结论** > 1. AI 数据分析的本质是"提问—理解—取数—分析—洞察—行动"的完整闭环，不是给 BI 工具加一个聊天框。 > 2. 2026
+  年的竞争焦点已经从"模型聪不聪明"转向"语义层 + 数据治理 + 工具协议"三位一体。模型只决定下限，语义资产决定上限。 > 3. NL2SQL
+  越过了学术榜单的可…
+categories:
+  - 未分类
 ---
 > **先说结论**
 > 1. AI 数据分析的本质是"提问—理解—取数—分析—洞察—行动"的完整闭环，不是给 BI 工具加一个聊天框。
@@ -379,4 +396,3 @@ Lambda 架构"批流两套系统、结果对不上"的老毛病，被 Flink 为�
 [30] 中国信息通信研究院. 数据要素与数据智能相关白皮书, 2024-2026.
 
 *本文基于截至 2026 年 8 月的公开资料、学术文献与行业实践整理。案例章节中的企业多为脱敏表述，成效数据为行业公开分享的典型区间口径；涉及具体产品能力与市场数据，请以其官方最新发布为准。*
-

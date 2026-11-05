@@ -1,7 +1,9 @@
-﻿---
-title: "Local LLM Guide: Llama 4 & Qwen 3 Deployment + Hardware"
-date: 2026-07-26
-description: "本地部署开源大模型完全指南：硬件选型+Ollama/vLLM/llama.cpp实操，覆盖Llama 4 Scout/Maverick和Qwen 3全系列，含量化策略与实测数据。"
+---
+title: 'Local LLM Guide: Llama 4 & Qwen 3 Deployment + Hardware'
+date: '2026-07-26'
+description: >-
+  本地部署开源大模型完全指南：硬件选型+Ollama/vLLM/llama.cpp实操，覆盖Llama 4 Scout/Maverick和Qwen
+  3全系列，含量化策略与实测数据。
 tags:
   - 本地部署
   - Llama 4
@@ -47,10 +49,7 @@ categories:
 - [写在最后](#写在最后)
 
 </div>
-
 ---
-
-# Local LLM Deployment Guide: Llama 4 & Qwen 3 Hands-On
 
 ## <span id="为什么要在本地跑大模型">为什么要在本地跑大模型</span>
 
@@ -65,7 +64,6 @@ categories:
 **3. 零延迟 + 永不下线。** 本地推理首token延迟50ms vs API的300-800ms。而且你的模型不会因为 OpenAI 机房宕机而罢工 [citation:3]。
 
 当然也有代价——你得管硬件、管更新、管显存不够时的各种奇怪报错。这篇文章就是帮你把这条曲线压到最陡。
-
 ---
 
 ## <span id="硬件选型你的电脑能跑多大">硬件选型：你的电脑能跑多大</span>
@@ -113,7 +111,6 @@ Apple 的统一内存架构对大模型出奇地友好——CPU和GPU共享同�
 - Llama 4 Scout (IQ2_XXS)：约 20 tok/s（Unsloth 极限量化）[citation:4]
 
 > 💡 **结论**：CPU 模式适合"能跑就行"的轻量场景，主力推理还是建议至少一张 RTX 4070 以上的显卡。关于硬件投入的ROI分析，可以参考AI API成本优化完全手册，里面有本地vs云端的经济学模型。
-
 ---
 
 ## <span id="模型选型2026年值得部署的开源模型">模型选型：2026年值得部署的开源模型</span>
@@ -179,7 +176,6 @@ Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混
 | Phi-4 14B | 微软出品，小模型大能力 | 资源紧张但要有质量 |
 | Gemma 3 27B | Google 开源，指令遵循好 | 合规要求高的企业 |
 | Qwen3-Coder 30B-A3B | 代码专项，配 Qwen Code CLI | 程序员本地AI编程 |
-
 ---
 
 ## <span id="量化用一半显存跑几乎同样的模型">量化：用一半显存跑几乎同样的模型</span>
@@ -201,7 +197,6 @@ Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混
 ### llama.cpp 量化工作流
 
 ```bash
-# 1. 先把 HF 模型转成 GGUF（FP16）
 python convert-hf-to-gguf.py path/to/model --outfile model-fp16.gguf
 
 # 2. 用 llama.cpp 自带的 quantize 工具压缩
@@ -212,7 +207,6 @@ python convert-hf-to-gguf.py path/to/model --outfile model-fp16.gguf
 ```
 
 > 也可以用 Unsloth 的 imatrix 量化——它用约25万token的校准数据来优化量化参数，比标准量化精度更高 [citation:4]。
-
 ---
 
 ## <span id="三大工具路线ollama--vllm--llamacpp">三大工具路线：Ollama / vLLM / llama.cpp</span>
@@ -382,7 +376,6 @@ print(response.choices[0].message.content)
 | 图形界面 | ✅ 内置 | ❌ 需外接 | ❌ 需外接 |
 | 生产就绪 | ⚠️ 轻量够用 | ⚠️ 需自己包装 | ✅ 企业级 |
 | 社区生态 | 120K+ Stars | 70K+ Stars | 40K+ Stars |
-
 ---
 
 ## <span id="实战llama-4-scout-本地部署完整步骤">实战：Llama 4 Scout 本地部署完整步骤</span>
@@ -460,7 +453,6 @@ ollama run llama4:scout
 # 或者用 Unsloth 量化版（需手动导入 GGUF）
 # 详见 ollama.com 模型库
 ```
-
 ---
 
 ## <span id="实战qwen3-全尺寸部署实测">实战：Qwen3 全尺寸部署实测</span>
@@ -541,7 +533,6 @@ curl http://localhost:8000/v1/chat/completions \
 - TopP = 0.8
 - TopK = 20
 - Min P = 0
-
 ---
 
 ## <span id="性能实测数据汇总">性能实测数据汇总</span>
@@ -575,7 +566,6 @@ curl http://localhost:8000/v1/chat/completions \
 | CPU only (i9+64GB DDR5) | 64GB RAM | Q4 | ~22 tok/s |
 
 <p><em>来源：<a href="https://www.willitrunai.com/can-run/qwen-3-30b-a3b-on-rtx-4090-24gb" target="_blank" rel="noopener">WillItRunAI 实测数据库</a></em></p>
-
 ---
 
 ## <span id="常见问题排查">常见问题排查</span>
@@ -590,7 +580,6 @@ curl http://localhost:8000/v1/chat/completions \
 | Ollama 服务端口冲突 | 11434 被占用 | `OLLAMA_HOST=0.0.0.0:11435 ollama serve` |
 | vLLM 启动报 CUDA 版本不匹配 | CUDA driver 太旧 | 升级到 550+ 驱动、CUDA 12.4+ |
 | Apple Silicon 编译报错 | Xcode Command Line Tools 缺失 | `xcode-select --install` |
-
 ---
 
 ## <span id="进阶从本地到生产">进阶：从本地到生产</span>
@@ -643,7 +632,6 @@ docker run -d \
 ```
 
 浏览器打开 `localhost:3000` 即可获得一个类 ChatGPT 的界面，背后跑的是你本地的 Qwen3。
-
 ---
 
 ## <span id="faq">FAQ</span>
@@ -671,7 +659,6 @@ MoE 意味着虽然 Scout 有 109B 总参数，但每个 token 只激活 17B。�
 ### 6. Apple Silicon Mac 能跑大模型吗？M系列芯片够用吗？
 
 完全能跑，而且体验不错。Mac Studio M2 Ultra（192GB 统一内存）可以 Q4 跑 70B 模型，M3 Max（36GB）能流畅跑 30B。Apple Silicon 的"统一内存"架构对大模型友好——CPU 和 GPU 共享内存池，没有传统显存瓶颈。缺点是速度不如 NVIDIA GPU，Qwen3-30B 约 15-25 tok/s vs RTX 4090 的 90 tok/s。
-
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -685,7 +672,6 @@ MoE 意味着虽然 Scout 有 109B 总参数，但每个 token 只激活 17B。�
 5. **本地 vs API 的拐点约在 $500/月**——超过就值回票价
 
 最后说一句掏心窝的话：本地部署最大的价值不是省钱，是**自由**。你的数据完全私有、模型永远在线、参数随便调、可以微调可以蒸馏可以做任何云 API 不让你做的事。一旦体验过"AI 完全在你的掌控之下"的感觉，就很难再回去了。如果你想用本地模型辅助写作工作流，这篇[万字长文AI写作工作流](/posts/ai-10000-word-article-workflow)会教你如何把本地模型融入日常生产管线。
-
 ---
 
 <div class="cta-box">
@@ -697,7 +683,6 @@ MoE 意味着虽然 Scout 有 109B 总参数，但每个 token 只激活 17B。�
 3. **订阅**本博客——后续会出《Qwen3 微调实战：从 LoRA 到全参数》和《多卡部署 Llama 4 Maverick 完整记录》
 
 </div>
-
 ---
 
 <hr>
@@ -804,4 +789,3 @@ pre code {
   color: inherit;
 }
 </style>
-

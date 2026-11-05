@@ -1,9 +1,27 @@
 ---
-title: "AI 幻觉：当机器开始一本正经地胡说八道 | AI Hallucination: When Machines Confidently Make Things Up"
-subtitle: "2026 大模型幻觉技术全景——机理、评测、治理与行业落地 | Mechanisms, Benchmarks, Governance and Real-World Impact"
-date: "2026-08-23"
-reading_time: "约 38 分钟"
-tags: ["AI幻觉", "大语言模型", "事实性", "忠实性", "RAG", "语义熵", "SelfCheckGPT", "评测基准", "多模态幻觉", "可信AI"]
+title: 'AI 幻觉：当机器开始一本正经地胡说八道 | AI Hallucination: When Machines Conf…'
+subtitle: >-
+  2026 大模型幻觉技术全景——机理、评测、治理与行业落地 | Mechanisms, Benchmarks, Governance and
+  Real-World Impact
+date: '2026-08-23'
+reading_time: 约 38 分钟
+tags:
+  - AI幻觉
+  - 大语言模型
+  - 事实性
+  - 忠实性
+  - RAG
+  - 语义熵
+  - SelfCheckGPT
+  - 评测基准
+  - 多模态幻觉
+  - 可信AI
+description: >-
+  **先说结论** > 1. AI
+  幻觉的本质是模型"流畅性"与"真实性"的结构性脱节——它不是在撒谎，而是在用概率预测下一个词，只是这个机制里根本没有"对错"这个变量。 > 2. 2026
+  年行业共识已经收敛：幻觉无法根除，只能分层治理——模型层压制发生率、系统层拦截传播、流程层兜底后果，三层缺一不可。 > 3. 顶…
+categories:
+  - 未分类
 ---
 > **先说结论**
 > 1. AI 幻觉的本质是模型"流畅性"与"真实性"的结构性脱节——它不是在撒谎，而是在用概率预测下一个词，只是这个机制里根本没有"对错"这个变量。
@@ -347,9 +365,5 @@ MHRA 案例已经说明：压幻觉会抬遗漏。0% 幻觉 + 10.5% 遗漏的系
 [28. 朱小佩（清华大学）. "AI 与人类幻觉现象研究：Mirror Illusion Art." CVPR 2026 Highlight / ACM MM 2026. 智源社区 Talk, 2026-08.
 [29] Bayerlein Reimund, et al. "On Hallucinations in Artificial Intelligence–Generated Content for Nuclear Medicine Imaging: The DREAM Report." Journal of Nuclear Medicine, 2025-11.
 
-
-
 *本文基于截至 2026 年 8 月的公开资料、学术文献与行业测评整理。文中模型幻觉率数据均来自公开基准与第三方汇总，实际生产表现请以自行测试为准；涉及具体案例细节以法院原始文书与权威媒体报道为准。*
-
 ---
-

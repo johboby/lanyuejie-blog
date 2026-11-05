@@ -1,7 +1,9 @@
 ---
-title: "Prompt to System Design: AI Dev Knowledge Graph 2026"
-date: 2026-07-26
-description: "从Prompt到System Design：AI应用开发完整知识图谱。覆盖Prompt Engineering、Context Engineering、RAG、Agent框架、评估体系、生产部署六大层级，帮你建立AI开发的全景认知。"
+title: 'Prompt to System Design: AI Dev Knowledge Graph 2026'
+date: '2026-07-26'
+description: >-
+  从Prompt到System Design：AI应用开发完整知识图谱。覆盖Prompt Engineering、Context
+  Engineering、RAG、Agent框架、评估体系、生产部署六大层级，帮你建立AI开发的全景认知。
 tags:
   - AI开发
   - Prompt Engineering
@@ -39,17 +41,13 @@ categories:
 - [写在最后](#写在最后)
 
 </div>
-
 ---
-
-# From Prompt to System Design: The Complete AI Dev Knowledge Graph
 
 ## <span id="为什么你需要这张知识图谱">为什么你需要这张知识图谱</span>
 
 > AI应用开发在2026年已经不是"调个API加个Prompt"那么简单了。它是一套从**提示词→上下文→检索→智能体→评估→部署**的完整工程体系——缺任何一层，你的AI应用要么上不了线，要么上线就翻车。
 
 **这篇文章给你一张完整的知识图谱：六层架构、每层的原理/工具/反模式、技术选型矩阵、学习路径。读完你知道自己站在哪一层，该往哪走。**
-
 ---
 
 ## <span id="全局视图ai应用开发的六层架构">全局视图：AI应用开发的六层架构</span>
@@ -97,7 +95,6 @@ categories:
 ```
 
 > **每一层都是下一层的基础。** 跳层搭建的后果：Prompt没写好就上Agent → Agent疯狂调错工具；RAG没评估就上生产 → 幻觉率30%+；没有Eval就部署 → 翻车了都不知道为什么。
-
 ---
 
 ## <span id="layer-1prompt-engineering提示词工程">Layer 1：Prompt Engineering（提示词工程）</span>
@@ -132,7 +129,7 @@ categories:
     - search_knowledge_base: 查询产品文档（参数：query）
     - check_order_status: 查询订单状态（参数：order_id）
     - create_ticket: 创建工单（参数：description, priority）
-    
+
     <when-not-to-use>
       不要用水search_knowledge_base查天气/新闻等外部信息。
       不要用check_order_status查非订单类问题。
@@ -144,7 +141,7 @@ categories:
     如果知识库没有答案，说"我不确定，帮你转人工"。
     绝不编造产品功能或价格。
     语气：专业但亲切，不用"作为一个AI"开头。
-    
+
     <output_format>
       {
         "answer": "直接回答",
@@ -189,7 +186,6 @@ categories:
 
 工具：LangSmith Prompt Management / PromptLayer / 自建Git+CI
 ```
-
 ---
 
 ## <span id="layer-2context-engineering上下文工程">Layer 2：Context Engineering（上下文工程）</span>
@@ -280,7 +276,6 @@ Orchestrator-Worker模式：
 例：search返回5000字 → Agent提取关键3句 → 删掉5000字原文
 省下的token预算给后续步骤
 ```
-
 ---
 
 ## <span id="layer-3rag检索增强生成">Layer 3：RAG（检索增强生成）</span>
@@ -358,7 +353,6 @@ Orchestrator-Worker模式：
 | Faithfulness | 回答是否被检索内容支持 | LLM Judge |
 | Answer Relevance | 回答是否解决了问题 | LLM Judge |
 | Hallucination Rate | 编造不在上下文中的内容 | 人工抽检 |
-
 ---
 
 ## <span id="layer-4agent--multi-agent智能体">Layer 4：Agent & Multi-Agent（智能体）</span>
@@ -369,7 +363,7 @@ Orchestrator-Worker模式：
 不再是"写一条好Prompt"
 而是"设计一个能自我纠错的循环"
 
-  Intent → Plan → Act(Tool) → Observe → Evaluate → 
+  Intent → Plan → Act(Tool) → Observe → Evaluate →
       ↑                                      ↓
       ←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←←
                   Success? → Respond
@@ -433,7 +427,6 @@ Anthropic的建议：
   → 在一个bug上反复尝试同一方法
   → 循环了200次 → 烧了$47 → 最后也没修好
 ```
-
 ---
 
 ## <span id="layer-5eval--observability评估与可观测性">Layer 5：Eval & Observability（评估与可观测性）</span>
@@ -444,7 +437,7 @@ Anthropic的建议：
 传统软件：                          AI应用：
   单元测试 → 集成测试 → E2E           Span级 → Trajectory级 → Outcome级
   （确定性的）                        （非确定性的）
-  
+
 区别：AI每次跑结果可能不同
       → 需要多次采样取统计
       → 需要LLM当裁判（LLM-as-Judge）
@@ -472,7 +465,7 @@ Anthropic的建议：
 评估完整执行路径：
   路径A: 检索→分析→回答（正确路径）
   路径B: 检索→答非所问→重试→回答（侥幸路径）
-  
+
   路径B最终答案可能也对 → 但这是"幸运"
   → 下次同样输入可能失败
   → Trajectory评估能捕获这种"静默失败"
@@ -518,7 +511,6 @@ Anthropic的建议：
   CI/CD集成 → Prompt改了自动跑Eval
   指标下降 → Pipeline失败 → 阻止合并
 ```
-
 ---
 
 ## <span id="layer-6production-system-design生产系统设计">Layer 6：Production System Design（生产系统设计）</span>
@@ -588,17 +580,16 @@ Anthropic的建议：
 ```
 Level 1: 模型降级
   主模型(GPT-5)超时/限流 → 自动切备用模型(DeepSeek/Gemini)
-  
+
 Level 2: 功能降级
   RAG检索超时 → 只用Prompt知识回答 + 标注"信息可能不完整"
-  
+
 Level 3: 缓存兜底
   相似查询从缓存返回（语义缓存）
-  
+
 Level 4: 人工接管
   连续失败N次 → 转人工 + 友好提示
 ```
-
 ---
 
 ## <span id="技术选型矩阵">技术选型矩阵</span>
@@ -623,7 +614,6 @@ Level 4: 人工接管
 | 代码 | Claude Opus 4.8 | DeepSeek Coder V3 | Llama 4 Maverick | - | - |
 | 中文 | Claude / GPT-5 | DeepSeek | **Qwen3** | - | - |
 | 速度 | GPT-5 mini | Gemini Flash | Llama 4 Scout | - | - |
-
 ---
 
 ## <span id="学习路径6阶段">学习路径（6阶段）</span>
@@ -667,7 +657,6 @@ Phase 6: 生产部署（3周）
   ✓ K8s编排 + 监控 + 降级
   项目: 把Phase 5的Agent部署上线（含监控）
 ```
-
 ---
 
 ## <span id="常见架构反模式">常见架构反模式</span>
@@ -682,7 +671,6 @@ Phase 6: 生产部署（3周）
 | **无降级** | 主模型挂了→全挂 | 单点故障 | 多级降级链 |
 | **无监控** | 翻车了才知道 | 用户先发现Bug | Prometheus+Trace |
 | **Eval是摆设** | 只跑一次就忘了 | 模型更新后悄悄退化 | CI集成+持续采样 |
-
 ---
 
 ## <span id="faq">FAQ</span>
@@ -710,7 +698,6 @@ Anthropic 2025年9月提出，核心观点：上下文是"有限的注意力预�
 ### 6. 从零开始学AI应用开发，学习路径怎么规划？
 
 六阶段渐进：① Prompt基础（2周）——四层模式+系统提示+少样本；② API调用（2周）——OpenAI/Anthropic/DeepSeek API+流式+函数调用；③ RAG入门（3周）——切分→嵌入→检索→生成+ChromaDB/Qdrant；④ Agent框架（3周）——LangGraph/CrewAI实现多步骤Agent；⑤ 评估体系（2周）——建Eval集+LangSmith追踪；⑥ 生产部署（3周）——vLLM/K8s/监控/降级。每阶段做一个完整小项目，从"能跑"到"能上线"的差距在于评估、监控、降级、安全四件事 [citation:1][citation:2][citation:21][citation:23]。
-
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -737,7 +724,6 @@ Anthropic 2025年9月提出，核心观点：上下文是"有限的注意力预�
 ### 最后一句话
 
 > **AI应用开发的本质不是"让模型变聪明"，是"设计一套系统让模型在正确的时候、用正确的信息、做正确的事"——而你，是这个系统的架构师。**
-
 ---
 
 <div class="cta-box">
@@ -750,7 +736,6 @@ Anthropic 2025年9月提出，核心观点：上下文是"有限的注意力预�
 4. **评论区告诉我**：你目前在哪一层？遇到什么卡点？
 
 </div>
-
 ---
 
 <hr>

@@ -1,7 +1,7 @@
 ---
-title: "AI Knowledge Base 2026: From Notes to Smart Q&A System"
-date: 2026-07-26
-description: "用AI搭建个人知识库完整指南：从笔记到智能问答系统。含Obsidian+Ollama、AnythingLLM、NotebookLM三种路线实测与选型。"
+title: 'AI Knowledge Base 2026: From Notes to Smart Q&A System'
+date: '2026-07-26'
+description: 用AI搭建个人知识库完整指南：从笔记到智能问答系统。含Obsidian+Ollama、AnythingLLM、NotebookLM三种路线实测与选型。
 tags:
   - AI知识库
   - Obsidian
@@ -38,10 +38,7 @@ categories:
 - [写在最后](#写在最后)
 
 </div>
-
 ---
-
-# AI Knowledge Base 2026: From Notes to Smart Q&A System
 
 ## <span id="先说结论知识库的roi藏在可问性里">先说结论：知识库的ROI藏在"可问性"里</span>
 
@@ -56,7 +53,6 @@ categories:
 | **Obsidian+Ollama** | 极客首选，灵活度天花板 | ⭐⭐⭐ 中 | 免费 | 100%本地 |
 
 > 核心认知：**知识库的价值不取决于"存了多少"，而取决于"能问出什么"。** AI把你的笔记从"死档案"变成"活顾问"——前提是你的笔记有实质内容可检索。
-
 ---
 
 ## <span id="rag是什么三句话讲透原理">RAG是什么：三句话讲透原理</span>
@@ -84,7 +80,6 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 - RAG = 检索事实（"我之前怎么决定的"）
 - 微调 = 学习风格（"用我的语气写"）
 - 个人知识库要的是事实准确性，不是风格模仿 [citation:2]
-
 ---
 
 ## <span id="三种路线总览从零门槛到硬核">三种路线总览：从零门槛到硬核</span>
@@ -118,7 +113,6 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 ```
 
 > 选择原则：**先用路线A体验"对话式问答"的威力，再根据需要升级到B或C。** 不要一上来就折腾技术栈——先确认你真的会持续往知识库里写东西。
-
 ---
 
 ## <span id="路线anotebooklm零门槛云端">路线A：NotebookLM（零门槛·云端）</span>
@@ -166,7 +160,6 @@ Google出品的AI研究助手，2024年发布后迅速成为"最被低估的AI�
 ✅ 不想折腾技术的人
 ❌ 需要数据完全本地
 ❌ 需要API集成到工作流
-
 ---
 
 ## <span id="路线banythingllm低门槛可本地">路线B：AnythingLLM（低门槛·可本地）</span>
@@ -201,7 +194,6 @@ AnythingLLM是一个**自托管的文档对话应用**——把RAG管线（摄�
 **方式B：Docker（推荐服务器/多用户）**
 
 ```bash
-# 创建持久存储
 export STORAGE_LOCATION=$HOME/.anythingllm
 mkdir -p $STORAGE_LOCATION
 
@@ -252,7 +244,6 @@ docker run -d \
 ✅ 有一定技术能力但不想深度折腾
 ❌ 追求极致自定义（选Obsidian路线）
 ❌ 需要移动端随时访问（桌面版无手机App）
-
 ---
 
 ## <span id="路线cobsidianollama硬核完全本地">路线C：Obsidian+Ollama（硬核·完全本地）</span>
@@ -298,7 +289,6 @@ Obsidian在2026年2月突破**150万用户**，年增长22% [citation:4]。核�
 | **MCP Bridge** | obsidian-claude-code-mcp | 让Claude Code直接搜索/读取/写入笔记 | 开发者/技术用户 |
 | **Copilot插件** | Copilot for Obsidian | 侧边栏对话，显示引用笔记 | 日常问答 |
 | **Smart Connections** | Smart Connections插件 | 常驻语义搜索侧栏，看哪篇相关 | 写作时自动联想 |
-
 ---
 
 ## <span id="8款工具六维度横评">8款工具六维度横评</span>
@@ -328,7 +318,6 @@ Obsidian在2026年2月突破**150万用户**，年增长22% [citation:4]。核�
 | 月费 | $0-20 | $0（一次性硬件投入）|
 | 可定制性 | 低 | 极高 |
 | 跨设备同步 | 天然支持 | 需自行配置（iCloud/Git/Sync）|
-
 ---
 
 ## <span id="obsidian-vault架构规范让ai读得懂你的笔记">Obsidian vault架构规范（让AI读得懂你的笔记）</span>
@@ -388,7 +377,6 @@ project: ABC-续约
 | **3. 写决策理由** | 不只是"做了什么"，还有"为什么" | "选了A方案" → "选A因为B不支持中文分词" |
 | **4. 用YAML元数据** | tags/type/date帮AI精准过滤 | 无元数据 → 有tags和type |
 | **5. 每笔记≥200字** | 太短无法提供实质上下文 | 三行流水账 → 至少一段完整叙述 |
-
 ---
 
 ## <span id="完整配置教程obsidiancopilotollama">完整配置教程：Obsidian+Copilot+Ollama</span>
@@ -509,7 +497,6 @@ npm install -g obsidian-claude-code-mcp
 - "读取昨天的日记"
 - "在Projects文件夹下创建一个新笔记"
 - "找出所有tag包含'待决策'的笔记"
-
 ---
 
 ## <span id="5种日常ai工作流">5种日常AI工作流</span>
@@ -571,7 +558,6 @@ npm install -g obsidian-claude-code-mcp
 → 导出为Markdown存入Archive
 → 季度/年度复盘时这些文档就是素材
 ```
-
 ---
 
 ## <span id="常见问题排查">常见问题排查</span>
@@ -588,7 +574,6 @@ npm install -g obsidian-claude-code-mcp
 | 内存不够跑本地模型 | 模型太大 | 用7B/8B模型（llama3.1:8b/gemma3:4b）；或改用云端API |
 | Ollama启动失败 | 端口被占 | `lsof -i :11434`查占用；或改端口 |
 | 笔记改了但AI不知道 | 索引未更新 | 设置里开启"Auto-reindex on save" |
-
 ---
 
 ## <span id="按人群选型指南">按人群选型指南</span>
@@ -621,7 +606,6 @@ npm install -g obsidian-claude-code-mcp
 月度复盘：AnythingLLM（汇总全部来源）
   └── 拖入Obsidian导出 + NotebookLM导出 → 综合问答
 ```
-
 ---
 
 ## <span id="faq">FAQ</span>
@@ -649,7 +633,6 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 ### 6. AI回答会编造我的笔记里没有的内容吗？
 
 会，这是RAG的固有风险。当检索到的片段信息不够时，模型会"脑补"。防范方法：① 永远检查引用——好的工具（Copilot/NotebookLM/AnythingLLM）会显示答案来源；② 问题要具体——"上个月客户讨论定价时说了什么"比"那个定价的事"好10倍；③ 笔记写实质内容——含原始引文/决策/推理的笔记检索质量远高于标题党；④ 高可信场景用NotebookLM——它物理上无法回答笔记外的内容 [citation:23]。实测：带引用的答案可信度约85-90%，不带引用的约50-60%。
-
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -667,7 +650,6 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 1. **知识库的价值 = 可问性 × 笔记质量。** 存一万条垃圾 = 零价值；存五百条有料 = AI顾问。
 2. **不要追求完美的分类体系。** RAG不需要你的文件夹结构——它需要的是笔记里有实质内容可检索。
 3. **AI不会让你变聪明，但会让你的知识"可被找到"。** 这才是知识管理的终极目标——不是存，而是用。
-
 ---
 
 <div class="cta-box">
@@ -679,7 +661,6 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 3. **订阅本博客**：后续会出《Obsidian插件完全指南》和《Claude Code + MCP 实战》
 
 </div>
-
 ---
 
 <hr>

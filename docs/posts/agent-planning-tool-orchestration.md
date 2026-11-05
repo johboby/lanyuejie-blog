@@ -1,12 +1,23 @@
 ---
-title: "规划与工具编排：让模型拆任务、选工具、会自纠"
-date: 2026-08-17
-tags: [AI Agent, 任务规划, 工具调用, 自纠错, ReAct, Plan-and-Execute, MCP, Reflexion]
-reading_time: "约 45 分钟"
+title: 规划与工具编排：让模型拆任务、选工具、会自纠
+date: '2026-08-17'
+tags:
+  - AI Agent
+  - 任务规划
+  - 工具调用
+  - 自纠错
+  - ReAct
+  - Plan-and-Execute
+  - MCP
+  - Reflexion
+reading_time: 约 45 分钟
+description: >-
+  **一句话定位**：这篇文档系统梳理"智能体化"的技术基石——模型如何把复杂目标拆成子任务、判断何时调用搜索/计算器/数据库、何时自己推理，以及在出错后如何自主复盘重规划。覆盖从
+  ReAct 到 LLMCompiler、从 Reflexion 到 HyperAgents 的完整演进链，并给出可运行的代码示例和生产选型…
+categories:
+  - 未分类
 ---
-
 > **一句话定位**：这篇文档系统梳理"智能体化"的技术基石——模型如何把复杂目标拆成子任务、判断何时调用搜索/计算器/数据库、何时自己推理，以及在出错后如何自主复盘重规划。覆盖从 ReAct 到 LLMCompiler、从 Reflexion 到 HyperAgents 的完整演进链，并给出可运行的代码示例和生产选型建议。
-
 ---
 
 ## 目录
@@ -29,7 +40,6 @@ reading_time: "约 45 分钟"
 - [十五、未来方向](#十五未来方向)
 - [FAQ：五个绕不开的问题](#faq五个绕不开的问题)
 - [参考文献](#参考文献)
-
 ---
 
 ## 先说结论
@@ -41,7 +51,6 @@ reading_time: "约 45 分钟"
 | **3. 规划与执行分离是降本的关键** | Plan-and-Act 实验表明：用 GPT-4 级模型做 Planner、用 8B 小模型做 Executor，性能损失 <5%、成本降 ~90%。 |
 | **4. 自纠错不是"让模型自我评价"那么简单** | 纯内在自纠（intrinsic self-correction）系统性失效；**接地自纠**（grounded，靠执行结果/测试用例/过程奖励）才是正道。 |
 | **5. MCP 协议已成事实标准** | 2025 年底 Anthropic 把 Model Context Protocol 捐给 Linux 基金会，2026 年所有主流平台全部接入，工具生态从"各自造轮子"进入"即插即用"时代。 |
-
 ---
 
 ## 一、为什么"规划+工具+自纠"是智能体的三脚架
@@ -93,7 +102,6 @@ Schick 等人在开创性的 **Toolformer** 研究中首次系统证明：LLM �
 3. **自纠**：如果 API 返回"无可用航班"，不是傻等，而是改查"后天"或"高铁"，再重新规划。
 
 这就是"规划+工具+自纠"的组合在日常任务中的样子。Agent 要做的，是把这套本能**形式化、可编程、可扩展**。
-
 ---
 
 ## 二、ReAct：一切的起点
@@ -136,7 +144,6 @@ Action:   Finish[keyboard]
 ### 2.4 现代框架怎么实现 ReAct
 
 ```python
-# LangChain 方式
 from langchain.agents import create_react_agent, AgentExecutor
 from langchain import hub
 from langchain_openai import ChatOpenAI
@@ -152,7 +159,6 @@ result = executor.invoke({"input": "What is the current price of Bitcoin?"})
 ```
 
 ```python
-# LlamaIndex 方式
 from llama_index.core.agent import ReActAgent
 from llama_index.core.tools import FunctionTool
 from llama_index.llms.openai import OpenAI
@@ -176,7 +182,6 @@ agent = ReActAgent.from_tools([tool], llm=OpenAI(model="gpt-4o-mini"),
 - **简单任务想太多**：查个天气也要走完整个循环，延迟和成本都不划算。
 
 这些局限催生了后面的所有工作。
-
 ---
 
 ## 三、工具调用：从 Function Calling 到 MCP 标准化
@@ -246,7 +251,6 @@ def get_flight_price(
 ```
 
 对 Agent 开发者来说，MCP 意味着：你写的工具服务器可以被 Claude、GPT、Gemini、本地 Llama 全部复用，换模型不用重写集成代码。
-
 ---
 
 ## 四、何时该用工具：元认知触发
@@ -284,7 +288,6 @@ Ross 等人在 NAACL 2025 发布了 **When2Call** 基准，专门评估"该不�
 - 用偏好优化（preference optimization）训练比传统微调效果好得多
 
 **实践启示：** 生产环境里，给 Agent 加一个"工具调用门禁"——先判断要不要调，再决定调哪个。这一道门能把无效调用砍掉一大半。
-
 ---
 
 ## 五、任务分解：从线性链到层次化规划
@@ -343,7 +346,6 @@ Planning → Reasoning → Tool Use → Memory
 ```
 
 这个设计空间的意义在于：**不必每次都从零设计 Agent，可以从已验证的成功架构中复用和重组**。
-
 ---
 
 ## 六、Plan-and-Execute：规划与执行的工程化分离
@@ -388,7 +390,6 @@ Executor → 用小模型或专用微调模型（Llama 3.1-8B / Qwen2.5-7B）→
 反直觉但经实证验证（He et al., 2025）：**人类在规划阶段介入容易被"看起来很有道理"的错误计划误导；但在执行阶段面对具体工具调用和结果时，能更有效地发现和纠正错误。**
 
 结论：**"自动规划 + 人工监督执行"优于"人工参与规划"**[citation:3]。
-
 ---
 
 ## 七、并行化：LLMCompiler 与 SPRINT
@@ -450,7 +451,6 @@ Stage 3:        [生成最终行程建议]
 | 结果缓存 | 相同输入的工具调用结果缓存复用 |
 | 流式回传 | 先完成的任务结果先喂回 context |
 | 降级策略 | 并行失败时用串行重试 |
-
 ---
 
 ## 八、自纠错：从 Reflexion 到过程监督
@@ -538,7 +538,6 @@ Stage 3:        [生成最终行程建议]
 | **Process-Supervised Reflexion** | 训练统一模型遵循"生成→批评→改进"轨迹，构建 20 万条结构化自纠数据 | 数据驱动、可扩展 |
 | **Experiential RL (ERL)** | 把过往反思沉淀为可复用的启发式策略池 | 跨任务泛化能力强 |
 | **ETO** (ACL 2024) | 把探索失败构造为成败对照对，用 DPO 训练 | 从失败中学到比成功更丰富的信号 |
-
 ---
 
 ## 九、自我进化：从反思到改写自身代码
@@ -588,7 +587,6 @@ Stage 3:        [生成最终行程建议]
 层级 4：元逻辑自修改
         → Agent 能改自己的改进逻辑本身（HyperAgents 路线）
 ```
-
 ---
 
 ## 十、技能库：Voyager 的终身学习能力
@@ -641,7 +639,6 @@ async function craftPlanks(bot) {
 | **组合性** | 复杂行为由简单、已验证的原语组合而成 |
 
 **官方数据：** Voyager 获取的独特物品是基线的 **3.3 倍**，旅行距离是 **2.3 倍**，解锁关键技术树的速度提升 **15.3 倍**[citation:38]。
-
 ---
 
 ## 十一、DSPy：把 Prompt 编译成可优化的程序
@@ -699,7 +696,6 @@ DSPy 已被多家公司用于生产[citation:32]：
 | **Dropbox** | 优化 LLM 相关性评判（搜索排序） |
 | **VMware** | RAG + Prompt 优化 |
 | **Moody's** | 金融 Agent 系统 |
-
 ---
 
 ## 十二、多 Agent 编排：框架横评
@@ -788,7 +784,6 @@ asyncio.run(main())
 - **A2A** = Agent 的"通信协议"（Agent 之间握手）
 
 2025 年底 ACP 与 A2A 合并，加上 MCP 已成事实标准，**协议收敛**趋势明确。
-
 ---
 
 ## 十三、十种方法横评表
@@ -817,7 +812,6 @@ asyncio.run(main())
 | LLMCompiler | — | — | — | 延迟 3.7×↓ 成本 6.7×↓ |
 | Voyager | — | — | — | 独特物品 3.3× Minecraft |
 | Plan-and-Act | — | — | — | 成本降 90% |
-
 ---
 
 ## 十四、按场景选型指南
@@ -836,7 +830,6 @@ asyncio.run(main())
 | **边缘/低成本部署** | DSPy 编译后固定 | 小模型 + 规则引擎 | 运行时零优化开销 |
 | **快速原型验证** | LangGraph / CrewAI | ReAct | 生态成熟、上手快 |
 | **需要自进化** | HyperAgents（沙箱内） | SICA | 仅限安全隔离环境 |
-
 ---
 
 ## 十五、未来方向
@@ -858,7 +851,6 @@ asyncio.run(main())
 | **安全风险** | 递归自修改、MCP SDK 漏洞（2026.04） | 沙箱 + 形式化验证 + 审计 |
 | **成本可控** | 强模型调用次数随任务复杂度爆炸 | 异构分工 + 缓存 + 蒸馏 |
 | **跨框架互操作** | LangChain/CrewAI/DSPy 各写各的 | MCP + A2A 协议收敛 |
-
 ---
 
 ## FAQ：五个绕不开的问题
@@ -886,7 +878,6 @@ asyncio.run(main())
 - **程序化优化**：DSPy（把 prompt 当程序编译，成本可控）
 - **多 Agent 角色模拟**：CrewAI（直觉好、上手快）
 - **企业微软生态**：AutoGen / Microsoft Agent Framework
-
 ---
 
 ## 参考文献
@@ -941,11 +932,9 @@ asyncio.run(main())
 [^48]: **NEXUSRAVEN-V2: Open-Source Function Calling**. *2024*.
 [^49]: **Tool Unlearning for Tool-Augmented LLMs**. *2025*.
 [^50]: **Chain-of-Tools: Utilizing Massive Unseen Tools in CoT Reasoning of Frozen LMs**. *Wu et al., 2025*.
-
 ---
 
 > **写在最后：** "规划+工具+自纠"这三件事，本质上是在弥补大模型作为"纯文本生成器"的三个先天不足——看不到实时世界、算不清精确结果、犯错后不会自己爬起来。2024-2026 年的进展表明：这条路不仅能走通，而且正在快速走向生产成熟。MCP 解决了工具标准化的"最后一公里"，Plan-and-Execute 证明了异构模型分工的降本威力，接地自纠让 Agent 从"会犯错"进化到"会改错"。下一步的瓶颈不在技术，而在评估——我们还没有一个像 ImageNet 那样统一、可信的 Agent 能力基准。谁先解决这个问题，谁就掌握了下一波智能体革命的度量衡。
-
 ---
 
 *文档生成时间：2026-08-17 | 阅读时间约 45 分钟 | 共引用 50 篇文献*

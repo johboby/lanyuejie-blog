@@ -1,7 +1,7 @@
 ---
-title: "Python + AI: Build a Smart Customer Service Bot in 100 Lines"
-date: 2026-07-26
-description: "用100行Python代码搭建一个智能客服机器人：知识库RAG检索、多轮对话、意图识别、工单创建，含完整可运行代码和多平台部署方案。"
+title: 'Python + AI: Build a Smart Customer Service Bot in 100 Lines'
+date: '2026-07-26'
+description: 用100行Python代码搭建一个智能客服机器人：知识库RAG检索、多轮对话、意图识别、工单创建，含完整可运行代码和多平台部署方案。
 tags:
   - Python
   - AI客服
@@ -39,10 +39,7 @@ categories:
 - [写在最后](#写在最后)
 
 </div>
-
 ---
-
-# Python + AI: Build a Smart Customer Service Bot in 100 Lines
 
 ## <span id="先说结论100行真的能干这些事">先说结论：100行真的能干这些事</span>
 
@@ -58,7 +55,6 @@ categories:
 | 多渠道接入 | 开箱支持 | 需加适配层（各约10行）|
 | 管理后台 | 有 | 需自建（或不要）|
 | 适合谁 | 中大型企业 | 小电商/独立开发者/个人项目 |
-
 ---
 
 ## <span id="你要搭建什么">你要搭建什么</span>
@@ -96,7 +92,6 @@ categories:
 | Web界面 | Gradio | 免费 |
 | 知识库文档 | PDF/TXT/MD/Word | 免费 |
 | 部署 | 本地/Streamlit Cloud/HuggingFace | 免费-¥30/月 |
-
 ---
 
 ## <span id="环境准备5分钟">环境准备（5分钟）</span>
@@ -104,7 +99,6 @@ categories:
 ### Step 1: 安装Python依赖
 
 ```bash
-# 创建虚拟环境（推荐）
 python -m venv venv
 source venv/bin/activate  # Windows: venv\Scripts\activate
 
@@ -136,7 +130,6 @@ mkdir docs
 # 把你的FAQ、产品说明、退换货政策等丢进去
 # 支持 .txt .md .pdf .docx
 ```
-
 ---
 
 ## <span id="核心代码100行完整版">核心代码：100行完整版</span>
@@ -216,7 +209,7 @@ SYSTEM_PROMPT = """你是TechShop的智能客服助手。规则：
 def chat(user_msg: str, history: list, kb: KnowledgeBase) -> str:
     # 检索知识库
     context = kb.search(user_msg)
-    
+
     # 构建消息
     messages = [
         {"role": "system", "content": SYSTEM_PROMPT + f"\n知识库:\n{context}"},
@@ -234,9 +227,9 @@ def chat(user_msg: str, history: list, kb: KnowledgeBase) -> str:
     # 第一轮：LLM决定是否调用工具
     response = client.chat.completions.create(
         model=MODEL, messages=messages, tools=tools)
-    
+
     msg = response.choices[0].message
-    
+
     # 如果有工具调用
     if msg.tool_calls:
         for call in msg.tool_calls:
@@ -249,7 +242,7 @@ def chat(user_msg: str, history: list, kb: KnowledgeBase) -> str:
         # 第二轮：用工具结果生成最终回复
         response = client.chat.completions.create(model=MODEL, messages=messages)
         return response.choices[0].message.content
-    
+
     return msg.content
 
 # ─── 6. 入口 ────────────────────────────────────────────────────
@@ -258,7 +251,7 @@ if __name__ == "__main__":
     if not os.path.exists("./chroma_db"):
         print("首次运行，构建知识库...")
         kb.build()
-    
+
     history = []
     print("🤖 客服机器人已启动（输入quit退出）")
     while True:
@@ -271,7 +264,6 @@ if __name__ == "__main__":
 ```
 
 **搞定。运行 `python bot.py` 就能用了。**
-
 ---
 
 ## <span id="代码逐段拆解">代码逐段拆解</span>
@@ -326,7 +318,6 @@ TOOLS = {
 ```
 
 > 这是Agent的雏形——LLM不只是"说话"，还能"做事" [citation:1][citation:3]。
-
 ---
 
 ## <span id="知识库让ai不瞎编">知识库：让AI不瞎编</span>
@@ -377,7 +368,6 @@ TOOLS = {
 >>> print(kb.search("耳机保修"))
 "所有电子产品享2年质保。质保期内非人为损坏免费维修。"
 ```
-
 ---
 
 ## <span id="function-calling让ai能做事">Function Calling：让AI能"做事"</span>
@@ -430,7 +420,6 @@ TOOLS["check_stock"] = {
 | `apply_coupon` | 用优惠券 | ⭐⭐ 订单系统 |
 | `send_email` | 发邮件确认 | ⭐ 邮件API |
 | `verify_identity` | 身份验证 | ⭐⭐ 短信验证码 |
-
 ---
 
 ## <span id="web界面3分钟加个聊天窗口">Web界面：3分钟加个聊天窗口</span>
@@ -503,7 +492,6 @@ if prompt := st.chat_input("请输入您的问题..."):
 ```
 
 > Gradio vs Streamlit怎么选：单页面聊天用Gradio（更快），多页面应用用Streamlit（更灵活）[citation:28]。
-
 ---
 
 ## <span id="接入telegramdiscord可选">接入Telegram/Discord（可选）</span>
@@ -578,7 +566,6 @@ client.run("YOUR_DISCORD_BOT_TOKEN")
                     │ (RAG + Tools)    │
                     └──────────────────┘
 ```
-
 ---
 
 ## <span id="效果实测5个真实对话">效果实测：5个真实对话</span>
@@ -640,7 +627,6 @@ client.run("YOUR_DISCORD_BOT_TOKEN")
 | 闲聊/边界 | 5 | 4 | 80% |
 | 恶意/攻击性输入 | 3 | 3 | **100%** |
 | **合计** | **31** | **30** | **96.8%** |
-
 ---
 
 ## <span id="生产化改造清单">生产化改造清单</span>
@@ -692,7 +678,6 @@ services:
       - ./docs:/app/docs
     restart: unless-stopped
 ```
-
 ---
 
 ## <span id="成本测算">成本测算</span>
@@ -734,7 +719,6 @@ MODEL=ollama/qwen2.5:7b
 ```
 
 > 需要至少16GB内存或一块GPU。回复质量略低于GPT-5.4-mini但够用 [citation:2]。
-
 ---
 
 ## <span id="faq">FAQ</span>
@@ -762,7 +746,6 @@ MODEL=ollama/qwen2.5:7b
 ### 6. 这个方案和商业客服系统（智齿/美洽）比怎么样？
 
 自建优势：数据完全私有、可深度定制、边际成本为零（10万次对话API成本也很低）。劣势：没有现成管理后台、没有多渠道一键接入、没有质检/报表/坐席协作。结论：日咨询量<500的小型电商/独立开发者/个人项目，自建方案性价比碾压商业产品；大型企业还是买成熟SaaS更省心。文章方案正好卡在这个甜点区——小团队要省钱、要控制数据、要灵活改功能 [citation:25]。
-
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -783,7 +766,6 @@ MODEL=ollama/qwen2.5:7b
 ### 最后一句话
 
 > **2026年做一个能用的AI客服，门槛已经低到"会Python基础+会复制粘贴"就行。** 100行代码不是炫技，是事实——LLM、向量数据库、Web框架都成熟到"一行import"就能用的程度。真正难的不是技术，是想清楚你的客服场景需要什么、不需要什么。
-
 ---
 
 <div class="cta-box">
@@ -796,7 +778,6 @@ MODEL=ollama/qwen2.5:7b
 4. **评论区告诉我**：你打算用它服务什么场景？遇到什么问题？
 
 </div>
-
 ---
 
 <hr>

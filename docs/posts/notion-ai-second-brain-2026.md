@@ -1,7 +1,9 @@
 ---
-title: "Notion AI Second Brain 2026: PARA Setup & Free Template"
-date: 2026-07-26
-description: "用Notion+AI搭建第二大脑完整指南：PARA方法论+6个数据库架构+AI Autofill实战+每周回顾工作流+免费模板分享，2小时搭建月费¥0的知识管理系统。"
+title: 'Notion AI Second Brain 2026: PARA Setup & Free Template'
+date: '2026-07-26'
+description: >-
+  用Notion+AI搭建第二大脑完整指南：PARA方法论+6个数据库架构+AI
+  Autofill实战+每周回顾工作流+免费模板分享，2小时搭建月费¥0的知识管理系统。
 tags:
   - Notion
   - 第二大脑
@@ -43,10 +45,7 @@ categories:
 - [写在最后](#写在最后)
 
 </div>
-
 ---
-
-# Notion AI Second Brain 2026: PARA Setup & Free Template
 
 ## <span id="为什么你需要一个第二大脑">为什么你需要一个"第二大脑"？</span>
 
@@ -60,7 +59,6 @@ categories:
 这不是你的问题。**是系统的问题。**
 
 一个好用的第二大脑不是"能存东西"，而是"能在你需要的那一刻，把对的东西送到你面前"。2026年的Notion+AI让这件事变得前所未有地容易——如果你知道怎么搭。
-
 ---
 
 ## <span id="我的系统现状2026年7月">我的系统现状（2026年7月）</span>
@@ -81,7 +79,6 @@ categories:
 | 找东西的平均时间 | <3秒（AI Q&A）|
 
 > 这不是一个"完美的系统"，是一个**持续在用的系统**。完美是使用的敌人。
-
 ---
 
 ## <span id="核心框架para方法论">核心框架：PARA方法论</span>
@@ -119,7 +116,6 @@ A — Archives（归档）
 | "摄影构图技巧"归哪 | 同上纠结 | 明确→Resources（无行动）|
 
 > 关键洞察：**同一条笔记在不同时间可能属于不同类别。** "健身计划"启动时是Project，坚持半年后变成Area，一年后变成Archive。
-
 ---
 
 ## <span id="6个数据库的完整架构">6个数据库的完整架构</span>
@@ -152,7 +148,6 @@ Second Brain（主页）
 | **Resources** | Title, Tags, Source URL, Type, Summary, Project | ← Project (可选) |
 | **Archives** | Name, Original Category, Archived Date, Reason | 来自以上四个 |
 | **Daily Notes** | Date, Focus, Captures, Review, Tomorrow | → Projects (关联今日推进的) |
-
 ---
 
 ## <span id="step-1搭建inbox5分钟">Step 1: 搭建Inbox（5分钟）</span>
@@ -192,7 +187,6 @@ Second Brain（主页）
 | 邮件中有用信息 | 转发规则 | 转发到Notion邮箱→进Inbox |
 | 语音想法 | Whisper/语音输入 | 转文字→粘贴到Inbox |
 | 微信/Telegram收藏 | 自动化工具 | 转发→Webhook→Inbox |
-
 ---
 
 ## <span id="step-2配置projects数据库">Step 2: 配置Projects数据库</span>
@@ -237,7 +231,6 @@ dateBetween(prop("Last Touched"), now(), "days")
   Cooling Alert（公式>14天的红色标记）
   Next Actions（只看Active + 显示Next Action列）
 ```
-
 ---
 
 ## <span id="step-3配置areas数据库">Step 3: 配置Areas数据库</span>
@@ -265,7 +258,6 @@ Last Review（日期，自动）— 上次回顾时间
 | 🏠 家庭生活 | 个人 | 每周 | 家人/家务/居住 |
 | 🤝 社交关系 | 社交 | 每月 | 朋友/人脉维护 |
 | 🎨 兴趣探索 | 个人 | 每月 | 摄影/音乐/旅行等 |
-
 ---
 
 ## <span id="step-4配置resources数据库">Step 4: 配置Resources数据库</span>
@@ -297,7 +289,6 @@ Applied Wins（Read Status=Applied，看哪些真的用上了）
 ```
 
 > 关键洞察：**Resources的真正价值不在于"存了多少"，在于"用了多少"。** "Applied"视图让你看到知识转化率 [citation:25]。
-
 ---
 
 ## <span id="step-5配置archives--daily-notes">Step 5: 配置Archives + Daily Notes</span>
@@ -333,20 +324,19 @@ Mood（选择）— 😊 / 😐 / 😔
 3. [ ]
 
 ## 💡 Captures
-- 
+-
 
 ## ✅ Wins
-- 
+-
 
 ## 🔄 Tomorrow
-- 
+-
 
 ## 📝 Notes
 （自由记录区）
 ```
 
 > 每天打开Notion的第一件事：点Template Button → 自动生成今日页面 → 填入Focus → 开始一天 [citation:27]。
-
 ---
 
 ## <span id="step-6连接ai-autofill核心步骤">Step 6: 连接AI Autofill（核心步骤）</span>
@@ -435,7 +425,6 @@ Mood（选择）— 😊 / 😐 / 😔
 | Daily Review | ~85% | 3分钟/天 | 反思质量惊喜地好 |
 
 > 关键认知：**AI不是100%正确，但它把"从零开始"变成"改一改就行"——这省掉的时间才是真正的价值。**
-
 ---
 
 ## <span id="step-7设置每周回顾工作流">Step 7: 设置每周回顾工作流</span>
@@ -478,7 +467,6 @@ Mood（选择）— 😊 / 😐 / 😔
 规则3：项目Deadline前3天 → 自动改为"Review"状态+通知
 规则4：Resource添加超过90天未读 → 自动标记为"Stale"
 ```
-
 ---
 
 ## <span id="ai-connectors跨平台检索">AI Connectors：跨平台检索</span>
@@ -520,11 +508,10 @@ Settings → Notion AI → Connectors
   → 选择要连接的应用
   → 授权（需该应用的admin权限）
   → 等待同步（最多72小时）
-  
+
 注意：需Business或Enterprise plan
      数据同步后AI才能检索
 ```
-
 ---
 
 ## <span id="notion-ai-2026新功能实测">Notion AI 2026新功能实测</span>
@@ -559,7 +546,6 @@ Settings → Notion AI → Connectors
   ✓ Custom Agent（复杂检索）→ 1-2次/周
   ✓ Web Clipper + AI摘要 → 按需
 ```
-
 ---
 
 ## <span id="定价分析免费版够用吗">定价分析：免费版够用吗？</span>
@@ -603,7 +589,6 @@ Settings → Notion AI → Connectors
   ❌ "Business看起来更专业"（你一个人用不到）
   ❌ "AI全功能很酷"（先试用看实际用量）
 ```
-
 ---
 
 ## <span id="我的日常使用流">我的日常使用流</span>
@@ -653,7 +638,6 @@ Settings → Notion AI → Connectors
 
 净节省：约7-8小时/月
 ```
-
 ---
 
 ## <span id="常见翻车场景与对策">常见翻车场景与对策</span>
@@ -668,7 +652,6 @@ Settings → Notion AI → Connectors
 | **Resources囤积** | 500条Unread | Read Status筛选→每周处理20条→否则删除 |
 | **过度工程** | 建了15个数据库 | 回到6个核心→其他用视图替代 |
 | **AI依赖过度** | 不自己写总结 | AI生成→自己改→保留修改权 |
-
 ---
 
 ## <span id="免费模板分享">免费模板分享</span>
@@ -725,7 +708,6 @@ Settings → Notion AI → Connectors
 
 不要第一天就全开 → 会overwhelm
 ```
-
 ---
 
 ## <span id="faq">FAQ</span>
@@ -753,7 +735,6 @@ Notion官方隐私政策（2026）：① 免费/Plus/Business：AI处理数据�
 ### 6. 模板怎么导入？你分享的模板我能直接用吗？
 
 极简：① 点模板链接→右上角"Duplicate"→选工作区→自动复制所有数据库+关系；② 约30分钟适配——改Areas为你的领域、删示例数据、设AI Autofill。适配先跑通一条Inbox→PARA流程再批量迁移。注意AI Autofill在免费版是试用次数限制。模板含6个数据库+5个AI配置+每周回顾模板+每日笔记模板+4条自动化规则+Dashboard。建议第一周只开Inbox+Daily Notes，第二周加Projects+Areas，第三周加Resources+Archives，第四周加AI+Review——不要一天全开 [citation:1][citation:3][citation:5]。
-
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -780,7 +761,6 @@ AI帮你摘要、标签、分类、提醒——但"这条笔记对我意味着�
 ### 最后一句话
 
 > **第二大脑的价值不在于你存了多少，在于你需要的时候它能给你什么。Notion+AI让这个"给"从被动变主动——它主动摘要、主动分类、主动提醒。你要做的只是：每天打开，每天记录，每周回顾。**
-
 ---
 
 <div class="cta-box">
@@ -793,7 +773,6 @@ AI帮你摘要、标签、分类、提醒——但"这条笔记对我意味着�
 4. **评论区告诉我**：你现在的笔记存在哪里？准备怎么迁移？
 
 </div>
-
 ---
 
 <hr>
