@@ -651,6 +651,7 @@ FHN 在 FPGA 上的成功表明，**为特定神经元模型定制硬件**可以
 
 ### 12.5 可解释性与验证
 随着 SNN 在医疗（癫痫检测、心律失常分类）中的部署，**模型的可解释性**变得至关重要。AdEx 和 Izhikevich 的相平面分析为 SNN 决策提供了直观的几何解释——这是 ANN 难以做到的。
+
 ---
 
 ## FAQ
@@ -669,6 +670,7 @@ A：做**教学或理论分析** → FHN（最简单，几何直觉最强）。�
 
 **Q5：这些模型能用在普通的深度学习框架（PyTorch/TensorFlow）里吗？**
 A：可以。LIF、AdEx、Izhikevich 都有 PyTorch 实现（如 snntorch、BindsNET、Spyx）。关键是用 surrogate gradient 让 spike 生成可微。HH 也可以在 PyTorch 中用 torchdiffeq 求解，但速度较慢。
+
 ---
 
 ## 参考文献
@@ -762,6 +764,7 @@ A：可以。LIF、AdEx、Izhikevich 都有 PyTorch 实现（如 snntorch、Bind
 [44] (2025). Hardware implementation of Izhikevich neuron models. *Patsnap Technology Report*.
 
 [45] (2025). Spike-based neuromorphic computing: from neurons to systems. *CWI Repository*.
+
 ---
 
 *最后更新：2026-08-17*

@@ -157,6 +157,7 @@ Schick 等人在开创性的 **Toolformer** 研究中首次系统证明：LLM �
 3. **自纠**：如果 API 返回"无可用航班"，不是傻等，而是改查"后天"或"高铁"，再重新规划。
 
 这就是"规划+工具+自纠"的组合在日常任务中的样子。Agent 要做的，是把这套本能**形式化、可编程、可扩展**。
+
 ---
 
 ## 二、ReAct：一切的起点
@@ -237,6 +238,7 @@ agent = ReActAgent.from_tools([tool], llm=OpenAI(model="gpt-4o-mini"),
 - **简单任务想太多**：查个天气也要走完整个循环，延迟和成本都不划算。
 
 这些局限催生了后面的所有工作。
+
 ---
 
 ## 三、工具调用：从 Function Calling 到 MCP 标准化
@@ -306,6 +308,7 @@ def get_flight_price(
 ```
 
 对 Agent 开发者来说，MCP 意味着：你写的工具服务器可以被 Claude、GPT、Gemini、本地 Llama 全部复用，换模型不用重写集成代码。
+
 ---
 
 ## 四、何时该用工具：元认知触发
@@ -343,6 +346,7 @@ Ross 等人在 NAACL 2025 发布了 **When2Call** 基准，专门评估"该不�
 - 用偏好优化（preference optimization）训练比传统微调效果好得多
 
 **实践启示：** 生产环境里，给 Agent 加一个"工具调用门禁"——先判断要不要调，再决定调哪个。这一道门能把无效调用砍掉一大半。
+
 ---
 
 ## 五、任务分解：从线性链到层次化规划
@@ -401,6 +405,7 @@ Planning → Reasoning → Tool Use → Memory
 ```
 
 这个设计空间的意义在于：**不必每次都从零设计 Agent，可以从已验证的成功架构中复用和重组**。
+
 ---
 
 ## 六、Plan-and-Execute：规划与执行的工程化分离
@@ -445,6 +450,7 @@ Executor → 用小模型或专用微调模型（Llama 3.1-8B / Qwen2.5-7B）→
 反直觉但经实证验证（He et al., 2025）：**人类在规划阶段介入容易被"看起来很有道理"的错误计划误导；但在执行阶段面对具体工具调用和结果时，能更有效地发现和纠正错误。**
 
 结论：**"自动规划 + 人工监督执行"优于"人工参与规划"**[citation:3]。
+
 ---
 
 ## 七、并行化：LLMCompiler 与 SPRINT
@@ -694,6 +700,7 @@ async function craftPlanks(bot) {
 | **组合性** | 复杂行为由简单、已验证的原语组合而成 |
 
 **官方数据：** Voyager 获取的独特物品是基线的 **3.3 倍**，旅行距离是 **2.3 倍**，解锁关键技术树的速度提升 **15.3 倍**[citation:38]。
+
 ---
 
 ## 十一、DSPy：把 Prompt 编译成可优化的程序
@@ -839,6 +846,7 @@ asyncio.run(main())
 - **A2A** = Agent 的"通信协议"（Agent 之间握手）
 
 2025 年底 ACP 与 A2A 合并，加上 MCP 已成事实标准，**协议收敛**趋势明确。
+
 ---
 
 ## 十三、十种方法横评表
@@ -987,6 +995,7 @@ asyncio.run(main())
 [^48]: **NEXUSRAVEN-V2: Open-Source Function Calling**. *2024*.
 [^49]: **Tool Unlearning for Tool-Augmented LLMs**. *2025*.
 [^50]: **Chain-of-Tools: Utilizing Massive Unseen Tools in CoT Reasoning of Frozen LMs**. *Wu et al., 2025*.
+
 ---
 
 > **写在最后：** "规划+工具+自纠"这三件事，本质上是在弥补大模型作为"纯文本生成器"的三个先天不足——看不到实时世界、算不清精确结果、犯错后不会自己爬起来。2024-2026 年的进展表明：这条路不仅能走通，而且正在快速走向生产成熟。MCP 解决了工具标准化的"最后一公里"，Plan-and-Execute 证明了异构模型分工的降本威力，接地自纠让 Agent 从"会犯错"进化到"会改错"。下一步的瓶颈不在技术，而在评估——我们还没有一个像 ImageNet 那样统一、可信的 Agent 能力基准。谁先解决这个问题，谁就掌握了下一波智能体革命的度量衡。

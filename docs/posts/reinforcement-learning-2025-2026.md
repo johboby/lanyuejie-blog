@@ -91,6 +91,7 @@ J(\pi) = \mathbb{E}_{\tau \sim \pi}\left[\sum_{t=0}^{\infty} \gamma^t R(s_t, a_t
 $$
 
 过去十年，RL从游戏（Atari、Go）走向机器人、大语言模型对齐、电力系统、医疗决策。2025–2026年的核心变化是：**RL不再只是"学玩游戏"，而是成为训练通用推理能力和安全自主系统的核心引擎**。
+
 ---
 
 ## 2. 技术全景图：五条主线
@@ -271,6 +272,7 @@ GRPO成为基线后，社区迅速迭代出多个改进版本[citation:10][citat
 - 人形控制：**50×+**
 
 机制：更深的模型一旦跨越"临界深度"阈值，就能发展出更丰富的表征和更复杂的行为。更大的batch size和更好的泛化也随之而来。但**离线RL中收益有限**——因为缺少探索[citation:11]。
+
 ---
 
 ## 5. 主线三：世界模型——DreamerV3与MuZero谱系
@@ -412,6 +414,7 @@ Ni et al.（ICML 2026）质疑"显式保守主义"的普适性：在低质量数
 - **DeepSeek-Prover / Leanabell-Prover**：形式化定理证明，MCTS + 验证器反馈
 
 **GUI智能体**：从零样本VLM → 监督离线训练 → RL多步交互
+
 ---
 
 ## 8. 安全强化学习：约束MDP与Lyapunov方法
@@ -436,6 +439,7 @@ $$
 **Safe RLHF**效果：有害响应从53.08%（Alpaca-7B）降至2.45%，同时帮助性Elo提升+244.91[citation:6]。
 
 **医疗应用**（WME-ORL）：在46,337名ICU患者的MIMIC-IV数据上，世界模型增强离线RL将预测RRT启动率降低31.9%，临床规则违反率<5%[citation:22]。
+
 ---
 
 ## 9. 十项横评表：方法 × 能力矩阵
@@ -491,6 +495,7 @@ PPO需要Critic网络估计每个状态的价值，GRPO用**同一prompt的多�
 **Q5：离线RL为什么不直接用在线RL？**
 
 医疗、电力、自动驾驶等领域**在线探索代价太高或太危险**。离线RL从历史数据中学策略，但面临分布偏移和过估计挑战。Cal-QL、CPQL等方法让离线预训练 + 安全在线微调成为可能[citation:19][citation:28]。
+
 ---
 
 ## 12. 总结与展望
@@ -592,6 +597,7 @@ PPO需要Critic网络估计每个状态的价值，GRPO用**同一prompt的多�
 [39] Jin, M. "Reinforcement Learning Meets the Power Grid." *Foundations and Trends in Electric Energy Systems* 2025, 8(3-4): 169-316.
 
 [40] OpenReview. "DreamerV3 Extensions: Dynamics-Aligned Latent Imagination (DALI)." 2025.
+
 ---
 
 > **写给你的一句话**

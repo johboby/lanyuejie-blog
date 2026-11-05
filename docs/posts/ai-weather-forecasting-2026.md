@@ -105,6 +105,7 @@ AI的介入并非要"颠覆"物理学，而是提供了一条**互补路径**：
 - **概率预报的自然框架**：扩散模型天生适合生成"多个可能的未来"，恰好匹配气象决策需要的"不确定性量化"[citation:69][citation:79]。
 
 但气象也是AI最苛刻的考场：一场台风的路径偏差30公里就可能导致完全不同的防灾决策；一个虚假的极端降水预报可能引发数百万美元的经济损失。**精度、可靠性、可解释性**三者缺一不可。
+
 ---
 
 ## 二、范式转变：从求解方程到学习数据
@@ -258,6 +259,7 @@ $$w_{ij}^{(l)} = \exp\left(-\frac{|\mathbf{x}_i - \mathbf{x}_j|^2}{2(\sigma^{(l)
 - 预训练后可在天气 forecasting、气候降尺度、气候预估三种任务上微调
 
 **与Aurora的区别**：ClimaX更强调"从气候模拟数据学习"而非"从再分析数据学习"，目标是跨时间尺度的统一建模。
+
 ---
 
 ## 四、概率与集合预报：从确定性到不确定性量化
@@ -584,6 +586,7 @@ Adel（2026, Int. J. Dynamics Control）用PINN求解**四状态气候-政策动
 - 对CMIP6模式模拟的亚洲月降水季节循环进行自动评估
 
 **愿景**：AI不仅是"预测工具"，更是从"自主发现者"——标志着从"工具赋能"到"智能体驱动科学发现"的范式变革。
+
 ---
 
 ## 十一、评估基准的演进
@@ -757,6 +760,7 @@ ERA5本身是用2016年版IFS（Cycle 41r2）做4DVar同化生成的。它有三
 **Q5：一个普通开发者能跑AI气象模型吗？**
 
 完全可以。GraphCast、GenCast/WeatherNext、Aurora、FourCastNet、ClimaX、CorrDiff均已开源。NVIDIA Earth-2模型通过Hugging Face和GitHub提供。单张消费级GPU即可运行推理[citation:41][citation:68]。
+
 ---
 
 ## 参考文献
@@ -901,6 +905,7 @@ ERA5本身是用2016年版IFS（Cycle 41r2）做4DVar同化生成的。它有三
 [69] "Google DeepMind Hurricane Forecast Models Achieve Record Performance." (2025–2026).
 
 [70] "Earth-2 Nowcasting StormScope Technical Details." *NVIDIA Research* (2026).
+
 ---
 
 *本文档最后更新于2026年8月17日。由于AI气象领域发展极快，部分数据可能在数月内被新成果超越。建议以各模型官方技术报告和同行评审论文为准。*

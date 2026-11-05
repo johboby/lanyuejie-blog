@@ -304,6 +304,7 @@ Yu 等人 2025 年的 IP²-RSNN [citation:83][citation:86] 可能是内在可塑
 2024 年发表在 *Molecular Psychiatry* 上的研究 [citation:32] 发现：听觉恐惧条件反射后，小脑浦肯野细胞的**内在兴奋性下降**，这种下降与突触 LTP 形成**精确的稳态平衡**——突触增强让输入信号更强，阈值升高让神经元更"冷静"，两者配合将恐惧记忆维持在"正常"范围内。光遗传学操纵兴奋性可以**双向调节恐惧记忆强度**。
 
 这揭示了一个普适原理：**学习不是突触的独角戏，而是突触和内在属性的双人舞**。
+
 ---
 
 ## 5. Structural Plasticity：结构可塑性与网络发育
@@ -420,6 +421,7 @@ Knight 等人 2025–2026 年提出的 GeNN 扩展框架 [citation:87][citation:
 - 关键创新：利用了器件内部通常被视为"寄生效应"的**结电容**
 
 这标志着结构可塑性从"算法模拟"走向"物理实现"的重要一步。
+
 ---
 
 ## 6. 三种机制的协同：从孤立到统一
@@ -608,6 +610,7 @@ for epoch in range(num_epochs):
 **Q5：这些机制在普通 GPU 上能跑吗？**
 
 R-STDP 和 Intrinsic Plasticity 完全没有问题。Structural Plasticity 的 GPU 实现曾经是瓶颈，但 2025 年的 GeNN-SP 框架已经解决了稀疏拓扑的 GPU 加速问题，训练速度提升 10×，参数减少 90×。
+
 ---
 
 ## 参考文献
@@ -729,6 +732,7 @@ R-STDP 和 Intrinsic Plasticity 完全没有问题。Structural Plasticity 的 G
 [54] Nature Communications. "Realization of the Bienenstock-Cooper-Munro rule in a single memristor (CIPS)." 2026.
 
 [55] CSDN. "脉冲神经网络三因素学习：从STDP到神经调制." 2026.
+
 ---
 
 > **写作说明**：本文所有公式、数据和引用均来自 2024–2026 年的最新研究论文和综述。代码实现为示意性伪代码，具体实现请参考各论文的官方开源仓库（如 SVPG 的 GitHub 仓库、SD-SNN 的 Brain-Cog 框架等）。文章格式参照学术技术综述风格，兼顾数学严谨性与工程可操作性。

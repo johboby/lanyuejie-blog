@@ -227,6 +227,7 @@ $$\tilde{x} = \text{Clip}\left(\text{Round}\left(\frac{x}{\gamma}\right), -128, 
 ```
 
 **存储这 8 个权重只需要 8 × 1.58 ≈ 12.6 bit ≈ 1.6 字节。** 而 FP16 需要 16 字节。压缩比 10×。
+
 ---
 
 ## 四、BitLinear 层：一切的核心
@@ -291,6 +292,7 @@ def bitlinear_forward(x, W, bias=None):
 | 三元运算（XOR + POPCOUNT） | ~0.02 pJ | 1× |
 
 BitNet 把 40× 能耗的 FP16 乘法全部替换成了 1× 能耗的整数加减法。在 70B 模型上，这意味着总能耗降低约 **39×**（理论值，实际因激活值量化开销略低）。
+
 ---
 
 ## 五、训练策略：从零开始学"低精度生存"
@@ -341,6 +343,7 @@ BitNet 把 40× 能耗的 FP16 乘法全部替换成了 1× 能耗的整数加�
 ### 5.3 为什么不用 Bias？
 
 BitNet 去掉了所有线性层和归一化层的偏置项。原因很务实：偏置在量化时引入额外的缩放因子和取整误差，去掉它们简化了整个量化流水线，同时几乎不影响模型质量（SubLayerNorm 已经提供了足够的表示能力）。
+
 ---
 
 ## 六、bitnet.cpp：为 1-bit 而生的推理引擎
@@ -405,6 +408,7 @@ BitNet 查表法：
 - **嵌入量化**：将 token embedding 也量化到 6-bit（Q6_K 格式）
 
 综合带来额外 **1.15× 到 2.1×** 的加速。
+
 ---
 
 ## 七、完整部署教程：从零跑通 bitnet.cpp
@@ -637,6 +641,7 @@ python run_inference.py \
 ```
 
 这意味着一台 32GB 内存的普通台式机就能跑 70B 级别的 BitNet 模型。
+
 ---
 
 ## 十、能耗对比：绿色 AI 的极致实践
@@ -685,6 +690,7 @@ python run_inference.py \
 | **BitNet b1.58 2B4T** | **0.4 GB** | **54.19** | 原生训练量化，几乎不掉点 |
 
 **结论**：同样的低比特数，原生训练量化（BitNet）比后训练量化（GPTQ/AWQ）**精度更高、内存更小**。这不是量化技术的胜利——这是"从零适应低精度"的胜利。
+
 ---
 
 ## 十一、BitNet 家族演进：a4.8 → v2 → Sparse-BitNet
@@ -868,6 +874,7 @@ Gemma-4 实验还发现：26.1% 的层（148/566 个线性层）对 1-bit 量化
 ```
 
 但这种方案需要 BitNet 风格的专用内核才能真正实现内存节省——目前只有微软的 bitnet.cpp 生态能提供这种支持。
+
 ---
 
 ## 十三、局限性与陷阱
@@ -1027,6 +1034,7 @@ python run_inference.py -m models/.../ggml-model-i2_s.gguf -p "Hello"
 ### Q5：作为开发者，我应该从哪里开始？
 
 **A：** 推荐路径：① 用 5 分钟跑通上面的部署教程（需要一台有 4GB+ 内存的电脑）；② 用 OpenAI SDK 接入本地 BitNet 做简单任务（分类、摘要、问答）；③ 对比同一任务下 BitNet vs Ollama 的延迟和效果；④ 如果你的场景是"高吞吐简单任务"，BitNet 可能是最优解；如果是"低吞吐复杂任务"，用混合架构（BitNet 做路由/简单任务 + 大模型做复杂任务）。
+
 ---
 
 ## 参考文献
@@ -1110,6 +1118,7 @@ python run_inference.py -m models/.../ggml-model-i2_s.gguf -p "Hello"
 [39] WisPaper. "Sparse-BitNet: Why 1.58-bit LLMs are the Perfect Match for Semi-Structured Sparsity." *wispaper.ai*, 2026.
 
 [40] RTX Sparks. "Llama 3.1 8B vs Llama 3.1 70B on RTX Spark." *rtxsparks.com*, 2026.
+
 ---
 
 > **写在最后**：BitNet 代表的不仅是一种量化技术，更是一种设计哲学——**在计算资源受限的世界里，聪明地"做减法"比盲目"做加法"更有未来**。它证明了大模型不一定要靠堆 GPU 才能跑得好，一条完全不同的技术路线正在打开。

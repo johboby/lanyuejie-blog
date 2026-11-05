@@ -155,6 +155,7 @@ categories:
 ## <span id="第一梯队专业级ai图像编辑">第一梯队：专业级AI图像编辑</span>
 
 这两款是"全能型选手"——能抠图、能扩图、能修图、能生成，适合把它当主力工具的人。
+
 ---
 
 ## <span id="photoshop--firefly-2026">Photoshop + Firefly 2026</span>
@@ -290,6 +291,7 @@ Remove.bg只做一件事——**抠图**——但做到了行业标杆 [citation
 
 ✅ 电商产品图批量抠图 | ✅ 人像去背做证件照/头像 | ✅ API集成到自有系统
 ❌ 透明物体 | ❌ 需要精细边缘调整 | ❌ 复杂合成
+
 ---
 
 ## <span id="magnific放大细节重建">Magnific：放大+细节重建</span>
@@ -486,6 +488,7 @@ Photopea是以色列开发者Ivan Kutskir从2013年开始做的**网页版Photos
 ✅ 风光摄影师（Sky AI无敌 + Atmosphere AI）
 ✅ 讨厌订阅制的用户
 ❌ 需要精密合成/印刷级输出 → 还是Photoshop
+
 ---
 
 ## <span id="fotor--pixlr浏览器里的快修">Fotor / Pixlr：浏览器里的快修</span>
@@ -686,6 +689,7 @@ Krea的Realtime Canvas证明了**"零等待"**是下一代AI图像工具的标�
 ### 趋势5：AI Agent自动编排
 
 2026年下半年到2027年，预计出现**AI图像Agent**——你说"帮我做一组电商主图"，Agent自动：选最佳角度→抠图→换背景→调色→适配各平台尺寸→导出。Photoshop AI Assistant已经迈出第一步。
+
 ---
 
 ## <span id="faq">FAQ</span>
@@ -713,6 +717,7 @@ Photoshop Generative Expand是目前最强（9.0/10），Firefly Image 4模型�
 ### 6. 设计师会被AI图像工具取代吗？
 
 不会，但工作方式彻底改变。2026年现实：会用AI的设计师效率是纯手工的5-10倍，不会用的在失业边缘。AI擅长执行（抠图/调色/去背/扩图），人类擅长决策（构图/风格/品牌调性/情感传达）。未来核心竞争力从"技术执行"转向"审美判断+创意方向+AI工具编排" [citation:5]。
+
 ---
 
 ## <span id="写在最后">写在最后</span>

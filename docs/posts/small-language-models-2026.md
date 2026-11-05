@@ -113,6 +113,7 @@ categories:
 **因素三：硬件适配从"事后补救"到"设计之初"**
 
 MobileLLM-Flash (ACL 2026) 提出"硬件在环架构搜索"——在手机 CPU 延迟约束下直接搜索最优架构，生成 350M/650M/1.4B 三个模型，在移动 CPU 上 prefill 加速 1.8 倍、decode 加速 1.6 倍 [citation:12]。
+
 ---
 
 ## 3. In 2026 年小模型全景图
@@ -163,6 +164,7 @@ MobileLLM-Flash (ACL 2026) 提出"硬件在环架构搜索"——在手机 CPU �
 | **DeepSeek-V4-Flash** | 284B | 13B | 1M | 文本 | MIT | MoE，百万上下文，Agent 强 |
 
 [citation:3][citation:5][citation:7][citation:14][citation:22][citation:24][citation:26][citation:32][citation:36][citation:41]
+
 ---
 
 ## 4. 核心技术一：知识蒸馏——把大模型"塞"进小模型
@@ -220,6 +222,7 @@ $$\mathcal{L}_{KD} = \alpha \cdot T^2 \cdot \text{KL}\left(\sigma(z_t/T) \parall
 [citation:10][citation:25][citation:27]
 
 **关键洞察**：蒸馏在**结构化任务**（SQL、函数调用、分类）上几乎无损，在**开放生成**（创意写作、自由问答）上仍有明显差距。这意味着生产系统应该**按任务路由**——简单结构化任务用小模型，开放生成用大模型 [citation:25]。
+
 ---
 
 ## 5. 核心技术二：模型压缩三件套
@@ -305,6 +308,7 @@ $$\text{Output} = \sum_{i \in \text{top-k}} g_i(x) \cdot E_i(x)$$
 ### 6.4 Gemma 4 的混合注意力 + MoE 组合
 
 Gemma 4 26B-A4B 的架构创新在于**混合注意力机制**：交替使用局部滑动窗口注意力和全局注意力，且最后一层始终是全局的。这使它在 256K 长上下文下仍保持高效 [citation:26][citation:30]。
+
 ---
 
 ## 7. 核心技术四：投机解码——免费提速 2-4 倍
@@ -344,6 +348,7 @@ Gemma 4 26B-A4B 的架构创新在于**混合注意力机制**：交替使用局
 [citation:43]
 
 **关键洞察**：草稿模型越大，接受率越高，但草稿阶段本身变慢。存在一个**最优草稿模型尺寸**（通常是目标的 1/20 到 1/10）。
+
 ---
 
 ## 8. 架构创新：Liquid 神经网络与混合架构
@@ -397,6 +402,7 @@ LFM2.5-2.6B 的 16 层结构：
 [citation:24][citation:32][citation:36]
 
 **核心结论**：2.6B 参数的 LFM2.5 在 Agent 工具调用基准上**击败了 9B 的 Qwen3.5**，代价是数学和代码稍弱（AIME25: 51.87 vs 56.07）。这是**架构选择决定能力画像**的典型案例。
+
 ---
 
 ## 9. 训练数据：质量 > 数量的范式转换
@@ -444,6 +450,7 @@ Phi-4-mini 的对比实验清晰地展示了数据质量的影响 [citation:3][c
 | HellaSwag | 72.2 | 69.1 | 有意牺牲常识换取推理 |
 
 最后一行是关键：**Phi 团队做了一个有意识的权衡——用常识记忆换推理能力**。这证明"小模型不能什么都强"，数据策略决定了能力画像。
+
 ---
 
 ## 10. 端侧部署：从实验室到口袋
@@ -753,6 +760,7 @@ MoE 的"激活参数少"只意味着**计算快**，不意味着**内存省**。
 [50] dev.to. The Small Model Revolution 2026: 3B Parameters on Raspberry Pi. 2026.
 
 [51] GitHub. Distil Labs Open Source Repository (Qwen3 Distillation). 2026.
+
 ---
 
 > **免责声明**：本文档中的 benchmark 数据来自各模型官方技术报告及社区评测，部分数据未经第三方独立复现，引用时请注明来源并以官方数据为准。模型选型应结合实际场景测试验证。

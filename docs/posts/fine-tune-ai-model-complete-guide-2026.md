@@ -831,6 +831,7 @@ python -m vllm.entrypoints.openai.api_server \
 ### 6. 微调后怎么部署？三种格式怎么选？
 
 三种格式各有所长：① LoRA Adapter（100-500MB）——开发测试/多适配器切换，vLLM原生动态加载不重启；② Merged Model（8-16GB）——vLLM/TGI生产/HF分享，独立不依赖基模型；③ GGUF量化（2-4GB Q4_K_M）——CPU/Ollama/llama.cpp/边缘设备。生产推荐vLLM + Merged Model（continuous batching最大化吞吐，OpenAI兼容API开箱即用）。本地推荐Ollama + GGUF（Modelfile一行导入）。关键：训练精度=推理精度，计划4-bit部署就用QLoRA 4-bit训练 [citation:1][citation:5][citation:24]。
+
 ---
 
 ## <span id="写在最后">写在最后</span>

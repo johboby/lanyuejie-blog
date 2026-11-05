@@ -92,6 +92,7 @@ Agriculture is simultaneously the world's most important industry (feeding 8 bil
 > **Key insight**: Agriculture is not a single AI problem — it is a *system* of interconnected perception, prediction, and actuation problems operating under hard real-world constraints.
 
 The global AI-in-agriculture market reached **$47.3 billion in 2025** (up 58.7% from 2024) and is projected to exceed **$72.6 billion in 2026** [citation:55]. China's "15th Five-Year Plan" explicitly targets an agricultural technology contribution rate of **67%** by 2030, with AI as the central pillar [citation:63].
+
 ---
 
 ## 2. The "Perception → Decision → Execution" Stack
@@ -263,6 +264,7 @@ Beyond image classification, AI predicts *when* and *where* outbreaks will occur
 - Historical pesticide application records
 
 Random Forest and LSTM models achieve **85–95% accuracy** in predicting disease risk windows 7–14 days in advance [citation:7].
+
 ---
 
 ## 5. Execution: Robots in the Field
@@ -301,6 +303,7 @@ Greenhouses are the "killer app" for agricultural AI because they control the en
 - **Agroz** (Malaysia): AI-driven CEA vertical farm growing Japanese strawberries with humanoid robot "Walker S" for monitoring
 
 **Plenty** (vertical farming): Reports **350× yield per sq ft** vs traditional farming, **95% less water**, **99% less land**, with AI making **50,000+ infrared images daily** to optimize growth [citation:70].
+
 ---
 
 ## 6. Intelligent Irrigation: The Water-AI Nexus
@@ -347,6 +350,7 @@ Latency:   <200 ms sensor → valve command
 ```
 
 In a 2025 heatwave, one edge system detected a **3°C leaf temperature spike at 2:14 PM**, activated cooling mist for 4 minutes, and prevented sunburn on **92% of fruit** — without human intervention [citation:8].
+
 ---
 
 ## 7. Crop Breeding: AI as Genetic Architect
@@ -550,6 +554,7 @@ torch.onnx.export(quantized, dummy_input, "weed_detect.onnx")
 ### 12.3 Federated Learning for Rural Privacy
 
 Farms contribute encrypted model updates to a central repository without sharing raw data. After three seasons, one consortium reported reducing water application error from **±18% to ±4%** — rivaling expert agronomist judgment [citation:8].
+
 ---
 
 ## 13. Ten Methods Evaluated
@@ -621,6 +626,7 @@ China's "15th Five-Year Plan" (2026) explicitly prioritizes [citation:63][citati
 - **"AI + Agriculture" action plan** (人工智能+农业)
 
 With **67% technology contribution rate** as the 2030 target and a **$12.9 billion domestic AI-agriculture market** in 2025 (27.3% global share), China is the second-largest and fastest-growing regional market [citation:55][citation:63].
+
 ---
 
 ## FAQ
@@ -644,6 +650,7 @@ They will reshape labor, not eliminate it. See & Spray reduces passes per field 
 **Q5: How do I start integrating AI on my farm?**
 
 Start small: (1) Install one soil moisture sensor + weather station ($200–500). (2) Use a free smartphone app for disease ID. (3) Analyze one season of data before investing in robotics. (4) Partner with a local agricultural extension service that offers digital tools. (5) Scale up based on measured ROI, not vendor promises.
+
 ---
 
 ## References
@@ -747,6 +754,7 @@ Start small: (1) Install one soil moisture sensor + weather station ($200–500)
 [49] Keping China. (2025). "你吃的每一口,都是数据——农业AI如何从太空'数'出丰收."
 
 [50] Ebiotrade. (2026). "综述: 精准农业中的分布式深度学习与智能水土分析."
+
 ---
 
 *Last updated: 2026-08-17. This article synthesizes peer-reviewed research, industry reports, and official government documents. All performance claims cite specific sources. For the latest field trials in your region, consult your local agricultural extension service.*

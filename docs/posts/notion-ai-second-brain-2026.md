@@ -106,6 +106,7 @@ categories:
 这不是你的问题。**是系统的问题。**
 
 一个好用的第二大脑不是"能存东西"，而是"能在你需要的那一刻，把对的东西送到你面前"。2026年的Notion+AI让这件事变得前所未有地容易——如果你知道怎么搭。
+
 ---
 
 ## <span id="我的系统现状2026年7月">我的系统现状（2026年7月）</span>
@@ -782,6 +783,7 @@ Notion官方隐私政策（2026）：① 免费/Plus/Business：AI处理数据�
 ### 6. 模板怎么导入？你分享的模板我能直接用吗？
 
 极简：① 点模板链接→右上角"Duplicate"→选工作区→自动复制所有数据库+关系；② 约30分钟适配——改Areas为你的领域、删示例数据、设AI Autofill。适配先跑通一条Inbox→PARA流程再批量迁移。注意AI Autofill在免费版是试用次数限制。模板含6个数据库+5个AI配置+每周回顾模板+每日笔记模板+4条自动化规则+Dashboard。建议第一周只开Inbox+Daily Notes，第二周加Projects+Areas，第三周加Resources+Archives，第四周加AI+Review——不要一天全开 [citation:1][citation:3][citation:5]。
+
 ---
 
 ## <span id="写在最后">写在最后</span>

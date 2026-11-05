@@ -226,6 +226,7 @@ MCTS是搜索与学习的结合体，通过**采样而非穷举**来探索状态
 $$UCB(n) = \frac{W(n)}{N(n)} + c\sqrt{\frac{\ln N(parent)}{N(n)}}$$
 
 MCTS是AlphaGo/AlphaZero的核心组件，2026年仍在大模型推理时的**思维树（Tree of Thoughts）**和**蒙特卡洛推理**中被广泛使用。
+
 ---
 
 ## 三、优化算法：训练的灵魂
@@ -414,6 +415,7 @@ $$\hat{x}_t = A\hat{x}_{t-1} + K_t(z_t - H A\hat{x}_{t-1})$$
 ### 5.3 关联规则与频繁模式
 
 Apriori算法、FP-Growth在**购物篮分析、推荐系统、网络日志分析**中仍有广泛使用。2026年的新趋势是将这些经典方法与深度学习结合——用神经网络学习物品嵌入，再用频繁模式挖掘发现可解释的关联规则。
+
 ---
 
 ## 六、集成学习：三巨头对决
@@ -717,6 +719,7 @@ $$ELBO = \mathbb{E}_{q(z|x)}[\log p(x|z)] - KL(q(z|x) || p(z))$$
 $$p_X(x) = p_Z(f^{-1}(x)) \cdot |\det J_{f^{-1}}(x)|$$
 
 **2026年应用**：概率建模、异常检测、密度估计，常作为扩散模型的补充组件。
+
 ---
 
 ## 十一、对比学习与自监督学习
@@ -1126,6 +1129,7 @@ AdamW是Adam的**解耦权重衰减**版本。Adam将L2正则化融入梯度中�
 [69] *MoCo v2: Improved Baselines with Momentum Contrastive Learning*. arXiv:2003.04297.
 
 [70] *Data-Centric Meta-Learning for Robust Few-Shot Generalization*. CVPR 2026.
+
 ---
 
 > **文档版本**：v1.0 ｜ **最后更新**：2026-08-17 ｜ **适用读者**：AI工程师、算法研究者、技术决策者、进阶学习者

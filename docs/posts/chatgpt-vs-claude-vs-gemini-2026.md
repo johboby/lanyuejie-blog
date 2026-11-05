@@ -91,6 +91,7 @@ JSON-LD Schema: Article + FAQPage
 <p><em>数据来源：<a href="https://openai.com" target="_blank" rel="noopener">OpenAI</a>、<a href="https://anthropic.com" target="_blank" rel="noopener">Anthropic</a>、<a href="https://deepmind.google" target="_blank" rel="noopener">Google DeepMind</a> 官方定价页（2026年6月）</em></p>
 
 三家标准订阅价几乎相同（约$20/月），但能力侧重完全不同。下面逐项拆解。
+
 ---
 
 ## <span id="编程能力">编程能力：谁写的代码能上线？</span>
@@ -194,6 +195,7 @@ JSON-LD Schema: Article + FAQPage
 2026年多项研究 [citation:31] 发现一个反直觉现象：**开启推理模式反而增加幻觉率**。OpenAI o3-pro幻觉率23.3%，是其普通模型GPT-4.1（5.6%）的4.2倍。原因是思维链给了模型更多"编造中间步骤"的机会。
 
 **实际建议**：日常任务用普通模式，只在确实需要多步推理时开启thinking模式，并务必核查关键事实。
+
 ---
 
 ## <span id="多模态">多模态：视频、音频、图像全家桶</span>
@@ -267,6 +269,7 @@ Gemini是唯一能**原生看视频、听音频**的旗舰模型。实测给它�
 <p><em>来源：<a href="https://aisubscriptioncomparison.com" target="_blank" rel="noopener">AI Subscription Comparison</a> 2026年4月数据</em></p>
 
 **ChatGPT Go $5/月是入门 frontier 模型的最低门槛**；Claude年付$17/月是标准版最低价；Gemini Pro实际AI成本约$10/月（因为2TB存储单买就$9.99）。
+
 ---
 
 ## <span id="隐私与安全">隐私与安全：你的数据归谁？</span>
@@ -374,6 +377,7 @@ Gemini是唯一能**原生看视频、听音频**的旗舰模型。实测给它�
 - **Gemini** 免费版和AI Studio会用于训练，付费API才排除。
 
 **关键是用企业密钥，别拿个人免费账号粘公司代码**——这是2026年最常见的数据泄露入口。
+
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -385,6 +389,7 @@ Gemini是唯一能**原生看视频、听音频**的旗舰模型。实测给它�
 - **Gemini** 是性价比和多模态之王——视频音频原生支持、API最便宜、Google生态深度绑定。
 
 聪明的做法不是三选一，而是**让三个各干自己最擅长的事**。我日常就是三个标签页同时开着：Claude写代码、ChatGPT出图+写短帖、Gemini看视频做研究。切换成本10秒，质量提升是实打实的。
+
 ---
 
 <div class="cta-box">

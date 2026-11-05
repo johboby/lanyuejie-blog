@@ -87,6 +87,7 @@ OpenAI 在2025年底把 DALL·E 3 品牌退役，ChatGPT 内置的图像生成�
 
 **[Stable Diffusion](https://stability.ai) / [ComfyUI](https://comfyui.org)** = "一把瑞士军刀，但需要你自己组装。"
 开源、免费、无限定制。代价是你需要懂模型、LoRA、ControlNet、采样器……上手门槛最高，但天花板也最高 [citation:1]。
+
 ---
 
 ## <span id="画质对决谁的出图最好看">画质对决：谁的出图最好看</span>
@@ -322,6 +323,7 @@ ComfyUI 把图像生成拆解成可视化节点图——加载模型→编码提
 ```
 
 电商卖家靠这个实现"一张工作流，千张产品图"的批量生产。
+
 ---
 
 ## <span id="2026年新变量flux2搅局">2026年新变量：FLUX.2 搅局</span>
@@ -404,6 +406,7 @@ DALL·E 文字渲染准确率约91%，是三家中唯一能可靠生成含文字
 ### 5. 预算有限怎么选最划算？
 
 零成本选 Stable Diffusion 本地部署（需显卡）或 DALL·E 通过 Microsoft Designer 免费使用。月预算$10选 Midjourney Basic，$30选 Standard（性价比最高，含无限Relax）。高频大量出图选 FLUX.2 Pro API，约$0.03/张 [citation:16]。
+
 ---
 
 ## <span id="写在最后">写在最后</span>
@@ -415,6 +418,7 @@ DALL·E 文字渲染准确率约91%，是三家中唯一能可靠生成含文字
 我自己的感受是：用 Midjourney 出图的那一刻，你会对"AI能画出多美的东西"感到兴奋；用 DALL·E 反复修改的那一刻，你会对"AI能多精准地理解你"感到安心；用 Stable Diffusion 调通第一个工作流的那一刻，你会对"AI能多彻底地属于你"感到自由。
 
 **三款都值得用，只是别指望一个工具打天下。**
+
 ---
 
 <div class="cta-box">

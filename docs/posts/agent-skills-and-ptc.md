@@ -117,6 +117,7 @@ categories:
 > *"When the instruction set grows, the model's attention becomes fragmented. Every token competes within the context window. The more heterogeneous the instructions, the greater the risk that irrelevant constraints dilute critical guidance."*
 
 Agent Skills 的解法不是「写更大的提示词」，而是**模块化、按需加载**——需要什么技能，就临时翻哪本手册。
+
 ---
 
 ## Agent Skills 开放标准：一个文件夹的工业革命
@@ -186,6 +187,7 @@ Skills 的灵魂不是文件格式，而是**渐进式披露**。它把技能加
 | 加载方式 | 全量塞入上下文 | 按需调用 | 渐进式三级披露 |
 
 通俗地说：**工具是招式，技能是套路，提示词是口头提醒**。一个真正的 Agent 需要三者协同。
+
 ---
 
 ## PTC 程序化工具调用：让 LLM 写代码而不是写 JSON
@@ -285,6 +287,7 @@ PTC 省 token 的那一行魔法，也是它最大的「坑」。Dreaming.press 
 > *"If your observability or eval harness grades an agent by inspecting its tool trajectory—which tool it called, what came back, how it reacted—that trace no longer exists at the model boundary. It exists inside the sandbox."*
 
 换句话说：你的评估脚本如果靠「检查 Agent 调用了哪些工具、顺序对不对」来打分，那 PTC 会让这条轨迹**从模型边界消失**——它挪到了沙箱内部。你需要新的观测手段（比如捕获沙箱 stdout、记录脚本源码）来重建这条轨迹。
+
 ---
 
 ## MCP + PTC + Skills：三维协同的 Agent 架构
@@ -336,6 +339,7 @@ PTC 省 token 的那一行魔法，也是它最大的「坑」。Dreaming.press 
 3. **PTC 层**：Agent 写一段 Python 脚本，批量调用上述 MCP 工具抓取数据、做聚合统计、生成图表，最终只把报告正文返回给模型。
 
 三层各司其职，互不越位。
+
 ---
 
 ## 技能的获取与演化：从静态包到自进化
@@ -539,6 +543,7 @@ chain = PromptChain(
 | 调试难度 | 每步可观察 | 需捕获沙箱日志 |
 
 经验法则：**流程稳定 → PTC；需要动态决策 → Prompt Chain**。
+
 ---
 
 ## 安全治理：26% 的技能藏有漏洞
@@ -630,6 +635,7 @@ Cloud and SRE 的总结最精辟：
 > *"Your agent installs Markdown from the internet and runs it. We spent 20 years learning not to do that with shell scripts."*
 
 装一个技能，本质上就是 `curl | bash` 的 AI 版。**默认不信任，永远审查，沙箱运行**——这三条应该刻在每个 Agent 工程师的显示器上。
+
 ---
 
 ## 十种方法横评

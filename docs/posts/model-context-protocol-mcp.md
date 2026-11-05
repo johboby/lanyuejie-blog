@@ -93,6 +93,7 @@ MCP 的核心承诺非常朴素：**定义一套通用协议，让任何 Agent�
 ```
 
 **整合复杂度从 N×M 降到 N+M**，这是 MCP 真正值钱的地方 [citation:5]。
+
 ---
 
 ## 二、MCP 的架构：Host、Client 与 Server
@@ -112,6 +113,7 @@ MCP 采用经典的 **客户端-主机-服务器（Host-Client-Server）** 三�
 - **能力可渐进添加**——核心协议只规定最小必要功能，额外能力通过协商按需开启。
 
 这套结构让"模型"和"世界"之间多了一层有规则的契约，而不是一堆零散的 API 拼接。
+
 ---
 
 ## 三、三种核心原语：Tools、Resources、Prompts
@@ -184,6 +186,7 @@ Prompt 是**可复用的提示词模板**，把常见的任务模式（如季度
 ```
 
 **直觉理解**：Tools 是"手"，Resources 是"眼睛"，Prompts 是"流程卡"。三者配合，Agent 才能既看得到、做得了，又不出格。
+
 ---
 
 ## 四、传输层：stdio 与 Streamable HTTP
@@ -281,6 +284,7 @@ After 2026-07-28:
 ### 5.5 形式化的扩展框架
 
 扩展（Extensions）从此有了**反向 DNS 命名、独立版本号和委托维护者**。`MCP Apps`（Server 提供可交互的 HTML 界面）和 `Tasks`（长时运行任务的生命周期原语）作为首批扩展随规范一同发布 [citation:11]。
+
 ---
 
 ## 六、SDK 与快速上手
@@ -351,6 +355,7 @@ await server.connect(transport);
 ```
 
 SDK 同时处理 `result` 与 `isError` 两种返回路径——**工具执行失败不是 JSON-RPC 错误，而是正常响应**，模型能直接读到错误内容并据此调整下一步行为 [citation:26][citation:29]。
+
 ---
 
 ## 七、MCP vs 传统 API：到底差在哪
@@ -374,6 +379,7 @@ SDK 同时处理 `result` 与 `isError` 两种返回路径——**工具执行�
 - **选传统 API**：延迟极度敏感（如实时风控、高频交易）、已有成熟审计与合规体系、工具集稳定不变。
 
 实践中更常见的模式是 **REST 在内、MCP 在外**：后端微服务之间继续用 gRPC/REST，对外给 Agent 暴露一层 MCP Server，把同一套能力"翻译"成工具调用 [citation:8]。
+
 ---
 
 ## 八、安全治理：MCP 最容易被低估的部分
@@ -409,6 +415,7 @@ SDK 同时处理 `result` 与 `isError` 两种返回路径——**工具执行�
 ### 8.3 一个真实教训
 
 2026 年 4 月，OX Security 披露了 stdio 传输的一个配置缺陷，约 **20 万台** MCP Server 暴露在命令执行风险下；Anthropic 将其定性为**配置风险**而非协议漏洞 [citation:5]。这件事的启示很简单：**协议再安全，错误的部署方式照样会出事**。
+
 ---
 
 ## 九、企业授权：EMA 与 ID-JAG
@@ -476,6 +483,7 @@ sdk.start();
 ```
 
 在工具调用处埋点，记录工具名、输入参数、输出、耗时和错误状态，再导出到 Grafana、Datadog、New Relic 或 Honeycomb 任一后端即可 [citation:34]。
+
 ---
 
 ## 十一、生产部署模式
@@ -521,6 +529,7 @@ docker mcp gateway run \
 - `--log-calls`：记录每次工具调用，用于审计。
 
 在 Kubernetes 里进一步加 `livenessProbe` / `readinessProbe`、资源配额、只读根文件系统和网络策略，就构成了一套生产级底座 [citation:10]。
+
 ---
 
 ## 十二、生态现状：谁在用、用哪些 Server
@@ -590,6 +599,7 @@ docker mcp gateway run \
 
 **该从哪个 Server 开始尝试？**
 对个人开发者，从官方 `filesystem`、`git`、`fetch`、`memory` 四个 stdio Server 起步最稳；对企业，先选一个非核心业务跑通企业代理 + EMA，再逐步扩展 [citation:36]。
+
 ---
 
 ## 参考文献

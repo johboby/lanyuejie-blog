@@ -82,6 +82,7 @@ categories:
 > "如果你不能向其他人简单地解释一件事，那么你就还没有真正弄懂它。" — 理查德·费曼
 
 学习金字塔理论验证了费曼法的科学性：**"教授他人"是留存率最高的学习方式，可达90%**，远超被动阅读（10%）和听讲（20%）。但问题是——现实生活中你很难随时找到一个愿意听你讲"梯度下降"的人。
+
 ---
 
 ## <span id="为什么ai是费曼学习法的天作之合">为什么AI是费曼学习法的"天作之合"</span>
@@ -242,6 +243,7 @@ If my explanation was incomplete, your summary should reflect those holes."
 > \*"高估40%"指学习者自评理解度比实际测试结果高约40个百分点——费曼法的核心价值之一就是消除这种"虚高感"。
 
 **数据来源**：Learn Like Feynman: Developing and Testing an AI-Driven Feynman Bot (arXiv 2025); A SoTL Study of Generative AI-Facilitated Feynman Reviews (ACL 2025); 弗吉尼亚州立大学费曼技巧学习指南; 学习金字塔理论（NTL Institute）
+
 ---
 
 ## <span id="工具推荐2026年最佳ai学习伴侣">工具推荐：2026年最佳AI学习伴侣</span>
@@ -281,6 +283,7 @@ If my explanation was incomplete, your summary should reflect those holes."
 ### 6. 怎么知道费曼法对我真的有效？
 
 两个检验标准：① **24小时测试**——学完一个概念，24小时后不看任何资料，尝试给AI或朋友讲清楚。能流畅讲出来=有效。② **做题测试**——学完直接做3道应用题，能做出2道以上=有效。如果两个都过不了，说明还在"假懂"阶段，继续解释→被追问→补洞的循环。研究显示费曼+AI组在两项测试中通过率均超过75%。
+
 ---
 
 ## <span id="写在最后">写在最后</span>
