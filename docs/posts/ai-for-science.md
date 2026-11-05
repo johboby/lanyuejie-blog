@@ -13,10 +13,8 @@ tags:
   - AI Scientist
   - 科学发现
 description: >-
-  **TL;DR** ——
-  科学研究正在经历从"人用工具"到"人机共生"再到"自主智能体"的三级跳。2024年诺贝尔化学奖颁给AlphaFold的创造者，2025年AI
-  agents在IMO拿下金牌，Sakana的AI Scientist在Nature发文——这些不是demo，而是信号。本文梳理AI for Scien…
-date: '2026-11-04'
+  **TL;DR** —— 科学研究正在经历从"人用工具"到"人机共生"再到"自主智能体"的三级跳。2024年诺贝尔化学奖颁给AlphaFold的创造者，2025年AI agents在IMO拿下金牌，Sakana的AI Scientist在Nature发文——这些不是demo，而是信号。
+
 categories:
   - 未分类
 ---

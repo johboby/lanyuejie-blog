@@ -1,11 +1,8 @@
 ---
 title: 'AI in Agriculture: From Precision to Autonomy'
 description: >-
-  A comprehensive technical review of artificial intelligence in agriculture —
-  covering perception, decision-making, execution, and the path toward
-  autonomous fa…
-date: '2026-08-17'
-reading_time: 约 45 分钟
+  A comprehensive technical review of artificial intelligence in agriculture — covering perception, decision-making, execution, and the path toward autonomou
+
 tags:
   - AI
   - Agriculture
