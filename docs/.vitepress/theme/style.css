@@ -715,3 +715,20 @@ body {
   .home .section-inner, .metrics-inner { max-width: var(--content-max); }
   .hero-title { font-size: 4.5rem; }
 }
+/* CTA box (end-of-article call-to-action) */
+.VPDoc .vp-doc .cta-box {
+  margin: 1.8em 0;
+  padding: var(--space-6);
+  border-radius: var(--radius-md);
+  border: 1px solid var(--brand-primary);
+  border-left-width: 4px;
+  background: var(--vp-c-brand-soft);
+}
+.VPDoc .vp-doc .cta-box h2,
+.VPDoc .vp-doc .cta-box h3 {
+  color: var(--brand-primary-strong);
+  margin: 0 0 var(--space-3);
+}
+.VPDoc .vp-doc .cta-box ol { padding-left: 1.4em; margin: 0; }
+.VPDoc .vp-doc .cta-box li { margin: 0.35em 0; line-height: 1.7; }
+

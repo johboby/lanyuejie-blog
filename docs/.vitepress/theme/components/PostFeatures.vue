@@ -4,6 +4,7 @@ import { useData, withBase } from 'vitepress'
 import { data as allPosts } from '../../posts.data.js'
 
 const SITE_URL = 'https://johboby.github.io/lanyuejie-blog'
+const SITE_NAME = '揽月界科技'
 
 const { page } = useData()
 
@@ -25,8 +26,9 @@ const externalLinks = computed(() => {
 })
 
 // 自动相关文章：基于分类/标签重合度排序，排除当前文章，最多 4 篇
-// 注意 allPosts 的 p.url 是构建路径（/posts/xxx.html），而 relativePath 是源路径（posts/xxx.md），
-// 必须用统一格式比较，否则当前文章无法被排除（此前真实 bug：相关阅读会列出自己）。
+// posts.data 的数据项为 ContentData（{ url, src, html, frontmatter, excerpt }），
+// 分类/标签/标题在 frontmatter 上，不在顶层（此前用 p.categories 恒为 undefined，
+// 评分永远 0，相关阅读永远不渲染）。
 const currentUrl = computed(() => {
   const rp = page.value?.relativePath || ''
   return rp ? '/' + rp.replace(/\.md$/, '.html') : ''
@@ -39,13 +41,15 @@ const relatedPosts = computed(() => {
   const scored = (allPosts || [])
     .filter(p => p.url && p.url !== currentUrl.value && !p.url.endsWith('/posts/index.html'))
     .map(p => {
-      const cOverlap = (p.categories || []).filter(c => cats.includes(c)).length
-      const tOverlap = (p.tags || []).filter(t => tags.includes(t)).length
+      const pfm = p.frontmatter || {}
+      const cOverlap = (pfm.categories || []).filter(c => cats.includes(c)).length
+      const tOverlap = (pfm.tags || []).filter(t => tags.includes(t)).length
       const score = cOverlap * 2 + tOverlap
       return { post: p, score }
     })
     .filter(x => x.score > 0)
-    .sort((a, b) => b.score - a.score || new Date(b.post.dateISO || 0) - new Date(a.post.dateISO || 0))
+    .sort((a, b) => b.score - a.score
+      || new Date(b.post.frontmatter?.date || 0) - new Date(a.post.frontmatter?.date || 0))
     .slice(0, 4)
     .map(x => x.post)
   return scored
@@ -53,6 +57,17 @@ const relatedPosts = computed(() => {
 
 const showReadingTime = computed(() => isPost.value && readingTime.value)
 const showRelated = computed(() => isPost.value && relatedPosts.value.length > 0)
+
+// excerpt 来自数据加载器，是渲染后的 HTML 片段，直接插值会显示原始标记；
+// 清洗为纯文本并截断用于描述行
+function excerptText(s, max = 140) {
+  const t = String(s || '')
+    .replace(/<[^>]*>/g, ' ')
+    .replace(/&[a-z#0-9]+;/gi, ' ')
+    .replace(/\s+/g, ' ')
+    .trim()
+  return t.length > max ? t.slice(0, max - 3) + '...' : t
+}
 const showFAQ = computed(() => isPost.value && faqs.value.length >= 3)
 const showExternalLinks = computed(() => isPost.value && externalLinks.value.length >= 2)
 const showCTA = computed(() => isPost.value)
@@ -112,8 +127,8 @@ const showAdj = computed(() => isPost.value && (adjPosts.value.prev || adjPosts.
       <h3 class="links-title">相关阅读</h3>
       <ul class="internal-links">
         <li v-for="post in relatedPosts" :key="post.url" class="internal-link-item">
-          <a :href="withBase(post.url)" class="internal-link">{{ post.title }}</a>
-          <span v-if="post.excerpt" class="link-desc">{{ post.excerpt }}</span>
+          <a :href="withBase(post.url)" class="internal-link">{{ post.frontmatter?.title }}</a>
+          <span v-if="post.excerpt" class="link-desc">{{ excerptText(post.excerpt) }}</span>
         </li>
       </ul>
     </div>
@@ -139,12 +154,12 @@ const showAdj = computed(() => isPost.value && (adjPosts.value.prev || adjPosts.
     <nav v-if="showAdj" class="post-pager" aria-label="上一篇 / 下一篇">
       <a v-if="adjPosts.prev" :href="withBase(adjPosts.prev.url)" class="pager-link pager-prev">
         <span class="pager-dir">← 上一篇</span>
-        <span class="pager-title">{{ adjPosts.prev.title }}</span>
+        <span class="pager-title">{{ adjPosts.prev.frontmatter?.title }}</span>
       </a>
       <span v-else class="pager-link pager-empty"></span>
       <a v-if="adjPosts.next" :href="withBase(adjPosts.next.url)" class="pager-link pager-next">
         <span class="pager-dir">下一篇 →</span>
-        <span class="pager-title">{{ adjPosts.next.title }}</span>
+        <span class="pager-title">{{ adjPosts.next.frontmatter?.title }}</span>
       </a>
       <span v-else class="pager-link pager-empty"></span>
     </nav>

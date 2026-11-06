@@ -11,8 +11,9 @@ function ensureDir() {
 }
 
 /**
- * 只读 frontmatter（不同步读取全文），返回 { slug, filename, fm, raw }
- * 用于仅需元数据的场景（统计/搜索/分类），避免全量 readFileSync + matter 解析
+ * 读取文件并解析 frontmatter（行级轻量解析，不做 YAML 全量 stringify），
+ * 返回 { slug, filename, fm, raw }。用于仅需元数据的场景（统计/搜索/分类），
+ * fm 只支持扁平 key: value 与单行数组写法。
  */
 function readFrontmatter(file) {
   const raw = fs.readFileSync(path.join(POSTS_DIR, file), 'utf-8')

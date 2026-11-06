@@ -1,7 +1,9 @@
-const fs = require('fs')
-const path = require('path')
+import fs from 'fs'
+import path from 'path'
+import { fileURLToPath } from 'url'
 
-const postsDir = path.resolve('docs/posts')
+const __dirname = path.dirname(fileURLToPath(import.meta.url))
+const postsDir = path.resolve(__dirname, '..', 'docs', 'posts')
 const missing = new Set([
   'ai-coding-ecommerce-backend-2026',
   'ai-pricing-2026-api-cost-guide',

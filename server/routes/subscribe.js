@@ -1,7 +1,11 @@
 import { Router } from 'express'
-import { addSubscriber, sendConfirmation } from '../utils/subscribe.js'
+import { addSubscriber, sendConfirmation, removeSubscriber, countSubscribers } from '../utils/subscribe.js'
 
 const router = Router()
+
+function escapeHtml(s) {
+  return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;')
+}
 
 // POST /api/subscribe  { email: string }
 // 成功返回 { ok: true, message, emailSent }；
@@ -43,10 +47,29 @@ router.post('/', async (req, res) => {
   })
 })
 
-// GET /api/subscribe  返回已订阅数量（仅用于管理后台展示，不对公众开放明细）
-router.get('/count', (_req, res) => {
+// GET /api/subscribe/unsubscribe?email=xxx&token=yyy
+// 邮件退订链接：校验 HMAC token 后移除订阅，返回轻量 HTML 确认页
+router.get('/unsubscribe', async (req, res) => {
+  const { email, token } = req.query || {}
+  const html = (ok, msg) => `<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>退订</title><body style="font-family:system-ui,sans-serif;max-width:420px;margin:80px auto;text-align:center;color:#333">
+<h1 style="font-size:20px">${ok ? '已退订' : '退订失败'}</h1><p style="color:#666;font-size:14px">${msg}</p></body></html>`
+
+  try {
+    const normalized = await removeSubscriber(email, token)
+    res.set('Content-Type', 'text/html; charset=utf-8')
+      .send(html(true, `${escapeHtml(normalized)} 已成功退订，不会再收到更新邮件。`))
+  } catch (err) {
+    const status = err.code === 'INVALID_EMAIL' ? 400 : err.code === 'INVALID_TOKEN' ? 403 : 404
+    res.status(status).set('Content-Type', 'text/html; charset=utf-8').send(html(false, escapeHtml(err.message)))
+  }
+})
+
+// GET /api/subscribe/count  返回已订阅数量（仅用于管理后台展示，不对公众开放明细）
+router.get('/count', async (_req, res) => {
   // 订阅数据保存在 server/subscribers.json（gitignored），此处不暴露明细，仅数量
-  res.json({ ok: true, count: 0 })
+  const count = await countSubscribers()
+  res.json({ ok: true, count })
 })
 
 export default router

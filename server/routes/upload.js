@@ -94,4 +94,15 @@ router.post('/', upload.single('file'), (req, res) => {
   })
 })
 
+// multer 错误（文件过大 / 类型不符）转成 400，而非走通用 500
+router.use((err, _req, res, _next) => {
+  if (err?.code === 'LIMIT_FILE_SIZE') {
+    return res.status(400).json({ error: '文件超过 10MB 上限' })
+  }
+  if (err?.message === '不支持的文件类型') {
+    return res.status(400).json({ error: err.message })
+  }
+  res.status(500).json({ error: '上传失败' })
+})
+
 export default router
