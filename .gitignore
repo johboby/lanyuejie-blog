@@ -20,3 +20,5 @@ $null
 build_output.txt
 fix_footnote_links.py
 test_seo.mjs
+# OG 图片为构建产物（buildEnd 生成），不入库
+docs/public/images/og/
