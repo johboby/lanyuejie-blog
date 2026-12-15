@@ -343,11 +343,11 @@ function footerClose(prefix) {
 			</ul>
 			<copyright>&copy; ${new Date().getFullYear()} ${SITE.company}</copyright>
 		</footer>
-		<script src="${prefix}assets/js/jquery.min.js${assetVer('assets/js/jquery.min.js')}"></script>
-		<script src="${prefix}assets/js/breakpoints.min.js${assetVer('assets/js/breakpoints.min.js')}"></script>
-		<script src="${prefix}assets/js/browser.min.js${assetVer('assets/js/browser.min.js')}"></script>
-		<script src="${prefix}assets/js/util.js${assetVer('assets/js/util.js')}"></script>
-		<script src="${prefix}assets/js/main.js${assetVer('assets/js/main.js')}"></script>
+		<script defer src="${prefix}assets/js/jquery.min.js${assetVer('assets/js/jquery.min.js')}"></script>
+		<script defer src="${prefix}assets/js/breakpoints.min.js${assetVer('assets/js/breakpoints.min.js')}"></script>
+		<script defer src="${prefix}assets/js/browser.min.js${assetVer('assets/js/browser.min.js')}"></script>
+		<script defer src="${prefix}assets/js/util.js${assetVer('assets/js/util.js')}"></script>
+		<script defer src="${prefix}assets/js/main.js${assetVer('assets/js/main.js')}"></script>
 	</body>
 </html>
 `
@@ -503,7 +503,7 @@ function buildPost(p, posts) {
   const newer = idx > 0 ? posts[idx - 1] : null
   const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null
   const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
-  const tocHtml = p.toc && p.toc.length ? `<nav class="side-block post-toc"><h4><span class="icon solid fa-list"></span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
+  const tocHtml = p.toc && p.toc.length ? `<nav id="post-toc" class="side-block post-toc"><h4><span class="icon solid fa-list"></span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
   const tagCount = {}
   for (const x of posts) for (const t of x.tags) tagCount[t] = (tagCount[t] || 0) + 1
   const topTags = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a]).slice(0, 8)
@@ -596,6 +596,32 @@ ${p.tags.length ? `<footer class="post-keywords"><span class="icon solid fa-tags
   return html
 }
 
+function build404(posts) {
+  const P = './'
+  let html = headOpen('页面未找到 — ' + SITE.nameZh, `您访问的页面不存在或已移除。请返回首页或搜索关键词，从 ${posts.length} 篇文章中找到内容。`, P, false, null, {
+    path: '404.html',
+    keywords: '404, 页面未找到, ' + SITE.nameZh,
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- 404 -->
+		<section id="banner">
+			<div class="inner">
+				<header class="major">
+					<h1>404 — 页面未找到</h1>
+					<p>您访问的页面不存在，或文章已移除。可以返回首页，或搜索关键词查找替代内容。</p>
+				</header>
+				<ul class="actions">
+					<li><a href="${P}index.html" class="button big"><span class="label">← 返回首页</span></a></li>
+					<li><a href="${P}archive.html" class="button"><span class="label">全部 ${posts.length} 篇文章</span></a></li>
+					<li><a href="${P}search.html" class="button"><span class="label">搜索</span></a></li>
+				</ul>
+			</div>
+		</section>
+` + footerClose(P)
+  return html
+}
+
 function buildAbout(posts) {
   const P = './'
   let html = headOpen('关于 — ' + SITE.nameZh, `关于${SITE.company}（简称"${SITE.companyShort}"）——专注于人工智能、风险控制与产业研究。`, P, true, null, {
@@ -609,7 +635,7 @@ function buildAbout(posts) {
 		<section id="banner">
 			<div class="inner">
 				<header class="major">
-					<h2>关于</h2>
+					<h1>关于</h1>
 					<p>${escHtml(SITE.description)}</p>
 				</header>
 			</div>
@@ -618,7 +644,7 @@ function buildAbout(posts) {
 		<section>
 			<div class="inner">
 			<header class="major">
-				<h1>关于本站</h1>
+				<h2>关于本站</h2>
 			</header>
 			<p><strong>${SITE.company}</strong>（简称"揽月界科技"）是一家产学研结合的前沿研究型综合企业，聚焦人工智能、风险控制与产业应用。</p>
 			<p>创始人 pan：中央财经大学风险科学与智能保险创新研究中心研究员，尘渊文化创始人，临港新片区上海揽月界科技有限公司负责人，四川西部专精特新企业联盟创始会员。</p>
@@ -754,6 +780,27 @@ ${urls.map(u => `  <url>
 function today() { return new Date().toISOString().slice(0, 10) }
 
 // ---------- main ----------
+// 安全网：把根绝对内链（/posts/…、/images/…、/assets/…、/index.html 等）转成相对路径。
+// 站点部署在 GitHub Pages 项目子路径（如 /lanyuejie-blog/）下，根绝对内链会解析到站点根而 404。
+function fixAbs(html, P) {
+  // 仅匹配 href/src="/X"（X 不以 / 开头），不触碰协议相对 //、外部 https: 与锚点 #
+  return html.replace(/(href|src)="\/(?=[^/])/g, `$1="${P}`)
+}
+// 对全部生成的 .html 统一应用 fixAbs：posts/ 下用 '../'，其余用 './'
+function fixAllAbs() {
+  for (const f of readdirSync(OUT)) {
+    const fp = join(OUT, f)
+    if (f === 'posts') {
+      for (const pf of readdirSync(fp)) {
+        if (!pf.endsWith('.html')) continue
+        writeFileSync(join(fp, pf), fixAbs(readFileSync(join(fp, pf), 'utf8'), '../'))
+      }
+    } else if (f.endsWith('.html')) {
+      writeFileSync(fp, fixAbs(readFileSync(fp, 'utf8'), './'))
+    }
+  }
+}
+
 function main() {
   const dir = POSTS
   if (!existsSync(dir)) { console.error('docs/posts/ 不存在'); process.exit(1) }
@@ -804,7 +851,11 @@ function main() {
   writeFileSync(join(OUT, 'search.html'), buildSearchPage(posts))
   writeFileSync(join(OUT, 'archive.html'), buildArchive(posts))
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(posts))
+  // 404 页面：GitHub Pages 静态站对未知路径直接返回 dist/404.html
+  writeFileSync(join(OUT, '404.html'), build404(posts))
   writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`)
+
+  fixAllAbs()
 
   console.log(`✓ 读取 ${posts.length} 篇文章（docs/posts/）`)
   console.log(`✓ 生成 ${posts.length} 个文章页 → ${OUT}`)

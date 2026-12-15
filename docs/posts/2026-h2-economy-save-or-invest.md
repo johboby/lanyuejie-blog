@@ -506,7 +506,7 @@ Q3: 这笔钱5年以上不动，且亏20%也不影响生活？
 5. 持续学习 → 关注行业变化，每季度评估一次
 ```
 
-> 详细岗位分析见：[AI会在2年内取代50%的白领工作吗？](/posts/ai-will-replace-white-collar-jobs-2026-analysis)
+> 详细岗位分析见：[AI会在2年内取代50%的白领工作吗？](../posts/ai-will-replace-white-collar-jobs-2026-analysis)
 ---
 
 ## <span id="三类人群的不同打法">三类人群的不同打法</span>

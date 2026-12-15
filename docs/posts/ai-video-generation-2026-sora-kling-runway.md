@@ -423,7 +423,7 @@ Sora 证明了AI可以生成"以假乱真"的视频，然后自己退场了。Kl
 
 我的个人工作流是这样的：
 
-- **前期构思/分镜脚本** → 用 Claude 写提示词和分镜表（参考[AI写作工作流](/posts/ai-10000-word-article-workflow)的方法论）
+- **前期构思/分镜脚本** → 用 Claude 写提示词和分镜表（参考[AI写作工作流](../posts/ai-10000-word-article-workflow)的方法论）
 - **批量生成素材** → Kling 3.0（便宜、15秒分镜、元素绑定）
 - **精修关键镜头** → Runway Gen-4.5（相机控制、Aleph定向编辑）
 - **配音/口型** → ElevenLabs + Runway Custom Voices
