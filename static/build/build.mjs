@@ -60,7 +60,7 @@ function inline(text) {
   let t = escHtml(text)
   t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => {
     const p = src.replace(/^\//, '')
-    return `<img src="${p}" alt="${alt}"${imgDimAttrs(p)} loading="lazy" />`
+    return `<img src="${p}" alt="${alt}"${imgDimAttrs(p)} loading="lazy" decoding="async" />`
   })
   t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, href) => {
     if (/^(#|https?:|\.?\/)/.test(href)) return `<a href="${href}">${txt}</a>`
@@ -146,7 +146,7 @@ function mdToHtml(md, P = '') {
     if (/^\s*<img[^>]+>/.test(L)) {
       const m = L.match(/<img[^>]*src="([^"]+)"[^>]*>/)
       const a = L.match(/alt="([^"]*)"/)
-      out.push(`<p><img src="${fixSrc(m ? m[1] : '')}" alt="${a ? escHtml(a[1]) : ''}"${imgDimAttrs(m ? m[1] : '')} loading="lazy" /></p>`)
+      out.push(`<p><img src="${fixSrc(m ? m[1] : '')}" alt="${a ? escHtml(a[1]) : ''}"${imgDimAttrs(m ? m[1] : '')} loading="lazy" decoding="async" /></p>`)
       i++; continue
     }
     if (/^\s*<table>/.test(L)) {
@@ -278,6 +278,8 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		<meta property="article:modified_time" content="${escHtml(modified || published)}" />
 		<meta property="article:author" content="${escHtml(SITE.author)}" />
 		${tags.map(t => `<meta property="article:tag" content="${escHtml(t)}" />`).join('\n\t\t')}` : ''
+  const homePreload = (path === 'index.html' || !path)
+    ? `\n\t\t<link rel="preload" as="image" href="${prefix}images/pic10.jpg" fetchpriority="high" />` : ''
   return `<!DOCTYPE html>
 <html lang="zh-CN">
 	<head>
@@ -306,7 +308,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		<link rel="stylesheet" href="${prefix}assets/css/main.css${assetVer('assets/css/main.css')}" />
 		<link rel="stylesheet" href="${prefix}assets/css/fontawesome-all.min.css${assetVer('assets/css/fontawesome-all.min.css')}" />
 		${withPostCss ? `<link rel="stylesheet" href="${prefix}assets/css/post.css${assetVer('assets/css/post.css')}" />` : ''}
-		<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml" />
+		<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml" />${homePreload}
 	</head>
 	<body class="is-preload">
 		<a class="skip-link" href="#banner">跳到主要内容</a>
@@ -359,7 +361,7 @@ function postCard(p, prefix, imgIdx) {
   const [w, h] = dims.split('x')
   return `
 						<article>
-							<a href="${link}" class="image"><img src="${img}" alt="${escHtml(p.title)}" width="${w}" height="${h}" loading="lazy" /></a>
+							<a href="${link}" class="image"><img src="${img}" alt="${escHtml(p.title)}" width="${w}" height="${h}" loading="lazy" decoding="async" /></a>
 							<h3><a href="${link}">${escHtml(p.title)}</a></h3>
 							<p>${escHtml(p.excerpt)}</p>
 							<ul class="actions">
@@ -395,7 +397,7 @@ function buildHome(posts) {
 				</ul>
 			</div>
 			<span class="image object">
-				<img src="${P}images/pic10.jpg" alt="${SITE.nameZh} — ${SITE.name}" width="736" height="512" loading="lazy" />
+				<img src="${P}images/pic10.jpg" alt="${SITE.nameZh} — ${SITE.name}" width="736" height="512" fetchpriority="high" />
 			</span>
 		</section>
 
