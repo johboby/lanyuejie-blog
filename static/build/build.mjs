@@ -410,7 +410,7 @@ function buildHome(posts) {
 			</div>
 			${rest.length ? `
 			<ul class="actions">
-				<li><a href="${P}archive.html" class="button big">查看全部 ${rest.length} 篇 →</a></li>
+				<li><a href="${P}archive.html" class="button big">查看全部 ${posts.length} 篇 →</a></li>
 			</ul>` : ''}
 			</div>
 		</section>
