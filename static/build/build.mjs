@@ -339,7 +339,7 @@ function footerClose(prefix) {
 				<li><a href="${prefix}search.html" class="icon solid fa-search"><span class="label">搜索</span></a></li>
 				<li><a href="${prefix}sitemap.xml" class="icon solid fa-sitemap"><span class="label">Sitemap</span></a></li>
 			</ul>
-			<copyright>&copy; ${new Date().getFullYear()} ${SITE.company} · 模板：<a href="https://html5up.net/editorial">Editorial</a> by HTML5 UP</copyright>
+			<copyright>&copy; ${new Date().getFullYear()} ${SITE.company}</copyright>
 		</footer>
 		<script src="${prefix}assets/js/jquery.min.js${assetVer('assets/js/jquery.min.js')}"></script>
 		<script src="${prefix}assets/js/breakpoints.min.js${assetVer('assets/js/breakpoints.min.js')}"></script>
@@ -381,7 +381,7 @@ function buildHome(posts) {
   })
   html += headerOpen(P)
   html += `
-		<!-- Banner（Editorial：紧跟 #header，负 margin 上移） -->
+		<!-- Banner：紧跟 #header，负 margin 上移 -->
 		<section id="banner" class="home-banner">
 			<div class="content">
 				<header>
@@ -549,9 +549,9 @@ function buildAbout(posts) {
 			<header class="major">
 				<h1>关于本站</h1>
 			</header>
-			<p>本站由 <strong>${SITE.company}</strong>（简称"${SITE.companyShort}"）运营，专注于人工智能、风险控制与产业研究。</p>
-			<p>本站共收录 <strong>${posts.length}</strong> 篇文章，涵盖 AI 研究、科技产业、经济观察等领域。</p>
-			<p>模板基于 <a href="https://html5up.net/editorial">Editorial by HTML5 UP</a>，内容以 markdown 管理，静态构建后零依赖部署。</p>
+			<p><strong>${SITE.company}</strong>（简称"揽月界科技"）是一家产学研结合的前沿研究型综合企业，聚焦人工智能、风险控制与产业应用。</p>
+			<p>创始人 pan：中央财经大学风险科学与智能保险创新研究中心研究员，尘渊文化创始人，临港新片区上海揽月界科技有限公司负责人，四川西部专精特新企业联盟创始会员。</p>
+			<p>本站共收录 <strong>${posts.length}</strong> 篇文章，涵盖 AI 研究、科技产业、经济观察等领域；内容以 markdown 管理，静态构建后零依赖部署。</p>
 			<ul class="actions">
 					<li><a href="${P}index.html" class="button">浏览文章</a></li>
 					<li><a href="${P}archive.html" class="button alt">查看归档</a></li>
