@@ -77,6 +77,7 @@
 - [贝叶斯决策优化：从贝叶斯理论到高效全局优化的完整技术谱系](/posts/bayesian-decision-optimization.html)：贝叶斯决策优化：从贝叶斯理论到高效全局优化的完整技术谱系
 - [贝叶斯纳什均衡协调器：从博弈论到多智能体协作的理论基石](/posts/bayesian-nash-equilibrium-coordinator.html)：贝叶斯纳什均衡协调器：从博弈论到多智能体协作的理论基石
 - [生物可塑性机制：R-STDP、内在可塑性与结构可塑性](/posts/biological-plasticity-mechanisms.html)：从多巴胺奖励到突触重塑——三种机制如何赋予脉冲神经网络真正的适应能力
+- [从细胞集群到固态电池：交叉学科开题的技术关键](/posts/biology-energy-crossdiscipline-topics.html)：生物医药、合成生物学与绿色能源的选题结构比较
 - [BitNet 三元量化 + CPU 推理：验证'1-bit 模型 + 普通硬件'的可行性](/posts/bitnet-ternary-quantization-cpu-inference.html)：跑通 bitnet.cpp，做精度/速度/能耗对比
 - [从0到10万粉：我的博客SEO增长全复盘（18个月数据）](/posts/blog-seo-growth-0-to-100k.html)：从0到10万粉：我的博客SEO增长全复盘（18个月数据）
 - [From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026](/posts/cccc.html)：From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026
@@ -110,6 +111,7 @@
 - [Fine-Tune Your Own AI Model: Full Pipeline 2026](/posts/fine-tune-ai-model-complete-guide-2026.html)：Fine-Tune Your Own AI Model: Full Pipeline 2026
 - [Forward-Forward 算法 + 模拟噪声训练：无反向传播与噪声硬件的协同验证](/posts/forward-forward-aihwkit-analog-noise.html)：Forward-Forward 算法 + 模拟噪声训练：无反向传播与噪声硬件的协同验证
 - [最新前沿数据库技术全景综述（2026）](/posts/frontier-database-tech-2026.html)：最新前沿数据库技术全景综述（2026）
+- [2026 前沿科学问题：从清单到可验证的课题](/posts/frontier-science-topics-2026.html)：2026 年前沿科学问题与基金项目选题的方法论梳理
 - [2026前沿技术全景汇总：从AI到量子，从聚变到基因](/posts/frontier-tech-2026-overview.html)：2026前沿技术全景汇总：从AI到量子，从聚变到基因
 - [银河通用、北大、宁德时代共建具身智能实验室：产学研的第三种形态](/posts/galbot-pku-catl-embodied-ai-lab-2026.html)：银河通用、北大、宁德时代共建具身智能实验室：产学研的第三种形态
 - ['Gemini 3 Deep Think：谷歌把](/posts/gemini-3-deep-think-2026.html)：'Gemini 3 Deep Think：谷歌把
@@ -140,6 +142,7 @@
 - [神经形态计算 2026：类脑 AI 硬件与能效革命](/posts/neuromorphic-computing-2026-toward-efficient-ai.html)：Neuromorphic Computing in 2026: Brain-inspired AI Hardware and the Efficiency Revolution
 - [神经科学可视化：从显微镜到数字孪生大脑](/posts/neuroscience-visualization.html)：神经科学可视化：从显微镜到数字孪生大脑
 - [新大众文艺：数字时代的人民性重建与文艺生态重构](/posts/new-mass-art.html)：概念谱系、形态流变、技术逻辑与治理路径
+- [可解释、可通用、可治理：下一代 AI 的三条硬线](/posts/next-gen-ai-interpretability-governance.html)：从大模型可解释性到算法安全治理的选题地图
 - [Notion AI Second Brain 2026: PARA Setup & Free Template](/posts/notion-ai-second-brain-2026.html)：Notion AI Second Brain 2026: PARA Setup & Free Template
 - [Notion + AI Second Brain: My Complete Setup & Free Template](/posts/notion-ai-second-brain-guide.html)：Notion + AI Second Brain: My Complete Setup & Free Template
 - [NOVA：从人在回路到人在环外](/posts/nova-self-evolving-researchers.html)：A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization

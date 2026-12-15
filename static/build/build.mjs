@@ -446,8 +446,62 @@ function buildHome(posts) {
   return html
 }
 
+function shortcutPanel(P, newer, older) {
+  const newerSlug = newer ? newer.slug : ''
+  const olderSlug = older ? older.slug : ''
+  return `
+		<!-- 键盘快捷键 -->
+		<button id="kbd-toggle" class="kbd-toggle" aria-label="显示键盘快捷键" title="键盘快捷键 (?)">?</button>
+		<div id="kbd-help" class="kbd-help" hidden role="dialog" aria-label="键盘快捷键">
+			<h4>键盘快捷键</h4>
+			<dl>
+				<dt>?</dt><dd>显示 / 隐藏本面板</dd>
+				<dt>B</dt><dd>回到页首</dd>
+				<dt>T</dt><dd>跳到本文目录</dd>
+				<dt>E</dt><dd>跳到文章末尾关键词</dd>
+				<dt>J</dt><dd>更新一篇${newer ? '' : '（无）'}</dd>
+				<dt>K</dt><dd>更早一篇${older ? '' : '（无）'}</dd>
+				<dt>S</dt><dd>打开站内搜索</dd>
+				<dt>A</dt><dd>打开归档页</dd>
+				<dt>H</dt><dd>回到首页</dd>
+				<dt>Esc</dt><dd>关闭本面板</dd>
+			</dl>
+		</div>
+		<script>
+		(function () {
+			var help = document.getElementById('kbd-help');
+			var toggle = document.getElementById('kbd-toggle');
+			var newerSlug = '${newerSlug}';
+			var olderSlug = '${olderSlug}';
+			if (!help || !toggle) return;
+			toggle.addEventListener('click', function () { help.hidden = !help.hidden; });
+			function scrollTo(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
+			function nav(url) { if (url) location.href = url; }
+			document.addEventListener('keydown', function (e) {
+				var tag = (e.target.tagName || '').toLowerCase();
+				if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+				var k = e.key.toLowerCase();
+				if (k === '?') { help.hidden = !help.hidden; e.preventDefault(); return; }
+				if (k === 'escape') { help.hidden = true; return; }
+				if (k === 'b') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
+				if (k === 't') { scrollTo('.post-toc'); return; }
+				if (k === 'e') { scrollTo('.post-keywords'); return; }
+				if (k === 's') { nav('${P}search.html'); return; }
+				if (k === 'a') { nav('${P}archive.html'); return; }
+				if (k === 'h') { nav('${P}index.html'); return; }
+				if (k === 'j' && newerSlug) { nav('${P}posts/' + newerSlug + '.html'); return; }
+				if (k === 'k' && olderSlug) { nav('${P}posts/' + olderSlug + '.html'); return; }
+			});
+		})();
+		</script>
+`
+}
+
 function buildPost(p, posts) {
   const P = '../'
+  const idx = posts.findIndex(x => x.slug === p.slug)
+  const newer = idx > 0 ? posts[idx - 1] : null
+  const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null
   const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
   const tocHtml = p.toc && p.toc.length ? `<nav class="side-block post-toc"><h4><span class="icon solid fa-list"></span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
   const tagCount = {}
@@ -530,11 +584,15 @@ ${p.tags.length ? `<footer class="post-keywords"><span class="icon solid fa-tags
 			<header class="major">
 				<h2>返回</h2>
 			</header>
+			<nav class="post-pager">
+				${older ? `<a href="${P}posts/${older.slug}.html" class="pager-prev" title="${escHtml(older.title)}">← 更早一篇：${escHtml(older.title.length > 24 ? older.title.slice(0, 24) + '…' : older.title)}</a>` : '<span></span>'}
+				${newer ? `<a href="${P}posts/${newer.slug}.html" class="pager-next" title="${escHtml(newer.title)}">更新一篇：${escHtml(newer.title.length > 24 ? newer.title.slice(0, 24) + '…' : newer.title)} →</a>` : '<span></span>'}
+			</nav>
 			<ul class="actions">
 				<li><a href="${P}index.html" class="button big"><span class="label">← 返回文章列表</span></a></li>
 			</ul>
 		</section>
-` + footerClose(P)
+` + footerClose(P) + shortcutPanel(P, newer, older)
   return html
 }
 
