@@ -1,5 +1,5 @@
 ---
-title: 'Feynman Technique + AI: How to Master Any Skill by "Teachin…'
+title: 'Feynman Technique + AI: How to Master Any Skill by Teaching'
 date: '2026-07-28'
 description: >-
   费曼学习法+AI：如何用"教别人"的方式快速掌握任何技能。AI让费曼学习法从"难坚持"变成"停不下来"——24小时充当天真听众、无情指出漏洞、自动安排间隔重复。

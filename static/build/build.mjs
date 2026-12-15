@@ -801,6 +801,23 @@ function fixAllAbs() {
   }
 }
 
+// 规范化日期：YYYY-MM-DD 保持；ISO 时间戳取日期部分；YYYY-MM 取月初；否则尝试从 slug 前缀提取
+function normDate(d, slug) {
+  let s = String(d == null ? '' : d).trim().replace(/^["']|["']$/g, '')
+  let m = s.match(/^(\d{4}-\d{2}-\d{2})T/)
+  if (m) return m[1]
+  if (/^\d{4}-\d{2}-\d{2}$/.test(s)) return s
+  m = s.match(/^(\d{4}-\d{2})$/)
+  if (m) return m[1] + '-01'
+  m = String(slug || '').match(/^(\d{4}-\d{2}-\d{2})/)
+  if (m) return m[1]
+  return s
+}
+// 净化输出 slug：空格→连字符、小写、剔除非法字符（保证 URL 不含空格，GitHub Pages 项目页可用）
+function normSlug(name) {
+  return name.replace(/\.md$/, '').toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9\-_]/g, '')
+}
+
 function main() {
   const dir = POSTS
   if (!existsSync(dir)) { console.error('docs/posts/ 不存在'); process.exit(1) }
@@ -808,7 +825,7 @@ function main() {
   const posts = names.map((f) => {
     const raw = readFileSync(join(dir, f), 'utf8')
     const { data, body } = frontMatter(raw)
-    const slug = f.replace(/\.md$/, '')
+    const slug = normSlug(f)
     // 无 front-matter 标题时用 slug 美化兼容
     let title = (data.title && String(data.title).trim()) || slug.replace(/^\d{4}-?\d{2}-?\d{2}-?/, '').replace(/-/g, ' ').trim() || slug
     if (!(data.title && String(data.title).trim())) console.log('  ! 无 title，用 slug:', f, '→', title)
@@ -819,7 +836,7 @@ function main() {
       slug,
       title,
       subtitle: data.subtitle || '',
-      date: data.date || slug.slice(0, 10),
+      date: normDate(data.date, slug) || '',
       author: data.author || SITE.author,
       tags,
       excerpt,

@@ -1,5 +1,5 @@
 ---
-title: 'AI 幻觉：当机器开始一本正经地胡说八道 | AI Hallucination: When Machines Conf…'
+title: 'AI 幻觉：当机器开始一本正经地胡说八道 | AI Hallucination: When Machines Confidently Make Things Up'
 subtitle: >-
   2026 大模型幻觉技术全景——机理、评测、治理与行业落地 | Mechanisms, Benchmarks, Governance and
   Real-World Impact
