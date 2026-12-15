@@ -1,0 +1,153 @@
+# 上海揽月界科技有限公司（揽月界）
+
+> 专注于人工智能与风险控制的前沿科技企业 | https://johboby.github.io/lanyuejie-blog/
+
+上海揽月界科技有限公司（简称"揽月界"）是一家专注于人工智能与风险控制的前沿科技企业，核心业务涵盖智能保险、畜牧业风险监测、农业标准化数据库。技术底座包括五层脑启发架构、物理信息融合AI、自适应进化引擎和安全合规闭环。
+
+## 联系方式
+
+- 邮箱：samhoclub@163.com
+- 微信：cy321one
+- 公众号：尘渊文化
+
+## 产品平台
+
+- 生猪养殖风险监测：https://szxt.cycu.top
+- 牦牛监测和智能保险：https://agri.cycu.top
+- 农业标准化基础数据库：https://risk.cycu.top
+## 研究报告
+
+- [地平线智驾外溢、蔚来神玑落地，人形机器人量产前夜｜AI 科技周报](/posts/2026-09-27-horizon-robotics-industry-news.html)：地平线智驾外溢、蔚来神玑落地，人形机器人量产前夜｜AI 科技周报
+- [TPU上天、DGX SPARK定价，人形机器人×边缘AI｜AI 科技周报](/posts/2026-09-28-ai-tech-weekly.html)：TPU上天、DGX SPARK定价，人形机器人×边缘AI｜AI 科技周报
+- [车规芯片认证新规、电网采购8500台机器人｜AI 科技周报](/posts/2026-09-29-auto-chip-certification.html)：车规芯片认证新规、电网采购8500台机器人｜AI 科技周报
+- [寒武纪37亿利润、GDPS千台机器人、DeepSeek九芯Day-0｜AI科技周报](/posts/2026-10-24-ai-tech-weekly.html)：寒武纪37亿利润、GDPS千台机器人、DeepSeek九芯Day-0｜AI科技周报
+- [寒武纪Q3两本账：37亿利润背后的147亿备货与思元690赌局](/posts/2026-10-24-cambricon-q3-two-ledgers.html)：寒武纪Q3两本账：37亿利润背后的147亿备货与思元690赌局
+- [DeepSeek V4 Day-0九芯适配：芯模协同与国产算力生态的重构](/posts/2026-10-24-deepseek-v4-day0-domestic-chips.html)：DeepSeek V4 Day-0九芯适配：芯模协同与国产算力生态的重构
+- [GDPS 2026具身智能技能大赛：上海8000台路线图的产业出题答案](/posts/2026-10-24-gdps-2026-embodied-ai-competition.html)：GDPS 2026具身智能技能大赛：上海8000台路线图的产业出题答案
+- [2026 AI Agent 技术全景：从多模态推理到农业风险决策 — 揽月界博客](/posts/2026-ai-agent-full-landscape-agriculture.html)：2026 AI Agent 技术全景：从多模态推理到农业风险决策 — 揽月界博客
+- [2026 H2 Economy: Save or Invest? A Practitioner's Guide](/posts/2026-h2-economy-save-or-invest.html)：2026 H2 Economy: Save or Invest? A Practitioner's Guide
+- [2026下半年经济展望：普通人应该存钱还是投资？](/posts/2026-h2-economy-save-or-invest-zh.html)：2026下半年经济展望：普通人应该存钱还是投资？
+- [AI 幻觉：当机器开始一本正经地胡说八道 | AI Hallucination: When Machines Confidently Make Things Up](/posts/AI Hallucination When Machines Confidently Make Things Up.html)：2026 大模型幻觉技术全景——机理、评测、治理与行业落地 | Mechanisms, Benchmarks, Governance and Real-World Impact
+- [智能数据分析革命：当 AI 学会自己取数 | The Rise of AI-Powered Data Analytics](/posts/The Rise of AI-Powered Data Analytic.html)：2026 数据分析智能化全景——从 ChatBI 到决策智能体 | From ChatBI to Decision Intelligence
+- [让裁判会查证：Agent-as-a-Judge 的活跃评判](/posts/agent-as-a-judge.html)：Agent-as-a-Judge: Active Evaluators, Evaluation-Directed Checks, and the Mechanisms Behind Trusted Judging
+- [规划与工具编排：让模型拆任务、选工具、会自纠](/posts/agent-planning-tool-orchestration.html)：规划与工具编排：让模型拆任务、选工具、会自纠
+- [Agent Skills 与 PTC：让 LLM 从「会思考」到「会干活」的技能操作系统](/posts/agent-skills-and-ptc.html)：Agent Skills 与 PTC：让 LLM 从「会思考」到「会干活」的技能操作系统
+- [Agent 工作流：32 个框架对 30 条标准](/posts/agent-workflows.html)：Agent Workflows: Architecture, Frameworks, and Optimization
+- [Agentic Coding 2026：当代码被 agent 写完，软件工程变成什么](/posts/agentic-coding-paradigm-2026.html)：Agentic Coding 2026：当代码被 agent 写完，软件工程变成什么
+- [水农经济周报：2026年农业 AI 趋势与市场观察 — 揽月界博客](/posts/agriculture-weekly-data-report-nvsheng-jun.html)：水农经济周报：2026年农业 AI 趋势与市场观察 — 揽月界博客
+- [AI辅助万字长文写作：一天完成的完整工作流拆解](/posts/ai-10000-word-article-workflow.html)：AI辅助万字长文写作：一天完成的完整工作流拆解
+- [给智能体建队列：预防护理的方法论](/posts/ai-agent-cohort-design.html)：Do AI Agents need Preventive Care? An Epidemiologic Cohort Design for Agentic AI
+- [2025-2026年中国智能体产业深度研究报告](/posts/ai-agent-industry-report-2025-2026.html)：2025-2026年中国智能体产业深度研究报告
+- [AI × 农业：从种子到餐桌的全链条智能革命（2025–2026 最新技术全景）](/posts/ai-agriculture-latest-2026.html)：AI × 农业：从种子到餐桌的全链条智能革命（2025–2026 最新技术全景）
+- [AI in Agriculture: From Precision to Autonomy](/posts/ai-agriculture-technology.html)：AI in Agriculture: From Precision to Autonomy
+- [AI算法详解：从经典方法到前沿架构的全面技术图谱](/posts/ai-algorithms-comprehensive-guide.html)：AI算法详解：从经典方法到前沿架构的全面技术图谱
+- [\](/posts/ai-anxiety-guide.html)：\
+- [Prompt to System Design: AI Dev Knowledge Graph 2026](/posts/ai-app-dev-knowledge-graph-2026.html)：Prompt to System Design: AI Dev Knowledge Graph 2026
+- [AI SEO in 30 Days: I Published 90 Articles, Here's the Data](/posts/ai-bulk-seo-30-day-experiment.html)：AI SEO in 30 Days: I Published 90 Articles, Here's the Data
+- [AI 芯片竞争 2026：自研、3D 堆叠与 NPU 的三条技术线](/posts/ai-chip-competition-2026.html)：AI 芯片竞争 2026：自研、3D 堆叠与 NPU 的三条技术线
+- [AI 芯片与算力电力 2026：7200 亿美元资本开支买到了什么](/posts/ai-chip-power-2026.html)：AI 芯片与算力电力 2026：7200 亿美元资本开支买到了什么
+- [AI Data Analysis 2026: Excel In, Charts & Insights Out](/posts/ai-data-analysis-excel-to-charts.html)：AI Data Analysis 2026: Excel In, Charts & Insights Out
+- [AI智能涌现：从量变到质变，大模型如何突然'开窍'](/posts/ai-emergence.html)：Emergence in Artificial Intelligence: Phase Transitions, Grokking, and the Architecture of Sudden Capabilities
+- [AI 就业影响 2026：任务替代、岗位重组与'AI 使用能力'的新招聘逻辑](/posts/ai-employment-impact-2026.html)：AI 就业影响 2026：任务替代、岗位重组与'AI 使用能力'的新招聘逻辑
+- [AI for Science：当人工智能成为科学家的'第三只眼'](/posts/ai-for-science.html)：从第五范式到自主发现——2025–2026年度技术全景
+- [AI 治理 2026：从'小快灵'立法到算法备案的合规全景](/posts/ai-governance-2026-compliance-landscape.html)：AI 治理 2026：从'小快灵'立法到算法备案的合规全景
+- [人工智能与医疗：从辅助诊断到数智化医疗体系](/posts/ai-healthcare-2026.html)：人工智能与医疗：从辅助诊断到数智化医疗体系
+- [人工智能与人文学科的深度融合](/posts/ai-humanities-integration.html)：人工智能与人文学科的深度融合
+- [12 AI Image Tools 2026: Cutout, Retouch, Outpaint Tested](/posts/ai-image-editing-tools-2026.html)：12 AI Image Tools 2026: Cutout, Retouch, Outpaint Tested
+- [AI绘画工具终极对决：Midjourney vs DALL·E vs Stable Diffusion 2026](/posts/ai-image-generators-ultimate-comparison.html)：AI绘画工具终极对决：Midjourney vs DALL·E vs Stable Diffusion 2026
+- [AI记忆能力：从注意力缓存到类脑持久记忆系统的全景技术综述](/posts/ai-memory-capabilities.html)：AI记忆能力：从注意力缓存到类脑持久记忆系统的全景技术综述
+- [AI Music 2026: Suno vs Udio, Can AI Make Good Songs?](/posts/ai-music-generation-suno-vs-udio-2026.html)：AI Music 2026: Suno vs Udio, Can AI Make Good Songs?
+- [AI 办公 Agent 2026：从'能用'到'按结果收费'的商业化拐点](/posts/ai-office-agent-commercialization-2026.html)：AI 办公 Agent 2026：从'能用'到'按结果收费'的商业化拐点
+- [AI Knowledge Base 2026: From Notes to Smart Q&A System](/posts/ai-personal-knowledge-base-2026.html)：AI Knowledge Base 2026: From Notes to Smart Q&A System
+- [全球 AI 监管 2026：透明义务已生效、州级碎片化爆发、中国'安全与发展并重'路径](/posts/ai-regulation-global-2026.html)：全球 AI 监管 2026：透明义务已生效、州级碎片化爆发、中国'安全与发展并重'路径
+- [2026 AI 治理实操：全球监管框架对比与合规实施指南 — 揽月界博客](/posts/ai-regulatory-governance-2026-compliance.html)：2026 AI 治理实操：全球监管框架对比与合规实施指南 — 揽月界博客
+- [AI 监管与治理 2026：全球框架、合规实操与行业影响](/posts/ai-regulatory-governance-2026-deep-dive.html)：AI Regulation and Governance in 2026: Global Frameworks, Compliance, and Industry Impact
+- [AI Search vs Google 2026: Perplexity, ChatGPT & Arc Tested](/posts/ai-search-vs-google-2026.html)：AI Search vs Google 2026: Perplexity, ChatGPT & Arc Tested
+- [2026 AI 安全攻防：对抗性攻击与主动防御新范式 — 揽月界博客](/posts/ai-security-2026-adversarial-ml.html)：2026 AI 安全攻防：对抗性攻击与主动防御新范式 — 揽月界博客
+- [AI Solo SOP: Run Social Media from Topic to Publish (2026)](/posts/ai-solo-social-media-sop-2026.html)：AI Solo SOP: Run Social Media from Topic to Publish (2026)
+- [My AI Subscription Bill in 2026: What I Pay & How I Cut It](/posts/ai-subscription-bill-2026.html)：My AI Subscription Bill in 2026: What I Pay & How I Cut It
+- [AI培训班，这是最真实的避坑](/posts/ai-training-avoid-scams.html)：AI培训班，这是最真实的避坑
+- [AI Video 2026: Sora vs Kling vs Runway, Which Is Best?](/posts/ai-video-generation-2026-sora-kling-runway.html)：AI Video 2026: Sora vs Kling vs Runway, Which Is Best?
+- [AI 视频工业化 2026：从短片生成到长片制作的技术拐点](/posts/ai-video-industrialization-2026.html)：AI 视频工业化 2026：从短片生成到长片制作的技术拐点
+- [AI气象大模型：从数据驱动预报到地球系统智能](/posts/ai-weather-forecasting-2026.html)：AI气象大模型：从数据驱动预报到地球系统智能
+- [AI会在2年内取代50%的白领工作吗？一个从业者的冷静分析](/posts/ai-will-replace-white-collar-jobs.html)：AI会在2年内取代50%的白领工作吗？一个从业者的冷静分析
+- [AI & White-Collar Jobs 2026: An Honest Analysis](/posts/ai-will-replace-white-collar-jobs-2026-analysis.html)：AI & White-Collar Jobs 2026: An Honest Analysis
+- [AI4Science 制药 2026：从蛋白结构到 Phase 3 的十年路径走到哪了](/posts/ai4science-pharma-pipeline-2026.html)：AI4Science 制药 2026：从蛋白结构到 Phase 3 的十年路径走到哪了
+- [多智能体：标称与实然](/posts/are-they-really-multi-agent.html)：Are They Really Multi-Agent? Architecture, Claims, and Containers in LangGraph Systems
+- [攻击智能体的时间线：从命名到警报](/posts/attack-agents-timeline.html)：Cyber Security in the Age of Attack Agents: A Timeline and Analysis of Agentic Offensive Frameworks, 2024 to 2026
+- [自动 Agent 设计空间搜索：从手工调参到机器自动发现](/posts/automated-agent-design-space-search.html)：自动 Agent 设计空间搜索：从手工调参到机器自动发现
+- [无人驾驶技术2026：从端到端到世界模型，从Robotaxi到强制国标](/posts/autonomous-driving-2026.html)：无人驾驶技术2026：从端到端到世界模型，从Robotaxi到强制国标
+- [自主科研的科学：把多智能体研究拆成三个量](/posts/autonomous-research-science.html)：On the science of autonomous research and discovery I
+- [贝叶斯决策优化：从贝叶斯理论到高效全局优化的完整技术谱系](/posts/bayesian-decision-optimization.html)：贝叶斯决策优化：从贝叶斯理论到高效全局优化的完整技术谱系
+- [贝叶斯纳什均衡协调器：从博弈论到多智能体协作的理论基石](/posts/bayesian-nash-equilibrium-coordinator.html)：贝叶斯纳什均衡协调器：从博弈论到多智能体协作的理论基石
+- [生物可塑性机制：R-STDP、内在可塑性与结构可塑性](/posts/biological-plasticity-mechanisms.html)：从多巴胺奖励到突触重塑——三种机制如何赋予脉冲神经网络真正的适应能力
+- [BitNet 三元量化 + CPU 推理：验证'1-bit 模型 + 普通硬件'的可行性](/posts/bitnet-ternary-quantization-cpu-inference.html)：跑通 bitnet.cpp，做精度/速度/能耗对比
+- [从0到10万粉：我的博客SEO增长全复盘（18个月数据）](/posts/blog-seo-growth-0-to-100k.html)：从0到10万粉：我的博客SEO增长全复盘（18个月数据）
+- [From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026](/posts/cccc.html)：From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026
+- [ChatGPT vs Claude vs Gemini: 2026年三大AI深度对比](/posts/chatgpt-vs-claude-vs-gemini-2026.html)：ChatGPT vs Claude vs Gemini: 2026年三大AI深度对比
+- [2026 下半年中国经济 × AI：词元经济、数据要素与 K 型分化的宏观联动](/posts/china-economy-ai-2026-macro-linkage.html)：2026 下半年中国经济 × AI：词元经济、数据要素与 K 型分化的宏观联动
+- [文化基因解码与数智化保护——丝绸之路漆艺遗产的数字化保护策略](/posts/cultural-gene-decoding-digital-preservation.html)：文化基因解码与数智化保护——丝绸之路漆艺遗产的数字化保护策略
+- [数据要素市场 2026：从'资产入表'到'可交易'的最后一公里](/posts/data-element-market-2026.html)：数据要素市场 2026：从'资产入表'到'可交易'的最后一公里
+- [Deep Work in 2026: 4-Hour Focus in the Short-Video Era](/posts/deep-work-2026-short-video-focus.html)：Deep Work in 2026: 4-Hour Focus in the Short-Video Era
+- [早起100天实验：睡眠数据、工作效率、情绪变化的完整记录](/posts/early-rising-100-days.html)：早起100天实验：睡眠数据、工作效率、情绪变化的完整记录
+- [100 Days Early Rising: Data, Sleep & Mood (2026)](/posts/early-rising-100-days-experiment-2026.html)：100 Days Early Rising: Data, Sleep & Mood (2026)
+- [经济政策不确定性与AI计量方法应用](/posts/economic-policy-ai-econometrics.html)：经济政策不确定性与AI计量方法应用
+- [端侧 AI 2026：从'回答问题'到'执行任务'，智能正在离开云端](/posts/edge-ai-2026-on-device-trend.html)：端侧 AI 2026：从'回答问题'到'执行任务'，智能正在离开云端
+- [端侧 AI 2026：智能离开云端的三条落地路径](/posts/edge-ai-agent-paths-2026.html)：端侧 AI 2026：智能离开云端的三条落地路径
+- [324 KB 的向量数据库：手机上的 RAG](/posts/edgevdb-on-device-rag.html)：EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG
+- [具身智能 2026：从'能跳'到'进厂'的产业全景深度报告](/posts/embodied-ai-2026-deep-report.html)：具身智能 2026：从'能跳'到'进厂'的产业全景深度报告
+- [具身智能 2026：从'能跳'到'进厂'，规模部署的三道硬门槛](/posts/embodied-ai-2026-scale-deployment.html)：具身智能 2026：从'能跳'到'进厂'，规模部署的三道硬门槛
+- [具身智能投资图谱 2026：估值、财务与产能的交叉验证](/posts/embodied-ai-investment-map-2026.html)：具身智能投资图谱 2026：估值、财务与产能的交叉验证
+- [能源与气候前沿行业报告](/posts/energy-climate-industry-report.html)：能源与气候前沿行业报告
+- [中国能源与制造业趋势研究](/posts/energy-manufacturing-trends-2026h1.html)：中国能源与制造业趋势研究
+- [Feynman + AI: Learn Any Skill by Teaching (2026)](/posts/feynman-learning-method-ai-2026.html)：Feynman + AI: Learn Any Skill by Teaching (2026)
+- [Feynman Technique + AI: How to Master Any Skill by \](/posts/feynman-technique-ai-2026.html)：Feynman Technique + AI: How to Master Any Skill by \
+- [Fine-Tune Your Own AI Model: Full Pipeline 2026](/posts/fine-tune-ai-model-complete-guide-2026.html)：Fine-Tune Your Own AI Model: Full Pipeline 2026
+- [Forward-Forward 算法 + 模拟噪声训练：无反向传播与噪声硬件的协同验证](/posts/forward-forward-aihwkit-analog-noise.html)：Forward-Forward 算法 + 模拟噪声训练：无反向传播与噪声硬件的协同验证
+- [最新前沿数据库技术全景综述（2026）](/posts/frontier-database-tech-2026.html)：最新前沿数据库技术全景综述（2026）
+- [2026前沿技术全景汇总：从AI到量子，从聚变到基因](/posts/frontier-tech-2026-overview.html)：2026前沿技术全景汇总：从AI到量子，从聚变到基因
+- [2026年全球全行业深度展望与战略洞察报告](/posts/global-industry-outlook-2026.html)：2026年全球全行业深度展望与战略洞察报告
+- [全球价值链韧性与安全研究](/posts/global-value-chain-resilience.html)：全球价值链韧性与安全研究
+- [图在 LLM 系统中的角色](/posts/graph-mediated-llm-systems.html)：Graph-Mediated Large Language Model Systems in the Agentic Era: Reasoning, Knowledge, Retrieval, Execution, and Coordination
+- [Humanoid Robots at Home 2026: Progress & Reality](/posts/humanoid-robot-home-2026.html)：Humanoid Robots at Home 2026: Progress & Reality
+- [具身智能核心零部件供应链 2026：关节模组、丝杠与灵巧手的真实格局](/posts/humanoid-robot-supply-chain-2026.html)：具身智能核心零部件供应链 2026：关节模组、丝杠与灵巧手的真实格局
+- [工业智能体：从感知到自主决策的工厂革命](/posts/industrial-ai-agent-2026.html)：2026 工业 AI Agent 技术全景——架构、协议、落地与未来
+- [开源模型登顶编程榜：Kimi K3 之后，'闭源=最强'的等式还成立吗](/posts/kimi-k3-open-source-frontier.html)：开源模型登顶编程榜：Kimi K3 之后，'闭源=最强'的等式还成立吗
+- [给2026年毕业生的信：在AI时代，什么才是真正不可替代的能力？](/posts/letter-to-2026-graduates.html)：给2026年毕业生的信：在AI时代，什么才是真正不可替代的能力？
+- [大模型推理优化技术综述：从量化到端侧部署的完整图谱](/posts/llm-inference-optimization-survey.html)：大模型推理优化技术综述：从量化到端侧部署的完整图谱
+- [大模型驱动的知识自动化](/posts/llm-knowledge-automation.html)：大模型驱动的知识自动化
+- [大语言模型与语言研究、数字方言保护](/posts/llm-linguistics-dialect-preservation.html)：大语言模型与语言研究、数字方言保护
+- [Local LLM Guide: Llama 4 & Qwen 3 Deployment + Hardware](/posts/local-llm-deployment-guide-llama4-qwen3.html)：Local LLM Guide: Llama 4 & Qwen 3 Deployment + Hardware
+- [人工智能超长上下文优化：从百万 Token 到生产级推理的技术全景](/posts/long-context-llm-optimization-2026.html)：人工智能超长上下文优化：从百万 Token 到生产级推理的技术全景
+- [MCP 生态 2026：从'有状态会话'到'无状态协议'，一半的服务器还没接上治理](/posts/mcp-agent-ecosystem-2026.html)：MCP 生态 2026：从'有状态会话'到'无状态协议'，一半的服务器还没接上治理
+- [Minimalist App Stack 2026: 8 Apps to Run My Whole Life](/posts/minimalist-app-stack-2026.html)：Minimalist App Stack 2026: 8 Apps to Run My Whole Life
+- [极简工具主义：我只用这8个App管理整个生活和工作](/posts/minimalist-tool-stack.html)：极简工具主义：我只用这8个App管理整个生活和工作
+- [Model Context Protocol：让大模型安全、可控地连接真实世界](/posts/model-context-protocol-mcp.html)：Model Context Protocol：让大模型安全、可控地连接真实世界
+- [多图融合与自适应学习：从固定拓扑到动态门控，让图神经网络真正'看懂'关系](/posts/multi-graph-fusion-adaptive-learning.html)：多图融合与自适应学习：从固定拓扑到动态门控，让图神经网络真正'看懂'关系
+- [2026 神经形态计算技术综述：从芯片到算法的突破与边界 — 揽月界博客](/posts/neuromorphic-computing-2026-advances.html)：2026 神经形态计算技术综述：从芯片到算法的突破与边界 — 揽月界博客
+- [神经形态计算 2026：类脑 AI 硬件与能效革命](/posts/neuromorphic-computing-2026-toward-efficient-ai.html)：Neuromorphic Computing in 2026: Brain-inspired AI Hardware and the Efficiency Revolution
+- [神经科学可视化：从显微镜到数字孪生大脑](/posts/neuroscience-visualization.html)：神经科学可视化：从显微镜到数字孪生大脑
+- [新大众文艺：数字时代的人民性重建与文艺生态重构](/posts/new-mass-art.html)：概念谱系、形态流变、技术逻辑与治理路径
+- [Notion AI Second Brain 2026: PARA Setup & Free Template](/posts/notion-ai-second-brain-2026.html)：Notion AI Second Brain 2026: PARA Setup & Free Template
+- [Notion + AI Second Brain: My Complete Setup & Free Template](/posts/notion-ai-second-brain-guide.html)：Notion + AI Second Brain: My Complete Setup & Free Template
+- [开源模型出海 2026：权重下载量与 Token 调用量的两张地图](/posts/open-source-models-going-global-2026.html)：开源模型出海 2026：权重下载量与 Token 调用量的两张地图
+- [后殖民研究与去殖民化：从萨义德到全球南方的认识论重构](/posts/postcolonial-studies-decolonization.html)：后殖民研究与去殖民化：从萨义德到全球南方的认识论重构
+- [Python + AI: Build a Smart Customer Service Bot in 100 Lines](/posts/python-ai-customer-service-bot.html)：Python + AI: Build a Smart Customer Service Bot in 100 Lines
+- [量子+AI 混合计算 2026：纠错跨阈值与三条真实技术路线](/posts/quantum-ai-hybrid-computing-2026.html)：量子+AI 混合计算 2026：纠错跨阈值与三条真实技术路线
+- [RAG 的生命周期：从索引到编排](/posts/rag-in-the-agentic-era.html)：Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect
+- [中转技术：从 RAG 到 Agentic AI 的架构演进 — 揽月界博客](/posts/rag-to-agentic-server-tradework-flow.html)：中转技术：从 RAG 到 Agentic AI 的架构演进 — 揽月界博客
+- [强化学习前沿综述：从PPO到GRPO，从世界模型到Agentic RL](/posts/reinforcement-learning-2025-2026.html)：2025–2026年核心技术路线、算法演进与工程实践
+- [Robotaxi 商业化 2026：单城打平、法规落地、VLA 叙事](/posts/robotaxi-commercial-2026.html)：Robotaxi 商业化 2026：单城打平、法规落地、VLA 叙事
+- [存储与推理科研知识：从知识图谱到可验证思维链](/posts/scientific-knowledge-storage-reasoning-2026.html)：存储与推理科研知识：从知识图谱到可验证思维链
+- [七种神经元模型：从生物物理到人工智能的计算谱系](/posts/seven-neuron-models.html)：LIF · Izhikevich · Hodgkin-Huxley · AdEx · FitzHugh-Nagumo · Morris-Lecar · Hindmarsh-Rose
+- [Sim2Real 技术观察：从虚拟训练场到真实世界的桥梁](/posts/sim2real-observation.html)：Sim2Real 技术观察：从虚拟训练场到真实世界的桥梁
+- [热门小模型（SLM）技术全景：从蒸馏压缩到端侧智能](/posts/small-language-models-2026.html)：Small Language Models in 2026: Architecture, Distillation, Edge Deployment, and the Efficiency Frontier
+- [空间建模：从固定图结构到动态构建图，捕获长距离相关性，缓解过平滑问题](/posts/spatial-modeling-gnn.html)：空间建模：从固定图结构到动态构建图，捕获长距离相关性，缓解过平滑问题
+- [科技爆炸：从指数增长、递归自我改进到范式协同的全面考察](/posts/technological-explosion.html)：科技爆炸：从指数增长、递归自我改进到范式协同的全面考察
+- [时间建模：从静态时间处理到差分增强，更好地处理急剧变化的时间序列](/posts/temporal-modeling-time-series.html)：时间建模：从静态时间处理到差分增强，更好地处理急剧变化的时间序列
+- [词元经济 2026：Token 如何成为 AI 时代的计量单位](/posts/token-economy-2026-research.html)：词元经济 2026：Token 如何成为 AI 时代的计量单位
+- [Transformer 最新技术全景 (2026)：从稀疏注意力到混合架构的范式转移](/posts/transformer-latest-2026.html)：Transformer 最新技术全景 (2026)：从稀疏注意力到混合架构的范式转移
+- [Web3死了吗？2026年区块链技术的真实应用场景](/posts/web3-2026-real-use-cases.html)：Web3死了吗？2026年区块链技术的真实应用场景
+- [为什么我劝你现在就开始写博客（即使没人看）](/posts/why-start-blogging-now.html)：为什么我劝你现在就开始写博客（即使没人看）
+- [世界模型 2026：从'生成视频'到'物理世界模拟器'的技术拐点](/posts/world-models-2026-technical-frontier.html)：世界模型 2026：从'生成视频'到'物理世界模拟器'的技术拐点
+- [中医与中国文化一体同构：从'共用心脏'到自主知识体系](/posts/zhongyi-zhongguo-wenhua-yititonggou.html)：中医与中国文化一体同构：从'共用心脏'到自主知识体系

@@ -18,3 +18,4 @@ $null
 build_output.txt
 fix_footnote_links.py
 test_seo.mjs
+static/dist/

@@ -1,0 +1,59 @@
+name: Build static blog to Pages
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'docs/posts/**'
+      - 'static/**'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Setup Pages
+        uses: actions/configure-pages@v4
+      - name: Build
+        run: node static/build/build.mjs
+      - name: Upload artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: static/dist
+
+  deploy:
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    needs: build
+    runs-on: ubuntu-latest
+    name: Deploy
+    steps:
+      - uses: actions/deploy-pages@v4
+        id: deployment
+      - name: Notify search engines
+        if: success()
+        run: |
+          KEY="Lb9E0UHr7c6jRwtmJlQzZa3BqvfPoYeK"
+          HOST="johboby.github.io"
+          SITEMAP_URL="https://johboby.github.io/lanyuejie-blog/sitemap.xml"
+          BODY="{\"host\":\"${HOST}\",\"key\":\"${KEY}\",\"url\":\"${SITEMAP_URL}\"}"
+          for EP in "https://api.indexnow.org/indexnow" "https://www.bing.com/indexnow" "https://yandex.com/indexnow" "https://search.seznam.cz/indexnow"; do
+            curl -s -o /dev/null -w "IndexNow $EP: %{http_code}\n" -X POST "$EP" -H "Content-Type: application/json" -d "$BODY" || true
+          done
+          curl -s -o /dev/null -w "Baidu ping: %{http_code}\n" "https://www.baidu.com/ping?sitemap=${SITEMAP_URL}" || true
+          curl -s -o /dev/null -w "Sogou ping: %{http_code}\n" "https://www.sogou.com/ping?sitemap=${SITEMAP_URL}" || true

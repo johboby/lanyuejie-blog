@@ -1,0 +1,10 @@
+{
+  "name": "blog-static",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node static/build/build.mjs",
+    "clean": "node -e \"require('fs').rmSync('static/dist',{recursive:true,force:true})\""
+  }
+}

@@ -1,0 +1,755 @@
+// 内容 hash 版本号：资源内容变化即换 URL，避免浏览器缓存旧文件
+function assetVer(rel) {
+  try {
+    const buf = readFileSync(join(BLOG, rel))
+    return '?v=' + createHash('md5').update(buf).digest('hex').slice(0, 8)
+  } catch { return '' }
+}
+
+// 静态博客构建脚本（Editorial 模板 + 零依赖）
+// 用法：node static/build/build.mjs
+import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, copyFileSync, cpSync } from 'node:fs'
+import { join, dirname } from 'node:path'
+import { fileURLToPath } from 'node:url'
+import { createHash } from 'node:crypto'
+
+const __dirname = fileURLToPath(new URL('.', import.meta.url))
+const BLOG = join(__dirname, '..')
+const ROOT = join(__dirname, '..', '..')          // blog-cnb/
+const DOCS = join(ROOT, 'docs')
+const POSTS = join(DOCS, 'posts')
+const OUT = join(BLOG, 'dist')
+const SITE = {
+  url: 'https://johboby.github.io/lanyuejie-blog/',
+  nameZh: '揽月界博客',
+  name: 'Lanyuejie Blog',
+  company: '上海揽月界科技有限公司',
+  companyShort: '揽月界',
+  description: 'Research & AI knowledge blog — 研究与 AI 知识博客',
+  author: '上海揽月界科技有限公司',
+  perPage: 12,
+}
+// 模板卡片图的真实尺寸（宽x高），用于图片 width/height 以减少 CLS
+const IMG_SIZES = {
+  'pic01': '416x256', 'pic02': '416x256', 'pic03': '416x256', 'pic04': '416x256',
+  'pic05': '416x256', 'pic06': '416x256',
+  'pic07': '288x174', 'pic08': '288x174', 'pic09': '288x174',
+  'pic10': '736x512', 'pic11': '1280x416',
+}
+// 根据图片 src 文件名（如 pic04.jpg）返回 width/height 属性（查不到则返回空串）
+function imgDimAttrs(src) {
+  const m = String(src).match(/pic(\d+)/)
+  if (!m) return ''
+  const d = IMG_SIZES['pic' + m[1]]
+  if (!d) return ''
+  const parts = d.split('x')
+  return ` width="${parts[0]}" height="${parts[1]}"`
+}
+// 相对路径前缀：首页/关于/搜索/归档用 './'，文章页在 posts/ 下用 '../'
+
+// ---------- markdown → HTML（零依赖） ----------
+function escHtml(s) {
+  return String(s)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+}
+
+function inline(text) {
+  let t = escHtml(text)
+  t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => {
+    const p = src.replace(/^\//, '')
+    return `<img src="${p}" alt="${alt}"${imgDimAttrs(p)} loading="lazy" />`
+  })
+  t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, href) => {
+    if (/^(#|https?:|\.?\/)/.test(href)) return `<a href="${href}">${txt}</a>`
+    return txt
+  })
+  t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  t = t.replace(/\$([^\$\n]+)\$/g, m => `<code class="math">${m.slice(1, -1)}</code>`)
+  t = t.replace(/(^|[\W])\*([^*\n]+)\*(?=[\W]|$)/g, '$1<em>$2</em>')
+  t = t.replace(/`([^`]+)`/g, (m, c) => `<code>${c}</code>`)
+  return t
+}
+
+// 表格解析：| a | b |
+function parseTable(lines, i) {
+  const parseRow = l => l.trim().replace(/^\||\|$/g, '').split('|').map(c => c.trim())
+  const row = parseRow(lines[i])
+  const sep = parseRow(lines[i + 1])
+  if (sep.length !== row.length || !sep.every(c => /^:?-{2,}:?$/.test(c))) return null
+  const aligns = sep.map(c => (c.endsWith(':') && c.startsWith(':') ? 'center' : c.endsWith(':') ? 'right' : ''))
+  let j = i + 2
+  const body = []
+  while (lines[j] && lines[j].includes('|')) { body.push(parseRow(lines[j])); j++ }
+  const head = `<tr>${row.map((h, k) => `<th${aligns[k] ? ` style="text-align:${aligns[k]}"` : ''}>${inline(h)}</th>`).join('')}</tr>`
+  const rows = body.map(r => `<tr>${r.map((c, k) => `<td${aligns[k] ? ` style="text-align:${aligns[k]}"` : ''}>${inline(c)}</td>`).join('')}</tr>`).join('')
+  return { html: `<div class="table-wrap"><table>${head}<tbody>${rows}</tbody></table></div>`, next: j }
+}
+
+function slugify(s) {
+  return s
+    .replace(/<[^>]*>/g, '')
+    .replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&')
+    .replace(/[^\w\u4e00-\u9fff\s-]/g, '')
+    .trim().replace(/\s+/g, '-').toLowerCase().slice(0, 60)
+}
+
+function decodeEntities(s) {
+  return s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
+}
+
+function mdToHtml(md, P = '') {
+  const fixSrc = s => {
+    if (/^(https?:|data:)/.test(s)) return s
+    let p = s.replace(/^\//, '')
+    if (/chart-placeholder/.test(p)) p = 'images/pic11.jpg'
+    else if (/photo-placeholder/.test(p)) p = 'images/pic04.jpg'
+    return P + p
+  }
+  const lines = md.replace(/\r\n/g, '\n').split('\n')
+  const out = []
+  let i = 0
+  while (i < lines.length) {
+    const L = lines[i]
+    if (/^```/.test(L)) {
+      const lang = L.slice(3).trim()
+      const buf = []
+      i++
+      while (i < lines.length && !/^```/.test(lines[i])) buf.push(lines[i++])
+      i++
+      out.push(`<pre class="lang-${lang}"><code>${escHtml(buf.join('\n'))}</code></pre>`)
+      continue
+    }
+    if (L && /^#{1,6}\s/.test(L)) {
+      const m = L.match(/^(#{1,6})\s+(.*)$/)
+      const text = inline(m[2])
+      const mdLevel = m[1].length
+      const outLevel = mdLevel === 1 ? 2 : mdLevel
+      const cls = mdLevel === 1 ? ' class="from-h1"' : ''
+      const id = mdLevel >= 2 ? ` id="${slugify(text)}"` : ''
+      out.push(`<h${outLevel}${cls}${id}>${text}</h${outLevel}>`)
+      i++; continue
+    }
+    if (L.includes('|') && i + 1 < lines.length && lines[i + 1]?.includes('|') && /^[\s|:-]+$/.test(lines[i + 1])) {
+      const t = parseTable(lines, i)
+      if (t) { out.push(t.html); i = t.next; continue }
+    }
+    if (/^\s*>/.test(L)) {
+      const buf = []
+      while (i < lines.length && /^\s*>/.test(lines[i])) { buf.push(lines[i].replace(/^\s*>\s?/, '')); i++ }
+      out.push(`<blockquote>${mdToHtml(buf.join('\n'), P).html}</blockquote>`)
+      continue
+    }
+    if (L.trim() === '---' || L.trim() === '***') { out.push('<hr/>'); i++; continue }
+    if (/^\s*<img[^>]+>/.test(L)) {
+      const m = L.match(/<img[^>]*src="([^"]+)"[^>]*>/)
+      const a = L.match(/alt="([^"]*)"/)
+      out.push(`<p><img src="${fixSrc(m ? m[1] : '')}" alt="${a ? escHtml(a[1]) : ''}"${imgDimAttrs(m ? m[1] : '')} loading="lazy" /></p>`)
+      i++; continue
+    }
+    if (/^\s*<table>/.test(L)) {
+      const buf = []
+      while (i < lines.length && !/<\/table>/s.test(lines[i])) { buf.push(lines[i]); i++ }
+      buf.push(lines[i] || ''); i++
+      out.push(`<div class="table-wrap">${buf.join('\n').trim()}</div>`)
+      continue
+    }
+    if (/^(\d+)[.)]\s/.test(L)) {
+      const buf = []
+      while (i < lines.length && /^(\d+)[.)]\s/.test(lines[i])) { buf.push(lines[i]); i++ }
+      out.push(`<ol>${buf.map(l => `<li>${inline(l.replace(/^(\d+)[.)]\s/, ''))}</li>`).join('')}</ol>`)
+      continue
+    }
+    if (/^[-*]\s/.test(L)) {
+      const buf = []
+      while (i < lines.length && /^[-*]\s/.test(lines[i])) { buf.push(lines[i]); i++ }
+      out.push(`<ul>${buf.map(l => `<li>${inline(l.replace(/^[-*]\s/, ''))}</li>`).join('')}</ul>`)
+      continue
+    }
+    if (L.trim() === '') { i++; continue }
+    const buf = []
+    while (i < lines.length && lines[i].trim() !== '' && !/^(#{1,6}\s|```|[-*]\s|\d+[.)]\s|\s*>|<table|<img)/.test(lines[i])) buf.push(lines[i++])
+    if (!buf.length) { i++; continue }
+    out.push(`<p>${buf.map(inline).join('<br/>')}</p>`)
+  }
+  // 占位图 → 真实图（对 inline 产生的 img 再处理一次）
+  let html = out.join('\n')
+  html = html.replace(/src="[^"]*chart-placeholder[^"]*"/g, `src="${P}images/pic11.jpg"`)
+  html = html.replace(/src="[^"]*photo-placeholder[^"]*"/g, `src="${P}images/pic04.jpg"`)
+  // 对所有含 picNN.jpg 的 img，补 width/height（若缺失）
+  html = html.replace(/<img src="([^"]+)"([^>]*)>/g, (m, src, rest) => {
+    if (!/pic\d+/.test(src) || /width=/.test(rest)) return m
+    return `<img src="${src}"${imgDimAttrs(src)}${rest}>`
+  })
+  // 收集 h2/h3 作为 TOC（去掉内联 HTML 标签；排除从 h1 降级而来的 from-h1）
+  const toc = []
+  html.replace(/<h([23])[^>]*>(.*?)<\/h[23]>/g, (m, level, inner) => {
+    if (m.includes('from-h1')) return m
+    const text = decodeEntities(inner.replace(/<[^>]*>/g, ''))
+    toc.push({ level: +level, text, id: slugify(text) })
+    return m
+  })
+  return { html, toc }
+}
+
+function frontMatter(text) {
+  text = text.replace(/^\uFEFF/, '')
+  const data = {}
+  if (!text.startsWith('---')) return { data, body: text }
+  const m = text.match(/^---\r?\n([\s\S]*?)\r?\n---/)
+  if (!m) return { data, body: text }
+  const fmEnd = m[0].length
+  let listKey = null
+  for (const line of m[1].split(/\r?\n/)) {
+    const item = line.match(/^\s+-\s+(.*)$/)
+    if (item && listKey) { data[listKey].push(item[1].trim().replace(/^["'](.*)["']$/, '$1')); continue }
+    const idx = line.indexOf(':')
+    if (idx < 0) continue
+    const k = line.slice(0, idx).trim()
+    const v = line.slice(idx + 1).trim()
+    if (v === '') { data[k] = []; listKey = k }
+    else if (/^\[.*\]$/.test(v)) {
+      data[k] = v.slice(1, -1).split(',').map(s => s.trim().replace(/^["'](.*)["']$/, '$1')).filter(Boolean)
+      listKey = null
+    } else { data[k] = v.replace(/^["'](.*)["']$/, '$1'); listKey = null }
+  }
+  return { data, body: text.slice(fmEnd) }
+}
+
+// ---------- SEO 结构化数据 ----------
+function siteJsonLd() {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'WebSite',
+    '@id': SITE.url + '#website',
+    name: SITE.nameZh,
+    alternateName: SITE.name,
+    url: SITE.url,
+    inLanguage: 'zh-CN',
+    description: SITE.description,
+    publisher: {
+      '@type': 'Organization',
+      name: SITE.company,
+      alternateName: SITE.companyShort,
+      url: SITE.url,
+      logo: { '@type': 'ImageObject', url: SITE.url + 'images/favicon.svg' },
+    },
+    potentialAction: {
+      '@type': 'SearchAction',
+      target: { '@type': 'EntryPoint', urlTemplate: SITE.url + 'search.html?q={search_term_string}' },
+      'query-input': 'required name=search_term_string',
+    },
+  })
+}
+
+function breadcrumbJsonLd(p) {
+  return JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BreadcrumbList',
+    itemListElement: [
+      { '@type': 'ListItem', position: 1, name: '首页', item: SITE.url },
+      { '@type': 'ListItem', position: 2, name: '归档', item: SITE.url + 'archive.html' },
+      { '@type': 'ListItem', position: 3, name: p.title, item: SITE.url + 'posts/' + p.slug + '.html' },
+    ],
+  })
+}
+
+// ---------- 站点模板函数（Editorial：#header 后直接放各 section，无 wrapper） ----------
+function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
+  const {
+    path = 'index.html',
+    image = 'images/pic01.jpg',
+    type = 'website',
+    keywords = 'AI, 人工智能, 研究, 科技, 经济, 博客',
+    published = '',
+    modified = '',
+    tags = [],
+  } = seo
+  const canonical = (path === 'index.html' || !path) ? SITE.url : SITE.url + path
+  const ogImage = SITE.url + image
+  const isArticle = type === 'article'
+  const allJsonLd = [siteJsonLd(), ...(jsonLd || [])]
+  const rawTitle = escHtml(title)
+  const displayTitle = rawTitle.length > 60 ? rawTitle.slice(0, 60) : rawTitle
+  const articleMeta = isArticle ? `
+		<meta property="article:published_time" content="${escHtml(published)}" />
+		<meta property="article:modified_time" content="${escHtml(modified || published)}" />
+		<meta property="article:author" content="${escHtml(SITE.author)}" />
+		${tags.map(t => `<meta property="article:tag" content="${escHtml(t)}" />`).join('\n\t\t')}` : ''
+  return `<!DOCTYPE html>
+<html lang="zh-CN">
+	<head>
+		<title>${displayTitle}</title>
+		<meta charset="utf-8" />
+		<meta name="viewport" content="width=device-width, initial-scale=1, minimum-scale=1" />
+		<meta name="description" content="${escHtml(desc || SITE.description)}" />
+		<meta name="author" content="${escHtml(SITE.author)}" />
+		<meta name="keywords" content="${escHtml(keywords)}" />
+		<meta name="robots" content="index, follow" />
+		<meta name="theme-color" content="#f56a6a" />
+		<link rel="canonical" href="${escHtml(canonical)}" />
+		<meta property="og:type" content="${type}" />
+		<meta property="og:site_name" content="${SITE.nameZh}" />
+		<meta property="og:locale" content="zh_CN" />
+		<meta property="og:title" content="${displayTitle}" />
+		<meta property="og:description" content="${escHtml(desc || SITE.description)}" />
+		<meta property="og:url" content="${escHtml(canonical)}" />
+		<meta property="og:image" content="${escHtml(ogImage)}" />
+		<meta name="twitter:card" content="summary_large_image" />
+		<meta name="twitter:title" content="${displayTitle}" />
+		<meta name="twitter:description" content="${escHtml(desc || SITE.description)}" />
+		<meta name="twitter:image" content="${escHtml(ogImage)}" />
+		${articleMeta}
+		${allJsonLd.map(s => `<script type="application/ld+json">${s}</script>`).join('\n\t\t')}
+		<link rel="stylesheet" href="${prefix}assets/css/main.css${assetVer('assets/css/main.css')}" />
+		<link rel="stylesheet" href="${prefix}assets/css/fontawesome-all.min.css${assetVer('assets/css/fontawesome-all.min.css')}" />
+		${withPostCss ? `<link rel="stylesheet" href="${prefix}assets/css/post.css${assetVer('assets/css/post.css')}" />` : ''}
+		<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml" />
+	</head>
+	<body class="is-preload">
+		<a class="skip-link" href="#banner">跳到主要内容</a>
+`
+}
+
+function headerOpen(prefix) {
+  return `
+				<!-- Header -->
+		<div id="header">
+			<a href="${prefix}index.html" class="logo"><strong>${SITE.nameZh}</strong> ${SITE.name}</a>
+			<ul class="icons">
+				<li><a href="${prefix}index.html" class="icon solid fa-home"><span class="label">首页</span></a></li>
+				<li><a href="${prefix}about.html" class="icon solid fa-info"><span class="label">关于</span></a></li>
+				<li><a href="${prefix}archive.html" class="icon solid fa-archive"><span class="label">归档</span></a></li>
+				<li><a href="${prefix}search.html" class="icon solid fa-search"><span class="label">搜索</span></a></li>
+			</ul>
+		</div>
+`
+}
+
+function footerClose(prefix) {
+  return `
+		<!-- Footer -->
+		<footer id="footer">
+			<ul class="icons">
+				<li><a href="${prefix}index.html" class="icon solid fa-home"><span class="label">首页</span></a></li>
+				<li><a href="${prefix}about.html" class="icon solid fa-info"><span class="label">关于</span></a></li>
+				<li><a href="${prefix}archive.html" class="icon solid fa-archive"><span class="label">归档</span></a></li>
+				<li><a href="${prefix}search.html" class="icon solid fa-search"><span class="label">搜索</span></a></li>
+				<li><a href="${prefix}sitemap.xml" class="icon solid fa-sitemap"><span class="label">Sitemap</span></a></li>
+			</ul>
+			<copyright>&copy; ${new Date().getFullYear()} ${SITE.company} · 模板：<a href="https://html5up.net/editorial">Editorial</a> by HTML5 UP</copyright>
+		</footer>
+		<script src="${prefix}assets/js/jquery.min.js${assetVer('assets/js/jquery.min.js')}"></script>
+		<script src="${prefix}assets/js/breakpoints.min.js${assetVer('assets/js/breakpoints.min.js')}"></script>
+		<script src="${prefix}assets/js/browser.min.js${assetVer('assets/js/browser.min.js')}"></script>
+		<script src="${prefix}assets/js/util.js${assetVer('assets/js/util.js')}"></script>
+		<script src="${prefix}assets/js/main.js${assetVer('assets/js/main.js')}"></script>
+	</body>
+</html>
+`
+}
+
+function postCard(p, prefix, imgIdx) {
+  const n = (imgIdx % 11) + 1
+  const img = prefix + `images/pic${String(n).padStart(2, '0')}.jpg`
+  const link = prefix + `posts/${p.slug}.html`
+  const dims = IMG_SIZES['pic' + n] || '416x256'
+  const [w, h] = dims.split('x')
+  return `
+						<article>
+							<a href="${link}" class="image"><img src="${img}" alt="${escHtml(p.title)}" width="${w}" height="${h}" loading="lazy" /></a>
+							<h3><a href="${link}">${escHtml(p.title)}</a></h3>
+							<p>${escHtml(p.excerpt)}</p>
+							<ul class="actions">
+								<li><a href="${link}" class="button">阅读全文</a></li>
+							</ul>
+						</article>
+`
+}
+
+// ---------- 各页面 ----------
+function buildHome(posts) {
+  const latest = posts.slice(0, SITE.perPage)
+  const rest = posts.slice(SITE.perPage)
+  const P = './'
+  let html = headOpen(SITE.nameZh + ' — ' + SITE.name, SITE.description, P, true, null, {
+    path: 'index.html',
+    image: 'images/pic10.jpg',
+    keywords: '揽月界, 上海揽月界科技有限公司, AI, 人工智能, 研究, 科技, 经济, 博客',
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- Banner（Editorial：紧跟 #header，负 margin 上移） -->
+		<section id="banner" class="home-banner">
+			<div class="content">
+				<header>
+					<h1>${SITE.nameZh}<br />
+					by ${SITE.name}</h1>
+					<p>${escHtml(SITE.description)} · 共 ${posts.length} 篇</p>
+				</header>
+				<p>${escHtml(posts[0] ? posts[0].excerpt : SITE.description)}</p>
+				<ul class="actions">
+					<li><a href="#content" class="button big">开始阅读</a></li>
+				</ul>
+			</div>
+			<span class="image object">
+				<img src="${P}images/pic10.jpg" alt="${SITE.nameZh} — ${SITE.name}" width="736" height="512" loading="lazy" />
+			</span>
+		</section>
+
+		<!-- Section: 最新文章 -->
+		<section id="content">
+			<div class="inner">
+			<header class="major">
+				<h2>最新文章</h2>
+			</header>
+			<div class="posts">
+` + latest.map((p, i) => postCard(p, P, i)).join('\n') + `
+			</div>
+			${rest.length ? `
+			<ul class="actions">
+				<li><a href="${P}archive.html" class="button big">查看全部 ${rest.length} 篇 →</a></li>
+			</ul>` : ''}
+			</div>
+		</section>
+
+		<!-- Section: 站内搜索 -->
+		<section class="alt">
+			<div class="inner">
+			<header class="major">
+				<h2>站内搜索</h2>
+			</header>
+			<p>在下方输入关键词，按回车跳转到搜索结果。</p>
+			<div class="row">
+				<div class="4 12"><label class="sr-only" for="site-search">搜索关键词</label><input type="text" id="site-search" class="text" placeholder="输入关键词搜索…" aria-label="搜索关键词" /></div>
+				<div class="4 12"><a href="${P}search.html" class="button">搜索</a></div>
+			</div>
+			</div>
+		</section>
+
+		<script>
+		(function () {
+			var input = document.getElementById('site-search');
+			if (!input) return;
+			input.addEventListener('keydown', function (e) {
+				if (e.key === 'Enter' && input.value.trim()) {
+					location.href = '${P}search.html' + '?q=' + encodeURIComponent(input.value.trim());
+				}
+			});
+		})();
+		</script>
+` + footerClose(P)
+  return html
+}
+
+function buildPost(p, posts) {
+  const P = '../'
+  const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
+  const tocHtml = p.toc && p.toc.length ? `<nav class="post-toc"><h4>本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
+  const blogPosting = JSON.stringify({
+    '@context': 'https://schema.org',
+    '@type': 'BlogPosting',
+    headline: p.title,
+    description: p.excerpt,
+    author: { '@type': 'Person', name: p.author },
+    publisher: { '@type': 'Organization', name: SITE.company, alternateName: SITE.companyShort },
+    datePublished: p.date || '',
+    dateModified: p.date || '',
+    image: `${SITE.url}images/pic01.jpg`,
+    mainEntityOfPage: `${SITE.url}posts/${p.slug}.html`,
+    keywords: p.tags.join(', '),
+    articleSection: p.tags.join(', '),
+    inLanguage: 'zh-CN',
+  })
+  let html = headOpen(p.title + ' — ' + SITE.nameZh, p.excerpt, P, true, [blogPosting, breadcrumbJsonLd(p)], {
+    path: `posts/${p.slug}.html`,
+    image: 'images/pic01.jpg',
+    type: 'article',
+    keywords: [...p.tags, SITE.nameZh, SITE.companyShort, 'AI'].join(', '),
+    published: p.date || '',
+    modified: p.date || '',
+    tags: p.tags,
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- Banner -->
+		<section id="banner">
+			<div class="inner">
+				<header class="major">
+					<h1>${escHtml(p.title)}</h1>
+					${p.subtitle ? `<p>${escHtml(p.subtitle)}</p>` : ''}
+				</header>
+			</div>
+		</section>
+
+		<!-- Meta -->
+		<section class="post-header-meta">
+			<div class="post-meta-card">
+				<span class="meta-item"><span class="icon solid fa-user"></span> ${escHtml(p.author)}</span>
+				<span class="meta-item"><span class="icon solid fa-calendar"></span> ${escHtml(p.date)}</span>
+				${p.readingTime ? `<span class="meta-item"><span class="icon solid fa-clock-o"></span> ${escHtml(p.readingTime)}</span>` : ''}
+				${p.tags.length ? `<span class="meta-item meta-tags">${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}">${escHtml(t)}</a>`).join('')}</span>` : ''}
+			</div>
+		</section>
+
+		<!-- Content + TOC -->
+		<section class="post-layout">
+			<aside class="post-toc-wrap">${tocHtml}</aside>
+			<div class="post-content">
+${p.html}
+			</div>
+		</section>
+` + (related.length ? `
+		<!-- Related -->
+		<section>
+			<header class="major">
+				<h2>相关话题</h2>
+			</header>
+			<div class="posts">
+` + related.map((r, i) => postCard(r, P, i + 1)).join('\n') + `
+			</div>
+		</section>
+` : '') + `
+		<!-- Back -->
+		<section class="alt">
+			<header class="major">
+				<h2>返回</h2>
+			</header>
+			<ul class="actions">
+				<li><a href="${P}index.html" class="button big"><span class="label">← 返回文章列表</span></a></li>
+			</ul>
+		</section>
+` + footerClose(P)
+  return html
+}
+
+function buildAbout(posts) {
+  const P = './'
+  let html = headOpen('关于 — ' + SITE.nameZh, `关于${SITE.company}（简称"${SITE.companyShort}"）——专注于人工智能、风险控制与产业研究。`, P, true, null, {
+    path: 'about.html',
+    image: 'images/pic10.jpg',
+    keywords: `${SITE.company}, ${SITE.companyShort}, 关于, AI, 风险控制, 产业研究`,
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- Banner -->
+		<section id="banner">
+			<div class="inner">
+				<header class="major">
+					<h2>关于</h2>
+					<p>${escHtml(SITE.description)}</p>
+				</header>
+			</div>
+		</section>
+
+		<section>
+			<div class="inner">
+			<header class="major">
+				<h1>关于本站</h1>
+			</header>
+			<p>本站由 <strong>${SITE.company}</strong>（简称"${SITE.companyShort}"）运营，专注于人工智能、风险控制与产业研究。</p>
+			<p>本站共收录 <strong>${posts.length}</strong> 篇文章，涵盖 AI 研究、科技产业、经济观察等领域。</p>
+			<p>模板基于 <a href="https://html5up.net/editorial">Editorial by HTML5 UP</a>，内容以 markdown 管理，静态构建后零依赖部署。</p>
+			<ul class="actions">
+					<li><a href="${P}index.html" class="button">浏览文章</a></li>
+					<li><a href="${P}archive.html" class="button alt">查看归档</a></li>
+				</ul>
+			</div>
+		</section>
+` + footerClose(P)
+  return html
+}
+
+function buildSearchPage(posts) {
+  const P = './'
+  let html = headOpen('搜索 — ' + SITE.nameZh, `搜索${SITE.nameZh}的全部文章——按标题、摘要、标签与日期快速查找 AI 研究与产业分析内容。`, P, true, null, {
+    path: 'search.html',
+    image: 'images/pic10.jpg',
+    keywords: `${SITE.nameZh}, 搜索, 文章检索, AI, 研究, 标签`,
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- Banner -->
+		<section id="banner">
+			<div class="inner">
+				<header class="major">
+					<h1>搜索文章</h1>
+					<p>${escHtml(SITE.description)}</p>
+				</header>
+			</div>
+		</section>
+
+		<section>
+			<div class="inner">
+			<label class="sr-only" for="q">搜索关键词</label>
+			<input type="text" id="q" class="text" placeholder="输入关键词…" aria-label="搜索关键词" style="width:100%;margin-bottom:1rem" />
+			<div id="results"></div>
+			</div>
+		</section>
+` + footerClose(P).replace('\t</body>\n</html>\n', '') + `
+		<script>
+		(function () {
+			var DATA = ${JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10) })))};
+			var P = '${P}posts/';
+			var input = document.getElementById('q');
+			var results = document.getElementById('results');
+			var initial = new URLSearchParams(location.search).get('q') || '';
+			input.value = initial;
+			function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+			function run() {
+				var q = input.value.trim().toLowerCase();
+				if (!q) { results.innerHTML = '<p>输入至少 1 个字符开始搜索。</p>'; return }
+				var hits = DATA.filter(function (p) {
+					return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.includes(q);
+				});
+				if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value) + '」的文章。</p>'; return }
+				results.innerHTML = '<h2>' + hits.length + ' 条结果</h2>' + hits.map(function (p) {
+					return '<article><h3><a href="' + P + p.s + '.html">' + esc(p.t) + '</a></h3><p>' + esc(p.e) + '</p><p><small>' + p.d + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
+				}).join('');
+			}
+			input.addEventListener('input', run);
+			run();
+		})();
+		</script>
+	</body>
+</html>
+`
+  return html
+}
+
+function buildArchive(posts) {
+  const P = './'
+  const groups = {}
+  for (const p of posts) {
+    const y = (p.date || '未标注日期').slice(0, 4)
+    ;(groups[y] = groups[y] || []).push(p)
+  }
+  let html = headOpen('归档 — ' + SITE.nameZh, `浏览${SITE.nameZh}全部 ${posts.length} 篇文章的按年份归档，涵盖 AI 研究、科技产业与经济观察。`, P, true, null, {
+    path: 'archive.html',
+    image: 'images/pic10.jpg',
+    keywords: `${SITE.nameZh}, 归档, 文章列表, AI, 研究, 科技, 经济`,
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- Banner -->
+		<section id="banner">
+			<div class="inner">
+				<header class="major">
+					<h1>全部文章（${posts.length} 篇）</h1>
+					<p>${escHtml(SITE.description)}</p>
+				</header>
+			</div>
+		</section>
+
+		<section>
+			<div class="inner">
+` + Object.entries(groups).sort((a, b) => b[0].localeCompare(a[0])).map(([year, list]) => `
+			<div class="archive-year">
+				<h2 class="archive-year-label">${escHtml(year)}</h2>
+				<ul class="archive-list">
+${list.map(p => `\t\t\t\t\t<li><a href="${P}posts/${p.slug}.html">${escHtml(p.title)}</a> <small>${escHtml((p.date || '').slice(0, 10))}</small></li>`).join('\n')}
+				</ul>
+			</div>`).join('\n') + `
+			</div>
+		</section>
+` + footerClose(P)
+  return html
+}
+
+function buildSitemap(posts) {
+  const latest = posts.reduce((m, p) => ((p.date || '') > m ? p.date : m), '')
+  const t = latest || today()
+  const urls = [
+    { loc: 'index.html', lastmod: t, changefreq: 'daily', priority: '1.0' },
+    { loc: 'about.html', lastmod: t, changefreq: 'monthly', priority: '0.5' },
+    { loc: 'search.html', lastmod: t, changefreq: 'monthly', priority: '0.3' },
+    { loc: 'archive.html', lastmod: t, changefreq: 'weekly', priority: '0.7' },
+    ...posts.map(p => ({ loc: `posts/${p.slug}.html`, lastmod: p.date || t, changefreq: 'weekly', priority: '0.8' })),
+  ]
+  const xmlLoc = loc => (SITE.url + loc).replace(/ /g, '%20').replace(/&/g, '&amp;')
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+${urls.map(u => `  <url>
+    <loc>${xmlLoc(u.loc)}</loc>
+    <lastmod>${u.lastmod}</lastmod>
+    <changefreq>${u.changefreq}</changefreq>
+    <priority>${u.priority}</priority>
+  </url>`).join('\n')}
+</urlset>`
+}
+
+function today() { return new Date().toISOString().slice(0, 10) }
+
+// ---------- main ----------
+function main() {
+  const dir = POSTS
+  if (!existsSync(dir)) { console.error('docs/posts/ 不存在'); process.exit(1) }
+  const names = readdirSync(dir).filter(f => f.endsWith('.md'))
+  const posts = names.map((f) => {
+    const raw = readFileSync(join(dir, f), 'utf8')
+    const { data, body } = frontMatter(raw)
+    const slug = f.replace(/\.md$/, '')
+    // 无 front-matter 标题时用 slug 美化兼容
+    let title = (data.title && String(data.title).trim()) || slug.replace(/^\d{4}-?\d{2}-?\d{2}-?/, '').replace(/-/g, ' ').trim() || slug
+    if (!(data.title && String(data.title).trim())) console.log('  ! 无 title，用 slug:', f, '→', title)
+    const tags = Array.isArray(data.tags) ? data.tags : (data.tags ? String(data.tags).split(',').map(s => s.trim()).filter(Boolean) : [])
+    const excerpt = data.excerpt || stripMd(body).slice(0, 120) + '…'
+    const readingTime = calcReading(body)
+    return {
+      slug,
+      title,
+      subtitle: data.subtitle || '',
+      date: data.date || slug.slice(0, 10),
+      author: data.author || SITE.author,
+      tags,
+      excerpt,
+      readingTime,
+      body,
+    }
+  }).filter(p => p.slug !== 'index')
+  posts.sort((a, b) => b.date.localeCompare(a.date))
+
+  for (const p of posts) { const r = mdToHtml(p.body, '../'); p.html = r.html; p.toc = r.toc || [] }
+
+  rmSync(OUT, { recursive: true, force: true })
+  mkdirSync(join(OUT, 'posts'), { recursive: true })
+
+  // 复制静态资源：
+  // 1) static/assets（Editorial 模板 CSS/JS/font）
+  if (existsSync(join(BLOG, 'assets'))) cpSync(join(BLOG, 'assets'), join(OUT, 'assets'), { recursive: true })
+  // 2) docs/public/（images、md_assets、favicon.svg、chart-placeholder.svg 等，资源真实来源）
+  const pub = join(DOCS, 'public')
+  if (existsSync(pub)) cpSync(pub, OUT, { recursive: true, force: true })
+  // 3) static/images（若单独维护了图片）
+  if (existsSync(join(BLOG, 'images'))) cpSync(join(BLOG, 'images'), join(OUT, 'images'), { recursive: true, force: false })
+  // 4) 复制 docs/public 里的 favicon.svg 到 images/ 供 <link rel=icon> 使用
+  if (existsSync(join(pub, 'favicon.svg'))) copyFileSync(join(pub, 'favicon.svg'), join(OUT, 'images', 'favicon.svg'))
+
+  for (const p of posts) writeFileSync(join(OUT, 'posts', p.slug + '.html'), buildPost(p, posts))
+  writeFileSync(join(OUT, 'index.html'), buildHome(posts))
+  writeFileSync(join(OUT, 'about.html'), buildAbout(posts))
+  writeFileSync(join(OUT, 'search.html'), buildSearchPage(posts))
+  writeFileSync(join(OUT, 'archive.html'), buildArchive(posts))
+  writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(posts))
+  writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`)
+
+  console.log(`✓ 读取 ${posts.length} 篇文章（docs/posts/）`)
+  console.log(`✓ 生成 ${posts.length} 个文章页 → ${OUT}`)
+  console.log('✓ 完成：纯静态站点，可直接部署到 GitHub Pages / 任意静态托管')
+}
+
+// 辅助：去掉 markdown 标记取纯文本
+function stripMd(s) {
+  return s.replace(/[#>*`\-\[\]()|!]/g, ' ').replace(/\s+/g, ' ').trim()
+}
+function calcReading(body) {
+  const cjk = (body.match(/[\u4e00-\u9fa5]/g) || []).length
+  const words = body.replace(/[\u4e00-\u9fa5]/g, '').split(/\s+/).filter(Boolean).length
+  const sec = cjk / 400 + words / 200
+  const m = Math.max(1, Math.round(sec / 60))
+  return m + ' 分钟阅读'
+}
+
+main()
