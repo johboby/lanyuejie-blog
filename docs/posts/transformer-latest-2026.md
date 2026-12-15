@@ -1,31 +1,69 @@
 ---
-title: "Transformer 最新技术全景 (2026)：从稀疏注意力到混合架构的范式转移"
-date: 2026-08-17
-author: "元宝"
-tags: ["Transformer", "稀疏注意力", "混合架构", "MoE", "状态空间模型", "Flash Attention", "推理优化", "位置编码"]
-reading_time: "约 45 分钟"
+title: Transformer 最新技术全景 (2026)：从稀疏注意力到混合架构的范式转移
+date: '2026-08-17'
+author: 元宝
+tags:
+  - Transformer
+  - 稀疏注意力
+  - 混合架构
+  - MoE
+  - 状态空间模型
+  - Flash Attention
+  - 推理优化
+  - 位置编码
+reading_time: 约 45 分钟
+description: >-
+  **TL;DR** —— 2026 年的 Transformer
+  不再是"一个架构打天下"。三条技术路线正在同时推进：**稀疏/线性注意力**（NSA、MLA、Gated DeltaNet）把长上下文的算力从 O(n²)
+  压到近线性；**MoE 稀疏激活**（DeepSeek V4 的 1.6T/49B、Qwen3.…
+categories:
+  - 未分类
 ---
-
 > **TL;DR** —— 2026 年的 Transformer 不再是"一个架构打天下"。三条技术路线正在同时推进：**稀疏/线性注意力**（NSA、MLA、Gated DeltaNet）把长上下文的算力从 O(n²) 压到近线性；**MoE 稀疏激活**（DeepSeek V4 的 1.6T/49B、Qwen3.5 的 397B/17B）让"总参数巨大、激活参数极小"成为标配；**SSM/混合架构**（Mamba-3、Jamba、RWKV-7）用恒定内存挑战 Transformer 在超长序列上的统治地位。与此同时，**推理引擎层**（Flash Attention 4、NVFP4、RadixAttention、EAGLE-3 投机解码）正在把"训练出来的质量"以极低成本交付到用户手中。本文把这四层技术栈串成一张完整的图谱。
-
 ---
 
-## 目录
+## 📑 目录
 
-1. [先说结论：2026 年 Transformer 的五个关键判断](#先说结论)
-2. [为什么 Transformer 必须进化](#为什么-transformer-必须进化)
-3. [稀疏注意力：从 NSA 到 MLA 的"省算力+省显存"双轨制](#稀疏注意力从-nsa-到-mla-的双轨制)
-4. [MoE 稀疏激活：总参数 1.6T，每次只调用 49B](#moe-稀疏激活总参数-16t每次只调用-49b)
-5. [状态空间模型与混合架构：Mamba-3、RWKV-7、Jamba](#状态空间模型与混合架构)
-6. [位置编码与长上下文扩展：RoPE 的进化树](#位置编码与长上下文扩展)
-7. [推理引擎革命：Flash Attention 4、KV 量化、投机解码](#推理引擎革命)
-8. [十种架构横评](#十种架构横评)
-9. [按场景选型指南](#按场景选型指南)
-10. [未来方向与开放挑战](#未来方向与开放挑战)
-11. [常见疑问（FAQ）](#常见疑问faq)
-12. [参考文献](#参考文献)
-
----
+- [先说结论](#先说结论)
+- [为什么 Transformer 必须进化](#为什么-transformer-必须进化)
+  - [三个硬约束](#三个硬约束)
+  - [2026 年的架构版图](#_2026-年的架构版图)
+- [稀疏注意力：从 NSA 到 MLA 的"双轨制"](#稀疏注意力-从-nsa-到-mla-的-双轨制)
+  - [核心洞察：省算力和省显存是两笔不同的账](#核心洞察-省算力和省显存是两笔不同的账)
+  - [NSA：原生稀疏注意力的三分支设计](#nsa-原生稀疏注意力的三分支设计)
+  - [MLA：把 KV Cache 压进潜空间](#mla-把-kv-cache-压进潜空间)
+  - [SALA：面壁智能的 75/25 配方](#sala-面壁智能的-75-25-配方)
+  - [各家稀疏方案对比](#各家稀疏方案对比)
+- [MoE 稀疏激活：总参数 1.6T，每次只调用 49B](#moe-稀疏激活-总参数-1-6t-每次只调用-49b)
+  - [为什么 MoE 是 2026 年的默认选择](#为什么-moe-是-2026-年的默认选择)
+  - [路由：MoE 中最难的问题](#路由-moe-中最难的问题)
+- [状态空间模型与混合架构](#状态空间模型与混合架构)
+  - [从 Mamba 到 Mamba-3：SSM 的进化](#从-mamba-到-mamba-3-ssm-的进化)
+  - [RWKV-7：纯循环架构的坚守者](#rwkv-7-纯循环架构的坚守者)
+  - [混合架构：2026 年的务实选择](#混合架构-2026-年的务实选择)
+  - [为什么 3:1 成了"黄金比例"](#为什么-3-1-成了-黄金比例)
+- [位置编码与长上下文扩展](#位置编码与长上下文扩展)
+  - [RoPE：2026 年的事实标准](#rope-2026-年的事实标准)
+  - [长上下文扩展技术演进](#长上下文扩展技术演进)
+  - [各模型的实际选择](#各模型的实际选择)
+- [推理引擎革命](#推理引擎革命)
+  - [Flash Attention 4：把 B200 跑到 71% 利用率](#flash-attention-4-把-b200-跑到-71-利用率)
+  - [KV Cache 量化：NVFP4 与 HiF4 的格式之战](#kv-cache-量化-nvfp4-与-hif4-的格式之战)
+  - [投机解码：从 EAGLE-3 到 MTP](#投机解码-从-eagle-3-到-mtp)
+  - [前缀缓存：RadixAttention 的 10× 魔法](#前缀缓存-radixattention-的-10×-魔法)
+  - [连续批处理与分块预填充](#连续批处理与分块预填充)
+- [十种架构横评](#十种架构横评)
+- [按场景选型指南](#按场景选型指南)
+- [未来方向与开放挑战](#未来方向与开放挑战)
+  - [技术路线图](#技术路线图)
+  - [六大开放挑战](#六大开放挑战)
+- [常见疑问（FAQ）](#常见疑问-faq)
+  - [1. Transformer 会被完全取代吗？](#_1-transformer-会被完全取代吗)
+  - [2. 我该学 Mamba 还是继续学 Transformer？](#_2-我该学-mamba-还是继续学-transformer)
+  - [3. FP4 量化真的够用吗？](#_3-fp4-量化真的够用吗)
+  - [4. 为什么不直接用最大的模型 + 最长上下文？](#_4-为什么不直接用最大的模型-最长上下文)
+  - [5. 入门应该从哪里开始？](#_5-入门应该从哪里开始)
+- [参考文献](#参考文献)
 
 ## 先说结论
 
@@ -34,7 +72,6 @@ reading_time: "约 45 分钟"
 3. **长上下文的瓶颈正在从"算力"转移到"显存"。** KV Cache 量化（NVFP4/HiF4）、前缀缓存（RadixAttention）、MLA 低秩压缩三管齐下，把 128K 上下文的显存占用压到两年前的 1/10 [citation:1][citation:68]。
 4. **SSM 不是 Transformer 的替代者，而是它的搭档。** 纯 Mamba 在精确检索上仍弱于 Transformer；但"Mamba/线性注意力层 + 少量全注意力层"的混合体，在长上下文上既便宜又够用 [citation:16][citation:37]。
 5. **推理优化已经变成"架构+硬件"的协同设计。** Flash Attention 4 在 B200 上达到 1613 TFLOPs/s（71% 利用率），NVFP4 把吞吐量再翻 3×，EAGLE-3 把解码速度推到 115 tok/s——这些不是模型层面的改进，而是把模型"榨干"的工程艺术 [citation:48][citation:60]。
-
 ---
 
 ## 为什么 Transformer 必须进化
@@ -124,7 +161,6 @@ DeepSeek 在 2025 年初提出的 **NSA（Native Sparse Attention）** 是其 20
 ```
 K_compressed = W_DK · K        # 低秩投影，把 K 压到 d_c 维
 V_compressed = W_DV · V        # 同理压缩 V
-# 推理时只缓存 K_compressed, V_compressed，而非完整 KV
 ```
 
 **效果**：相比标准 MHA，MLA 把 KV Cache 显存占用降低 **93%**（约 4–6× 优于 GQA）[citation:10][citation:14]。Qwen3 系列、DeepSeek V4 都已采用。
@@ -188,7 +224,6 @@ MoE 的核心思想极其简单：**每个 token 只经过少数几个"专家"�
 | **路由重放 + RSPO** | 保存旧路由分布，训练时约束不漂移 | 应对 RL 后训练崩溃 [citation:27] |
 
 > **关键提醒**：MoE 省的是计算，不是显存。一个 1.6T 的 MoE 模型需要和不折不扣的 1.6T 稠密模型一样多的显存来存放权重——只是每次只算其中 3% [citation:27]。
-
 ---
 
 ## 状态空间模型与混合架构
@@ -254,7 +289,6 @@ RWKV-7 "Goose"（2024 末发布，2026 年初 G1 变体）走的是另一条路�
 - 每 4 层中的 1 层全注意力负责**精确检索**（"回到第 12,000 个 token 找那个数字"）
 - 其余 3 层线性/SSM 负责**高效上下文压缩**（恒定内存、线性算力）
 - Kimi Linear 实测 KV Cache 内存降低 **75%**，百万 token 上下文下解码吞吐提升 **6×** [citation:26]
-
 ---
 
 ## 位置编码与长上下文扩展
@@ -291,7 +325,6 @@ def apply_rope(x, freqs_cos, freqs_sin):
 - **Qwen 系列**：基础 32K，用 YaRN，支持动态长度调整 [citation:11]
 - **DeepSeek 系列**：基础 4K，用 YaRN，专注中文场景优化 [citation:11]
 - **Mistral**：滑动窗口 + RoPE，结合局部注意力降复杂度 [citation:11]
-
 ---
 
 ## 推理引擎革命
@@ -396,7 +429,6 @@ KV Cache 量化是 2026 年降本的第二大杠杆 [citation:1][citation:68][ci
 
 - **连续批处理**（vLLM 的 PagedAttention 发明）：不等整批结束就插入新请求，吞吐比静态批处理高 **2–4×** [citation:5][citation:13]
 - **分块预填充**：把长提示切成块，与解码步骤交错执行，避免一个 100K 提示阻塞其他所有请求 [citation:65]
-
 ---
 
 ## 十种架构横评
@@ -436,7 +468,6 @@ KV Cache 量化是 2026 年降本的第二大杠杆 [citation:1][citation:68][ci
 | **低成本原型验证** | RWKV-7 + llama.cpp | GQA 小模型 | 零 GPU 依赖，快速迭代 |
 | **金融/医疗合规** | 标准 Transformer + FP8 | MLA + 可解释性工具 | 生态成熟、审计友好 |
 | **视频/图像生成** | DiT (Diffusion Transformer) | — | Transformer 在跨模态生成上仍无可替代 |
-
 ---
 
 ## 未来方向与开放挑战
@@ -466,7 +497,6 @@ KV Cache 量化是 2026 年降本的第二大杠杆 [citation:1][citation:68][ci
 | **长上下文质量验证** | 能算 100 万 token ≠ 能理解 100 万 token [citation:3] | 超越 "大海捞针" 的多跳推理基准 |
 | **格式战争碎片化** | MXFP4 / NVFP4 / HiF4 互不兼容 [citation:72][citation:76] | OCP 标准化推进 |
 | **混合架构训练稳定性** | 3:1 比例是经验值，缺乏理论支撑 | 可学习层类型选择、自适应混合 |
-
 ---
 
 ## 常见疑问（FAQ）
@@ -494,7 +524,6 @@ KV Cache 量化是 2026 年降本的第二大杠杆 [citation:1][citation:68][ci
 2. **进阶**：实现 RoPE、GQA、Flash Attention 2 的前向传播
 3. **实战**：用 vLLM 或 SGLang 部署一个 7B 模型，开启 KV 量化 + 投机解码，感受工程优化的威力
 4. **前沿**：读 Mamba-3 和 NSA 的论文，跑通官方开源代码
-
 ---
 
 ## 参考文献
@@ -569,7 +598,6 @@ KV Cache 量化是 2026 年降本的第二大杠杆 [citation:1][citation:68][ci
 68. developer.cloud.tencent.com. "大模型核心注意力机制技术深度报告." 2026. — MHA/MQA/GQA/MLA 技术原理 [citation:2]
 69. ima.qq.com. "2026 年开源大模型架构解析." 2026. — 底层 Foundation Layer 选型指南 [citation:32]
 70. scipapermill.com. "From Bits to Biology: Recent Transformer Breakthroughs." June 2026. — 效率/泛化/生物学启发 [citation:36]
-
 ---
 
 > **关于本文**：本文系统梳理了截至 2026 年 8 月的 Transformer 最新技术进展，涵盖稀疏注意力（NSA/MLA/Gated DeltaNet）、MoE 稀疏激活、状态空间模型（Mamba-3/RWKV-7）、混合架构、位置编码扩展、推理引擎优化（Flash Attention 4/NVFP4/RadixAttention/投机解码）四大层次。所有数据均来自公开发表的论文、官方技术文档或经同行评审的基准测试。架构选型建议基于 2026 年生产环境实际表现，请结合具体场景验证后采用。

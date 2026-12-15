@@ -1,11 +1,61 @@
 ---
-title: "Model Context Protocol：让大模型安全、可控地连接真实世界"
-date: 2026-08-17
-tags: [MCP, 大模型, 工具调用, Agent, 协议标准, 企业安全]
-duration: "25 min"
+title: Model Context Protocol：让大模型安全、可控地连接真实世界
+date: '2026-08-17'
+tags:
+  - MCP
+  - 大模型
+  - 工具调用
+  - Agent
+  - 协议标准
+  - 企业安全
+duration: 25 min
+description: >-
+  Model Context Protocol 协议解读：让大模型安全可控连接真实世界，从有状态会话到无状态协议的标准演进与企业级部署实践。
+categories:
+  - 未分类
 ---
+## 📑 目录
 
-# Model Context Protocol：让大模型安全、可控地连接真实世界
+- [先说结论](#先说结论)
+- [一、为什么需要 MCP：从 N×M 到 N+M](#一、为什么需要-mcp-从-n×m-到-n-m)
+- [二、MCP 的架构：Host、Client 与 Server](#二、mcp-的架构-host、client-与-server)
+- [三、三种核心原语：Tools、Resources、Prompts](#三、三种核心原语-tools、resources、prompts)
+  - [3.1 Tools —— 让模型"做事"](#_3-1-tools-——-让模型-做事)
+  - [3.2 Resources —— 让模型"读数据"](#_3-2-resources-——-让模型-读数据)
+  - [3.3 Prompts —— 让模型"用模板"](#_3-3-prompts-——-让模型-用模板)
+- [四、传输层：stdio 与 Streamable HTTP](#四、传输层-stdio-与-streamable-http)
+  - [4.1 stdio：本地首选](#_4-1-stdio-本地首选)
+  - [4.2 Streamable HTTP：远程与共享](#_4-2-streamable-http-远程与共享)
+  - [4.3 两种传输的取舍](#_4-3-两种传输的取舍)
+- [五、2026-07-28 规范更新：一次结构性重写](#五、2026-07-28-规范更新-一次结构性重写)
+  - [5.1 无状态核心（Stateless Core）](#_5-1-无状态核心-stateless-core)
+  - [5.2 多轮请求（MRTR）](#_5-2-多轮请求-mrtr)
+  - [5.3 列表结果可缓存](#_5-3-列表结果可缓存)
+  - [5.4 授权对齐 OAuth 2.1](#_5-4-授权对齐-oauth-2-1)
+  - [5.5 形式化的扩展框架](#_5-5-形式化的扩展框架)
+- [六、SDK 与快速上手](#六、sdk-与快速上手)
+  - [6.1 Python（FastMCP）](#_6-1-python-fastmcp)
+  - [6.2 TypeScript](#_6-2-typescript)
+- [七、MCP vs 传统 API：到底差在哪](#七、mcp-vs-传统-api-到底差在哪)
+- [八、安全治理：MCP 最容易被低估的部分](#八、安全治理-mcp-最容易被低估的部分)
+  - [8.1 威胁模型](#_8-1-威胁模型)
+  - [8.2 十条生产级最佳实践](#_8-2-十条生产级最佳实践)
+  - [8.3 一个真实教训](#_8-3-一个真实教训)
+- [九、企业授权：EMA 与 ID-JAG](#九、企业授权-ema-与-id-jag)
+- [十、可观测性：别在黑盒里跑 Agent](#十、可观测性-别在黑盒里跑-agent)
+  - [10.1 应该采集什么](#_10-1-应该采集什么)
+  - [10.2 用 OpenTelemetry 接入](#_10-2-用-opentelemetry-接入)
+- [十一、生产部署模式](#十一、生产部署模式)
+  - [11.1 本地模式（Local）](#_11-1-本地模式-local)
+  - [11.2 企业代理模式（Corporate Proxy）](#_11-2-企业代理模式-corporate-proxy)
+  - [11.3 托管 SaaS 模式（Managed SaaS）](#_11-3-托管-saas-模式-managed-saas)
+  - [11.4 容器化与 Kubernetes](#_11-4-容器化与-kubernetes)
+- [十二、生态现状：谁在用、用哪些 Server](#十二、生态现状-谁在用、用哪些-server)
+- [十三、性能基准：别被数字带跑](#十三、性能基准-别被数字带跑)
+- [十四、按场景选型指南](#十四、按场景选型指南)
+- [十五、未来方向](#十五、未来方向)
+- [十六、常见疑问](#十六、常见疑问)
+- [参考文献](#参考文献)
 
 ## 先说结论
 
@@ -14,7 +64,6 @@ duration: "25 min"
 3. **它解决的是"让模型稳定地用上工具"，而不是"让模型变聪明"**。把 MCP 当成银弹会失望，把它当成基础设施来设计，才会真正受益。
 4. **安全是最大也是最容易被低估的成本项**。工具描述本身就是模型输入，供应链、凭证管理和可观测性缺一不可，否则 MCP 会把 prompt injection 的风险面成倍放大。
 5. **从开发者的角度，它已经是"能用的标准"**；从企业的角度，它仍是"需要自己补齐治理的协议"——差距主要在授权粒度、审计和跨服务追踪。
-
 ---
 
 ## 一、为什么需要 MCP：从 N×M 到 N+M
@@ -185,7 +234,6 @@ Server 暴露一个 **HTTP 端点**，Client 用 POST 发送 JSON-RPC 消息，�
 | 适用场景 | 本地开发、单机工具 | SaaS 集成、团队协作 |
 | 冷启动 | 慢（250–400 ms）[citation:33] | 中（取决于 DC 距离）|
 | 多租户 | 不支持 | 天然支持 |
-
 ---
 
 ## 五、2026-07-28 规范更新：一次结构性重写
@@ -388,7 +436,6 @@ SDK 同时处理 `result` 与 `isError` 两种返回路径——**工具执行�
 - 审计日志集中在 IdP 管理后台，而不是散落各处。
 
 > 截至 2026-07-28 规范发布，已公开采用 EMA 的厂商包括 Anthropic、VS Code、Okta、Asana、Atlassian、Canva、Figma、Linear 和 Supabase [citation:25]。
-
 ---
 
 ## 十、可观测性：别在黑盒里跑 Agent
@@ -498,7 +545,6 @@ docker mcp gateway run \
 | 企业应用 | Salesforce、SAP、ServiceNow、Jira、Confluence、HubSpot | 成熟 |
 
 > 一个现实问题：**社区 Server 的质量参差不齐**。很多项目做 Demo 很好看，上生产却缺错误处理、超时校准和文档。选 Server 时，优先挑有持续维护、有签名分发、有 SBOM 的项目 [citation:5]。
-
 ---
 
 ## 十三、性能基准：别被数字带跑
@@ -515,7 +561,6 @@ docker mcp gateway run \
 - **传输方式决定上限**。把 stdio 换成 HTTP，本质是一次"传输层替换"，核心逻辑几乎不用改。
 - **冷启动是远端部署的头号敌人**。Serverless / 容器冷启动 250–400 ms 的尾部延迟，要单独测、单独优化。
 - **缓存工具列表是零成本大杀器**。规范已要求 `tools/list` 返回**确定性顺序**以提升 LLM prompt cache 命中率，先把这件事做对 [citation:33]。
-
 ---
 
 ## 十四、按场景选型指南
@@ -528,7 +573,6 @@ docker mcp gateway run \
 | 高安全（金融/医疗）| 企业代理 + 沙箱 + 人工确认 | 最小权限、SIEM 联动 |
 | 延迟敏感（风控/交易）| 传统 API 优先，MCP 仅做编排 | 避免多层协议嵌套 |
 | 多模型 failover | MCP 网关（Bifrost 等）| 工具定义注册一次，跨模型复用 |
-
 ---
 
 ## 十五、未来方向
@@ -537,7 +581,6 @@ docker mcp gateway run \
 - **安全层**：授权粒度、跨 Server 分布式追踪、自动化渗透测试会逐步标准化。
 - **生态层**：参照 LSP、DAP 的历史轨迹，社区 Server 会经历"爆发 → 洗牌 → 围绕少数高质量项目收敛"的过程 [citation:5]。
 - **工程层**："MCP 网关 + 评估 + 护栏 + 审计"会合并成统一的控制平面，而不是今天这样分散在多款工具里 [citation:8]。
-
 ---
 
 ## 十六、常见疑问
@@ -601,7 +644,6 @@ docker mcp gateway run \
 38. Docker, "Docker MCP Catalog: Signed Images & SBOMs", 2025.
 39. OWASP, "MCP Security Cheat Sheet", 2026.
 40. Microsoft, "MCP Security Documentation", 2026.
-
 ---
 
 > **一句话总结**：MCP 的真正价值不在于"让模型变强"，而在于**把杂乱无章的工具对接，变成一套可治理、可审计、可扩展的协议**。把它当基础设施来设计，它就能撑起下一代 Agent 系统；把它当银弹来崇拜，它就只是又一层华丽的胶水。

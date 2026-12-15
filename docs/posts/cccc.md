@@ -1,7 +1,8 @@
 ---
-title: "From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026"
-date: 2026-08-23
-description: "从卫星像素到降水预报：遥感图像生成/增强、气象时空序列建模、CMIP6模式比较、短时临近预报四大研究方向完全拆解。含方法谱系、数据集清单、评估体系、选型矩阵、学习路径，帮你选对课题少走弯路。"
+title: 'From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026'
+date: '2026-08-23'
+description: >-
+  从卫星像素到降水预报：遥感图像生成/增强、气象时空序列建模、CMIP6模式比较、短时临近预报四大研究方向完全拆解。含方法谱系、数据集清单、评估体系、选型矩阵、学习路径，帮你选对课题少走弯路。
 tags:
   - 遥感AI
   - 气象深度学习
@@ -17,11 +18,30 @@ categories:
   - AI×地球科学
   - 研究方法
 ---
+<p class="reading-time">⏱️ 阅读时间：约 20 分钟</p>
+<div class="toc">
 
-# From Satellites to Forecasts: 遥感气象AI研究选题完全指南
+## 📑 目录
+
+- [为什么你需要这张研究地图](#为什么你需要这张研究地图)
+  - [先说结论：你是谁，就选哪个方向](#先说结论-你是谁-就选哪个方向)
+- [方向一：遥感图像生成/增强](#方向一遥感图像生成增强)
+  - [一句话定位](#一句话定位)
+  - [任务拆解](#任务拆解)
+  - [技术路线：GAN vs Diffusion（2026年格局）](#技术路线-gan-vs-diffusion-2026年格局)
+  - [数据集清单](#数据集清单)
+  - [评估：为什么PSNR/SSIM会骗你](#评估-为什么psnr-ssim会骗你)
+  - [数据清单](#数据清单)
+  - [工具链（2026年标准配置）](#工具链-2026年标准配置)
+  - [分析方法清单（按论文常见度排序）](#分析方法清单-按论文常见度排序)
+  - [数据处理天坑清单（每一条都是血的教训）](#数据处理天坑清单-每一条都是血的教训)
+
+</div>
+---
 ## <span id="为什么你需要这张研究地图">为什么你需要这张研究地图</span>
 > 遥感气象AI在2026年已经不是"拿个U-Net跑个数据集"那么简单了。它是一条从**数据获取→图像增强→时空建模→预报应用→气候评估**的完整研究链路——选题时只看方法新不新、不看链条位置，你的课题要么算力烧不起，要么审稿人一句"novelty不足"直接拒稿。
 > **这篇文章给你四个候选方向的全景拆解：每个方向的任务定义、方法谱系、数据集、评估体系、切入点、天坑清单。读完你知道自己适合哪个方向，第一步该做什么。**
+
 ### 先说结论：你是谁，就选哪个方向
 | 你的情况                       | 推荐方向                | 理由                           |
 | ------------------------------ | ----------------------- | ------------------------------ |
@@ -37,6 +57,7 @@ categories:
 ## <span id="方向一遥感图像生成增强">方向一：遥感图像生成/增强</span>
 ### 一句话定位
 > 用生成模型（扩散/GAN）让卫星图像**更清晰（超分）、更完整（去云修复）、更多（数据增强）**——本质是把CV的生成技术搬到物理约束极强的地球观测数据上。
+
 ### 任务拆解
 | 子任务                   | 输入 → 输出             | 典型场景                         | 难度 |
 | ------------------------ | ----------------------- | -------------------------------- | ---- |
@@ -54,6 +75,7 @@ categories:
 | 物理约束嵌入   | 困难（对抗目标）            | 方便（可加在损失/引导中）      |
 | **2026年推荐** | 基线/对照用                 | **主力路线**                   |
 > 2026年的共识：**扩散模型已是遥感生成的主流**（SR3 [17] 之后大量工作验证），但气象场景的扩散模型必须加物理约束，否则审稿人第一个问题就是"生成的降水场物理上可信吗？"
+
 ### 数据集清单
 | 数据                         | 内容                          | 分辨率            | 获取                           |
 | ---------------------------- | ----------------------------- | ----------------- | ------------------------------ |
@@ -64,7 +86,7 @@ categories:
 | IMERG [14]                   | 卫星降水                      | 0.1°，30min       | NASA GES DISC / GEE            |
 | OISST/OSTIA                  | 海表温度分析场                | 0.25°，逐日       | NOAA / CMEMS                   |
 ### 评估：为什么PSNR/SSIM会骗你
-```
+
 核心矛盾：生成模型的"锐度"与"保真度"不可兼得
 MSE/PSNR最优解 = 条件均值 → 奖励模糊 → "糊成一团的高分"
 GAN锐度 → 细节漂亮 → 可能是幻觉（不忠于真值）
@@ -101,6 +123,7 @@ GAN锐度 → 细节漂亮 → 可能是幻觉（不忠于真值）
 ## <span id="方向二气象时空序列建模">方向二：气象时空序列建模</span>
 ### 一句话定位
 > 研究"**时空场序列**"的通用建模方法——给定过去N帧，预测/生成未来M帧——是四个方向的方法论心脏，方向一的增强结果和方向四的预报应用都吃这套能力。
+
 ### 三种任务（别混为一谈）
 | 任务 | 输入 → 输出 | 例子 | 评估哲学 |
 |---|---|---|---|
@@ -155,6 +178,7 @@ GAN锐度 → 细节漂亮 → 可能是幻觉（不忠于真值）
 ④ 分位数回归（直接学分位数而非均值）
 ```
 > **选这个方向，你必须能在一页PPT里讲清楚"模糊-幻觉权衡"**，这是所有时空生成论文的审稿核心战场。
+
 ### 推荐切入点
 ```
 入门级：ERA5单变量（2m温度）区域时空预测
@@ -170,6 +194,7 @@ GAN锐度 → 细节漂亮 → 可能是幻觉（不忠于真值）
 ## <span id="方向三地球系统模型比较cmip6-vs-观测">方向三：地球系统模型比较（CMIP6 vs 观测）</span>
 ### 一句话定位
 > 用观测/再分析数据给CMIP6气候模式"打分"——在某个区域、某个变量上量化**偏差**和**趋势**，是四个方向里**最不需要GPU、最依赖气候学功底**的选择。
+
 ### 研究设计模板（一张表定生死）
 ```
 研究 = 区域 × 变量 × 观测基准 × 模式子集 × 分析维度 × 情景/时段
@@ -180,7 +205,6 @@ GAN锐度 → 细节漂亮 → 可能是幻觉（不忠于真值）
   模式：CMIP6 historical + SSP2-4.5/SSP5-8.5，取10-20个模式成员
   维度：气候态偏差 + 季节循环 + 年际变率 + 极端指标 + 趋势
   时段：历史基准期1995-2014，未来分期2030-2050 / 2080-2100
-```
 ### 数据清单
 | 类别     | 数据                      | 关键参数                       | 备注                     |
 | -------- | ------------------------- | ------------------------------ | ------------------------ |
@@ -210,7 +234,6 @@ GAN锐度 → 细节漂亮 → 可能是幻觉（不忠于真值）
 | 不确定性   | 模式间散布、模式独立性讨论             | 集合均值可信度                |
 ### 数据处理天坑清单（每一条都是血的教训）
 
-```
 ① 单位：CMIP6降水标准单位是 kg m-2 s-1
    → 忘乘86400换成 mm/day，结果全错（最常见低级错误）
 ② 日历：部分模式用 360_day / noleap 日历
@@ -241,6 +264,7 @@ GAN锐度 → 细节漂亮 → 可能是幻觉（不忠于真值）
 ## <span id="方向四短时临近预报替代研究">方向四：短时临近预报替代研究</span>
 ### 一句话定位
 > Nowcasting = 未来0-3小时降水/雷达回波外推——从光流法到深度学习再到生成式模型，这是**基准最清晰、业务需求最明确、方法论演进最完整**的应用方向。
+
 ### 方法演进三代史
 | 代际 | 代表方法 | 核心思想 | 致命伤 |
 |---|---|---|---|
@@ -377,7 +401,6 @@ Phase 5: 成文（4周）
 不会，赛道分层了。大模型（GraphCast [9]、Pangu [8]、Aurora [10]）占据的是**全球中期预报**赛道，那是工业界大算力的地盘。研究生机会在它们覆盖不到的地方：① 区域高分辨率（大模型0.25°级，对流尺度1km级仍是空白）；② 极端事件与长尾分布（大模型整体指标好看，极值表现仍是公开弱点）；③ 物理可解释与约束（黑盒之外的机理融合）；④ 降尺度与偏差校正（方向一/三，与预报大模型是互补而非竞争）；⑤ 临近预报（0-3小时，赛道独立）。一句话：别跟大模型比"全球平均"，去做它做不好的"局部极端"。
 ### 6. 没有气象背景，要补什么？反过来，没有深度学习背景呢？
 CS背景补三门课的地学部分：① 气象动力学基础（理解平流、对流、为什么降水难——推荐先读"为什么预报降水比预报温度难一个数量级"的科普文献）；② 数据格式与规范（GRIB/NetCDF、CF约定、CMIP命名规则——这是工程必修）；③ 目标变量的物理特性（降水的0膨胀长尾、SST的平滑连续性，直接决定你的模型设计）。反过来，大气背景补：① PyTorch工程能力（数据管道>模型结构）；② 深度学习基础（至少到扩散模型原理）；③ 生成模型评估哲学（为什么MSE会骗你）。共同必修：统计学假设检验（方向三的命根子）和可复现研究（Git+配置文件+随机种子管理）。
-
 ---
 ## <span id="写在最后">写在最后</span>
 ### 三个核心认知
@@ -394,17 +417,17 @@ CS背景补三门课的地学部分：① 气象动力学基础（理解平流�
 > **遥感气象AI研究的本质不是"把CV模型换个数据集"，而是"让生成模型学会尊重地球的物理规律"——极端不糊、守恒不破、极值不幻。谁先在锐度、保真、物理三者间找到可证明的平衡点，谁就拿到了下一篇Nature的入场券。**
 ---
 <div class="cta-box">
-
-### 开始绘制你的研究地图
-
+### 🛰️ 开始绘制你的研究地图
 1. **现在**：在纸上画出四大方向链路图，标出你的位置
 2. **今天**：注册Copernicus CDS，下载你的第一份ERA5切片
 3. **这周**：跑通一个基线（SEVIR上的ConvLSTM / ESMValTool recipe）
 4. **评论区告诉我**：你选了哪个方向？卡在数据还是算力？
-
 </div>
 ---
 <hr>
 <p><small><strong>数据更新至：</strong>2026年8月23日。本文引用来源：Ravuri et al. "Skilful precipitation nowcasting using deep generative models of radar" (Nature, 2021)；Zhang et al. "Skilful nowcasting of extreme precipitation with NowcastNet" (Nature, 2023)；Bi et al. "Accurate medium-range global weather forecasting with 3D neural networks" (Nature, 2023)；Lam et al. "Learning skillful medium-range global weather forecasting" (Science, 2023)；Bodnar et al. "Aurora: A Foundation Model for the Earth System" (Nature, 2025)；Hersbach et al. "The ERA5 global reanalysis" (QJRMS, 2020)；Eyring et al. "Overview of the Coupled Model Intercomparison Project Phase 6" (GMD, 2016)；Shi et al. "Convolutional LSTM Network" (NeurIPS, 2015)；Wang et al. "PredRNN" (NeurIPS, 2017)；Gao et al. "SimVP" (CVPR, 2022) & "Earthformer" (NeurIPS, 2022)；Pathak et al. "FourCastNet" (2022)；Rasp et al. "WeatherBench" (JAMES, 2020)；Veillette et al. "SEVIR" (NeurIPS D&B, 2020)；Saharia et al. "SR3" (TPAMI, 2022)；Guen & Thome "PhyDNet" (NeurIPS, 2020)；"PreDiff" (2024)；Righi et al. "ESMValTool" (GMD, 2020)；Bowler et al. "STEPS" (2006)；Andersson et al. "MetNet" 系列。数据集规格以各数据中心官方文档为准。本文为研究选题分析，不构成具体投稿建议。</small></p>
-<p><small><strong>相关阅读：</strong> <a href="/posts/ai-for-science">AI for Science：当人工智能成为科学家的'第三只眼'</a> · <a href="/posts/ai-weather-forecasting-2026">AI气象大模型：从数据驱动预报到地球系统智能</a> · <a href="/posts/energy-climate-industry-report">能源与气候前沿行业报告</a> · <a href="/posts/temporal-modeling-time-series">时间建模：从静态时间处理到差分增强</a> · <a href="/posts/world-models-2026-technical-frontier">世界模型 2026：从'生成视频'到'物理世界模拟器'的技术拐点</a></small></p>
+<p><small><strong>相关阅读：</strong> <a href="/posts/diffusion-model-for-geoscience-from-scratch">从零实现地学扩散模型</a> · <a href="/posts/era5-data-pipeline-guide">ERA5数据工程完全指南</a> · <a href="/posts/cmip6-esmvaltool-tutorial">ESMValTool实战：CMIP6评估流水线</a> · <a href="/posts/nowcasting-benchmark-sevir-hko7">SEVIR/HKO-7基准复现手册</a> · <a href="/posts/physics-informed-deep-learning-earth">物理约束深度学习入门</a></small></p>
 <p><small><strong>数据与工具官网：</strong> <a href="https://cds.climate.copernicus.eu" target="_blank" rel="noopener">Copernicus CDS (ERA5)</a> · <a href="https://esgf-node.llnl.gov" target="_blank" rel="noopener">ESGF (CMIP6)</a> · <a href="https://registry.opendata.aws" target="_blank" rel="noopener">AWS Open Data</a> · <a href="https://earthengine.google.com" target="_blank" rel="noopener">Google Earth Engine</a> · <a href="https://pangeo.io" target="_blank" rel="noopener">Pangeo</a> · <a href="https://disc.gsfc.nasa.gov" target="_blank" rel="noopener">NASA GES DISC (IMERG)</a> · <a href="https://www.esmvaltool.org" target="_blank" rel="noopener">ESMValTool</a> · <a href="https://www.ecmwf.int" target="_blank" rel="noopener">ECMWF</a> · <a href="https://xarray.dev" target="_blank" rel="noopener">xarray</a></small></p>
+<style> .reading-time { background: #ecfdf5; border-left: 4px solid #059669; padding: 8px 16px; margin: 16px 0; border-radius: 4px; font-size: 0.95em; color: #064e3b; } .toc { background: #fafbfc; border: 1px solid #e4e6eb; border-radius: 10px; padding: 20px 28px; margin: 24px 0 32px; } .toc h2 { margin-top: 0; font-size: 1.1em; } .toc a { color: #064e3b; text-decoration: none; display: block; padding: 3px 0; } .toc a:hover { color: #059669; text-decoration: underline; } .cta-box { background: linear-gradient(135deg, #059669 0%, #0891b2 50%, #2563eb 100%); color: white; border-radius: 16px; padding: 28px 32px; margin: 40px 0 24px; text-align: center; } .cta-box h3 { color: white; margin-top: 0; } .cta-box a { color: #d1fae5; } table { width: 100%; border-collapse: collapse; margin: 16px 0 24px; font-size: 0.85em; } th { background: #059669; color: white; padding: 10px 12px; text-align: left; font-weight: 600; } td { padding: 9px 12px; border-bottom: 1px solid #e4e6eb; } tr:nth-child(even) { background: #ecfdf5; } tr:hover { background: #a7f3d0; } blockquote { border-left: 4px solid #0891b2; padding: 12px 20px; margin: 16px 0; background: #ecfeff; font-style: italic; color: #164e63; } code { background: #f1f3f5; padding: 2px 6px; border-radius: 3px; font-size: 0.9em; font-family: 'SF Mono', 'Fira Code', monospace; } pre { background: #1e293b; color: #e2e8f0; padding: 16px 20px; border-radius: 8px; overflow-x: auto; font-size: 0.85em; line-height: 1.6; } pre code { background: none; color: inherit; padding: 0; } </style>
+```
+---

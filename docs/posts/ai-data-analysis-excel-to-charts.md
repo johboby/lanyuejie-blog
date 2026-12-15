@@ -1,23 +1,68 @@
 ---
-title: "AI Data Analysis 2026: Excel In, Charts & Insights Out"
-date: 2026-07-26
-description: "把Excel丢给AI，自动出图表和结论：实测ChatGPT、Claude、Julius AI三款工具，附完整提示词模板和避坑指南。"
+title: 'AI Data Analysis 2026: Excel In, Charts & Insights Out'
+date: '2026-07-26'
+description: 把Excel丢给AI，自动出图表和结论：实测ChatGPT、Claude、Julius AI三款工具，附完整提示词模板和避坑指南。
 tags:
- - AI数据分析
- - Excel自动化
- - ChatGPT数据分析
- - Claude in Excel
- - Julius AI
- - 数据可视化
- - 职场效率
+  - AI数据分析
+  - Excel自动化
+  - ChatGPT数据分析
+  - Claude in Excel
+  - Julius AI
+  - 数据可视化
+  - 职场效率
 categories:
- - AI生产力工具
- - 研究
+  - AI生产力工具
+  - 研究
 ---
+<p class="reading-time">⏱️ 阅读时间：约 13 分钟</p>
 
+<div class="toc">
+
+## 📑 目录
+
+- [先说结论：2026年AI数据分析到底行不行](#先说结论2026年ai数据分析到底行不行)
+- [AI怎么分析数据：两条技术路线](#ai怎么分析数据两条技术路线)
+  - [路线A：AI写代码跑数据（Code Execution）](#路线a-ai写代码跑数据-code-execution)
+  - [路线B：AI直接理解+对话式分析（Native UI）](#路线b-ai直接理解-对话式分析-native-ui)
+- [实测三款工具：同一份数据，三种体验](#实测三款工具同一份数据三种体验)
+  - [测试数据与方法](#测试数据与方法)
+  - [ChatGPT Advanced Data Analysis](#chatgpt-advanced-data-analysis)
+  - [Claude in Excel](#claude-in-excel)
+  - [Julius AI](#julius-ai)
+- [三款工具六维度对比](#三款工具六维度对比)
+- [完整工作流：从脏数据到分析报告](#完整工作流从脏数据到分析报告)
+  - [Step 1：数据准备（5分钟）](#step-1数据准备5分钟)
+  - [Step 2：让AI列计划（关键！）](#step-2让ai列计划关键)
+  - [Step 3：执行分析+生成图表](#step-3执行分析生成图表)
+  - [Step 4：人工复核（不能省）](#step-4人工复核不能省)
+  - [Step 5：导出报告](#step-5导出报告)
+- [提示词模板：三种场景直接抄](#提示词模板三种场景直接抄)
+  - [场景A：销售数据分析](#场景a销售数据分析)
+  - [场景B：财务报表速览](#场景b财务报表速览)
+  - [场景C：用户行为分析](#场景c用户行为分析)
+- [7个避坑指南：我把坑都踩完了](#7个避坑指南我把坑都踩完了)
+  - [坑1：数据截断——你以为分析了全部，其实只是冰山一角](#坑1-数据截断——你以为分析了全部-其实只是冰山一角)
+  - [坑2：计算幻觉——它算错了，而且算得很自信](#坑2-计算幻觉——它算错了-而且算得很自信)
+  - [坑3：结果不稳定——今天和明天答案不一样](#坑3-结果不稳定——今天和明天答案不一样)
+  - [坑4：列名混淆——AI把"收入"和"利润"搞混了](#坑4-列名混淆——ai把-收入-和-利润-搞混了)
+  - [坑5：结论过度推断——"6月增长因夏季促销"](#坑5-结论过度推断——-6月增长因夏季促销)
+  - [坑6：文件格式坑——Excel存成CSV后日期全乱了](#坑6-文件格式坑——excel存成csv后日期全乱了)
+  - [坑7：隐私泄露——你把客户名单传给了AI](#坑7-隐私泄露——你把客户名单传给了ai)
+- [定价对比：你该花多少钱](#定价对比你该花多少钱)
+  - [我的建议](#我的建议)
+- [什么时候不该用AI分析数据](#什么时候不该用ai分析数据)
+- [FAQ](#faq)
+  - [1. AI数据分析会算错吗？准确率到底多少？](#_1-ai数据分析会算错吗-准确率到底多少)
+  - [2. ChatGPT、Claude和Julius AI选哪个？](#_2-chatgpt、claude和julius-ai选哪个)
+  - [3. AI能处理多大的Excel文件？](#_3-ai能处理多大的excel文件)
+  - [4. AI生成的图表能直接用于报告/PPT吗？](#_4-ai生成的图表能直接用于报告-ppt吗)
+  - [5. 公司敏感数据能上传给AI分析吗？](#_5-公司敏感数据能上传给ai分析吗)
+  - [6. AI数据分析的完整工作流是什么样的？](#_6-ai数据分析的完整工作流是什么样的)
+- [写在最后](#写在最后)
+  - [📊 准备好让你的Excel自己会分析了？](#📊-准备好让你的excel自己会分析了)
+
+</div>
 ---
-
-# AI Data Analysis: Drop Excel In, Get Charts & Insights Out (2026 Guide)
 
 ## <span id="先说结论2026年ai数据分析到底行不行">先说结论：2026年AI数据分析到底行不行</span>
 
@@ -52,11 +97,11 @@ categories:
 **优势**：
 - 能力天花板高——能做回归分析、聚类、假设检验、机器学习
 - 代码可见可下载，能复用和审计
-- 512MB文件上限，处理中等规模数据没问题 
+- 512MB文件上限，处理中等规模数据没问题 [citation:20][citation:23]
 
 **劣势**：
 - 第一次用有学习成本（虽然比学Python低多了）
-- 沙盒内存有限（约2-4GB），大数据集会OOM 
+- 沙盒内存有限（约2-4GB），大数据集会OOM [citation:8]
 - 会话超时后数据丢失，要重新上传
 
 ### 路线B：AI直接理解+对话式分析（Native UI）
@@ -68,7 +113,7 @@ categories:
 **优势**：
 - 门槛极低，打开就能用
 - 跟Excel/Sheets深度集成，不用切窗口
-- Julius AI 的交互式图表体验最好 
+- Julius AI 的交互式图表体验最好 [citation:8]
 
 **劣势**：
 - 看不见代码，出错时不好排查
@@ -76,7 +121,6 @@ categories:
 - 复杂分析不如写代码的路线灵活
 
 > 💡 **我的判断**：路线A适合"做深度分析"，路线B适合"快速看一眼"。两者不是替代关系，是互补。
-
 ---
 
 ## <span id="实测三款工具同一份数据三种体验">实测三款工具：同一份数据，三种体验</span>
@@ -109,7 +153,7 @@ categories:
 
 #### 使用方式
 
-ChatGPT Plus（$20/月）→ 上传CSV → 输入分析指令 → 等待Python执行 → 看结果 
+ChatGPT Plus（$20/月）→ 上传CSV → 输入分析指令 → 等待Python执行 → 看结果 [citation:20][citation:23]
 
 #### 实测过程
 
@@ -138,8 +182,8 @@ ChatGPT 的响应：
 
 #### 亮点
 
-- **代码可下载**——这是最大优势。分析完可以直接要 `.py` 脚本，下次自动化跑 
-- **多步骤链式分析**——在同一次对话中，上一轮的中间结果（如清洗后的DataFrame）会保留，可以接着做回归、预测 
+- **代码可下载**——这是最大优势。分析完可以直接要 `.py` 脚本，下次自动化跑 [citation:20]
+- **多步骤链式分析**——在同一次对话中，上一轮的中间结果（如清洗后的DataFrame）会保留，可以接着做回归、预测 [citation:23]
 - **文件导出**——可以直接下载清洗后的CSV、图表PNG、甚至PDF报告
 
 #### 翻车点
@@ -154,7 +198,7 @@ ChatGPT 的响应：
 
 #### 使用方式
 
-2026年1月23日起，Claude in Excel 向全球 Pro 用户开放。安装方式：Excel → Microsoft Marketplace → 搜"Claude for Excel" → 安装 → `Ctrl+Alt+C` 呼出侧边栏。
+2026年1月23日起，Claude in Excel 向全球 Pro 用户开放 [citation:3]。安装方式：Excel → Microsoft Marketplace → 搜"Claude for Excel" → 安装 → `Ctrl+Alt+C` 呼出侧边栏 [citation:3][citation:6]。
 
 #### 实测过程
 
@@ -166,7 +210,7 @@ ChatGPT 的响应：
 
 Claude 的响应：
 - 直接读取当前工作簿的所有Sheet
-- 理解跨Sheet引用和公式依赖 
+- 理解跨Sheet引用和公式依赖 [citation:3]
 - 在Excel里直接生成图表（不是PNG图片，是可交互的Excel图表对象）
 - 还可以帮你写公式、做数据透视表
 
@@ -186,16 +230,16 @@ Claude 的响应：
 
 #### 独家功能
 
-- **智能单元格保护**：Claude 不会覆盖你现有的单元格数据 
-- **拖放多文件**：可一次拖入多个CSV或PDF批量分析 
-- **自动压缩**：长对话自动压缩上下文，保持性能稳定 
-- **看板生成**：输入"做一个销售看板"，直接生成带切片器的交互式Dashboard 
+- **智能单元格保护**：Claude 不会覆盖你现有的单元格数据 [citation:3]
+- **拖放多文件**：可一次拖入多个CSV或PDF批量分析 [citation:3]
+- **自动压缩**：长对话自动压缩上下文，保持性能稳定 [citation:3]
+- **看板生成**：输入"做一个销售看板"，直接生成带切片器的交互式Dashboard [citation:3][citation:6]
 
 #### 翻车点
 
 - 复杂可视化（如热力图、分面图）不如ChatGPT的matplotlib灵活
 - 统计分析能力偏浅（没有回归、聚类等）
-- 需要Claude Pro订阅（$20/月），免费用户不可用 
+- 需要Claude Pro订阅（$20/月），免费用户不可用 [citation:3]
 
 <p><em>来源：<a href="https://www.aiposthub.com/anthropic-claude-in-excel/" target="_blank" rel="noopener">Anthropic Claude in Excel 官方发布</a>、<a href="https://www.engineai.eu/article/reduce-the-amount-of-time-spent-reporting-in-excel-with-claude" target="_blank" rel="noopener">EngineAI Claude Excel 实战教程</a></em></p>
 
@@ -203,7 +247,7 @@ Claude 的响应：
 
 #### 使用方式
 
-上传CSV/Excel → 用自然语言提问 → 出图表+统计摘要+解释。界面最像"消费品"，体验最丝滑。
+上传CSV/Excel → 用自然语言提问 → 出图表+统计摘要+解释 [citation:8][citation:18]。界面最像"消费品"，体验最丝滑。
 
 #### 实测过程
 
@@ -228,26 +272,25 @@ Julius 的响应：
 | 统计摘要 | ⭐⭐⭐⭐⭐ | 自动给描述性统计，解释清晰 |
 | 自然语言交互 | ⭐⭐⭐⭐⭐ | 追问体验最好，上下文保持强 |
 | 代码透明度 | ⭐⭐⭐⭐ | 默认展示Python代码，可查看 |
-| 大数据处理 | ⭐⭐⭐⭐⭐ | Pro版32GB内存，大文件不OOM |
+| 大数据处理 | ⭐⭐⭐⭐⭐ | Pro版32GB内存，大文件不OOM [citation:8]|
 | 分析深度 | ⭐⭐⭐½ | 中等，不如ChatGPT的Python灵活 |
-| 价格 | ⭐⭐ | Pro $45/月偏贵 |
+| 价格 | ⭐⭐ | Pro $45/月偏贵 [citation:8]|
 
 #### 独家优势
 
-- **32GB RAM**：ChatGPT沙盒只有2-4GB，Julius Pro能加载多GB的CSV 
-- **可见代码**：不像ChatGPT默认折叠代码，Julius的Python/R代码直接内联展示 
-- **笔记本结构**：底层是notebook，长会话上下文保持更好 
-- **数据库直连**：Business版连Snowflake/BigQuery/Postgres 
+- **32GB RAM**：ChatGPT沙盒只有2-4GB，Julius Pro能加载多GB的CSV [citation:8]
+- **可见代码**：不像ChatGPT默认折叠代码，Julius的Python/R代码直接内联展示 [citation:8]
+- **笔记本结构**：底层是notebook，长会话上下文保持更好 [citation:8]
+- **数据库直连**：Business版连Snowflake/BigQuery/Postgres [citation:8]
 
 #### 翻车点
 
-- **价格贵**：Pro $45/月，比ChatGPT Plus贵一倍多 
-- **积分不透明**：每次分析消耗多少积分不显示，重度用户很快用完 
-- **文件自动删除**：免费版1小时、付费版7天，不持久 
+- **价格贵**：Pro $45/月，比ChatGPT Plus贵一倍多 [citation:8]
+- **积分不透明**：每次分析消耗多少积分不显示，重度用户很快用完 [citation:8]
+- **文件自动删除**：免费版1小时、付费版7天，不持久 [citation:8]
 - **简单任务杀鸡用牛刀**：问个平均数还要打开Julius，不如ChatGPT顺手
 
 <p><em>来源：<a href="https://popularaitools.ai/blog/julius-ai" target="_blank" rel="noopener">Julius AI Review 2026: Real Pricing + Hex Comparison</a>、<a href="https://letdataspeak.com/julius-ai-alternative" target="_blank" rel="noopener">Best Julius AI Alternatives 2026</a></em></p>
-
 ---
 
 ## <span id="三款工具六维度对比">三款工具六维度对比</span>
@@ -266,7 +309,6 @@ Julius 的响应：
 | **会话持久性** | 中（超时丢失）| 中（依赖Excel会话）| 低（文件7天删）|
 
 <p><em>综合评测来源：<a href="https://futurepicker.com/ai-data-analysis-tools-comparison-2026/" target="_blank" rel="noopener">FuturePicker AI数据分析工具对比2026</a>、<a href="https://aisotools.com/blog/best-ai-tools-for-data-scientists-2026" target="_blank" rel="noopener">Best AI Tools for Data Scientists 2026</a></em></p>
-
 ---
 
 ## <span id="完整工作流从脏数据到分析报告">完整工作流：从脏数据到分析报告</span>
@@ -355,7 +397,7 @@ Julius 的响应：
 | **趋势方向** | 肉眼看数据是否合理 | AI可能把下降趋势画成上升 |
 | **结论是否有数据支撑** | 每个结论对应的数据在哪？ | AI会"编"一个听起来合理的解释 |
 
-> ⚠️ **真实案例**：有人用AI分析报销数据，AI给出"差旅费占比35%"的结论。复核发现实际是12%——AI把"交通费+住宿费+餐饮费"三项加在一起当成了"差旅费"，但数据里这三项本身就是差旅费的子分类，被重复计算了。
+> ⚠️ **真实案例**：有人用AI分析报销数据，AI给出"差旅费占比35%"的结论。复核发现实际是12%——AI把"交通费+住宿费+餐饮费"三项加在一起当成了"差旅费"，但数据里这三项本身就是差旅费的子分类，被重复计算了 [citation:21]。
 
 ### <span id="step-5导出报告">Step 5：导出报告</span>
 
@@ -434,7 +476,6 @@ ChatGPT 会生成可下载的PDF文件。
 
 输出：3张图表 + 一段结论 + 2条产品优化建议。
 ```
-
 ---
 
 ## <span id="7个避坑指南我把坑都踩完了">7个避坑指南：我把坑都踩完了</span>
@@ -445,7 +486,7 @@ ChatGPT 会生成可下载的PDF文件。
 
 **原因**：大多数AI工具对单次输入有token限制。1200行的数据可能只读了前800行。
 
-**怎么识别**：让AI回答"你分析了多少行数据？"——对比原始行数。如果差很多，就是被截断了。
+**怎么识别**：让AI回答"你分析了多少行数据？"——对比原始行数。如果差很多，就是被截断了 [citation:21]。
 
 **怎么避免**：超大文件先抽样（"随机抽取1000行"），或分批次上传。
 
@@ -453,7 +494,7 @@ ChatGPT 会生成可下载的PDF文件。
 
 **症状**：AI给了一个百分比，你用计算器验算，对不上。
 
-**原因**：AI不是计算器。它的强项是语言理解，精确运算不是强项。
+**原因**：AI不是计算器。它的强项是语言理解，精确运算不是强项 [citation:21]。
 
 **怎么避免**：
 - 关键数字100%人工复核
@@ -512,7 +553,6 @@ ChatGPT 会生成可下载的PDF文件。
 - 上传前脱敏：姓名→编号、手机号→前3后4、金额→取整到千
 - 企业用户务必用 Enterprise 计划（签DPA、数据不训练）
 - 永远不要在AI对话中包含真实姓名、身份证号、银行卡号
-
 ---
 
 ## <span id="定价对比你该花多少钱">定价对比：你该花多少钱</span>
@@ -537,7 +577,6 @@ ChatGPT 会生成可下载的PDF文件。
 | 每天做数据分析 | Julius Pro 或 ChatGPT Plus | $20-45 |
 | 数据团队/有数据库 | Noteable Pro 或 Hex | $25-52/席 |
 | 企业/合规敏感 | ChatGPT Enterprise 或 Claude Enterprise | 定制报价 |
-
 ---
 
 ## <span id="什么时候不该用ai分析数据">什么时候不该用AI分析数据</span>
@@ -553,22 +592,21 @@ ChatGPT 会生成可下载的PDF文件。
 | **超大数据（百万行+）** | 沙盒内存不够 | Python本地/Spark |
 | **数据高度敏感** | 上传第三方有泄露风险 | 本地工具/私有部署 |
 | **需要因果推断** | AI擅长相关性，因果要靠人 | 统计检验+领域知识 |
-
 ---
 
 ## <span id="faq">FAQ</span>
 
 ### 1. AI数据分析会算错吗？准确率到底多少？
 
-会算错，而且算得很自信。实测中，AI在简单聚合（求和、均值、计数）上准确率接近100%，但在复杂条件计算、百分比推导、跨表关联时会出现"计算幻觉"——给出一个看似合理但错误的数字。高盛分析师用Claude做财务建模时，每个数字都要人工复核。最佳实践：永远用计算器或Excel公式交叉验证AI给出的关键数字，把它当"初级分析师"而非"计算器"。
+会算错，而且算得很自信。实测中，AI在简单聚合（求和、均值、计数）上准确率接近100%，但在复杂条件计算、百分比推导、跨表关联时会出现"计算幻觉"——给出一个看似合理但错误的数字。高盛分析师用Claude做财务建模时，每个数字都要人工复核。最佳实践：永远用计算器或Excel公式交叉验证AI给出的关键数字，把它当"初级分析师"而非"计算器" [citation:21]。
 
 ### 2. ChatGPT、Claude和Julius AI选哪个？
 
-看你的场景：① 已经付了ChatGPT Plus $20/月 → 直接用Advanced Data Analysis，无需额外付费，Python沙盒能力强；② 常用Excel且不想学新工具 → Claude in Excel（Ctrl+Alt+C呼出侧边栏），直接在Excel里对话；③ 完全不会代码、想要最简体验 → Julius AI，自然语言提问即出图表，但Pro $45/月偏贵；④ 数据在数据库/仓库里 → Noteable或Hex，支持Snowflake/BigQuery直连。
+看你的场景：① 已经付了ChatGPT Plus $20/月 → 直接用Advanced Data Analysis，无需额外付费，Python沙盒能力强；② 常用Excel且不想学新工具 → Claude in Excel（Ctrl+Alt+C呼出侧边栏），直接在Excel里对话；③ 完全不会代码、想要最简体验 → Julius AI，自然语言提问即出图表，但Pro $45/月偏贵；④ 数据在数据库/仓库里 → Noteable或Hex，支持Snowflake/BigQuery直连 [citation:2][citation:5]。
 
 ### 3. AI能处理多大的Excel文件？
 
-ChatGPT Advanced Data Analysis 文件上限512MB，但Python沙盒内存约2-4GB，超过10万行或50+列的宽表可能OOM。Julius AI Pro提供32GB内存，能处理多GB的CSV。Claude in Excel受Excel本身行数限制（104万行）。对于超大数据集，建议先抽样或用SQL在数据库端预聚合，再把结果交给AI分析。
+ChatGPT Advanced Data Analysis 文件上限512MB，但Python沙盒内存约2-4GB，超过10万行或50+列的宽表可能OOM。Julius AI Pro提供32GB内存，能处理多GB的CSV。Claude in Excel受Excel本身行数限制（104万行）。对于超大数据集，建议先抽样或用SQL在数据库端预聚合，再把结果交给AI分析 [citation:8][citation:20]。
 
 ### 4. AI生成的图表能直接用于报告/PPT吗？
 
@@ -576,7 +614,7 @@ ChatGPT Advanced Data Analysis 文件上限512MB，但Python沙盒内存约2-4GB
 
 ### 5. 公司敏感数据能上传给AI分析吗？
 
-取决于平台和计划。OpenAI Enterprise和Anthropic Enterprise都承诺数据不用于训练且提供加密隔离。ChatGPT Plus/Claude Pro的消费者计划理论上也有数据保护，但合规敏感行业（金融、医疗、政府）建议：① 用Enterprise计划签DPA；② 上传前脱敏（去姓名、身份证、金额取整）；③ 避免上传含PII的原始数据。Julius AI文件在免费版1小时后自动删除，付费版7天，Ultra版持久存储。
+取决于平台和计划。OpenAI Enterprise和Anthropic Enterprise都承诺数据不用于训练且提供加密隔离。ChatGPT Plus/Claude Pro的消费者计划理论上也有数据保护，但合规敏感行业（金融、医疗、政府）建议：① 用Enterprise计划签DPA；② 上传前脱敏（去姓名、身份证、金额取整）；③ 避免上传含PII的原始数据。Julius AI文件在免费版1小时后自动删除，付费版7天，Ultra版持久存储 [citation:8]。
 
 ### 6. AI数据分析的完整工作流是什么样的？
 
@@ -590,7 +628,7 @@ ChatGPT Advanced Data Analysis 文件上限512MB，但Python沙盒内存约2-4GB
 
 一年前你还得写Python才能做数据分析，现在——
 
-- 不会Excel公式的行政同事，用 Claude in Excel 5分钟做出了月度汇报看板 
+- 不会Excel公式的行政同事，用 Claude in Excel 5分钟做出了月度汇报看板 [citation:1]
 - 做市场的朋友，把CSV丢给 ChatGPT，3分钟拿到了渠道ROI对比图
 - 我自己的工作流：脏数据 → ChatGPT清洗+分析 → Claude写结论 → 复制到PPT，全程不到20分钟
 
@@ -602,14 +640,13 @@ ChatGPT Advanced Data Analysis 文件上限512MB，但Python沙盒内存约2-4GB
 
 <div class="cta-box">
 
-### 准备好让你的Excel自己会分析了？
+### 📊 准备好让你的Excel自己会分析了？
 
 1. **收藏**这篇指南——下次拿到数据，按Step 1-5的流程走，5步出报告
 2. **评论**分享你的AI数据分析经历——好用的提示词、踩过的坑，我来补充进文章
 3. **订阅**本博客——后续会出《Claude in Excel 实战：从安装到精通》和《ChatGPT Advanced Data Analysis 高级技巧：回归、聚类、预测》
 
 </div>
-
 ---
 
 <hr>
@@ -618,3 +655,87 @@ ChatGPT Advanced Data Analysis 文件上限512MB，但Python沙盒内存约2-4GB
 
 <p><small><strong>相关阅读：</strong> <a href="/posts/ai-10000-word-article-workflow">用AI一天写完万字长文：完整工作流拆解</a> · <a href="/posts/chatgpt-vs-claude-vs-gemini-2026">ChatGPT vs Claude vs Gemini 2026深度对比</a> · <a href="/posts/ai-video-generation-2026-sora-kling-runway">AI视频生成2026：Sora/Kling/Runway实测对比</a> · <a href="/posts/local-llm-deployment-guide-llama4-qwen3">本地部署开源大模型完全指南</a> · <a href="/posts/ai-image-generators-ultimate-comparison">AI绘画工具终极对决</a></small></p>
 
+<style>
+.reading-time {
+  background: #f0fdf4;
+  border-left: 4px solid #22c55e;
+  padding: 8px 16px;
+  margin: 16px 0;
+  border-radius: 4px;
+  font-size: 0.95em;
+  color: #14532d;
+}
+.toc {
+  background: #fafbfc;
+  border: 1px solid #e4e6eb;
+  border-radius: 10px;
+  padding: 20px 28px;
+  margin: 24px 0 32px;
+}
+.toc h2 {
+  margin-top: 0;
+  font-size: 1.1em;
+}
+.toc a {
+  color: #4a5568;
+  text-decoration: none;
+  display: block;
+  padding: 3px 0;
+}
+.toc a:hover {
+  color: #22c55e;
+  text-decoration: underline;
+}
+.cta-box {
+  background: linear-gradient(135deg, #22c55e 0%, #0ea5e9 100%);
+  color: white;
+  border-radius: 16px;
+  padding: 28px 32px;
+  margin: 40px 0 24px;
+  text-align: center;
+}
+.cta-box h3 {
+  color: white;
+  margin-top: 0;
+}
+.cta-box a {
+  color: #fde68a;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 16px 0 24px;
+  font-size: 0.88em;
+}
+th {
+  background: #22c55e;
+  color: white;
+  padding: 10px 12px;
+  text-align: left;
+  font-weight: 600;
+}
+td {
+  padding: 9px 12px;
+  border-bottom: 1px solid #e4e6eb;
+}
+tr:nth-child(even) {
+  background: #f0fdf4;
+}
+tr:hover {
+  background: #dcfce7;
+}
+blockquote {
+  border-left: 4px solid #0ea5e9;
+  padding: 12px 20px;
+  margin: 16px 0;
+  background: #f0f9ff;
+  font-style: italic;
+  color: #0c4a6e;
+}
+code {
+  background: #f1f3f5;
+  padding: 2px 6px;
+  border-radius: 3px;
+  font-size: 0.9em;
+}
+</style>
