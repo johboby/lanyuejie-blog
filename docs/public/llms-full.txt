@@ -17,9 +17,6 @@
 - 农业标准化基础数据库：https://risk.cycu.top
 ## 研究报告
 
-- [地平线智驾外溢、蔚来神玑落地，人形机器人量产前夜｜AI 科技周报](/posts/2026-09-27-horizon-robotics-industry-news.html)：地平线智驾外溢、蔚来神玑落地，人形机器人量产前夜｜AI 科技周报
-- [TPU上天、DGX SPARK定价，人形机器人×边缘AI｜AI 科技周报](/posts/2026-09-28-ai-tech-weekly.html)：TPU上天、DGX SPARK定价，人形机器人×边缘AI｜AI 科技周报
-- [车规芯片认证新规、电网采购8500台机器人｜AI 科技周报](/posts/2026-09-29-auto-chip-certification.html)：车规芯片认证新规、电网采购8500台机器人｜AI 科技周报
 - [寒武纪37亿利润、GDPS千台机器人、DeepSeek九芯Day-0｜AI科技周报](/posts/2026-10-24-ai-tech-weekly.html)：寒武纪37亿利润、GDPS千台机器人、DeepSeek九芯Day-0｜AI科技周报
 - [寒武纪Q3两本账：37亿利润背后的147亿备货与思元690赌局](/posts/2026-10-24-cambricon-q3-two-ledgers.html)：寒武纪Q3两本账：37亿利润背后的147亿备货与思元690赌局
 - [DeepSeek V4 Day-0九芯适配：芯模协同与国产算力生态的重构](/posts/2026-10-24-deepseek-v4-day0-domestic-chips.html)：DeepSeek V4 Day-0九芯适配：芯模协同与国产算力生态的重构
@@ -34,7 +31,6 @@
 - [Agent Skills 与 PTC：让 LLM 从「会思考」到「会干活」的技能操作系统](/posts/agent-skills-and-ptc.html)：Agent Skills 与 PTC：让 LLM 从「会思考」到「会干活」的技能操作系统
 - [Agent 工作流：32 个框架对 30 条标准](/posts/agent-workflows.html)：Agent Workflows: Architecture, Frameworks, and Optimization
 - [Agentic Coding 2026：当代码被 agent 写完，软件工程变成什么](/posts/agentic-coding-paradigm-2026.html)：Agentic Coding 2026：当代码被 agent 写完，软件工程变成什么
-- [水农经济周报：2026年农业 AI 趋势与市场观察 — 揽月界博客](/posts/agriculture-weekly-data-report-nvsheng-jun.html)：水农经济周报：2026年农业 AI 趋势与市场观察 — 揽月界博客
 - [AI辅助万字长文写作：一天完成的完整工作流拆解](/posts/ai-10000-word-article-workflow.html)：AI辅助万字长文写作：一天完成的完整工作流拆解
 - [给智能体建队列：预防护理的方法论](/posts/ai-agent-cohort-design.html)：Do AI Agents need Preventive Care? An Epidemiologic Cohort Design for Agentic AI
 - [2025-2026年中国智能体产业深度研究报告](/posts/ai-agent-industry-report-2025-2026.html)：2025-2026年中国智能体产业深度研究报告
@@ -86,32 +82,48 @@
 - [From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026](/posts/cccc.html)：From Satellites to Forecasts: 遥感气象AI研究选题完全指南 2026
 - [ChatGPT vs Claude vs Gemini: 2026年三大AI深度对比](/posts/chatgpt-vs-claude-vs-gemini-2026.html)：ChatGPT vs Claude vs Gemini: 2026年三大AI深度对比
 - [2026 下半年中国经济 × AI：词元经济、数据要素与 K 型分化的宏观联动](/posts/china-economy-ai-2026-macro-linkage.html)：2026 下半年中国经济 × AI：词元经济、数据要素与 K 型分化的宏观联动
+- [Claude 上市首日的性能降级：一场关于大模型 SLA 的行业公开课](/posts/claude-ipo-day-one-degradation-2026.html)：Claude 上市首日的性能降级：一场关于大模型 SLA 的行业公开课
+- [CompassRAG：让多轮检索带着证据记忆走](/posts/compassrag-multi-turn-graphrag.html)：CompassRAG: Navigating Multi-Turn GraphRAG with Dynamic Evidence Memory and Retrieval
 - [文化基因解码与数智化保护——丝绸之路漆艺遗产的数字化保护策略](/posts/cultural-gene-decoding-digital-preservation.html)：文化基因解码与数智化保护——丝绸之路漆艺遗产的数字化保护策略
+- ['Cursor 的 Agent SDK：把](/posts/cursor-agent-sdk-2026.html)：'Cursor 的 Agent SDK：把
 - [数据要素市场 2026：从'资产入表'到'可交易'的最后一公里](/posts/data-element-market-2026.html)：数据要素市场 2026：从'资产入表'到'可交易'的最后一公里
 - [Deep Work in 2026: 4-Hour Focus in the Short-Video Era](/posts/deep-work-2026-short-video-focus.html)：Deep Work in 2026: 4-Hour Focus in the Short-Video Era
+- [DeepSeek R3 的 MIT 许可证：一次真正的开源事件](/posts/deepseek-r3-mit-license-2026.html)：DeepSeek R3 的 MIT 许可证：一次真正的开源事件
+- [DeepSeek 限额之后：免费大模型的黄昏与 20 万字对话里的人](/posts/deepseek-rate-limit-2026.html)：DeepSeek 限额之后：免费大模型的黄昏与 20 万字对话里的人
+- ['DeepSeek V4 与百万上下文普惠：当](/posts/deepseek-v4-million-context-2026.html)：'DeepSeek V4 与百万上下文普惠：当
 - [早起100天实验：睡眠数据、工作效率、情绪变化的完整记录](/posts/early-rising-100-days.html)：早起100天实验：睡眠数据、工作效率、情绪变化的完整记录
 - [100 Days Early Rising: Data, Sleep & Mood (2026)](/posts/early-rising-100-days-experiment-2026.html)：100 Days Early Rising: Data, Sleep & Mood (2026)
 - [经济政策不确定性与AI计量方法应用](/posts/economic-policy-ai-econometrics.html)：经济政策不确定性与AI计量方法应用
 - [端侧 AI 2026：从'回答问题'到'执行任务'，智能正在离开云端](/posts/edge-ai-2026-on-device-trend.html)：端侧 AI 2026：从'回答问题'到'执行任务'，智能正在离开云端
 - [端侧 AI 2026：智能离开云端的三条落地路径](/posts/edge-ai-agent-paths-2026.html)：端侧 AI 2026：智能离开云端的三条落地路径
 - [324 KB 的向量数据库：手机上的 RAG](/posts/edgevdb-on-device-rag.html)：EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG
+- [多模态智能体的记忆经济学：EffiMem 如何把成本压下来](/posts/effimem-multimodal-agent-memory.html)：EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization
 - [具身智能 2026：从'能跳'到'进厂'的产业全景深度报告](/posts/embodied-ai-2026-deep-report.html)：具身智能 2026：从'能跳'到'进厂'的产业全景深度报告
 - [具身智能 2026：从'能跳'到'进厂'，规模部署的三道硬门槛](/posts/embodied-ai-2026-scale-deployment.html)：具身智能 2026：从'能跳'到'进厂'，规模部署的三道硬门槛
 - [具身智能投资图谱 2026：估值、财务与产能的交叉验证](/posts/embodied-ai-investment-map-2026.html)：具身智能投资图谱 2026：估值、财务与产能的交叉验证
+- [2026 年具身智能世界模型论文版图：谁在做，做什么，谁买单](/posts/embodied-ai-world-model-arxiv-2026.html)：2026 年具身智能世界模型论文版图：谁在做，做什么，谁买单
 - [能源与气候前沿行业报告](/posts/energy-climate-industry-report.html)：能源与气候前沿行业报告
 - [中国能源与制造业趋势研究](/posts/energy-manufacturing-trends-2026h1.html)：中国能源与制造业趋势研究
+- [王菲带着两个女儿，唱了一首 20 年前写给李嫣的歌](/posts/faye-wong-smile-angel-20th-2026.html)：王菲带着两个女儿，唱了一首 20 年前写给李嫣的歌
 - [Feynman + AI: Learn Any Skill by Teaching (2026)](/posts/feynman-learning-method-ai-2026.html)：Feynman + AI: Learn Any Skill by Teaching (2026)
 - [Feynman Technique + AI: How to Master Any Skill by \](/posts/feynman-technique-ai-2026.html)：Feynman Technique + AI: How to Master Any Skill by \
 - [Fine-Tune Your Own AI Model: Full Pipeline 2026](/posts/fine-tune-ai-model-complete-guide-2026.html)：Fine-Tune Your Own AI Model: Full Pipeline 2026
 - [Forward-Forward 算法 + 模拟噪声训练：无反向传播与噪声硬件的协同验证](/posts/forward-forward-aihwkit-analog-noise.html)：Forward-Forward 算法 + 模拟噪声训练：无反向传播与噪声硬件的协同验证
 - [最新前沿数据库技术全景综述（2026）](/posts/frontier-database-tech-2026.html)：最新前沿数据库技术全景综述（2026）
 - [2026前沿技术全景汇总：从AI到量子，从聚变到基因](/posts/frontier-tech-2026-overview.html)：2026前沿技术全景汇总：从AI到量子，从聚变到基因
+- [银河通用、北大、宁德时代共建具身智能实验室：产学研的第三种形态](/posts/galbot-pku-catl-embodied-ai-lab-2026.html)：银河通用、北大、宁德时代共建具身智能实验室：产学研的第三种形态
+- ['Gemini 3 Deep Think：谷歌把](/posts/gemini-3-deep-think-2026.html)：'Gemini 3 Deep Think：谷歌把
 - [2026年全球全行业深度展望与战略洞察报告](/posts/global-industry-outlook-2026.html)：2026年全球全行业深度展望与战略洞察报告
 - [全球价值链韧性与安全研究](/posts/global-value-chain-resilience.html)：全球价值链韧性与安全研究
 - [图在 LLM 系统中的角色](/posts/graph-mediated-llm-systems.html)：Graph-Mediated Large Language Model Systems in the Agentic Era: Reasoning, Knowledge, Retrieval, Execution, and Coordination
+- ['鸿蒙装机量破 1 亿：一个](/posts/harmonyos-100m-installed-base-2026.html)：'鸿蒙装机量破 1 亿：一个
+- [户均 2.52 人，开发商却在卖三居](/posts/household-2-52-three-bedroom-2026.html)：户均 2.52 人，开发商却在卖三居
+- ['昇腾 950 超节点：一个被](/posts/huawei-ascend-950-supernode-2026.html)：'昇腾 950 超节点：一个被
 - [Humanoid Robots at Home 2026: Progress & Reality](/posts/humanoid-robot-home-2026.html)：Humanoid Robots at Home 2026: Progress & Reality
 - [具身智能核心零部件供应链 2026：关节模组、丝杠与灵巧手的真实格局](/posts/humanoid-robot-supply-chain-2026.html)：具身智能核心零部件供应链 2026：关节模组、丝杠与灵巧手的真实格局
+- [姚顺雨凌晨在 Reddit 回答了 100 个问题](/posts/hunyuan-ama-2026.html)：姚顺雨凌晨在 Reddit 回答了 100 个问题
 - [工业智能体：从感知到自主决策的工厂革命](/posts/industrial-ai-agent-2026.html)：2026 工业 AI Agent 技术全景——架构、协议、落地与未来
+- [苹果在设置里塞了一个滑块：Liquid Glass 的半年反思](/posts/ios-27-liquid-glass-slider-2026.html)：苹果在设置里塞了一个滑块：Liquid Glass 的半年反思
 - [开源模型登顶编程榜：Kimi K3 之后，'闭源=最强'的等式还成立吗](/posts/kimi-k3-open-source-frontier.html)：开源模型登顶编程榜：Kimi K3 之后，'闭源=最强'的等式还成立吗
 - [给2026年毕业生的信：在AI时代，什么才是真正不可替代的能力？](/posts/letter-to-2026-graduates.html)：给2026年毕业生的信：在AI时代，什么才是真正不可替代的能力？
 - [大模型推理优化技术综述：从量化到端侧部署的完整图谱](/posts/llm-inference-optimization-survey.html)：大模型推理优化技术综述：从量化到端侧部署的完整图谱
@@ -130,7 +142,9 @@
 - [新大众文艺：数字时代的人民性重建与文艺生态重构](/posts/new-mass-art.html)：概念谱系、形态流变、技术逻辑与治理路径
 - [Notion AI Second Brain 2026: PARA Setup & Free Template](/posts/notion-ai-second-brain-2026.html)：Notion AI Second Brain 2026: PARA Setup & Free Template
 - [Notion + AI Second Brain: My Complete Setup & Free Template](/posts/notion-ai-second-brain-guide.html)：Notion + AI Second Brain: My Complete Setup & Free Template
+- [NOVA：从人在回路到人在环外](/posts/nova-self-evolving-researchers.html)：A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization
 - [开源模型出海 2026：权重下载量与 Token 调用量的两张地图](/posts/open-source-models-going-global-2026.html)：开源模型出海 2026：权重下载量与 Token 调用量的两张地图
+- [庞众望的答辩：从沧州市高三到清华精密仪器系，走了九年](/posts/pang-zhongwang-phd-defense-2026.html)：庞众望的答辩：从沧州市高三到清华精密仪器系，走了九年
 - [后殖民研究与去殖民化：从萨义德到全球南方的认识论重构](/posts/postcolonial-studies-decolonization.html)：后殖民研究与去殖民化：从萨义德到全球南方的认识论重构
 - [Python + AI: Build a Smart Customer Service Bot in 100 Lines](/posts/python-ai-customer-service-bot.html)：Python + AI: Build a Smart Customer Service Bot in 100 Lines
 - [量子+AI 混合计算 2026：纠错跨阈值与三条真实技术路线](/posts/quantum-ai-hybrid-computing-2026.html)：量子+AI 混合计算 2026：纠错跨阈值与三条真实技术路线
@@ -140,9 +154,11 @@
 - [Robotaxi 商业化 2026：单城打平、法规落地、VLA 叙事](/posts/robotaxi-commercial-2026.html)：Robotaxi 商业化 2026：单城打平、法规落地、VLA 叙事
 - [存储与推理科研知识：从知识图谱到可验证思维链](/posts/scientific-knowledge-storage-reasoning-2026.html)：存储与推理科研知识：从知识图谱到可验证思维链
 - [七种神经元模型：从生物物理到人工智能的计算谱系](/posts/seven-neuron-models.html)：LIF · Izhikevich · Hodgkin-Huxley · AdEx · FitzHugh-Nagumo · Morris-Lecar · Hindmarsh-Rose
+- [华为作为共同署名单位出现在 Nature Communications：产学研的一种新形态](/posts/siamese-foundation-model-nature-comms-2026.html)：华为作为共同署名单位出现在 Nature Communications：产学研的一种新形态
 - [Sim2Real 技术观察：从虚拟训练场到真实世界的桥梁](/posts/sim2real-observation.html)：Sim2Real 技术观察：从虚拟训练场到真实世界的桥梁
 - [热门小模型（SLM）技术全景：从蒸馏压缩到端侧智能](/posts/small-language-models-2026.html)：Small Language Models in 2026: Architecture, Distillation, Edge Deployment, and the Efficiency Frontier
 - [空间建模：从固定图结构到动态构建图，捕获长距离相关性，缓解过平滑问题](/posts/spatial-modeling-gnn.html)：空间建模：从固定图结构到动态构建图，捕获长距离相关性，缓解过平滑问题
+- [structRFM 登上 Nature：中国科大给 RNA 装上了一个开源基础模型](/posts/structrfm-rna-nature-2026.html)：structRFM 登上 Nature：中国科大给 RNA 装上了一个开源基础模型
 - [科技爆炸：从指数增长、递归自我改进到范式协同的全面考察](/posts/technological-explosion.html)：科技爆炸：从指数增长、递归自我改进到范式协同的全面考察
 - [时间建模：从静态时间处理到差分增强，更好地处理急剧变化的时间序列](/posts/temporal-modeling-time-series.html)：时间建模：从静态时间处理到差分增强，更好地处理急剧变化的时间序列
 - [词元经济 2026：Token 如何成为 AI 时代的计量单位](/posts/token-economy-2026-research.html)：词元经济 2026：Token 如何成为 AI 时代的计量单位
@@ -150,4 +166,5 @@
 - [Web3死了吗？2026年区块链技术的真实应用场景](/posts/web3-2026-real-use-cases.html)：Web3死了吗？2026年区块链技术的真实应用场景
 - [为什么我劝你现在就开始写博客（即使没人看）](/posts/why-start-blogging-now.html)：为什么我劝你现在就开始写博客（即使没人看）
 - [世界模型 2026：从'生成视频'到'物理世界模拟器'的技术拐点](/posts/world-models-2026-technical-frontier.html)：世界模型 2026：从'生成视频'到'物理世界模拟器'的技术拐点
+- [张水华跑完黄石：35 岁的转型，6 周 6 场 5 冠 1 亚](/posts/zhang-shuihua-huangshi-marathon-2026.html)：张水华跑完黄石：35 岁的转型，6 周 6 场 5 冠 1 亚
 - [中医与中国文化一体同构：从'共用心脏'到自主知识体系](/posts/zhongyi-zhongguo-wenhua-yititonggou.html)：中医与中国文化一体同构：从'共用心脏'到自主知识体系

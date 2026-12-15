@@ -449,7 +449,17 @@ function buildHome(posts) {
 function buildPost(p, posts) {
   const P = '../'
   const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
-  const tocHtml = p.toc && p.toc.length ? `<nav class="post-toc"><h4>本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
+  const tocHtml = p.toc && p.toc.length ? `<nav class="side-block post-toc"><h4><span class="icon solid fa-list"></span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
+  const tagCount = {}
+  for (const x of posts) for (const t of x.tags) tagCount[t] = (tagCount[t] || 0) + 1
+  const topTags = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a]).slice(0, 8)
+  const catHtml = `<nav class="side-block post-cats"><h4><span class="icon solid fa-th-large"></span> 分类浏览</h4><ul>
+    <li><a href="${P}archive.html">全部文章 <small>${posts.length}</small></a></li>
+    ${topTags.map(t => `<li><a href="${P}search.html?q=${encodeURIComponent(t)}">${escHtml(t)} <small>${tagCount[t]}</small></a></li>`).join('\n    ')}
+  </ul></nav>`
+  const tagHtml = p.tags.length ? `<nav class="side-block post-tags"><h4><span class="icon solid fa-tags"></span> 本文关键词</h4><div class="tag-cloud">${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}" rel="tag">${escHtml(t)}</a>`).join('')}</div></nav>` : ''
+  const sideRelatedHtml = related.length ? `<nav class="side-block post-related"><h4><span class="icon solid fa-newspaper"></span> 同话题文章</h4><ul>${related.map(r => `<li><a href="${P}posts/${r.slug}.html">${escHtml(r.title)}</a></li>`).join('')}</ul></nav>` : ''
+  const sidebarHtml = `<aside class="post-sidebar">${catHtml}${tagHtml}${tocHtml}${sideRelatedHtml}</aside>`
   const blogPosting = JSON.stringify({
     '@context': 'https://schema.org',
     '@type': 'BlogPosting',
@@ -498,9 +508,10 @@ function buildPost(p, posts) {
 
 		<!-- Content + TOC -->
 		<section class="post-layout">
-			<aside class="post-toc-wrap">${tocHtml}</aside>
+			${sidebarHtml}
 			<div class="post-content">
 ${p.html}
+${p.tags.length ? `<footer class="post-keywords"><span class="icon solid fa-tags"></span> <strong>关键词：</strong>${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}" rel="tag">${escHtml(t)}</a>`).join(' · ')}</footer>` : ''}
 			</div>
 		</section>
 ` + (related.length ? `
