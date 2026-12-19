@@ -2,7 +2,7 @@
 title: "RAG 的生命周期：从索引到编排"
 subtitle: "Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect"
 author: "Chenming Tang et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约10分钟"
 tags: ["RAG", "Agentic", "检索增强生成", "生命周期"]
 ---

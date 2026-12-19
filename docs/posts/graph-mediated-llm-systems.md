@@ -2,7 +2,7 @@
 title: "图在 LLM 系统中的角色"
 subtitle: "Graph-Mediated Large Language Model Systems in the Agentic Era: Reasoning, Knowledge, Retrieval, Execution, and Coordination"
 author: "Haihui Liu et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约10分钟"
 tags: ["图", "Graph", "LLM", "多智能体"]
 ---

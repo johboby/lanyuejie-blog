@@ -2,7 +2,7 @@
 title: "让裁判会查证：Agent-as-a-Judge 的活跃评判"
 subtitle: "Agent-as-a-Judge: Active Evaluators, Evaluation-Directed Checks, and the Mechanisms Behind Trusted Judging"
 author: "Runyang You et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约12分钟"
 tags: ["LLM-as-a-Judge", "Agent-as-a-Judge", "评估", "评测"]
 ---

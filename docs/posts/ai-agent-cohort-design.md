@@ -2,7 +2,7 @@
 title: "给智能体建队列：预防护理的方法论"
 subtitle: "Do AI Agents need Preventive Care? An Epidemiologic Cohort Design for Agentic AI"
 author: "Shu Jiang et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约10分钟"
 tags: ["Agent", "队列设计", "方法论", "安全"]
 ---

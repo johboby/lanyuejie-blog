@@ -2,7 +2,7 @@
 title: "自主科研的科学：把多智能体研究拆成三个量"
 subtitle: "On the science of autonomous research and discovery I"
 author: "Tianze Jiang et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约12分钟"
 tags: ["MARS", "自主科研", "多智能体", "持续学习"]
 ---

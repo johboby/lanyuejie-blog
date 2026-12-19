@@ -2,7 +2,7 @@
 title: "攻击智能体的时间线：从命名到警报"
 subtitle: "Cyber Security in the Age of Attack Agents: A Timeline and Analysis of Agentic Offensive Frameworks, 2024 to 2026"
 author: "Xavier Bellekens"
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约12分钟"
 tags: ["网络安全", "攻击智能体", "时间线", "实证"]
 ---

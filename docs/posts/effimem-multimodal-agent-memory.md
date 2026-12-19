@@ -2,7 +2,7 @@
 title: "多模态智能体的记忆经济学：EffiMem 如何把成本压下来"
 subtitle: "EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization"
 author: "Hongjun Liu et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约14分钟"
 tags: ["多模态智能体", "记忆管理", "KV缓存", "EffiMem", "长程决策"]
 ---

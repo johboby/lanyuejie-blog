@@ -2,7 +2,7 @@
 title: "324 KB 的向量数据库：手机上的 RAG"
 subtitle: "EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG"
 author: "Jigyansha Jeevan Rout et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约12分钟"
 tags: ["EdgeVDB", "向量数据库", "RAG", "端侧"]
 ---

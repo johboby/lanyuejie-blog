@@ -1,6 +1,6 @@
 ---
 title: 寒武纪37亿利润、GDPS千台机器人、DeepSeek九芯Day-0｜AI科技周报
-date: 2026-10-24T00:00:00.000Z
+date: 2026-10-24
 tags:
   - AI周报
   - 寒武纪

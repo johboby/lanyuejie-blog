@@ -202,19 +202,36 @@ function frontMatter(text) {
   if (!m) return { data, body: text }
   const fmEnd = m[0].length
   let listKey = null
+  let blockKey = null, blockStyle = '', blockLines = []
+  const flushBlock = () => {
+    if (!blockKey) return
+    const sep = blockStyle === '|' ? '\n' : ' '
+    data[blockKey] = blockLines.map(l => l.trim()).filter(Boolean).join(sep)
+    blockKey = null
+    blockStyle = ''
+    blockLines = []
+    listKey = null
+  }
   for (const line of m[1].split(/\r?\n/)) {
+    // 块标量续行（`description: >-` / `|-` 等）：消费后续缩进行
+    if (blockKey) {
+      if (/^\s/.test(line) && line.trim() !== '') { blockLines.push(line); continue }
+      flushBlock()
+    }
     const item = line.match(/^\s+-\s+(.*)$/)
     if (item && listKey) { data[listKey].push(item[1].trim().replace(/^["'](.*)["']$/, '$1')); continue }
     const idx = line.indexOf(':')
     if (idx < 0) continue
     const k = line.slice(0, idx).trim()
     const v = line.slice(idx + 1).trim()
+    if (/^[>|][+-]?$/.test(v)) { flushBlock(); blockKey = k; blockStyle = v[0]; blockLines = []; continue }
     if (v === '') { data[k] = []; listKey = k }
     else if (/^\[.*\]$/.test(v)) {
       data[k] = v.slice(1, -1).split(',').map(s => s.trim().replace(/^["'](.*)["']$/, '$1')).filter(Boolean)
       listKey = null
     } else { data[k] = v.replace(/^["'](.*)["']$/, '$1'); listKey = null }
   }
+  flushBlock()
   return { data, body: text.slice(fmEnd) }
 }
 
@@ -830,7 +847,11 @@ function main() {
     let title = (data.title && String(data.title).trim()) || slug.replace(/^\d{4}-?\d{2}-?\d{2}-?/, '').replace(/-/g, ' ').trim() || slug
     if (!(data.title && String(data.title).trim())) console.log('  ! 无 title，用 slug:', f, '→', title)
     const tags = Array.isArray(data.tags) ? data.tags : (data.tags ? String(data.tags).split(',').map(s => s.trim()).filter(Boolean) : [])
-    const excerpt = data.excerpt || stripMd(body).slice(0, 120) + '…'
+    // 摘要优先级：显式 excerpt > description（块标量/行内均解析为文本）> 正文前 120 字降级
+    // 修复：description 原先被忽略，正文以 HTML（阅读时间/目录块）开头时会产生带标记的劣质 meta
+    const descVal = (data.description && typeof data.description === 'string' && data.description.trim())
+      ? cleanMetaText(data.description) : ''
+    const excerpt = data.excerpt || descVal || stripMd(body).slice(0, 120) + '…'
     const readingTime = calcReading(body)
     return {
       slug,
@@ -881,7 +902,28 @@ function main() {
 
 // 辅助：去掉 markdown 标记取纯文本
 function stripMd(s) {
-  return s.replace(/[#>*`\-\[\]()|!]/g, ' ').replace(/\s+/g, ' ').trim()
+  // 先剔除 HTML 标签/实体，再剔除 markdown 标点，避免正文以 HTML（阅读时间/目录块）开头时产出带标记的摘要
+  return s
+    .replace(/<style[\s\S]*?<\/style>/gi, ' ')
+    .replace(/<script[\s\S]*?<\/script>/gi, ' ')
+    .replace(/<[^>]{1,200}>/g, ' ')
+    .replace(/&#?\w+;/g, ' ')
+    .replace(/[#>*`\-\[\]()|!]/g, ' ')
+    .replace(/\s+/g, ' ').trim()
+}
+// 摘要/描述净化为可读纯文本：只去掉 markdown 标记噪声（** __ # ` > HTML/实体），
+// 保留连字符、括号等合法散文，避免 stripMd 误伤 "Causal-Encoder-Decoder" 之类的术语
+function cleanMetaText(s) {
+  let t = String(s).trim()
+    .replace(/<[^>]{1,200}>/g, ' ')
+    .replace(/&#?\w+;/g, ' ')
+    .replace(/\*\*|__/g, '')
+    .replace(/`([^`]*)`/g, '$1')
+    .replace(/^\s*#{1,6}\s+/gm, '')
+  // 引用标记 ">" 可能连续出现（"> > "），单次 g 替换会因 lastIndex 跳过重叠项，故循环至收敛
+  let prev
+  do { prev = t; t = t.replace(/(\s|^)>(\s|$)/g, ' ') } while (t !== prev)
+  return t.replace(/\s+/g, ' ').trim()
 }
 function calcReading(body) {
   const cjk = (body.match(/[\u4e00-\u9fa5]/g) || []).length

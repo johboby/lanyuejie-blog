@@ -2,7 +2,7 @@
 title: "CompassRAG：让多轮检索带着证据记忆走"
 subtitle: "CompassRAG: Navigating Multi-Turn GraphRAG with Dynamic Evidence Memory and Retrieval"
 author: "Yucan Guo et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约13分钟"
 tags: ["GraphRAG", "多轮问答", "检索增强生成", "动态记忆", "CompassRAG"]
 ---

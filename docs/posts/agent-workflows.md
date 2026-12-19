@@ -2,7 +2,7 @@
 title: "Agent 工作流：32 个框架对 30 条标准"
 subtitle: "Agent Workflows: Architecture, Frameworks, and Optimization"
 author: "Yuyang Cheng et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约10分钟"
 tags: ["Agent", "工作流", "框架", "优化"]
 ---

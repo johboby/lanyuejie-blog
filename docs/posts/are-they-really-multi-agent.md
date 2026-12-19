@@ -2,7 +2,7 @@
 title: "多智能体：标称与实然"
 subtitle: "Are They Really Multi-Agent? Architecture, Claims, and Containers in LangGraph Systems"
 author: "Meriem Mastouri et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约12分钟"
 tags: ["多智能体", "LangGraph", "架构", "实证"]
 ---

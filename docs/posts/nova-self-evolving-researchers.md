@@ -2,7 +2,7 @@
 title: "NOVA：从人在回路到人在环外"
 subtitle: "A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization"
 author: "Jiawei Sun et al."
-date: "2026-12"
+date: "2026-12-01"
 reading_time: "约15分钟"
 tags: ["自演化", "多智能体", "开放式优化", "NOVA", "AI研究员"]
 ---
