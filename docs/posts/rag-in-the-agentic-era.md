@@ -1,5 +1,6 @@
 ---
 title: "RAG 的生命周期：从索引到编排"
+description: "RAG 不是单一组件，而是一条生命周期：离线索引、预检索、检索、后检索到编排，其中离线索引与编排被提升为一等组件，agentic workflow 成为 RAG 自身的范式。"
 subtitle: "Retrieval-Augmented Generation in the Agentic Era: Tradition, Present, and Prospect"
 author: "Chenming Tang et al."
 date: "2026-12-01"

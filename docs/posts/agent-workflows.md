@@ -1,5 +1,6 @@
 ---
 title: "Agent 工作流：32 个框架对 30 条标准"
+description: "以分层分析框架把 32 个 agent 工作流框架与平台对 30 条标准逐条比对，说明应用需求如何决定工作流设计，以及优化方法应如何按目标、适用性与成本评估。"
 subtitle: "Agent Workflows: Architecture, Frameworks, and Optimization"
 author: "Yuyang Cheng et al."
 date: "2026-12-01"

@@ -1,5 +1,6 @@
 ---
 title: "多智能体：标称与实然"
+description: "对 443 个开源 LangGraph 系统样本的实证显示：67.3% 实为固定流程或单智能体，40.7% 虚报智能体数量，三分之二隐藏了智能体。标称多智能体与真实结构的差距远超想象。"
 subtitle: "Are They Really Multi-Agent? Architecture, Claims, and Containers in LangGraph Systems"
 author: "Meriem Mastouri et al."
 date: "2026-12-01"

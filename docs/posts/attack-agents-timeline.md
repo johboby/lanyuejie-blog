@@ -1,5 +1,6 @@
 ---
 title: "攻击智能体的时间线：从命名到警报"
+description: "基于 51 起公开事件的实证时间线显示，攻击智能体框架从被公开命名到进入政府警报的间隔从约一年缩短至约五周，且各来源的公开计数最多相差八倍。"
 subtitle: "Cyber Security in the Age of Attack Agents: A Timeline and Analysis of Agentic Offensive Frameworks, 2024 to 2026"
 author: "Xavier Bellekens"
 date: "2026-12-01"

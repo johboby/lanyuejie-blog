@@ -1,5 +1,6 @@
 ---
 title: "图在 LLM 系统中的角色"
+description: "图在 LLM 系统中的作用不止结构化推理、知识锚定、检索与记忆。进入 agentic era 后，图还组织执行依赖与多智能体通信，并被划分为五类运行角色。"
 subtitle: "Graph-Mediated Large Language Model Systems in the Agentic Era: Reasoning, Knowledge, Retrieval, Execution, and Coordination"
 author: "Haihui Liu et al."
 date: "2026-12-01"

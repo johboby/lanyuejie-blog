@@ -1,5 +1,6 @@
 ---
 title: "CompassRAG：让多轮检索带着证据记忆走"
+description: "多轮 GraphRAG 的两个老毛病是早期证据隐式堆积、图检索跟不上跨轮变化。CompassRAG 用“动态证据图 + 查询感知关系图”同时处理，在三个多跳问答基准上超过已有基线。"
 subtitle: "CompassRAG: Navigating Multi-Turn GraphRAG with Dynamic Evidence Memory and Retrieval"
 author: "Yucan Guo et al."
 date: "2026-12-01"

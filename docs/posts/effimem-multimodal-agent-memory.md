@@ -1,5 +1,6 @@
 ---
 title: "多模态智能体的记忆经济学：EffiMem 如何把成本压下来"
+description: "多模态智能体的历史视觉观察会带来不断增长的上下文、KV 缓存与执行成本。EffiMem 把记忆保真度与缓存感知执行放进同一优化问题，在保持任务表现的同时压低 61–87% 执行时间。"
 subtitle: "EffiMem: Efficient Multimodal Agent Memory through Joint Fidelity and Cache Optimization"
 author: "Hongjun Liu et al."
 date: "2026-12-01"

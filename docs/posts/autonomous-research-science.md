@@ -1,5 +1,6 @@
 ---
 title: "自主科研的科学：把多智能体研究拆成三个量"
+description: "面向多智能体自主研究系统（MARS）的评估框架，把系统性能拆为持续学习、创意多样性与多智能体加速三个可测量量；合成理论与真实实验均显示调优单智能体更省算力。"
 subtitle: "On the science of autonomous research and discovery I"
 author: "Tianze Jiang et al."
 date: "2026-12-01"

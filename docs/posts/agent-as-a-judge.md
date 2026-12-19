@@ -1,5 +1,6 @@
 ---
 title: "让裁判会查证：Agent-as-a-Judge 的活跃评判"
+description: "固定上下文的 LLM 裁判只能依据给定材料裁决。本文解析 Agent-as-a-Judge 如何通过多智能体协作、工具集成、记忆与规划实现“主动评判”，在裁决前先补齐证据。"
 subtitle: "Agent-as-a-Judge: Active Evaluators, Evaluation-Directed Checks, and the Mechanisms Behind Trusted Judging"
 author: "Runyang You et al."
 date: "2026-12-01"

@@ -1,5 +1,6 @@
 ---
 title: "324 KB 的向量数据库：手机上的 RAG"
+description: "EdgeVDB 用 C++17 把 HNSW 索引、BM25 词汇信号、规则实体图与设备间复制打包进 324 KB 库，在四台安卓设备上以 0.994 的 recall@10 实现 0.48–0.72 毫秒查询延迟。"
 subtitle: "EdgeVDB: A 324 KB Vector Database for Sub-Millisecond On-Device RAG"
 author: "Jigyansha Jeevan Rout et al."
 date: "2026-12-01"

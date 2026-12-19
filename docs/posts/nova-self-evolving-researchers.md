@@ -1,5 +1,6 @@
 ---
 title: "NOVA：从人在回路到人在环外"
+description: "NOVA 用一群共享实验状态、保留各自研究偏好的 AI 研究员替代预定义工作流，在腾讯广告算法竞赛 630 队预赛排名第 1，并在两个线上 A/B 测试带来 2.2% 与 1.3% 的 GMV 提升。"
 subtitle: "A Self-Evolving Swarm of AI Researchers for Open-Ended Optimization"
 author: "Jiawei Sun et al."
 date: "2026-12-01"

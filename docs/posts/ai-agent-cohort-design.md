@@ -1,5 +1,6 @@
 ---
 title: "给智能体建队列：预防护理的方法论"
+description: "借用人群队列研究原则设计智能体评估：把智能体视为队列成员、底层模型视为遗传背景、累积工作视为时间尺度，补上纵向从行为到结果的评估视角。"
 subtitle: "Do AI Agents need Preventive Care? An Epidemiologic Cohort Design for Agentic AI"
 author: "Shu Jiang et al."
 date: "2026-12-01"
