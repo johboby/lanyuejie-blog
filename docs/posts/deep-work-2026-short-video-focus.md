@@ -1,5 +1,5 @@
 ---
-title: 'Deep Work in 2026: 4-Hour Focus in the Short-Video Era'
+title: '2026 深度工作：短视频时代的 4 小时专注'
 date: '2026-07-27'
 description: >-
   短视频正在偷走你的专注力。本文结合2026年最新神经科学研究（多巴胺D2受体/背侧尾状核）和Cal

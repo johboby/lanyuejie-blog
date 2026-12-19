@@ -1,5 +1,5 @@
 ---
-title: 'Feynman + AI: Learn Any Skill by Teaching (2026)'
+title: '费曼学习法 + AI：用"教别人"学会任何技能（2026）'
 date: '2026-07-27'
 description: >-
   Feynman + AI：用教别人的方式快速掌握任何技能。完整 7 步工作流 + 5 种 AI 角色模板 + 3 个真实案例 + 效果验证方法，助力高效自我学习。

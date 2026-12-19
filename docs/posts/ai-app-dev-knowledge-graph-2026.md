@@ -1,5 +1,5 @@
 ---
-title: 'Prompt to System Design: AI Dev Knowledge Graph 2026'
+title: '从提示词到系统设计：2026 AI 开发知识图谱'
 date: '2026-07-26'
 description: >-
   从Prompt到System Design：AI应用开发完整知识图谱。覆盖Prompt Engineering、Context

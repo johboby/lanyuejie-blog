@@ -1,5 +1,5 @@
 ---
-title: '12 AI Image Tools 2026: Cutout, Retouch, Outpaint Tested'
+title: '2026 年 12 款 AI 图像工具实测：抠图、修图、扩图'
 date: '2026-07-26'
 description: >-
   实测12款AI图像处理工具：抠图、修图、扩图谁最强？含Photoshop

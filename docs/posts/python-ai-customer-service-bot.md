@@ -1,5 +1,5 @@
 ---
-title: 'Python + AI: Build a Smart Customer Service Bot in 100 Lines'
+title: 'Python + AI：100 行搭建智能客服机器人'
 date: '2026-07-26'
 description: 用100行Python代码搭建一个智能客服机器人：知识库RAG检索、多轮对话、意图识别、工单创建，含完整可运行代码和多平台部署方案。
 tags:

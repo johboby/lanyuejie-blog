@@ -1,5 +1,5 @@
 ---
-title: 'Fine-Tune Your Own AI Model: Full Pipeline 2026'
+title: '微调你自己的 AI 模型：2026 全流程指南'
 date: '2026-07-26'
 description: >-
   从数据准备到部署上线：Fine-tune专属AI模型完整流程。覆盖LoRA/QLoRA、Unsloth、SFT/DPO、评估体系、vLLM部署、RAG+FT混合架构与成本分析。

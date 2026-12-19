@@ -1,5 +1,5 @@
 ---
-title: 'AI Data Analysis 2026: Excel In, Charts & Insights Out'
+title: 'AI 数据分析 2026：Excel 进、图表结论出'
 date: '2026-07-26'
 description: 把Excel丢给AI，自动出图表和结论：实测ChatGPT、Claude、Julius AI三款工具，附完整提示词模板和避坑指南。
 tags:

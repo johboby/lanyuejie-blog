@@ -1,5 +1,5 @@
 ---
-title: 'AI Solo SOP: Run Social Media from Topic to Publish (2026)'
+title: '一人 AI 自媒体 SOP：从选题到发布（2026）'
 date: '2026-07-26'
 description: 一个人用AI运营自媒体：从选题到发布的全自动化SOP。6阶段流水线+9款工具实测+每日60分钟时间分配+可直接抄的提示词模板。
 tags:

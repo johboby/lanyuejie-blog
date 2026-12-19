@@ -1,5 +1,5 @@
 ---
-title: 'Notion AI Second Brain 2026: PARA Setup & Free Template'
+title: 'Notion AI 第二大脑 2026：PARA 搭建与免费模板'
 date: '2026-07-26'
 description: >-
   用Notion+AI搭建第二大脑完整指南：PARA方法论+6个数据库架构+AI

@@ -1,5 +1,5 @@
 ---
-title: '100 Days Early Rising: Data, Sleep & Mood (2026)'
+title: '早起 100 天：睡眠、效率与情绪数据（2026）'
 date: '2026-07-27'
 description: 早起100天完整数据记录：睡眠质量、工作效率、情绪波动。附Oura/Whoop数据、chronotype测试、可复制方案。不是鸡汤，是数据。
 tags:

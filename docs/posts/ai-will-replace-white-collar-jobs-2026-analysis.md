@@ -1,5 +1,5 @@
 ---
-title: 'AI & White-Collar Jobs 2026: An Honest Analysis'
+title: 'AI 与白领岗位 2026：一份诚实分析'
 date: '2026-07-27'
 description: AI会在2年内取代50%白领工作吗？从从业者视角冷静分析：哪些岗位真的危险、哪些被夸大、数据说什么、你能做什么。不贩卖焦虑，不盲目乐观。
 tags:

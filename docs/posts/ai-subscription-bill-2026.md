@@ -1,5 +1,5 @@
 ---
-title: 'My AI Subscription Bill in 2026: What I Pay & How I Cut It'
+title: '我的 2026 AI 订阅账单：花多少、怎么砍'
 date: '2026-07-26'
 description: 2026年AI工具订阅月账单公开：从¥688/月砍到¥200/月的完整省钱方案，含10款工具真实费用明细、免费替代对比和ROI评估框架。
 tags:

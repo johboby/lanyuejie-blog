@@ -1,5 +1,5 @@
 ---
-title: 'Humanoid Robots at Home 2026: Progress & Reality'
+title: '2026 家用人形机器人：进展与现实'
 date: '2026-07-27'
 description: >-
   人形机器人进家庭还有多远？2026年最新进展盘点：特斯拉Optimus量产、1X NEO交付、优必选Walker

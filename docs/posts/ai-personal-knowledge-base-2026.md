@@ -1,5 +1,5 @@
 ---
-title: 'AI Knowledge Base 2026: From Notes to Smart Q&A System'
+title: 'AI 个人知识库 2026：从笔记到智能问答系统'
 date: '2026-07-26'
 description: 用AI搭建个人知识库完整指南：从笔记到智能问答系统。含Obsidian+Ollama、AnythingLLM、NotebookLM三种路线实测与选型。
 tags:

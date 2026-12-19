@@ -1,5 +1,5 @@
 ---
-title: 'AI Search vs Google 2026: Perplexity, ChatGPT & Arc Tested'
+title: 'AI 搜索 vs Google 2026：Perplexity、ChatGPT 与 Arc 实测'
 date: '2026-07-26'
 description: >-
   AI搜索能否替代Google？实测Perplexity、ChatGPT Search、Arc Search三大AI搜索引擎，对比Google AI

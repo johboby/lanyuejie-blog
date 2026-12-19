@@ -1,5 +1,5 @@
 ---
-title: '2026 H2 Economy: Save or Invest? A Practitioner''s Guide'
+title: '2026 下半年经济：该存还是该投？从业者指南'
 date: '2026-07-27'
 description: >-
   2026下半年经济怎么走？降息、通胀、AI失业三重叠加：普通人存钱还是投资？一套不焦虑、可执行的决策框架，涵盖宏观趋势与实际建议。

@@ -1,5 +1,5 @@
 ---
-title: 'Notion + AI Second Brain: My Complete Setup & Free Template'
+title: 'Notion + AI 第二大脑：我的完整搭建与免费模板'
 date: '2026-07-26'
 description: 用Notion+AI搭建第二大脑的完整指南：PARA方法论、数据库架构、AI Autofill实战、自动化公式、免费模板分享，从零到可用只需2小时。
 tags:

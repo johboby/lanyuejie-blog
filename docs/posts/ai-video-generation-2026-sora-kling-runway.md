@@ -1,5 +1,5 @@
 ---
-title: 'AI Video 2026: Sora vs Kling vs Runway, Which Is Best?'
+title: 'AI 视频 2026：Sora、Kling、Runway 谁更强？'
 date: '2026-07-26'
 description: >-
   实测1800+条视频片段，深度对比Sora 2、可灵Kling 3.0、Runway

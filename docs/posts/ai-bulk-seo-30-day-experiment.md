@@ -1,5 +1,5 @@
 ---
-title: 'AI SEO in 30 Days: I Published 90 Articles, Here''s the Data'
+title: '30 天 AI SEO 实验：发了 90 篇文章的数据复盘'
 date: '2026-07-26'
 description: >-
   30天用 AI 批量生成90篇 SEO 文章的真实流量实验：从甜蜜期到悬崖跳水，附完整数据、工具清单和可复制的 SOP，含 EEAT 分析。

@@ -1,5 +1,5 @@
 ---
-title: 'AI in Agriculture: From Precision to Autonomy'
+title: 'AI 与农业：从精准到自主'
 date: 2026-08-21
 description: >-
   A comprehensive technical review of artificial intelligence in agriculture — covering perception, decision-making, execution, and the path toward autonomou

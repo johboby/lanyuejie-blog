@@ -1,5 +1,5 @@
 ---
-title: 'Minimalist App Stack 2026: 8 Apps to Run My Whole Life'
+title: '极简 App 组合 2026：8 个 App 管理全部生活'
 date: '2026-07-27'
 description: >-
   Minimalist App Stack 2026：极简工具主义，只用8个App管理整个生活和工作，含选型逻辑、真实使用数据、App对比与数字极简哲学。

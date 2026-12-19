@@ -1,5 +1,5 @@
 ---
-title: 'AI Music 2026: Suno vs Udio, Can AI Make Good Songs?'
+title: 'AI 音乐 2026：Suno 与 Udio，AI 能写出好歌吗？'
 date: '2026-07-26'
 description: >-
   实测Suno V5.5、Udio 1.5、ElevenLabs
