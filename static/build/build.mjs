@@ -273,6 +273,26 @@ function breadcrumbJsonLd(p) {
   })
 }
 
+// ---------- 内联 SVG 图标（替代 FontAwesome，避免 ~2.7MB webfonts） ----------
+const ICONS = {
+  home: 'M12 3.1 2.7 10.9 4 12.6V21h5.6v-5.7h4.8V21H20v-8.4l1.3-1.7z',
+  info: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 15h-2v-6h2zm0-8h-2V7h2z',
+  archive: 'M3 4h18v5H3zm2 6h14v10H5zm3 2v2h8v-2z',
+  search: 'M10.5 2a8.5 8.5 0 1 0 5.2 15.2l5.3 5.3 1.5-1.5-5.3-5.3A8.5 8.5 0 0 0 10.5 2zm0 2.2a6.3 6.3 0 1 1 0 12.6 6.3 6.3 0 0 1 0-12.6z',
+  sitemap: 'M12 2a3 3 0 0 1 1 5.8V10h3a3 3 0 0 1 3 3v.5a3 3 0 0 1-2 2.8V19a3 3 0 1 1-2 0v-2H9v2a3 3 0 1 1-2 0v-2.7a3 3 0 0 1-2-2.8V13a3 3 0 0 1 3-3h3V7.8A3 3 0 0 1 12 2z',
+  list: 'M4 4h2v2H4zm4 0h12v2H8zm-4 7h2v2H4zm4 0h12v2H8zm-4 7h2v2H4zm4 0h12v2H8z',
+  grid: 'M3 3h8v8H3zm10 0h8v8h-8zM3 13h8v8H3zm10 0h8v8h-8z',
+  tags: 'M21.7 11.3 12.7 2.3A1 1 0 0 0 12 2H3a1 1 0 0 0-1 1v9a1 1 0 0 0 .3.7l9 9a1 1 0 0 0 1.4 0l8-8a1 1 0 0 0 0-1.4zM6 7a1.5 1.5 0 1 1 0-3 1.5 1.5 0 0 1 0 3z',
+  newspaper: 'M3 4h15a1 1 0 0 1 1 1v14H3zM5 8h11v2H5zm0 4h11v2H5zm0 4h7v2H5z',
+  user: 'M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM4 21a8 8 0 0 1 16 0z',
+  calendar: 'M3 5h18v16H3zm2 2v2h14V7zm2-5h2v3H7zm6 0h2v3h-2zM5 11h3v2H5zm5 0h3v2h-3zm5 0h4v2h-4zM5 15h3v2H5zm5 0h3v2h-3z',
+  clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l4.5 2.7 1-1.6-3.5-2.1z',
+}
+function svgIcon(name) {
+  const d = ICONS[name] || ''
+  return `<svg class="icon-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false">${d ? `<path d="${d}"/>` : ''}</svg>`
+}
+
 // ---------- 站点模板函数（Editorial：#header 后直接放各 section，无 wrapper） ----------
 function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
   const {
@@ -307,7 +327,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		<meta name="author" content="${escHtml(SITE.author)}" />
 		<meta name="keywords" content="${escHtml(keywords)}" />
 		<meta name="robots" content="index, follow" />
-		<meta name="theme-color" content="#f56a6a" />
+		<meta name="theme-color" content="#ffffff" />
 		<link rel="canonical" href="${escHtml(canonical)}" />
 		<meta property="og:type" content="${type}" />
 		<meta property="og:site_name" content="${SITE.nameZh}" />
@@ -323,7 +343,6 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		${articleMeta}
 		${allJsonLd.map(s => `<script type="application/ld+json">${s}</script>`).join('\n\t\t')}
 		<link rel="stylesheet" href="${prefix}assets/css/main.css${assetVer('assets/css/main.css')}" />
-		<link rel="stylesheet" href="${prefix}assets/css/fontawesome-all.min.css${assetVer('assets/css/fontawesome-all.min.css')}" />
 		${withPostCss ? `<link rel="stylesheet" href="${prefix}assets/css/post.css${assetVer('assets/css/post.css')}" />` : ''}
 		<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml" />${homePreload}
 	</head>
@@ -333,37 +352,35 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 }
 
 function headerOpen(prefix) {
+  const nav = (href, icon, title) => `<li><a href="${href}" class="icon" aria-label="${title}">${svgIcon(icon)}</a></li>`
   return `
 				<!-- Header -->
 		<div id="header">
 			<a href="${prefix}index.html" class="logo"><strong>${SITE.nameZh}</strong> ${SITE.name}</a>
-			<ul class="icons">
-				<li><a href="${prefix}index.html" class="icon solid fa-home"><span class="label">首页</span></a></li>
-				<li><a href="${prefix}about.html" class="icon solid fa-info"><span class="label">关于</span></a></li>
-				<li><a href="${prefix}archive.html" class="icon solid fa-archive"><span class="label">归档</span></a></li>
-				<li><a href="${prefix}search.html" class="icon solid fa-search"><span class="label">搜索</span></a></li>
+			<ul class="icons" aria-label="主导航">
+				${nav(`${prefix}index.html`, 'home', '首页')}
+				${nav(`${prefix}about.html`, 'info', '关于')}
+				${nav(`${prefix}archive.html`, 'archive', '归档')}
+				${nav(`${prefix}search.html`, 'search', '搜索')}
 			</ul>
 		</div>
 `
 }
 
 function footerClose(prefix) {
+  const nav = (href, icon, title) => `<li><a href="${href}" class="icon" aria-label="${title}">${svgIcon(icon)}</a></li>`
   return `
 		<!-- Footer -->
 		<footer id="footer">
-			<ul class="icons">
-				<li><a href="${prefix}index.html" class="icon solid fa-home"><span class="label">首页</span></a></li>
-				<li><a href="${prefix}about.html" class="icon solid fa-info"><span class="label">关于</span></a></li>
-				<li><a href="${prefix}archive.html" class="icon solid fa-archive"><span class="label">归档</span></a></li>
-				<li><a href="${prefix}search.html" class="icon solid fa-search"><span class="label">搜索</span></a></li>
-				<li><a href="${prefix}sitemap.xml" class="icon solid fa-sitemap"><span class="label">Sitemap</span></a></li>
+			<ul class="icons" aria-label="页脚导航">
+				${nav(`${prefix}index.html`, 'home', '首页')}
+				${nav(`${prefix}about.html`, 'info', '关于')}
+				${nav(`${prefix}archive.html`, 'archive', '归档')}
+				${nav(`${prefix}search.html`, 'search', '搜索')}
+				${nav(`${prefix}sitemap.xml`, 'sitemap', 'Sitemap')}
 			</ul>
 			<copyright>&copy; ${new Date().getFullYear()} ${SITE.company}</copyright>
 		</footer>
-		<script defer src="${prefix}assets/js/jquery.min.js${assetVer('assets/js/jquery.min.js')}"></script>
-		<script defer src="${prefix}assets/js/breakpoints.min.js${assetVer('assets/js/breakpoints.min.js')}"></script>
-		<script defer src="${prefix}assets/js/browser.min.js${assetVer('assets/js/browser.min.js')}"></script>
-		<script defer src="${prefix}assets/js/util.js${assetVer('assets/js/util.js')}"></script>
 		<script defer src="${prefix}assets/js/main.js${assetVer('assets/js/main.js')}"></script>
 	</body>
 </html>
@@ -442,7 +459,7 @@ function buildHome(posts) {
 			</header>
 			<p>在下方输入关键词，按回车跳转到搜索结果。</p>
 			<div class="row">
-				<div class="4 12"><label class="sr-only" for="site-search">搜索关键词</label><input type="text" id="site-search" class="text" placeholder="输入关键词搜索…" aria-label="搜索关键词" /></div>
+				<div class="4 12"><label class="sr-only" for="site-search">搜索关键词</label><input type="search" id="site-search" class="text" placeholder="输入关键词搜索…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="search" /></div>
 				<div class="4 12"><a href="${P}search.html" class="button">搜索</a></div>
 			</div>
 			</div>
@@ -452,10 +469,13 @@ function buildHome(posts) {
 		(function () {
 			var input = document.getElementById('site-search');
 			if (!input) return;
+			function go() {
+				var q = input.value.trim();
+				if (!q) { input.focus(); return; }
+				location.href = '${P}search.html' + '?q=' + encodeURIComponent(q);
+			}
 			input.addEventListener('keydown', function (e) {
-				if (e.key === 'Enter' && input.value.trim()) {
-					location.href = '${P}search.html' + '?q=' + encodeURIComponent(input.value.trim());
-				}
+				if (e.key === 'Enter') { e.preventDefault(); go(); }
 			});
 		})();
 		</script>
@@ -520,16 +540,16 @@ function buildPost(p, posts) {
   const newer = idx > 0 ? posts[idx - 1] : null
   const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null
   const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
-  const tocHtml = p.toc && p.toc.length ? `<nav id="post-toc" class="side-block post-toc"><h4><span class="icon solid fa-list"></span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
+  const tocHtml = p.toc && p.toc.length ? `<nav id="post-toc" class="side-block post-toc"><h4><span class="icon">${svgIcon('list')}</span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
   const tagCount = {}
   for (const x of posts) for (const t of x.tags) tagCount[t] = (tagCount[t] || 0) + 1
   const topTags = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a]).slice(0, 8)
-  const catHtml = `<nav class="side-block post-cats"><h4><span class="icon solid fa-th-large"></span> 分类浏览</h4><ul>
+  const catHtml = `<nav class="side-block post-cats"><h4><span class="icon">${svgIcon('grid')}</span> 分类浏览</h4><ul>
     <li><a href="${P}archive.html">全部文章 <small>${posts.length}</small></a></li>
     ${topTags.map(t => `<li><a href="${P}search.html?q=${encodeURIComponent(t)}">${escHtml(t)} <small>${tagCount[t]}</small></a></li>`).join('\n    ')}
   </ul></nav>`
-  const tagHtml = p.tags.length ? `<nav class="side-block post-tags"><h4><span class="icon solid fa-tags"></span> 本文关键词</h4><div class="tag-cloud">${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}" rel="tag">${escHtml(t)}</a>`).join('')}</div></nav>` : ''
-  const sideRelatedHtml = related.length ? `<nav class="side-block post-related"><h4><span class="icon solid fa-newspaper"></span> 同话题文章</h4><ul>${related.map(r => `<li><a href="${P}posts/${r.slug}.html">${escHtml(r.title)}</a></li>`).join('')}</ul></nav>` : ''
+  const tagHtml = p.tags.length ? `<nav class="side-block post-tags"><h4><span class="icon">${svgIcon('tags')}</span> 本文关键词</h4><div class="tag-cloud">${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}" rel="tag">${escHtml(t)}</a>`).join('')}</div></nav>` : ''
+  const sideRelatedHtml = related.length ? `<nav class="side-block post-related"><h4><span class="icon">${svgIcon('newspaper')}</span> 同话题文章</h4><ul>${related.map(r => `<li><a href="${P}posts/${r.slug}.html">${escHtml(r.title)}</a></li>`).join('')}</ul></nav>` : ''
   const sidebarHtml = `<aside class="post-sidebar">${catHtml}${tagHtml}${tocHtml}${sideRelatedHtml}</aside>`
   const blogPosting = JSON.stringify({
     '@context': 'https://schema.org',
@@ -570,9 +590,9 @@ function buildPost(p, posts) {
 		<!-- Meta -->
 		<section class="post-header-meta">
 			<div class="post-meta-card">
-				<span class="meta-item"><span class="icon solid fa-user"></span> ${escHtml(p.author)}</span>
-				<span class="meta-item"><span class="icon solid fa-calendar"></span> ${escHtml(p.date)}</span>
-				${p.readingTime ? `<span class="meta-item"><span class="icon solid fa-clock-o"></span> ${escHtml(p.readingTime)}</span>` : ''}
+				<span class="meta-item"><span class="icon">${svgIcon('user')}</span> ${escHtml(p.author)}</span>
+				<span class="meta-item"><span class="icon">${svgIcon('calendar')}</span> ${escHtml(p.date)}</span>
+				${p.readingTime ? `<span class="meta-item"><span class="icon">${svgIcon('clock')}</span> ${escHtml(p.readingTime)}</span>` : ''}
 				${p.tags.length ? `<span class="meta-item meta-tags">${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}">${escHtml(t)}</a>`).join('')}</span>` : ''}
 			</div>
 		</section>
@@ -582,7 +602,7 @@ function buildPost(p, posts) {
 			${sidebarHtml}
 			<div class="post-content">
 ${p.html}
-${p.tags.length ? `<footer class="post-keywords"><span class="icon solid fa-tags"></span> <strong>关键词：</strong>${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}" rel="tag">${escHtml(t)}</a>`).join(' · ')}</footer>` : ''}
+${p.tags.length ? `<footer class="post-keywords"><span class="icon">${svgIcon('tags')}</span> <strong>关键词：</strong>${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}" rel="tag">${escHtml(t)}</a>`).join(' · ')}</footer>` : ''}
 			</div>
 		</section>
 ` + (related.length ? `
@@ -698,8 +718,8 @@ function buildSearchPage(posts) {
 		<section>
 			<div class="inner">
 			<label class="sr-only" for="q">搜索关键词</label>
-			<input type="text" id="q" class="text" placeholder="输入关键词…" aria-label="搜索关键词" style="width:100%;margin-bottom:1rem" />
-			<div id="results"></div>
+			<input type="search" id="q" class="text" placeholder="输入关键词…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="search" style="width:100%;margin-bottom:1rem" />
+			<div id="results" aria-live="polite"></div>
 			</div>
 		</section>
 ` + footerClose(P).replace('\t</body>\n</html>\n', '') + `
@@ -711,19 +731,27 @@ function buildSearchPage(posts) {
 			var results = document.getElementById('results');
 			var initial = new URLSearchParams(location.search).get('q') || '';
 			input.value = initial;
+			try { input.focus(); if (initial) input.setSelectionRange(initial.length, initial.length); } catch (e) {}
 			function esc(s) { return String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;') }
+			function hl(text, q) {
+				var t = String(text), i = t.toLowerCase().indexOf(q);
+				if (i < 0) return esc(t);
+				return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
+			}
+			var timer = null;
 			function run() {
 				var q = input.value.trim().toLowerCase();
+				try { history.replaceState(null, '', q ? '${P}search.html?q=' + encodeURIComponent(q) : '${P}search.html'); } catch (e) {}
 				if (!q) { results.innerHTML = '<p>输入至少 1 个字符开始搜索。</p>'; return }
 				var hits = DATA.filter(function (p) {
 					return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.includes(q);
 				});
-				if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value) + '」的文章。</p>'; return }
+				if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value.trim()) + '」的文章，试试其他关键词。</p>'; return }
 				results.innerHTML = '<h2>' + hits.length + ' 条结果</h2>' + hits.map(function (p) {
-					return '<article><h3><a href="' + P + p.s + '.html">' + esc(p.t) + '</a></h3><p>' + esc(p.e) + '</p><p><small>' + p.d + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
+					return '<article><h3><a href="' + P + p.s + '.html">' + hl(p.t, q) + '</a></h3><p>' + hl(p.e, q) + '</p><p><small>' + p.d + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
 				}).join('');
 			}
-			input.addEventListener('input', run);
+			input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
 			run();
 		})();
 		</script>
@@ -873,8 +901,17 @@ function main() {
   mkdirSync(join(OUT, 'posts'), { recursive: true })
 
   // 复制静态资源：
-  // 1) static/assets（Editorial 模板 CSS/JS/font）
-  if (existsSync(join(BLOG, 'assets'))) cpSync(join(BLOG, 'assets'), join(OUT, 'assets'), { recursive: true })
+  // 1) static/assets（Editorial 模板 CSS/JS；排除 sass 源码与 webfonts——后者已由内联 SVG 替代）
+  const assetsSrc = join(BLOG, 'assets')
+  if (existsSync(assetsSrc)) {
+    cpSync(assetsSrc, join(OUT, 'assets'), {
+      recursive: true,
+      filter: (src) => {
+        const rel = src.replace(/\\/g, '/')
+        return !/(^|\/)sass(\/|$)/.test(rel) && !/(^|\/)webfonts(\/|$)/.test(rel)
+      },
+    })
+  }
   // 2) docs/public/（images、md_assets、favicon.svg、chart-placeholder.svg 等，资源真实来源）
   const pub = join(DOCS, 'public')
   if (existsSync(pub)) cpSync(pub, OUT, { recursive: true, force: true })
