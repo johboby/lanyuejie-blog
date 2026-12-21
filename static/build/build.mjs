@@ -106,6 +106,9 @@ function inline(text) {
     return txt
   })
   t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
+  // 容错：未配对的孤立 **（语法笔误，如 "4.0**"、"**文本漏闭合"）不再残留为字面星号，移除之。
+  // 合法 **bold** 已在上一步转成 <strong>，此处只清残留的非法 **，不影响 italic 的单 *。
+  t = t.replace(/\*\*/g, '')
   t = t.replace(/\$([^\$\n]+)\$/g, m => `<code class="math">${m.slice(1, -1)}</code>`)
   t = t.replace(/(^|[\W])\*([^*\n]+)\*(?=[\W]|$)/g, '$1<em>$2</em>')
   t = t.replace(/`([^`]+)`/g, (m, c) => `<code>${c}</code>`)
