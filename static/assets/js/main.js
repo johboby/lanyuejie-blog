@@ -40,6 +40,32 @@
 		});
 	}
 
+	// 尊重「减少动态效果」：返回顶部/锚点跳转用瞬时滚动
+	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+	var scrollBehavior = reduceMotion ? 'auto' : 'smooth';
+
+	// ---- 文章目录滚动高亮（scroll spy）----
+	var tocLinks = [].slice.call(document.querySelectorAll('.post-toc a[href^="#"]'));
+	if (tocLinks.length && window.IntersectionObserver) {
+		var byId = {};
+		tocLinks.forEach(function (a) {
+			var id = decodeURIComponent(a.getAttribute('href').slice(1));
+			(byId[id] = byId[id] || []).push(a);
+		});
+		var targets = Object.keys(byId).map(function (id) { return document.getElementById(id); }).filter(Boolean);
+		if (targets.length) {
+			var io = new IntersectionObserver(function (entries) {
+				entries.forEach(function (entry) {
+					if (!entry.isIntersecting) return;
+					var links = byId[entry.target.id] || [];
+					tocLinks.forEach(function (a) { a.classList.remove('active'); });
+					links.forEach(function (a) { a.classList.add('active'); });
+				});
+			}, { rootMargin: '-80px 0px -70% 0px', threshold: 0 });
+			targets.forEach(function (t) { io.observe(t); });
+		}
+	}
+
 	// ---- 文章页：阅读进度条 + 返回顶部 ----
 	var content = document.querySelector('.post-content');
 	if (!content) return;
@@ -79,6 +105,6 @@
 
 	topBtn.addEventListener('click', function (e) {
 		e.preventDefault();
-		window.scrollTo({ top: 0, behavior: 'smooth' });
+		window.scrollTo({ top: 0, behavior: scrollBehavior });
 	});
 })();

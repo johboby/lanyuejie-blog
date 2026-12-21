@@ -2288,3 +2288,19 @@ button,
 /* 头部小屏图标行（绝对定位右上角）保持可点面积 */
 #header .icons .icon { display: inline-flex; align-items: center; }
 
+/* 键盘无障碍：仅在键盘操作时显示清晰焦点环，鼠标点击不打扰 */
+:focus-visible {
+  outline: 2px solid #4c48e5;
+  outline-offset: 3px;
+  border-radius: 3px; }
+
+/* 尊重系统「减少动态效果」偏好：关闭所有过渡/动画/平滑滚动 */
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    -webkit-animation-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    -webkit-transition-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important; } }
+

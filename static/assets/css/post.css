@@ -235,6 +235,8 @@
 .post-sidebar li a small { color: #9a98b0; font-size: 0.78em; margin-left: 0.3em; }
 .post-sidebar .post-toc li a { border-left: 2px solid transparent; padding-left: 0.6em; }
 .post-sidebar .post-toc li a:hover { border-left-color: #4c48e5; padding-left: 0.8em; transition: all .15s; }
+/* 滚动高亮：当前章节 */
+.post-sidebar .post-toc li a.active { color: #4c48e5; font-weight: 600; border-left-color: #4c48e5; padding-left: 0.8em; }
 .post-sidebar .tag-cloud { display: flex; flex-wrap: wrap; gap: 0.4em; }
 .post-sidebar .tag-cloud a {
 	font-size: 0.8rem;
@@ -341,6 +343,7 @@ section.alt .actions .button {
 	.post-sidebar .post-toc li { margin: 0; flex-shrink: 0; }
 	.post-sidebar .post-toc li a { white-space: nowrap; padding: 0.35em 0.8em; background: #f4f3fb; border-radius: 20px; border-left: none; }
 	.post-sidebar .post-toc li a:hover { background: #e9e8f2; padding-left: 0.8em; border-left-color: transparent; }
+	.post-sidebar .post-toc li a.active { background: #4c48e5; color: #fff; font-weight: 600; padding-left: 0.8em; border-left-color: transparent; }
 	.post-sidebar .post-cats ul, .post-sidebar .post-related ul { column-count: 2; }
 }
 
@@ -437,3 +440,51 @@ section.alt .actions .button {
 #results h3 a:hover { text-decoration: underline; }
 #results p { margin: 0.2em 0; }
 #results p small { color: #7a7890; }
+
+/* ---------- 1×1 占位图：显示为清晰可见的占位块 ---------- */
+.post-content .img-placeholder {
+	display: flex;
+	align-items: center;
+	gap: 0.9em;
+	margin: 1.4em 0;
+	padding: 1.1em 1.3em;
+	min-height: 3.5em;
+	background: repeating-linear-gradient(45deg, #f7f6fb, #f7f6fb 10px, #f0eff8 10px, #f0eff8 20px);
+	border: 1px dashed #cfcdea;
+	border-radius: 6px;
+	color: #6f6d8c;
+	font-size: 0.9rem;
+	line-height: 1.5;
+}
+.post-content .img-placeholder-mark {
+	flex: 0 0 auto;
+	font-size: 1.6em;
+	color: #4c48e5;
+	opacity: 0.75;
+}
+.post-content .img-placeholder-text { word-break: break-word; }
+
+/* ---------- 打印 / 导出 PDF：只保留正文，隐藏导航与交互控件 ---------- */
+@media print {
+	@page { margin: 1.8cm; }
+	html, body { background: #fff !important; color: #111 !important; }
+	#header, #footer, #menu, #sidebar,
+	.post-sidebar, .reading-bar, .back-top,
+	.kbd-toggle, .kbd-help, .post-pager,
+	.skip-link, .actions, form, input, button { display: none !important; }
+	#banner { padding: 0 0 1em 0; }
+	#banner .major h1 { font-size: 1.5rem; }
+	#banner .image { display: none; }
+	.home-banner { padding-left: 0; padding-right: 0; }
+	.post-layout { display: block; max-width: none; }
+	.post-content { max-width: none; font-size: 10.5pt; line-height: 1.6; color: #111; }
+	.post-content a { color: #111; text-decoration: underline; word-break: break-all; }
+	.post-content a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; color: #555; }
+	.post-content pre { background: #f4f4f4 !important; color: #111 !important; border: 1px solid #ccc; white-space: pre-wrap; word-break: break-word; }
+	.post-content code { background: #f4f4f4; color: #111; }
+	.post-content .table-wrap { overflow: visible; }
+	.post-content table { min-width: 0; }
+	.post-content h2, .post-content h3 { break-after: avoid; }
+	.post-content img, .post-content .img-placeholder { break-inside: avoid; }
+	.archive-year { break-inside: avoid; }
+}

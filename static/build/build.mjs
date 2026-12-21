@@ -45,6 +45,44 @@ function imgDimAttrs(src) {
   const parts = d.split('x')
   return ` width="${parts[0]}" height="${parts[1]}"`
 }
+// 1×1 占位图检测：读文件头解析真实尺寸，命中则返回 true（缓存避免重复 IO）
+// 用于把「尚无任何内容」的占位图渲染成可见占位块，而非不可见的小点/碎图。
+// 将来若把同名文件替换为真实图片，构建时会自动切回正常 <img>。
+const _tinyCache = new Map()
+function isTinyImage(src) {
+  const rel = String(src).replace(/^(\.\.\/|\.\/)+/, '').replace(/^\//, '')
+  if (!/\.(jpe?g|png|gif|webp)$/i.test(rel)) return false
+  if (_tinyCache.has(rel)) return _tinyCache.get(rel)
+  let tiny = false
+  try {
+    const f = join(DOCS, 'public', rel)
+    if (existsSync(f)) {
+      const b = readFileSync(f)
+      if (b.length < 512) {
+        if (b[0] === 0x89 && b[1] === 0x50 && b.length >= 24) { // PNG
+          tiny = b.readUInt32BE(16) <= 2 && b.readUInt32BE(20) <= 2
+        } else if (b[0] === 0xFF && b[1] === 0xD8) { // JPEG：扫描 SOF marker
+          let off = 2
+          while (off + 9 < b.length) {
+            if (b[off] !== 0xFF) { off++; continue }
+            const marker = b[off + 1]
+            if (marker === 0xC0 || marker === 0xC1 || marker === 0xC2) {
+              tiny = b.readUInt16BE(off + 7) <= 2 && b.readUInt16BE(off + 5) <= 2
+              break
+            }
+            if (marker === 0xD8 || marker === 0xD9 || (marker >= 0xD0 && marker <= 0xD7)) { off += 2; continue }
+            const len = b.readUInt16BE(off + 2)
+            if (len < 2) break
+            off += 2 + len
+          }
+        }
+      }
+    }
+  } catch { /* 读不到文件按非占位处理 */ }
+  _tinyCache.set(rel, tiny)
+  return tiny
+}
+
 // 相对路径前缀：首页/关于/搜索/归档用 './'，文章页在 posts/ 下用 '../'
 
 // ---------- markdown → HTML（零依赖） ----------
@@ -182,6 +220,13 @@ function mdToHtml(md, P = '') {
   html = html.replace(/<img src="([^"]+)"([^>]*)>/g, (m, src, rest) => {
     if (!/pic\d+/.test(src) || /width=/.test(rest)) return m
     return `<img src="${src}"${imgDimAttrs(src)}${rest}>`
+  })
+  // 1×1 占位图 → 可见占位块（alt 作为可读文案，role=img + aria-label 供屏幕阅读器）
+  html = html.replace(/<img src="([^"]+)"([^>]*)>/g, (m, src, rest) => {
+    if (!isTinyImage(src)) return m
+    const altM = rest.match(/alt="([^"]*)"/)
+    const alt = (altM && altM[1].trim()) ? altM[1] : '图表占位（原图暂缺）'
+    return `<div class="img-placeholder" role="img" aria-label="${alt}"><span class="img-placeholder-mark" aria-hidden="true">▧</span><span class="img-placeholder-text">${alt}</span></div>`
   })
   // 收集 h2/h3 作为 TOC（去掉内联 HTML 标签；排除从 h1 降级而来的 from-h1）
   const toc = []
