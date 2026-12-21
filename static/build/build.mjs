@@ -140,6 +140,25 @@ function decodeEntities(s) {
 }
 
 function mdToHtml(md, P = '') {
+  // 标题 id 去重：同名标题（如多个「定价」「优缺点」）追加 -2/-3，避免 TOC 锚点串到错误章节
+  const usedIds = new Set()
+  const normHead = s => decodeEntities(String(s).replace(/<[^>]*>/g, '')).replace(/[\s*`_]/g, '').toLowerCase()
+  // 预扫描：正文手写目录 [文本](#锚点) 与 <span id> 手写锚点，建立 文本→锚点 别名，供标题复用
+  // 这样既保留文章自带目录的锚点，又不猜测 slug 算法（链接文本即标题文本）
+  const aliasByText = new Map()
+  for (const mm of md.matchAll(/\[([^\]]+)\]\(#([^)]+)\)/g)) {
+    const k = normHead(mm[1])
+    if (k && !aliasByText.has(k)) aliasByText.set(k, mm[2])
+  }
+  const forcedIds = new Set()
+  for (const mm of md.matchAll(/^#{1,6}\s+<span\s+id="([^"]+)"\s*>/gm)) forcedIds.add(mm[1])
+  const uniqueSlug = (text) => {
+    const base = slugify(text) || 'section'
+    let id = base, n = 2
+    while (usedIds.has(id) || forcedIds.has(id)) id = base + '-' + (n++)
+    usedIds.add(id)
+    return id
+  }
   const fixSrc = s => {
     if (/^(https?:|data:)/.test(s)) return s
     let p = s.replace(/^\//, '')
@@ -163,12 +182,27 @@ function mdToHtml(md, P = '') {
     }
     if (L && /^#{1,6}\s/.test(L)) {
       const m = L.match(/^(#{1,6})\s+(.*)$/)
-      const text = inline(m[2])
       const mdLevel = m[1].length
       const outLevel = mdLevel === 1 ? 2 : mdLevel
       const cls = mdLevel === 1 ? ' class="from-h1"' : ''
-      const id = mdLevel >= 2 ? ` id="${slugify(text)}"` : ''
-      out.push(`<h${outLevel}${cls}${id}>${text}</h${outLevel}>`)
+      // 支持标题内手写锚点：## <span id="x">标题</span> → 用 x 作为 id，正文只显示标题
+      let raw = m[2], forcedId = ''
+      const spanM = raw.match(/^\s*<span\s+id="([^"]+)"\s*>([\s\S]*?)<\/span>\s*$/)
+      if (spanM) { forcedId = spanM[1]; raw = spanM[2] }
+      const text = inline(raw)
+      let id = ''
+      if (mdLevel >= 2) {
+        if (forcedId) {
+          let fid = forcedId, fn = 2
+          while (usedIds.has(fid)) fid = forcedId + '-' + (fn++)
+          usedIds.add(fid); id = ` id="${fid}"`
+        } else id = ` id="${uniqueSlug(text)}"`
+      }
+      // 手写目录锚点别名：若正文目录里存在指向本标题的 [文本](#锚点)，补一个隐藏锚点让链接可达
+      const alias = aliasByText.get(normHead(raw)) || ''
+      const aliasHtml = (alias && alias !== (id.match(/id="([^"]+)"/) || [])[1] && !usedIds.has('alias:' + alias))
+        ? (usedIds.add('alias:' + alias), `<span class="anchor-alias" id="${alias}"></span>`) : ''
+      out.push(`<h${outLevel}${cls}${id}>${aliasHtml}${text}</h${outLevel}>`)
       i++; continue
     }
     if (L.includes('|') && i + 1 < lines.length && lines[i + 1]?.includes('|') && /^[\s|:-]+$/.test(lines[i + 1])) {
@@ -233,10 +267,11 @@ function mdToHtml(md, P = '') {
   html = html.replace(/<p>\s*(<div class="img-placeholder"[\s\S]*?<\/div>)\s*<\/p>/g, '$1')
   // 收集 h2/h3 作为 TOC（去掉内联 HTML 标签；排除从 h1 降级而来的 from-h1）
   const toc = []
-  html.replace(/<h([23])[^>]*>(.*?)<\/h[23]>/g, (m, level, inner) => {
+  html.replace(/<h([23])([^>]*)>(.*?)<\/h[23]>/g, (m, level, attrs, inner) => {
     if (m.includes('from-h1')) return m
     const text = decodeEntities(inner.replace(/<[^>]*>/g, ''))
-    toc.push({ level: +level, text, id: slugify(text) })
+    const idM = attrs.match(/id="([^"]+)"/)
+    toc.push({ level: +level, text, id: idM ? idM[1] : slugify(text) })
     return m
   })
   return { html, toc }
@@ -926,7 +961,7 @@ function main() {
     // 摘要优先级：显式 excerpt > description（块标量/行内均解析为文本）> 正文前 120 字降级
     // 修复：description 原先被忽略，正文以 HTML（阅读时间/目录块）开头时会产生带标记的劣质 meta
     const descVal = (data.description && typeof data.description === 'string' && data.description.trim())
-      ? cleanMetaText(data.description) : ''
+      ? clipDesc(cleanMetaText(data.description)) : ''
     const excerpt = data.excerpt || descVal || stripMd(body).slice(0, 120) + '…'
     const readingTime = calcReading(body)
     return {
@@ -1020,6 +1055,14 @@ function cleanMetaText(s) {
   let prev
   do { prev = t; t = t.replace(/(\s|^)>(\s|$)/g, ' ') } while (t !== prev)
   return t.replace(/\s+/g, ' ').trim()
+}
+// 描述长度封顶：搜索引擎摘要约 160 字，超长在句读边界截断，避免半句硬切
+function clipDesc(s, max = 160) {
+  const t = String(s || '').trim()
+  if (t.length <= max) return t
+  const head = t.slice(0, max)
+  const cut = Math.max(head.lastIndexOf('。'), head.lastIndexOf('！'), head.lastIndexOf('？'), head.lastIndexOf('；'), head.lastIndexOf('，'))
+  return (cut >= max * 0.6 ? head.slice(0, cut + 1) : head).replace(/[\s，、；：,;:]+$/, '') + '…'
 }
 function calcReading(body) {
   const cjk = (body.match(/[\u4e00-\u9fa5]/g) || []).length

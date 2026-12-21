@@ -285,6 +285,8 @@ section.alt .actions .button {
 /* 内页一致的 h2/h3 锚点样式 */
 .post-content h2 { scroll-margin-top: 90px; }
 .post-content h3 { scroll-margin-top: 90px; }
+/* 手写目录的隐藏锚点别名：不占位、不影响排版，仅供链接定位 */
+.post-content .anchor-alias { display: block; position: relative; top: -90px; height: 0; overflow: hidden; visibility: hidden; }
 
 /* Footer：模板无主体样式，这里补居中布局 */
 #footer {
