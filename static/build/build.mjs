@@ -9,7 +9,7 @@ function assetVer(rel) {
 // 静态博客构建脚本（Editorial 模板 + 零依赖）
 // 用法：node static/build/build.mjs
 import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync, copyFileSync, cpSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
 
@@ -96,7 +96,8 @@ function escHtml(s) {
 
 function inline(text) {
   let t = escHtml(text)
-  t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)\)/g, (m, alt, src) => {
+  // 图片：支持 ![alt](src) 与 ![alt](src "title")（title 经 escHtml 变为 &quot;...&quot;）
+  t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[\s\S]*?&quot;)?\)/g, (m, alt, src) => {
     const p = src.replace(/^\//, '')
     return `<img src="${p}" alt="${alt}"${imgDimAttrs(p)} loading="lazy" decoding="async" />`
   })
@@ -228,6 +229,8 @@ function mdToHtml(md, P = '') {
     const alt = (altM && altM[1].trim()) ? altM[1] : '图表占位（原图暂缺）'
     return `<div class="img-placeholder" role="img" aria-label="${alt}"><span class="img-placeholder-mark" aria-hidden="true">▧</span><span class="img-placeholder-text">${alt}</span></div>`
   })
+  // 占位块是块级 div，去掉包裹它的 <p>（div 嵌在 p 内是非法 HTML）
+  html = html.replace(/<p>\s*(<div class="img-placeholder"[\s\S]*?<\/div>)\s*<\/p>/g, '$1')
   // 收集 h2/h3 作为 TOC（去掉内联 HTML 标签；排除从 h1 降级而来的 from-h1）
   const toc = []
   html.replace(/<h([23])[^>]*>(.*?)<\/h[23]>/g, (m, level, inner) => {
@@ -958,8 +961,19 @@ function main() {
     })
   }
   // 2) docs/public/（images、md_assets、favicon.svg、chart-placeholder.svg 等，资源真实来源）
+  //    排除两类死资源：① 已被占位块替代的 1×1 图（isTinyImage 从源检测，不受 dist 影响）
+  //    ② 零引用的 agriculture.jpg。源文件保留，仅不进入部署产物。
   const pub = join(DOCS, 'public')
-  if (existsSync(pub)) cpSync(pub, OUT, { recursive: true, force: true })
+  if (existsSync(pub)) cpSync(pub, OUT, {
+    recursive: true,
+    force: true,
+    filter: (src) => {
+      const rel = relative(pub, src).replace(/\\/g, '/')
+      if (rel === 'images/agriculture.jpg') return false
+      if (isTinyImage(rel)) return false
+      return true
+    },
+  })
   // 3) static/images（若单独维护了图片）
   if (existsSync(join(BLOG, 'images'))) cpSync(join(BLOG, 'images'), join(OUT, 'images'), { recursive: true, force: false })
   // 4) 复制 docs/public 里的 favicon.svg 到 images/ 供 <link rel=icon> 使用
