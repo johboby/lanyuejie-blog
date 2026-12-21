@@ -152,6 +152,9 @@ function mdToHtml(md, P = '') {
   }
   const forcedIds = new Set()
   for (const mm of md.matchAll(/^#{1,6}\s+<span\s+id="([^"]+)"\s*>/gm)) forcedIds.add(mm[1])
+  // 预扫描：正文手写 HTML 里已存在的 id（如 <div id="x">），别名锚点不得与其冲突
+  const preExistingIds = new Set()
+  for (const mm of md.matchAll(/\sid="([^"]+)"/g)) preExistingIds.add(mm[1])
   const uniqueSlug = (text) => {
     const base = slugify(text) || 'section'
     let id = base, n = 2
@@ -198,9 +201,11 @@ function mdToHtml(md, P = '') {
           usedIds.add(fid); id = ` id="${fid}"`
         } else id = ` id="${uniqueSlug(text)}"`
       }
-      // 手写目录锚点别名：若正文目录里存在指向本标题的 [文本](#锚点)，补一个隐藏锚点让链接可达
+      // 手写目录锚点别名：若正文目录里存在指向本标题的 [文本](#锚点)，补一个隐藏锚点让链接可达。
+      // 仅当目标锚点尚未被任何元素占用（避免同名标题造成重复 id）时才插入，否则链接本就可达。
       const alias = aliasByText.get(normHead(raw)) || ''
-      const aliasHtml = (alias && alias !== (id.match(/id="([^"]+)"/) || [])[1] && !usedIds.has('alias:' + alias))
+      const ownId = (id.match(/id="([^"]+)"/) || [])[1] || ''
+      const aliasHtml = (alias && alias !== ownId && !usedIds.has(alias) && !forcedIds.has(alias) && !preExistingIds.has(alias) && !usedIds.has('alias:' + alias))
         ? (usedIds.add('alias:' + alias), `<span class="anchor-alias" id="${alias}"></span>`) : ''
       out.push(`<h${outLevel}${cls}${id}>${aliasHtml}${text}</h${outLevel}>`)
       i++; continue
@@ -386,6 +391,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
     published = '',
     modified = '',
     tags = [],
+    extraHead = '',
   } = seo
   const canonical = (path === 'index.html' || !path) ? SITE.url : SITE.url + path
   const ogImage = SITE.url + image
@@ -427,7 +433,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		${allJsonLd.map(s => `<script type="application/ld+json">${s}</script>`).join('\n\t\t')}
 		<link rel="stylesheet" href="${prefix}assets/css/main.css${assetVer('assets/css/main.css')}" />
 		${withPostCss ? `<link rel="stylesheet" href="${prefix}assets/css/post.css${assetVer('assets/css/post.css')}" />` : ''}
-		<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml" />${homePreload}
+		<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml" />${homePreload}${extraHead}
 	</head>
 	<body class="is-preload">
 		<a class="skip-link" href="#banner">跳到主要内容</a>
@@ -785,6 +791,7 @@ function buildSearchPage(posts) {
     path: 'search.html',
     image: 'images/pic10.jpg',
     keywords: `${SITE.nameZh}, 搜索, 文章检索, AI, 研究, 标签`,
+    extraHead: `\n\t\t<link rel="preload" as="fetch" href="${P}search-index.json" />`,
   })
   html += headerOpen(P)
   html += `
@@ -808,7 +815,6 @@ function buildSearchPage(posts) {
 ` + footerClose(P).replace('\t</body>\n</html>\n', '') + `
 		<script>
 		(function () {
-			var DATA = ${JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10) })))};
 			var P = '${P}posts/';
 			var input = document.getElementById('q');
 			var results = document.getElementById('results');
@@ -821,18 +827,36 @@ function buildSearchPage(posts) {
 				if (i < 0) return esc(t);
 				return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
 			}
+			// 索引外置为 search-index.json，异步加载；成功后缓存，失败可重试
+			var DATA = null, pending = null;
+			function load() {
+				if (DATA) return Promise.resolve(DATA);
+				if (pending) return pending;
+				results.innerHTML = '<p>正在加载搜索索引…</p>';
+				pending = fetch('${P}search-index.json')
+					.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+					.then(function (d) { DATA = d; return d; })
+					.catch(function (err) {
+						pending = null;
+						results.innerHTML = '<p>无法加载搜索索引（' + esc(err.message) + '）。请通过 GitHub Pages 等 HTTP 服务访问本站后重试。</p>';
+						throw err;
+					});
+				return pending;
+			}
 			var timer = null;
 			function run() {
 				var q = input.value.trim().toLowerCase();
 				try { history.replaceState(null, '', q ? '${P}search.html?q=' + encodeURIComponent(q) : '${P}search.html'); } catch (e) {}
 				if (!q) { results.innerHTML = '<p>输入至少 1 个字符开始搜索。</p>'; return }
-				var hits = DATA.filter(function (p) {
-					return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.includes(q);
-				});
-				if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value.trim()) + '」的文章，试试其他关键词。</p>'; return }
-				results.innerHTML = '<h2>' + hits.length + ' 条结果</h2>' + hits.map(function (p) {
-					return '<article><h3><a href="' + P + p.s + '.html">' + hl(p.t, q) + '</a></h3><p>' + hl(p.e, q) + '</p><p><small>' + p.d + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
-				}).join('');
+				load().then(function () {
+					var hits = DATA.filter(function (p) {
+						return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.includes(q);
+					});
+					if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value.trim()) + '」的文章，试试其他关键词。</p>'; return }
+					results.innerHTML = '<h2>' + hits.length + ' 条结果</h2>' + hits.map(function (p) {
+						return '<article><h3><a href="' + P + p.s + '.html">' + hl(p.t, q) + '</a></h3><p>' + hl(p.e, q) + '</p><p><small>' + p.d + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
+					}).join('');
+				}).catch(function () {});
 			}
 			input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(run, 120); });
 			run();
@@ -1018,6 +1042,8 @@ function main() {
   writeFileSync(join(OUT, 'index.html'), buildHome(posts))
   writeFileSync(join(OUT, 'about.html'), buildAbout(posts))
   writeFileSync(join(OUT, 'search.html'), buildSearchPage(posts))
+  // 搜索索引外置为独立 JSON，由 search.html 异步 fetch；减小页面首包、便于浏览器缓存
+  writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10) }))))
   writeFileSync(join(OUT, 'archive.html'), buildArchive(posts))
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(posts))
   // 404 页面：GitHub Pages 静态站对未知路径直接返回 dist/404.html
