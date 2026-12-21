@@ -392,6 +392,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
     modified = '',
     tags = [],
     extraHead = '',
+    bodyAttrs = '',
   } = seo
   const canonical = (path === 'index.html' || !path) ? SITE.url : SITE.url + path
   const ogImage = SITE.url + image
@@ -435,7 +436,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		${withPostCss ? `<link rel="stylesheet" href="${prefix}assets/css/post.css${assetVer('assets/css/post.css')}" />` : ''}
 		<link rel="icon" href="${prefix}images/favicon.svg" type="image/svg+xml" />${homePreload}${extraHead}
 	</head>
-	<body class="is-preload">
+	<body class="is-preload"${bodyAttrs}>
 		<a class="skip-link" href="#banner">跳到主要内容</a>
 `
 }
@@ -573,8 +574,6 @@ function buildHome(posts) {
 }
 
 function shortcutPanel(P, newer, older) {
-  const newerSlug = newer ? newer.slug : ''
-  const olderSlug = older ? older.slug : ''
   return `
 		<!-- 键盘快捷键 -->
 		<button id="kbd-toggle" class="kbd-toggle" aria-label="显示键盘快捷键" title="键盘快捷键 (?)">?</button>
@@ -593,33 +592,6 @@ function shortcutPanel(P, newer, older) {
 				<dt>Esc</dt><dd>关闭本面板</dd>
 			</dl>
 		</div>
-		<script>
-		(function () {
-			var help = document.getElementById('kbd-help');
-			var toggle = document.getElementById('kbd-toggle');
-			var newerSlug = '${newerSlug}';
-			var olderSlug = '${olderSlug}';
-			if (!help || !toggle) return;
-			toggle.addEventListener('click', function () { help.hidden = !help.hidden; });
-			function scrollTo(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
-			function nav(url) { if (url) location.href = url; }
-			document.addEventListener('keydown', function (e) {
-				var tag = (e.target.tagName || '').toLowerCase();
-				if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
-				var k = e.key.toLowerCase();
-				if (k === '?') { help.hidden = !help.hidden; e.preventDefault(); return; }
-				if (k === 'escape') { help.hidden = true; return; }
-				if (k === 'b') { window.scrollTo({ top: 0, behavior: 'smooth' }); return; }
-				if (k === 't') { scrollTo('.post-toc'); return; }
-				if (k === 'e') { scrollTo('.post-keywords'); return; }
-				if (k === 's') { nav('${P}search.html'); return; }
-				if (k === 'a') { nav('${P}archive.html'); return; }
-				if (k === 'h') { nav('${P}index.html'); return; }
-				if (k === 'j' && newerSlug) { nav('${P}posts/' + newerSlug + '.html'); return; }
-				if (k === 'k' && olderSlug) { nav('${P}posts/' + olderSlug + '.html'); return; }
-			});
-		})();
-		</script>
 `
 }
 
@@ -663,6 +635,8 @@ function buildPost(p, posts) {
     published: p.date || '',
     modified: p.date || '',
     tags: p.tags,
+    // 键盘快捷键数据由 main.js 消费：slug 经 body data 属性传递，逻辑外部化去重
+    bodyAttrs: ` data-kbd-base="${P}" data-kbd-newer="${newer ? newer.slug : ''}" data-kbd-older="${older ? older.slug : ''}"`,
   })
   html += headerOpen(P)
   html += `

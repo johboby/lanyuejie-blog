@@ -44,6 +44,33 @@
 	var reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 	var scrollBehavior = reduceMotion ? 'auto' : 'smooth';
 
+	// ---- 键盘快捷键（逻辑去重：仅文章页输出 #kbd-help/#kbd-toggle，slug 经 body data 属性传入）----
+	var kbdBase = body.getAttribute('data-kbd-base') || '';
+	var kbdNewer = body.getAttribute('data-kbd-newer') || '';
+	var kbdOlder = body.getAttribute('data-kbd-older') || '';
+	var help = document.getElementById('kbd-help');
+	var toggle = document.getElementById('kbd-toggle');
+	if (help && toggle) {
+		toggle.addEventListener('click', function () { help.hidden = !help.hidden; });
+		function scrollToSel(sel) { var el = document.querySelector(sel); if (el) el.scrollIntoView({ behavior: scrollBehavior, block: 'start' }); }
+		function navTo(url) { if (url) location.href = url; }
+		document.addEventListener('keydown', function (e) {
+			var tag = (e.target && e.target.tagName || '').toLowerCase();
+			if (tag === 'input' || tag === 'textarea' || e.metaKey || e.ctrlKey || e.altKey) return;
+			var k = e.key.toLowerCase();
+			if (k === '?') { help.hidden = !help.hidden; e.preventDefault(); return; }
+			if (k === 'escape') { help.hidden = true; return; }
+			if (k === 'b') { window.scrollTo({ top: 0, behavior: scrollBehavior }); return; }
+			if (k === 't') { scrollToSel('.post-toc'); return; }
+			if (k === 'e') { scrollToSel('.post-keywords'); return; }
+			if (k === 's') { navTo(kbdBase + 'search.html'); return; }
+			if (k === 'a') { navTo(kbdBase + 'archive.html'); return; }
+			if (k === 'h') { navTo(kbdBase + 'index.html'); return; }
+			if (k === 'j' && kbdNewer) { navTo(kbdBase + 'posts/' + kbdNewer + '.html'); return; }
+			if (k === 'k' && kbdOlder) { navTo(kbdBase + 'posts/' + kbdOlder + '.html'); return; }
+		});
+	}
+
 	// ---- 文章目录滚动高亮（scroll spy）----
 	var tocLinks = [].slice.call(document.querySelectorAll('.post-toc a[href^="#"]'));
 	if (tocLinks.length && window.IntersectionObserver) {
