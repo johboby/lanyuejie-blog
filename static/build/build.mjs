@@ -378,6 +378,7 @@ const ICONS = {
   user: 'M12 3a4.5 4.5 0 1 1 0 9 4.5 4.5 0 0 1 0-9zM4 21a8 8 0 0 1 16 0z',
   calendar: 'M3 5h18v16H3zm2 2v2h14V7zm2-5h2v3H7zm6 0h2v3h-2zM5 11h3v2H5zm5 0h3v2h-3zm5 0h4v2h-4zM5 15h3v2H5zm5 0h3v2h-3z',
   clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l4.5 2.7 1-1.6-3.5-2.1z',
+  rss: 'M6.18 15.82a3.18 3.18 0 1 0 3.18 3.18 3.18 3.18 0 0 0-3.18-3.18zm0-5.64v2.82A6 6 0 0 1 12.18 18H15a9 9 0 0 0-8.82-8.82zM6.18 4v2.82A11.18 11.18 0 0 1 17.36 18H20.18A14 14 0 0 0 6.18 4z',
 }
 function svgIcon(name) {
   const d = ICONS[name] || ''
@@ -422,6 +423,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		<meta name="robots" content="index, follow" />
 		<meta name="theme-color" content="#ffffff" />
 		<link rel="canonical" href="${escHtml(canonical)}" />
+		<link rel="alternate" type="application/rss+xml" title="${escHtml(SITE.nameZh + ' — RSS')}" href="${SITE.url}feed.xml" />
 		<meta property="og:type" content="${type}" />
 		<meta property="og:site_name" content="${SITE.nameZh}" />
 		<meta property="og:locale" content="zh_CN" />
@@ -455,6 +457,7 @@ function headerOpen(prefix) {
 				${nav(`${prefix}about.html`, 'info', '关于')}
 				${nav(`${prefix}archive.html`, 'archive', '归档')}
 				${nav(`${prefix}search.html`, 'search', '搜索')}
+				${nav(`${prefix}feed.xml`, 'rss', 'RSS 订阅')}
 			</ul>
 		</div>
 `
@@ -884,6 +887,37 @@ ${list.map(p => `\t\t\t\t\t<li><a href="${P}posts/${p.slug}.html">${escHtml(p.ti
   return html
 }
 
+// RSS 2.0 订阅源：最新 20 篇（posts 已按日期降序），供 RSS 阅读器/聚合器订阅
+function buildFeed(posts) {
+  const rfc822 = (d) => {
+    const t = new Date(String(d || '').slice(0, 10) + 'T00:00:00Z')
+    return isNaN(t) ? new Date().toUTCString() : t.toUTCString()
+  }
+  const items = posts.slice(0, 20).map(p => `
+			<item>
+				<title>${escHtml(p.title)}</title>
+				<link>${SITE.url}posts/${p.slug}.html</link>
+				<guid isPermaLink="true">${SITE.url}posts/${p.slug}.html</guid>
+				<description>${escHtml(p.excerpt)}</description>
+				<pubDate>${rfc822(p.date)}</pubDate>
+				<author>${escHtml(p.author)}</author>
+				<category>${p.tags.map(t => escHtml(t)).join(',')}</category>
+			</item>`).join('\n')
+  return `<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+	<channel>
+		<title>${escHtml(SITE.nameZh)}</title>
+		<link>${SITE.url}</link>
+		<description>${escHtml(SITE.description)}</description>
+		<language>zh-cn</language>
+		<lastBuildDate>${rfc822(posts[0] ? posts[0].date : '')}</lastBuildDate>
+		<atom:link href="${SITE.url}feed.xml" rel="self" type="application/rss+xml" />
+${items}
+	</channel>
+</rss>
+`
+}
+
 function buildSitemap(posts) {
   const latest = posts.reduce((m, p) => ((p.date || '') > m ? p.date : m), '')
   const t = latest || today()
@@ -1022,6 +1056,7 @@ function main() {
   // 搜索索引外置为独立 JSON，由 search.html 异步 fetch；减小页面首包、便于浏览器缓存
   writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10) }))))
   writeFileSync(join(OUT, 'archive.html'), buildArchive(posts))
+  writeFileSync(join(OUT, 'feed.xml'), buildFeed(posts))
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(posts))
   // 404 页面：GitHub Pages 静态站对未知路径直接返回 dist/404.html
   writeFileSync(join(OUT, '404.html'), build404(posts))
