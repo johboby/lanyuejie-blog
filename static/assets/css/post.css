@@ -466,6 +466,61 @@ section.alt .actions .button {
 }
 .post-content .img-placeholder-text { word-break: break-word; }
 
+/* ---------- 分类浏览页（categories.html） ---------- */
+.cat-quick {
+	margin: 0 0 2.5em;
+	padding: 1.2em 1.4em;
+	background: #f7f6fb;
+	border: 1px solid #e9e8f2;
+	border-radius: 8px;
+}
+.cat-quick ul { list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 0.6em; }
+.cat-quick li { margin: 0; }
+.cat-quick a {
+	display: inline-block;
+	padding: 0.35em 0.8em;
+	background: #fff;
+	border: 1px solid #d9d8ea;
+	border-radius: 20px;
+	color: #47465c;
+	font-size: 0.9rem;
+	text-decoration: none;
+}
+.cat-quick a:hover { border-color: #4c48e5; color: #4c48e5; }
+.cat-quick a small { color: #9b9aad; margin-left: 0.3em; }
+.cat-domain {
+	margin-bottom: 3em;
+	scroll-margin-top: 2em;
+}
+.cat-domain-label {
+	font-size: 1.35rem !important;
+	color: #4c48e5 !important;
+	border-bottom: 2px solid rgba(76, 72, 229, 0.25);
+	padding-bottom: 0.3em;
+	margin-bottom: 0.3em !important;
+}
+.cat-domain-label small { font-size: 0.7em; color: #9b9aad; font-weight: normal; }
+.cat-domain-desc { color: #7a7890; font-size: 0.95rem; margin: 0 0 1.2em; }
+.cat-topic { margin-bottom: 1.6em; }
+.cat-topic h3 {
+	font-size: 1.05rem;
+	color: #47465c;
+	margin: 0 0 0.5em;
+	padding-left: 0.7em;
+	border-left: 3px solid #4c48e5;
+}
+.cat-topic h3 small { color: #9b9aad; font-weight: normal; font-size: 0.8em; }
+.cat-topic ul { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 0.15em 1.4em; }
+.cat-topic li { padding: 0.35em 0; border-bottom: 1px dotted #e2e1ee; }
+.cat-topic li a { color: #47465c; }
+.cat-topic li a:hover { color: #4c48e5; }
+.cat-topic li small { color: #a5a4b5; float: right; font-size: 0.8em; }
+/* 侧栏当前领域高亮 */
+.side-block.post-cats a[aria-current="page"] { font-weight: 700; color: #4c48e5; }
+@media (max-width: 640px) {
+	.cat-topic ul { grid-template-columns: 1fr; }
+}
+
 /* ---------- 打印 / 导出 PDF：只保留正文，隐藏导航与交互控件 ---------- */
 @media print {
 	@page { margin: 1.8cm; }

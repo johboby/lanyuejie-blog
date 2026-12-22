@@ -12,6 +12,7 @@ import { readFileSync, writeFileSync, mkdirSync, existsSync, rmSync, readdirSync
 import { join, dirname, relative } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { createHash } from 'node:crypto'
+import { TAXONOMY, DOMAIN_ORDER, DOMAIN_META } from './taxonomy.mjs'
 
 const __dirname = fileURLToPath(new URL('.', import.meta.url))
 const BLOG = join(__dirname, '..')
@@ -27,6 +28,7 @@ const SITE = {
   companyShort: '揽月界',
   description: 'Research & AI knowledge blog — 研究与 AI 知识博客',
   author: '上海揽月界科技有限公司',
+  email: 'samhoclub@163.com',
   perPage: 12,
 }
 // 模板卡片图的真实尺寸（宽x高），用于图片 width/height 以减少 CLS
@@ -142,7 +144,24 @@ function decodeEntities(s) {
   return s.replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&lt;/g, '<').replace(/&gt;/g, '>').replace(/&amp;/g, '&').replace(/&nbsp;/g, ' ')
 }
 
+// 旧模板遗留壳：正文顶部的 <p class="reading-time">…</p> 与 <div class="toc">…</div>
+// 仅作包裹用（阅读时长来自 frontmatter，目录由侧栏与正文 ## 目录 列表生成），
+// 直接渲染会被转义成可见文本，造成“代码泄露”。渲染前剥离这两个壳，保留其中的目录标题与链接列表。
+function stripLegacyTocWrappers(md) {
+  const lines = md.split('\n')
+  const out = []
+  let inToc = false
+  for (const line of lines) {
+    if (/^\s*<p class="reading-time">[\s\S]*<\/p>\s*$/.test(line)) continue
+    if (/^\s*<div class="toc">\s*$/.test(line)) { inToc = true; continue }
+    if (inToc && /^\s*<\/div>\s*$/.test(line)) { inToc = false; continue }
+    out.push(line)
+  }
+  return out.join('\n')
+}
+
 function mdToHtml(md, P = '') {
+  md = stripLegacyTocWrappers(md)
   // 标题 id 去重：同名标题（如多个「定价」「优缺点」）追加 -2/-3，避免 TOC 锚点串到错误章节
   const usedIds = new Set()
   const normHead = s => decodeEntities(String(s).replace(/<[^>]*>/g, '')).replace(/[\s*`_]/g, '').toLowerCase()
@@ -454,6 +473,7 @@ function headerOpen(prefix) {
 			<a href="${prefix}index.html" class="logo"><strong>${SITE.nameZh}</strong> ${SITE.name}</a>
 			<ul class="icons" aria-label="主导航">
 				${nav(`${prefix}index.html`, 'home', '首页')}
+				${nav(`${prefix}categories.html`, 'grid', '分类')}
 				${nav(`${prefix}about.html`, 'info', '关于')}
 				${nav(`${prefix}archive.html`, 'archive', '归档')}
 				${nav(`${prefix}search.html`, 'search', '搜索')}
@@ -470,6 +490,7 @@ function footerClose(prefix) {
 		<footer id="footer">
 			<ul class="icons" aria-label="页脚导航">
 				${nav(`${prefix}index.html`, 'home', '首页')}
+				${nav(`${prefix}categories.html`, 'grid', '分类')}
 				${nav(`${prefix}about.html`, 'info', '关于')}
 				${nav(`${prefix}archive.html`, 'archive', '归档')}
 				${nav(`${prefix}search.html`, 'search', '搜索')}
@@ -608,12 +629,11 @@ function buildPost(p, posts) {
   const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null
   const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
   const tocHtml = p.toc && p.toc.length ? `<nav id="post-toc" class="side-block post-toc"><h4><span class="icon">${svgIcon('list')}</span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
-  const tagCount = {}
-  for (const x of posts) for (const t of x.tags) tagCount[t] = (tagCount[t] || 0) + 1
-  const topTags = Object.keys(tagCount).sort((a, b) => tagCount[b] - tagCount[a]).slice(0, 8)
+  const catCount = {}
+  for (const x of posts) catCount[x.domain] = (catCount[x.domain] || 0) + 1
   const catHtml = `<nav class="side-block post-cats"><h4><span class="icon">${svgIcon('grid')}</span> 分类浏览</h4><ul>
-    <li><a href="${P}archive.html">全部文章 <small>${posts.length}</small></a></li>
-    ${topTags.map(t => `<li><a href="${P}search.html?q=${encodeURIComponent(t)}">${escHtml(t)} <small>${tagCount[t]}</small></a></li>`).join('\n    ')}
+    <li><a href="${P}categories.html">全部分类 <small>${Object.keys(catCount).length}</small></a></li>
+    ${DOMAIN_ORDER.filter(d => catCount[d]).map(d => `<li><a href="${P}categories.html#${catAnchor(d)}"${d === p.domain ? ' aria-current="page"' : ''}>${escHtml(d)} <small>${catCount[d]}</small></a></li>`).join('\n    ')}
   </ul></nav>`
   const tagHtml = p.tags.length ? `<nav class="side-block post-tags"><h4><span class="icon">${svgIcon('tags')}</span> 本文关键词</h4><div class="tag-cloud">${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}" rel="tag">${escHtml(t)}</a>`).join('')}</div></nav>` : ''
   const sideRelatedHtml = related.length ? `<nav class="side-block post-related"><h4><span class="icon">${svgIcon('newspaper')}</span> 同话题文章</h4><ul>${related.map(r => `<li><a href="${P}posts/${r.slug}.html">${escHtml(r.title)}</a></li>`).join('')}</ul></nav>` : ''
@@ -755,6 +775,8 @@ function buildAbout(posts) {
 			<p><strong>${SITE.company}</strong>（简称"揽月界科技"）是一家产学研结合的前沿研究型综合企业，聚焦人工智能、风险控制与产业应用。</p>
 			<p>创始人 pan：中央财经大学风险科学与智能保险创新研究中心研究员，尘渊文化创始人，临港新片区上海揽月界科技有限公司负责人，四川西部专精特新企业联盟创始会员。</p>
 			<p>本站共收录 <strong>${posts.length}</strong> 篇文章，涵盖 AI 研究、科技产业、经济观察等领域；内容以 markdown 管理，静态构建后零依赖部署。</p>
+			<h3>联系方式</h3>
+			<p>邮箱：<a href="mailto:${SITE.email}">${SITE.email}</a></p>
 			<ul class="actions">
 					<li><a href="${P}index.html" class="button">浏览文章</a></li>
 					<li><a href="${P}archive.html" class="button alt">查看归档</a></li>
@@ -830,11 +852,12 @@ function buildSearchPage(posts) {
 				if (!q) { results.innerHTML = '<p>输入至少 1 个字符开始搜索。</p>'; return }
 				load().then(function () {
 					var hits = DATA.filter(function (p) {
-						return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.includes(q);
+						return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.includes(q)
+							|| (p.c && p.c.includes(q)) || (p.o && p.o.some(function (o) { return o.includes(q) }));
 					});
 					if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value.trim()) + '」的文章，试试其他关键词。</p>'; return }
 					results.innerHTML = '<h2>' + hits.length + ' 条结果</h2>' + hits.map(function (p) {
-						return '<article><h3><a href="' + P + p.s + '.html">' + hl(p.t, q) + '</a></h3><p>' + hl(p.e, q) + '</p><p><small>' + p.d + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
+						return '<article><h3><a href="' + P + p.s + '.html">' + hl(p.t, q) + '</a></h3><p>' + hl(p.e, q) + '</p><p><small>' + p.d + (p.c ? ' · ' + esc(p.c) : '') + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
 					}).join('');
 				}).catch(function () {});
 			}
@@ -845,6 +868,60 @@ function buildSearchPage(posts) {
 	</body>
 </html>
 `
+  return html
+}
+
+// 分类领域锚点：空格→连字符，不用百分号编码（浏览器会先解码 URL 片段再匹配 id）
+function catAnchor(d) { return String(d).replace(/\s+/g, '-') }
+
+function buildCategories(posts) {
+  const P = './'
+  const domains = {}
+  for (const p of posts) (domains[p.domain] = domains[p.domain] || []).push(p)
+  const totalTopics = new Set(posts.flatMap(p => p.topics)).size
+  let html = headOpen('分类 — ' + SITE.nameZh, `按领域与主题浏览${SITE.nameZh}全部文章：${DOMAIN_ORDER.join('、')}，共 ${domains ? Object.keys(domains).length : 0} 个领域。`, P, true, null, {
+    path: 'categories.html',
+    image: 'images/pic10.jpg',
+    keywords: `${SITE.nameZh}, 分类, 主题, 领域, 文章索引`,
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- Banner -->
+		<section id="banner">
+			<div class="inner">
+				<header class="major">
+					<h1>分类浏览</h1>
+					<p>${posts.length} 篇文章 · ${Object.keys(domains).length} 个领域 · ${totalTopics} 个细分主题</p>
+				</header>
+			</div>
+		</section>
+
+		<section>
+			<div class="inner">
+				<nav class="cat-quick" aria-label="领域快速跳转"><ul>
+${DOMAIN_ORDER.filter(d => domains[d]).map(d => `<li><a href="#${catAnchor(d)}">${escHtml(d)} <small>${domains[d].length}</small></a></li>`).join('\n')}
+				</ul></nav>
+` + DOMAIN_ORDER.filter(d => domains[d]).map(d => {
+    const list = domains[d].slice().sort((a, b) => b.date.localeCompare(a.date))
+    // 按二级主题分组
+    const byTopic = {}
+    for (const p of list) for (const t of p.topics) (byTopic[t] = byTopic[t] || []).push(p)
+    return `
+			<div class="cat-domain" id="${catAnchor(d)}">
+				<h2 class="cat-domain-label">${escHtml(d)} <small>${list.length} 篇</small></h2>
+				<p class="cat-domain-desc">${escHtml(DOMAIN_META[d] || '')}</p>
+` + Object.keys(byTopic).sort((a, b) => byTopic[b].length - byTopic[a].length).map(t => `
+				<div class="cat-topic">
+					<h3>${escHtml(t)} <small>${byTopic[t].length}</small></h3>
+					<ul>
+${byTopic[t].map(p => `\t\t\t\t\t\t<li><a href="${P}posts/${p.slug}.html">${escHtml(p.title)}</a> <small>${escHtml((p.date || '').slice(0, 10))}</small></li>`).join('\n')}
+					</ul>
+				</div>`).join('\n') + `
+			</div>`
+  }).join('\n') + `
+			</div>
+		</section>
+` + footerClose(P)
   return html
 }
 
@@ -924,6 +1001,7 @@ function buildSitemap(posts) {
   const urls = [
     { loc: 'index.html', lastmod: t, changefreq: 'daily', priority: '1.0' },
     { loc: 'about.html', lastmod: t, changefreq: 'monthly', priority: '0.5' },
+    { loc: 'categories.html', lastmod: t, changefreq: 'weekly', priority: '0.8' },
     { loc: 'search.html', lastmod: t, changefreq: 'monthly', priority: '0.3' },
     { loc: 'archive.html', lastmod: t, changefreq: 'weekly', priority: '0.7' },
     ...posts.map(p => ({ loc: `posts/${p.slug}.html`, lastmod: p.date || t, changefreq: 'weekly', priority: '0.8' })),
@@ -1013,6 +1091,13 @@ function main() {
   }).filter(p => p.slug !== 'index')
   posts.sort((a, b) => b.date.localeCompare(a.date))
 
+  // 精细分类：从受控分类表注入一级领域与二级主题（源 frontmatter 的 categories 保留不改动）
+  for (const p of posts) {
+    const t = TAXONOMY[p.slug]
+    p.domain = t ? t.domain : '模型与算法'
+    p.topics = t ? t.topics : ['综合']
+  }
+
   for (const p of posts) { const r = mdToHtml(p.body, '../'); p.html = r.html; p.toc = r.toc || [] }
 
   rmSync(OUT, { recursive: true, force: true })
@@ -1054,7 +1139,8 @@ function main() {
   writeFileSync(join(OUT, 'about.html'), buildAbout(posts))
   writeFileSync(join(OUT, 'search.html'), buildSearchPage(posts))
   // 搜索索引外置为独立 JSON，由 search.html 异步 fetch；减小页面首包、便于浏览器缓存
-  writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10) }))))
+  writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10), c: p.domain, o: p.topics }))))
+  writeFileSync(join(OUT, 'categories.html'), buildCategories(posts))
   writeFileSync(join(OUT, 'archive.html'), buildArchive(posts))
   writeFileSync(join(OUT, 'feed.xml'), buildFeed(posts))
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(posts))
