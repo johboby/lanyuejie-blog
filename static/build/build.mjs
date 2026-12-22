@@ -649,7 +649,7 @@ function buildPost(p, posts) {
   const newer = idx > 0 ? posts[idx - 1] : null
   const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null
   const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
-  const tocHtml = p.toc && p.toc.length ? `<nav id="post-toc" class="side-block post-toc"><h4><span class="icon">${svgIcon('list')}</span> 本文目录</h4><ul>${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
+  const tocHtml = p.toc && p.toc.length ? `<nav id="post-toc" class="side-block post-toc"><h4><span class="icon">${svgIcon('list')}</span> 本文目录</h4><button type="button" class="toc-toggle" aria-expanded="true" aria-controls="toc-list" title="收起/展开目录"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="toc-toggle-label">收起目录</span></button><ul id="toc-list">${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
   const catCount = {}
   for (const x of posts) catCount[x.domain] = (catCount[x.domain] || 0) + 1
   const catHtml = `<nav class="side-block post-cats"><h4><span class="icon">${svgIcon('grid')}</span> 分类浏览</h4><ul>

@@ -93,6 +93,28 @@
 		}
 	}
 
+	// ---- 移动端目录折叠开关（仅小屏显示，桌面端 CSS 隐藏）----
+	var tocNav = document.getElementById('post-toc');
+	var tocToggle = tocNav && tocNav.querySelector('.toc-toggle');
+	if (tocToggle) {
+		// 桌面端不初始化（CSS 已隐藏）；窗口 <900px 时生效
+		var mobileMQ = window.matchMedia('(max-width: 900px)');
+		function applyToc(forceCollapse) {
+			var collapsed = tocNav.classList.toggle('collapsed', forceCollapse);
+			tocToggle.setAttribute('aria-expanded', String(!collapsed));
+			var label = tocToggle.querySelector('.toc-toggle-label');
+			if (label) label.textContent = collapsed ? '展开目录' : '收起目录';
+		}
+		tocToggle.addEventListener('click', function () {
+			applyToc(!tocNav.classList.contains('collapsed'));
+		});
+		if (mobileMQ.matches) applyToc(true); // 移动端默认收起
+		mobileMQ.addEventListener('change', function (e) {
+			if (e.matches) applyToc(true);
+			else applyToc(false);
+		});
+	}
+
 	// ---- 文章页：正文字号调节（记忆偏好，localStorage）----
 	var content = document.querySelector('.post-content');
 	if (content && window.localStorage) {
@@ -118,29 +140,89 @@
 		applyFont(false);
 	}
 
-	// ---- 文章页：代码块一键复制 ----
+	// ---- 文章页：代码块增强（语言标签、行号、复制反馈）----
 	if (content) {
 		[].slice.call(content.querySelectorAll('pre')).forEach(function (pre) {
+			var code = pre.querySelector('code');
+			if (!code) return;
+
+			// 1) 语言标签：从 pre 的 class="lang-xxx" 提取（构建脚本生成）
+			var langClass = Array.from(pre.classList).find(function (c) { return c.indexOf('lang-') === 0 && c.length > 5; });
+			if (langClass) {
+				var lang = langClass.slice(5);
+				if (lang) {
+					var langTag = document.createElement('span');
+					langTag.className = 'code-lang';
+					langTag.textContent = lang;
+					pre.appendChild(langTag);
+				}
+			}
+
+			// 2) 行号：将代码按行拆分为 span，启用 CSS counter（mermaid 图表除外）
+			var isMermaid = pre.classList.contains('lang-mermaid');
+			var text = code.textContent || '';
+			var lines = text.split('\n');
+			// 只有多行且非空才加行号，避免单行内联代码块被影响
+			if (!isMermaid && (lines.length > 1 || text.length > 80)) {
+				pre.classList.add('code-lines');
+				code.innerHTML = lines.map(function (line) {
+					return '<span>' + (line ? line.replace(/</g, '&lt;').replace(/>/g, '&gt;') : ' ') + '</span>';
+				}).join('\n');
+			}
+
+			// 3) 复制按钮
 			var btn = document.createElement('button');
 			btn.type = 'button';
 			btn.className = 'copy-code';
 			btn.textContent = '复制';
 			btn.setAttribute('aria-label', '复制代码');
 			btn.addEventListener('click', function () {
-				var code = pre.querySelector('code') || pre;
-				var text = code.textContent || '';
-				var done = function () { btn.textContent = '已复制'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('ok'); }, 1600); };
+				var raw = code.textContent || '';
+				var done = function () { btn.textContent = '已复制'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('ok'); }, 1800); };
 				if (navigator.clipboard && navigator.clipboard.writeText) {
-					navigator.clipboard.writeText(text).then(done, function () { btn.textContent = '请手动复制'; });
+					navigator.clipboard.writeText(raw).then(done, function () { btn.textContent = '请手动复制'; });
 				} else {
 					var ta = document.createElement('textarea');
-					ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+					ta.value = raw; ta.style.position = 'fixed'; ta.style.opacity = '0';
 					document.body.appendChild(ta); ta.select();
 					try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '请手动复制'; }
 					document.body.removeChild(ta);
 				}
 			});
 			pre.appendChild(btn);
+		});
+	}
+
+	// ---- 图片懒加载 + 渐进式显示 ----
+	if (content && 'IntersectionObserver' in window) {
+		var imgObserver = new IntersectionObserver(function (entries) {
+			entries.forEach(function (entry) {
+				if (!entry.isIntersecting) return;
+				var el = entry.target;
+				if (el.tagName === 'IMG' && el.dataset.src) {
+					el.src = el.dataset.src;
+					el.removeAttribute('data-src');
+					el.onload = function () { el.classList.add('loaded'); };
+					if (el.complete) el.classList.add('loaded');
+				} else if (el.classList.contains('img-placeholder')) {
+					el.classList.add('loaded');
+				}
+				imgObserver.unobserve(el);
+			});
+		}, { rootMargin: '120px 0px', threshold: 0.01 });
+
+		[].slice.call(content.querySelectorAll('img[data-src], .img-placeholder')).forEach(function (el) {
+			imgObserver.observe(el);
+		});
+
+		// 已在视口内的直接触发（防止首屏图片无 data-src 时不显示）
+		[].slice.call(content.querySelectorAll('img:not([data-src])')).forEach(function (img) {
+			img.classList.add('loaded');
+		});
+	} else if (content) {
+		// 降级：无 IntersectionObserver 时直接显示
+		[].slice.call(content.querySelectorAll('img, .img-placeholder')).forEach(function (el) {
+			el.classList.add('loaded');
 		});
 	}
 

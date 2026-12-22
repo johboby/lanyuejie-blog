@@ -310,6 +310,38 @@ section.alt .actions .button {
 }
 #footer copyright a { color: inherit; text-decoration: underline; }
 
+/* ===== 焦点可见性与无障碍补强 ===== */
+/* 统一 :focus-visible 轮廓：键盘聚焦才显示，鼠标点击不显示 */
+:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+}
+
+/* 针对特定元素的焦点样式微调 */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+.font-btn:focus-visible,
+.copy-code:focus-visible,
+.back-top:focus-visible,
+.kbd-toggle:focus-visible,
+.home-cat-grid a:focus-visible,
+.cat-quick a:focus-visible,
+.post-sidebar li a:focus-visible,
+.pagination li .page:focus-visible {
+	outline: 2px solid var(--accent);
+	outline-offset: 2px;
+	border-radius: 4px;
+}
+
+/* 卡片/网格项键盘聚焦时的额外反馈 */
+.posts article:focus-within,
+.home-cat-grid li:focus-within {
+	box-shadow: 0 0 0 3px rgba(76, 72, 229, 0.18);
+}
+
 /* 可访问性：屏幕阅读器专用标签 + 跳转到主内容 */
 .sr-only {
 	position: absolute;
@@ -326,15 +358,25 @@ section.alt .actions .button {
 	position: absolute;
 	left: -9999px;
 	top: 0;
-	z-index: 999;
-	padding: 0.6em 1em;
+	z-index: 9999;
+	padding: 0.7em 1.2em;
 	background: var(--accent);
 	color: #fff;
-	border-radius: 0 0 4px 0;
+	font-size: 0.9rem;
+	font-weight: 600;
+	border-radius: 0 0 6px 0;
+	white-space: nowrap;
 }
 .skip-link:focus {
 	left: 0;
 	top: 0;
+	outline: none;
+	box-shadow: 0 4px 12px rgba(76, 72, 229, 0.4);
+}
+
+/* 减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+	.skip-link { transition: none; }
 }
 
 /* 响应式：小屏幕下侧栏收起为横向胶囊，正文满宽 */
@@ -347,6 +389,28 @@ section.alt .actions .button {
 	.post-sidebar .post-toc li a:hover { background: #e9e8f2; padding-left: 0.8em; border-left-color: transparent; }
 	.post-sidebar .post-toc li a.active { background: var(--accent); color: #fff; font-weight: 600; padding-left: 0.8em; border-left-color: transparent; }
 	.post-sidebar .post-cats ul, .post-sidebar .post-related ul { column-count: 2; }
+
+	/* 移动端目录折叠开关：默认收起，节省纵向空间 */
+	.toc-toggle {
+		display: inline-flex; align-items: center; gap: 0.3em;
+		margin: 0.4em 0 0.6em; padding: 0.3em 0.7em;
+		background: #fff; border: 1px solid #e6e4f4; border-radius: 16px;
+		color: var(--accent); font-size: 0.8rem; cursor: pointer;
+		transition: background .15s, border-color .15s;
+	}
+	.toc-toggle:hover { background: #f4f3fb; border-color: var(--accent); }
+	.toc-toggle[aria-expanded="false"] .toc-toggle-label { display: inline; }
+	.post-toc.collapsed ul { display: none; }
+	.post-toc.collapsed .toc-toggle svg { transform: rotate(180deg); }
+	.toc-toggle svg { transition: transform .2s; }
+	@media (prefers-reduced-motion: reduce) {
+		.toc-toggle, .toc-toggle svg { transition: none; }
+	}
+}
+
+/* 桌面端隐藏折叠开关 */
+@media (min-width: 901px) {
+	.toc-toggle { display: none; }
 }
 
 /* 键盘快捷键面板与翻页 */
@@ -536,19 +600,96 @@ section.alt .actions .button {
 .font-btn.active { background: var(--accent); border-color: var(--accent); color: #fff; }
 .font-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
 
-/* 代码块一键复制 */
+/* ===== 代码块增强：行号、语言标签、复制反馈 ===== */
 .post-content pre { position: relative; }
-.copy-code {
-	position: absolute; top: 0.6em; right: 0.6em;
-	padding: 0.25em 0.6em; font-size: 0.72rem;
-	background: rgba(255,255,255,.12); color: #e6e4f4;
-	border: 1px solid rgba(255,255,255,.25); border-radius: 4px;
-	cursor: pointer; opacity: 0; transition: opacity .15s;
+
+/* 语言标签（由 JS 根据 class="language-xxx" 自动注入） */
+.code-lang {
+	position: absolute; top: 0.5em; left: 0.8em;
+	font-size: 0.68rem; font-weight: 600; letter-spacing: .04em;
+	color: rgba(230,228,244,.7); text-transform: uppercase;
+	pointer-events: none; opacity: 0.8;
 }
-.post-content pre:hover .copy-code, .copy-code:focus-visible { opacity: 1; }
-.copy-code:hover { background: rgba(255,255,255,.22); }
-.copy-code.ok { color: #7ee0a8; border-color: rgba(126,224,168,.5); }
-.copy-code:focus-visible { outline: 2px solid #7ee0a8; outline-offset: 1px; }
+
+/* ===== 图片懒加载 + 渐进式显示 ===== */
+.post-content img,
+.post-content .img-placeholder {
+	opacity: 0;
+	transform: translateY(8px);
+	transition: opacity .45s ease-out, transform .45s ease-out;
+}
+.post-content img.loaded,
+.post-content .img-placeholder.loaded {
+	opacity: 1;
+	transform: none;
+}
+
+/* 懒加载占位骨架屏 */
+.post-content img[data-src] {
+	background:
+		linear-gradient(90deg, #f0eff8 25%, #e6e4f4 50%, #f0eff8 75%)
+		center / 200% 100%;
+	animation: shimmer 1.4s infinite linear;
+	min-height: 120px; /* 防止布局抖动 */
+}
+@keyframes shimmer {
+	0% { background-position: 200% 0; }
+	100% { background-position: -200% 0; }
+}
+
+/* 减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+	.post-content img, .post-content .img-placeholder { transition: none; }
+	.post-content img[data-src] { animation: none; background: #f0eff8; }
+}
+
+/* 行号：用 CSS counter 实现，无需额外 DOM */
+.post-content pre.code-lines {
+	padding-left: 4.2em; /* 留出行号区域 */
+}
+.post-content pre.code-lines code {
+	counter-reset: line;
+	display: grid;
+}
+.post-content pre.code-lines code > span { /* 每行用 span 包裹，JS 处理 */
+	display: block;
+}
+.post-content pre.code-lines code > span::before {
+	counter-increment: line;
+	content: counter(line);
+	display: inline-block;
+	width: 2.8em;
+	margin-right: 1.2em;
+	padding-right: 0.6em;
+	text-align: right;
+	color: rgba(230,228,244,.35);
+	font-size: 0.85em;
+	line-height: inherit;
+	border-right: 1px solid rgba(255,255,255,.08);
+	-webkit-user-select: none; user-select: none;
+	pointer-events: none;
+}
+
+/* 复制按钮 */
+.copy-code {
+	position: absolute; top: 0.55em; right: 0.7em;
+	padding: 0.28em 0.65em; font-size: 0.7rem; font-weight: 600;
+	background: rgba(255,255,255,.1); color: #e6e4f4;
+	border: 1px solid rgba(255,255,255,.18); border-radius: 4px;
+	cursor: pointer; opacity: 0; transition: opacity .15s, background .15s, transform .1s;
+	white-space: nowrap;
+}
+.post-content pre:hover .copy-code, .copy-code:focus-visible { opacity: 1; transform: none; }
+.copy-code:hover { background: rgba(255,255,255,.2); }
+.copy-code:active { transform: scale(0.96); }
+.copy-code.ok { color: #7ee0a8; border-color: rgba(126,224,168,.5); background: rgba(126,224,168,.12); }
+.copy-code:focus-visible { outline: 2px solid #7ee0a8; outline-offset: 2px; }
+
+/* 减少动效偏好 */
+@media (prefers-reduced-motion: reduce) {
+	.copy-code { transition: none; }
+	.post-content pre.code-lines code > span::before { animation: none; }
+}
 
 /* 文章卡片：领域标签 + 日期 */
 .posts .post .card-meta { display: flex; align-items: center; gap: 0.7em; margin: 0 0 0.6em; font-size: 0.8em; color: #9b9aad; }
