@@ -6,6 +6,7 @@ author: "Jigyansha Jeevan Rout et al."
 date: "2026-12-01"
 reading_time: "约12分钟"
 tags: ["EdgeVDB", "向量数据库", "RAG", "端侧"]
+categories: [研究, 端侧推理]
 ---
 
 > **一句话概括**：EdgeVDB 用 C++17 把 HNSW 索引、BM25 词汇信号、规则实体图和设备间复制打包进 324 KB 库，在四台安卓设备上以 0.994 的 recall@10 达到 0.48 到 0.72 毫秒的查询延迟。

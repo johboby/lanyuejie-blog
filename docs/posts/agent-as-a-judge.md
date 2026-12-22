@@ -6,6 +6,7 @@ author: "Runyang You et al."
 date: "2026-12-01"
 reading_time: "约12分钟"
 tags: ["LLM-as-a-Judge", "Agent-as-a-Judge", "评估", "评测"]
+categories: [研究, AI深度]
 ---
 
 > **一句话概括**：固定上下文的 LLM 裁判只能裁决于给定材料之外的信息，而真实场景中的裁决常常需要超出给定材料的证据；Agent-as-a-Judge 提出通过"主动评判"的机制（多智能体协作、工具集成、记忆、规划）让裁判在裁决前先补齐证据。

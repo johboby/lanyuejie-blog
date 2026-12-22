@@ -6,6 +6,7 @@ author: "Haihui Liu et al."
 date: "2026-12-01"
 reading_time: "约10分钟"
 tags: ["图", "Graph", "LLM", "多智能体"]
+categories: [研究, AI深度]
 ---
 
 > **一句话概括**：图在 LLM 系统中的作用不止是结构化推理、知识锚定、检索和记忆；向 agentic era，图还组织执行依赖与多智能体通信，并被划分为五类运行角色。

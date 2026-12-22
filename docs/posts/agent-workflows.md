@@ -6,6 +6,7 @@ author: "Yuyang Cheng et al."
 date: "2026-12-01"
 reading_time: "约10分钟"
 tags: ["Agent", "工作流", "框架", "优化"]
+categories: [研究, AI深度]
 ---
 
 > **一句话概括**：对一批 agent 工作流的 survey 给出分层分析框架，并把 32 个框架与平台对 30 条标准逐条比对；应用需求决定工作流设计，优化方法按目标、适用性和成本评估。

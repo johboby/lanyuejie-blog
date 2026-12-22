@@ -6,6 +6,7 @@ author: "Chenming Tang et al."
 date: "2026-12-01"
 reading_time: "约10分钟"
 tags: ["RAG", "Agentic", "检索增强生成", "生命周期"]
+categories: [研究, AI深度]
 ---
 
 > **一句话概括**：RAG 不是单一组件，而是一条生命周期（离线索引 → 预检索 → 检索 → 后检索 → 编排）；其中离线索引和编排被提升为一等组件，agentic workflow 成为 RAG 自身的范式。

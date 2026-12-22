@@ -6,6 +6,7 @@ author: "Yucan Guo et al."
 date: "2026-12-01"
 reading_time: "约13分钟"
 tags: ["GraphRAG", "多轮问答", "检索增强生成", "动态记忆", "CompassRAG"]
+categories: [研究, AI深度]
 ---
 
 > **一句话概括**：多轮 GraphRAG 的两个老毛病——早期证据隐式地堆在推理上下文里、图检索跟不上跨轮变化的证据需求——被 CompassRAG 用"动态证据图 + 查询感知关系图"同时处理，在三个多跳问答基准上超过已有基线。
