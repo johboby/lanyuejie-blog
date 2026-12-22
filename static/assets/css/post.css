@@ -521,6 +521,64 @@ section.alt .actions .button {
 	.cat-topic ul { grid-template-columns: 1fr; }
 }
 
+/* ---------- 阅读体验增强 ---------- */
+/* 元信息卡：领域标签 + 字号控件 */
+.post-meta-card .meta-domain a { color: #4c48e5; text-decoration: none; border-bottom: 1px dotted rgba(76,72,229,.4); }
+.post-meta-card .meta-domain a:hover { border-bottom-style: solid; }
+.reading-tools { display: inline-flex; align-items: center; gap: 0.35em; margin-left: auto; }
+.reading-tools-label { color: #9b9aad; font-size: 0.82em; }
+.font-btn {
+	min-width: 2em; height: 2em; padding: 0 0.4em;
+	background: #fff; border: 1px solid #d9d8ea; border-radius: 5px;
+	color: #5b5a70; font-size: 0.82rem; line-height: 1; cursor: pointer;
+}
+.font-btn:hover { border-color: #4c48e5; color: #4c48e5; }
+.font-btn.active { background: #4c48e5; border-color: #4c48e5; color: #fff; }
+.font-btn:focus-visible { outline: 2px solid #4c48e5; outline-offset: 2px; }
+
+/* 代码块一键复制 */
+.post-content pre { position: relative; }
+.copy-code {
+	position: absolute; top: 0.6em; right: 0.6em;
+	padding: 0.25em 0.6em; font-size: 0.72rem;
+	background: rgba(255,255,255,.12); color: #e6e4f4;
+	border: 1px solid rgba(255,255,255,.25); border-radius: 4px;
+	cursor: pointer; opacity: 0; transition: opacity .15s;
+}
+.post-content pre:hover .copy-code, .copy-code:focus-visible { opacity: 1; }
+.copy-code:hover { background: rgba(255,255,255,.22); }
+.copy-code.ok { color: #7ee0a8; border-color: rgba(126,224,168,.5); }
+.copy-code:focus-visible { outline: 2px solid #7ee0a8; outline-offset: 1px; }
+
+/* 文章卡片：领域标签 + 日期 */
+.posts .post .card-meta { display: flex; align-items: center; gap: 0.7em; margin: 0 0 0.6em; font-size: 0.8em; color: #9b9aad; }
+.card-domain {
+	display: inline-block; padding: 0.15em 0.55em;
+	background: rgba(76,72,229,.08); color: #4c48e5;
+	border-radius: 12px; text-decoration: none;
+}
+.card-domain:hover { background: rgba(76,72,229,.16); }
+.posts .post .card-meta time { color: #a5a4b5; }
+
+/* 首页分类速览 */
+.home-cats .inner { max-width: 1120px; }
+.home-cat-grid { list-style: none; padding: 0; margin: 0 0 1.6em; display: grid; grid-template-columns: repeat(auto-fill, minmax(160px, 1fr)); gap: 0.7em; }
+.home-cat-grid li { margin: 0; }
+.home-cat-grid a {
+	display: flex; flex-direction: column; gap: 0.25em;
+	padding: 0.9em 1em; background: #fff; border: 1px solid #e9e8f2;
+	border-radius: 8px; text-decoration: none; color: #47465c;
+	transition: border-color .15s, transform .15s;
+}
+.home-cat-grid a:hover { border-color: #4c48e5; transform: translateY(-2px); }
+.home-cat-grid strong { color: #4c48e5; font-size: 0.98rem; }
+.home-cat-grid small { color: #9b9aad; font-size: 0.78em; }
+
+@media (max-width: 640px) {
+	.reading-tools { margin-left: 0; width: 100%; }
+	.home-cat-grid { grid-template-columns: repeat(2, 1fr); }
+}
+
 /* ---------- 打印 / 导出 PDF：只保留正文，隐藏导航与交互控件 ---------- */
 @media print {
 	@page { margin: 1.8cm; }

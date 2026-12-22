@@ -93,8 +93,58 @@
 		}
 	}
 
-	// ---- 文章页：阅读进度条 + 返回顶部 ----
+	// ---- 文章页：正文字号调节（记忆偏好，localStorage）----
 	var content = document.querySelector('.post-content');
+	if (content && window.localStorage) {
+		var fontBtns = [].slice.call(document.querySelectorAll('.font-btn'));
+		var fontKey = 'lanyuejie-reading-font';
+		var fontSteps = [0.92, 1, 1.08, 1.16]; // 相对默认倍数
+		var fontIdx = 1;
+		try { var saved = parseInt(localStorage.getItem(fontKey), 10); if (saved >= 0 && saved < fontSteps.length) fontIdx = saved; } catch (e) {}
+		function applyFont(persist) {
+			content.style.fontSize = (1.05 * fontSteps[fontIdx]) + 'rem';
+			fontBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-font') === (fontIdx === 1 ? 'reset' : '')); });
+			if (persist) { try { localStorage.setItem(fontKey, String(fontIdx)); } catch (e) {} }
+		}
+		fontBtns.forEach(function (b) {
+			b.addEventListener('click', function () {
+				var d = b.getAttribute('data-font');
+				if (d === 'down') fontIdx = Math.max(0, fontIdx - 1);
+				else if (d === 'up') fontIdx = Math.min(fontSteps.length - 1, fontIdx + 1);
+				else fontIdx = 1;
+				applyFont(true);
+			});
+		});
+		applyFont(false);
+	}
+
+	// ---- 文章页：代码块一键复制 ----
+	if (content) {
+		[].slice.call(content.querySelectorAll('pre')).forEach(function (pre) {
+			var btn = document.createElement('button');
+			btn.type = 'button';
+			btn.className = 'copy-code';
+			btn.textContent = '复制';
+			btn.setAttribute('aria-label', '复制代码');
+			btn.addEventListener('click', function () {
+				var code = pre.querySelector('code') || pre;
+				var text = code.textContent || '';
+				var done = function () { btn.textContent = '已复制'; btn.classList.add('ok'); setTimeout(function () { btn.textContent = '复制'; btn.classList.remove('ok'); }, 1600); };
+				if (navigator.clipboard && navigator.clipboard.writeText) {
+					navigator.clipboard.writeText(text).then(done, function () { btn.textContent = '请手动复制'; });
+				} else {
+					var ta = document.createElement('textarea');
+					ta.value = text; ta.style.position = 'fixed'; ta.style.opacity = '0';
+					document.body.appendChild(ta); ta.select();
+					try { document.execCommand('copy'); done(); } catch (e) { btn.textContent = '请手动复制'; }
+					document.body.removeChild(ta);
+				}
+			});
+			pre.appendChild(btn);
+		});
+	}
+
+	// ---- 文章页：阅读进度条 + 返回顶部 ----
 	if (!content) return;
 
 	var bar = document.createElement('div');

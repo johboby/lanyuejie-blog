@@ -515,6 +515,7 @@ function postCard(p, prefix, imgIdx) {
 						<article>
 							<a href="${link}" class="image"><img src="${img}" alt="${escHtml(p.title)}" width="${w}" height="${h}" loading="lazy" decoding="async" /></a>
 							<h3><a href="${link}">${escHtml(p.title)}</a></h3>
+							<p class="card-meta"><a href="${prefix}categories.html#${catAnchor(p.domain)}" class="card-domain">${escHtml(p.domain)}</a>${p.date ? `<time datetime="${escHtml(p.date)}">${escHtml(p.date)}</time>` : ''}</p>
 							<p>${escHtml(p.excerpt)}</p>
 							<ul class="actions">
 								<li><a href="${link}" class="button">阅读全文</a></li>
@@ -551,6 +552,25 @@ function buildHome(posts) {
 			<span class="image object">
 				<img src="${P}images/pic10.jpg" alt="${SITE.nameZh} — ${SITE.name}" width="736" height="512" fetchpriority="high" />
 			</span>
+		</section>
+
+		<!-- Section: 分类速览 -->
+		<section class="home-cats">
+			<div class="inner">
+				<header class="major">
+					<h2>按领域浏览</h2>
+				</header>
+				<ul class="home-cat-grid">
+` + (() => {
+    const counts = {}
+    for (const p of posts) counts[p.domain] = (counts[p.domain] || 0) + 1
+    return DOMAIN_ORDER.filter(d => counts[d]).map(d => `<li><a href="${P}categories.html#${catAnchor(d)}"><strong>${escHtml(d)}</strong><small>${counts[d]} 篇</small></a></li>`).join('\n')
+  })() + `
+				</ul>
+				<ul class="actions">
+					<li><a href="${P}categories.html" class="button alt">查看全部分类 →</a></li>
+				</ul>
+			</div>
 		</section>
 
 		<!-- Section: 最新文章 -->
@@ -683,7 +703,14 @@ function buildPost(p, posts) {
 				<span class="meta-item"><span class="icon">${svgIcon('user')}</span> ${escHtml(p.author)}</span>
 				<span class="meta-item"><span class="icon">${svgIcon('calendar')}</span> ${escHtml(p.date)}</span>
 				${p.readingTime ? `<span class="meta-item"><span class="icon">${svgIcon('clock')}</span> ${escHtml(p.readingTime)}</span>` : ''}
+				<span class="meta-item meta-domain"><span class="icon">${svgIcon('grid')}</span> <a href="${P}categories.html#${catAnchor(p.domain)}">${escHtml(p.domain)}</a></span>
 				${p.tags.length ? `<span class="meta-item meta-tags">${p.tags.map(t => `<a href="${P}search.html?q=${encodeURIComponent(t)}">${escHtml(t)}</a>`).join('')}</span>` : ''}
+				<span class="reading-tools" role="group" aria-label="阅读字号设置">
+					<span class="reading-tools-label">字号</span>
+					<button type="button" class="font-btn" data-font="down" aria-label="缩小正文字号">A−</button>
+					<button type="button" class="font-btn" data-font="reset" aria-label="恢复默认字号">A</button>
+					<button type="button" class="font-btn" data-font="up" aria-label="放大正文字号">A＋</button>
+				</span>
 			</div>
 		</section>
 
