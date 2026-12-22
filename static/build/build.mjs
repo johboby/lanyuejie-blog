@@ -29,6 +29,7 @@ const SITE = {
   description: 'Research & AI knowledge blog — 研究与 AI 知识博客',
   author: '上海揽月界科技有限公司',
   email: 'samhoclub@163.com',
+  wechat: '揽月界',
   perPage: 12,
 }
 // 模板卡片图的真实尺寸（宽x高），用于图片 width/height 以减少 CLS
@@ -777,6 +778,7 @@ function buildAbout(posts) {
 			<p>本站共收录 <strong>${posts.length}</strong> 篇文章，涵盖 AI 研究、科技产业、经济观察等领域；内容以 markdown 管理，静态构建后零依赖部署。</p>
 			<h3>联系方式</h3>
 			<p>邮箱：<a href="mailto:${SITE.email}">${SITE.email}</a></p>
+			<p>微信公众号：${escHtml(SITE.wechat)}</p>
 			<ul class="actions">
 					<li><a href="${P}index.html" class="button">浏览文章</a></li>
 					<li><a href="${P}archive.html" class="button alt">查看归档</a></li>
