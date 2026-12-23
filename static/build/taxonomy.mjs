@@ -17,6 +17,20 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2026-12-23-agent-reliability-engineering": {
+    "domain": "智能体与工程",
+    "topics": [
+      "模型评测与对齐",
+      "智能体框架与编排"
+    ]
+  },
+  "2026-12-23-inference-billing-paradox": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "投资与经济",
+      "大模型与前沿模型"
+    ]
+  },
   "2026-12-22-agent-landing-retrospective": {
     "domain": "智能体与工程",
     "topics": [
