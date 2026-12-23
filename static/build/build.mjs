@@ -620,7 +620,7 @@ function buildHome(posts) {
 			<header class="major">
 				<h2>站内搜索</h2>
 			</header>
-			<p>在下方输入关键词，按回车跳转到搜索结果。</p>
+			<p>输入关键词即见联想建议，回车直达搜索结果；↑↓ 选择、Esc 关闭。</p>
 			<div class="row">
 				<div class="4 12"><label class="sr-only" for="site-search">搜索关键词</label><input type="search" id="site-search" class="text" placeholder="输入关键词搜索…" aria-label="搜索关键词" autocomplete="off" enterkeyhint="search" /></div>
 				<div class="4 12"><a href="${P}search.html" class="button">搜索</a></div>
@@ -640,10 +640,13 @@ function buildHome(posts) {
 			wrap.appendChild(input);
 			var box = document.createElement('div');
 			box.className = 'search-suggest';
+			box.id = 'search-suggest';
 			box.setAttribute('role', 'listbox');
 			box.setAttribute('aria-label', '搜索建议');
 			box.hidden = true;
 			wrap.appendChild(box);
+			input.setAttribute('aria-controls', 'search-suggest');
+			input.setAttribute('aria-autocomplete', 'list');
 
 			var INDEX = null, pending = null, active = -1;
 			function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
@@ -664,6 +667,7 @@ function buildHome(posts) {
 			function close() {
 				box.hidden = true;
 				active = -1;
+				input.removeAttribute('aria-activedescendant');
 				Array.prototype.slice.call(box.querySelectorAll('.is-active')).forEach(function (a) {
 					a.classList.remove('is-active');
 					a.setAttribute('aria-selected', 'false');
@@ -678,7 +682,9 @@ function buildHome(posts) {
 				if (!q) { close(); return; }
 				load().then(function (data) {
 					var items = data.filter(function (p) {
-						return p.t.toLowerCase().indexOf(q) >= 0 || p.g.some(function (g) { return g.toLowerCase().indexOf(q) >= 0 }) || (p.c && p.c.indexOf(q) >= 0);
+						var ok = p.t.toLowerCase().indexOf(q) >= 0 || p.g.some(function (g) { return g.toLowerCase().indexOf(q) >= 0 }) || (p.c && p.c.indexOf(q) >= 0);
+						if (!ok && Array.isArray(p.o)) ok = p.o.some(function (s) { return s.toLowerCase().indexOf(q) >= 0 });
+						return ok;
 					}).slice(0, 7);
 					if (!items.length) {
 						box.innerHTML = '<div class="s-empty">没有匹配「' + esc(input.value.trim()) + '」的文章</div>';
@@ -686,11 +692,13 @@ function buildHome(posts) {
 						active = -1;
 						return;
 					}
-					box.innerHTML = items.map(function (p) {
-						return '<a href="' + P + 'posts/' + p.s + '.html" role="option" aria-selected="false"><span class="s-title">' + hl(p.t, q) + '</span><span class="s-meta">' + esc(p.c || '') + (p.d ? ' · ' + esc(p.d) : '') + '</span></a>';
+					box.innerHTML = items.map(function (p, i) {
+						var id = 'ss-' + i;
+						return '<a id="' + id + '" href="' + P + 'posts/' + p.s + '.html" role="option" aria-selected="false"><span class="s-title">' + hl(p.t, q) + '</span><span class="s-meta">' + esc(p.c || '') + (p.d ? ' · ' + esc(p.d) : '') + '</span></a>';
 					}).join('');
 					box.hidden = false;
 					active = -1;
+					input.removeAttribute('aria-activedescendant');
 				});
 			}
 			function move(delta) {
@@ -702,6 +710,7 @@ function buildHome(posts) {
 					a.classList.toggle('is-active', on);
 					a.setAttribute('aria-selected', on ? 'true' : 'false');
 				});
+				input.setAttribute('aria-activedescendant', links[active].id);
 				links[active].scrollIntoView({ block: 'nearest' });
 			}
 			var timer = null;
@@ -986,8 +995,8 @@ function buildSearchPage(posts) {
 				if (!q) { results.innerHTML = '<p>输入至少 1 个字符开始搜索。</p>'; return }
 				load().then(function () {
 					var hits = DATA.filter(function (p) {
-						return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.includes(q)
-							|| (p.c && p.c.includes(q)) || (p.o && p.o.some(function (o) { return o.includes(q) }));
+						return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.toLowerCase().includes(q)
+							|| (p.c && p.c.toLowerCase().includes(q)) || (p.o && p.o.some(function (o) { return o.toLowerCase().includes(q) }));
 					});
 					if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value.trim()) + '」的文章，试试其他关键词。</p>'; return }
 					results.innerHTML = '<h2>' + hits.length + ' 条结果</h2>' + hits.map(function (p) {

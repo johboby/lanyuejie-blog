@@ -1,203 +1,94 @@
 # AGENTS.md — Project Context & Operating Rules
 
 Authoritative context for AI agents working in this repo. Read this before
-touching any file. Design framework reference: `design.md`.
+touching any file. Design framework reference: `design.md` (AI Vibe Coding
+Design System v3).
 
 ## Project Overview
 
-- **Site**: lanyuejie-blog (research / AI knowledge blog)
-- **Stack**: VitePress 1.6.4 (SSG docs site) + Express 5 (admin backend in `server/`, port 3001)
+- **Site**: 揽月界博客 / lanyuejie-blog (research / AI knowledge blog)
+- **Stack**: 纯静态、零运行时依赖。HTML5UP Editorial 模板 + 自定义 Node 构建脚本
+  （无 VitePress、无 Express admin backend — 已整体迁移，旧 VitePress/server 说明作废）。
 - **Base path**: `/lanyuejie-blog/` (GitHub Pages subpath)
 - **Live URL**: https://johboby.github.io/lanyuejie-blog/
-- **Deploy**: GitHub Actions `.github/workflows/deploy.yml` — push `main` → build → deploy-pages → IndexNow
+- **Deploy**: GitHub Actions `.github/workflows/static-blog.yml` — push `main`
+  （触发路径 `docs/posts/**`、`static/**`）→ `node static/build/build.mjs` →
+  deploy-pages → IndexNow + Baidu/Sogou ping。
 
 ## Repository Layout
 
 | Path | Purpose |
 | --- | --- |
-| `docs/.vitepress/config.js` | Site config: SEO / JSON-LD / RSS / llms.txt, markdown image-lazy hook, search-index slimming, vite proxy `/api → 3001` |
-| `docs/.vitepress/metadata.js` | Build-time metadata core: frontmatter parsing, word count, description, JSON-LD |
-| `docs/posts-list.generated.js` | Generated article index (flat fields), written by the `generate-posts-list` plugin in `config.js` — single source for home / archive / `PostFeatures.vue` |
-| `docs/.vitepress/theme/style.css` | Design tokens + global component styles |
-| `docs/.vitepress/theme/Layout.vue` | Wraps `DefaultTheme.Layout`, injects `PostBreadcrumb` / `ReadingEnhance` / `PostFeatures` |
-| `docs/.vitepress/theme/components/` | `PostFeatures.vue` (related / pager / share / CTA), `ReadingEnhance.vue` (progress / font / table scroll), `PostBreadcrumb.vue` |
-| `docs/index.md` | Editorial-magazine home (featured + product/tech grids + dynamic metrics) |
-| `docs/posts/*.md` | Article sources (~117 posts) |
-| `server/index.js` + `server/routes/*` | Admin API: `/api/posts` (CRUD + paging), `/api/categories`, `/api/search`, `/api/upload`, `/api/stats`, `/api/health` |
-| `server/utils/posts.js` | Article read/write core (gray-matter for full parse + light frontmatter-only reader) |
-| `server/lint.js` | Frontmatter auto-fix + watch |
-| `scripts/submit-indexnow.mjs` | CI helper: IndexNow bulk submission (host auto-derived from sitemap) |
-| `patches/vitepress+1.6.4.patch` | patch-package fix for Windows drive-letter bug |
-| `.github/workflows/deploy.yml` | Pages deploy pipeline |
+| `docs/posts/*.md` | 文章源（196 篇在构建中被读取）：frontmatter（title/date/domain/tags/topics/description 等）+ Markdown 正文 |
+| `static/build/build.mjs` | 唯一构建入口：读 posts → 生成全部 HTML（home/posts/archive/about/categories/search/404）+ feed.xml + sitemap.xml + robots.txt + llms.txt + search-index.json → `static/dist/` |
+| `static/build/taxonomy.mjs` | 领域/主题分类法：`TAXONOMY`、`DOMAIN_ORDER`、`DOMAIN_META` — 分类页、首页领域网格、文章侧栏的唯一来源 |
+| `static/build/preview.mjs` | 本地预览（端口 8890） |
+| `static/assets/css/main.css` | 全局样式 + 设计令牌（顶部 `:root` `--accent` 等 CSS 变量） |
+| `static/assets/css/post.css` | 文章页样式（仅文章页引入） |
+| `static/assets/js/main.js` | 站点公共 JS：移动端导航、TOC 折叠、字体调节、代码复制、滚动入场（reveal）、键盘快捷键；全部页内联为外链引用（不重复内联） |
+| `static/images/` | 图片资源（favicon.svg、pic01.. 等），构建时复制到 dist |
+| `scripts/submit-indexnow.mjs`、`deserve-sitemap-ping.mjs`、`fix-dead-links.js` | 部署辅助脚本 |
+| `.github/workflows/static-blog.yml` | Pages 部署 + IndexNow 通知流水线 |
 
-## Design System Conventions (v3)
+## Build & Verify
 
-- All color / spacing / radius / shadow / motion must use **CSS variables** (design tokens) defined at the top of `style.css`.
-- Dark mode overrides tokens via `.dark`; honor `prefers-reduced-motion`.
-- No emoji as icons (use SVG / brand glyphs).
-- APCA contrast: body ≥ Lc 75, large text ≥ Lc 45, UI elements ≥ Lc 30.
+- `npm run build`（= `node static/build/build.mjs`）→ 产物 `static/dist/`，可直接部署。
+- `npm run preview` → 本地 HTTP 预览（GitHub Pages 相对链接必须走 HTTP，文件协议下 fetch 失败）。
+- `npm run build:all` → build + IndexNow + sitemap ping（本地一般只跑 build）。
+- 改 frontmatter/构建逻辑后：build → 检查 `static/dist` 关键产物（index.html、
+  抽查 2-3 个 posts/*.html、search-index.json、sitemap.xml、feed.xml）。
+- 内联脚本校验：构建脚本会把 JS 模板写进 HTML，改完建议用
+  `new vm.Script(...)` 对产物里的每个 `<script>` 块做语法检查。
+- 资源版本：`assetVer()` 按内容 md5 生成 `?v=xxxx` query，资源内容变化自动换 URL。
 
-## Critical Gotchas
+## Design Conventions
 
-### Windows drive-letter build failure (VitePress 1.6.4)
+- Editorial（HTML5UP, CCA 3.0）模板风格，浅色系单主题，无 dark mode。
+- 所有颜色/圆角/阴影必须用 `main.css` 顶部 `:root` 的 CSS 变量（`--accent`、
+  `--accent-soft`、`--accent-hover` 等）；禁止硬编码品牌色。
+- 图标一律内联 SVG（`build.mjs` 内 `ICONS` map + `svgIcon()`），**不用 emoji 当图标**；
+  **不用 Google Fonts**（大陆访问不可靠，CJK 会回退到粗重黑体）。
+- 数字/装饰性元素可用 Georgia serif（编辑感）；正文 sans。
+- 动效需尊重 `prefers-reduced-motion`：`body.reveal-js` 滚动入场由 main.js
+  在「支持 IntersectionObserver 且未关闭动效」时才启用，CSS 只在该 class 下隐藏 `.reveal`。
 
-`vitepress build` on Windows fails with `Cannot read properties of undefined
-(reading 'imports')` inside `resolvePageImports`. Root cause:
-`fs.realpathSync` returns an upper-case drive letter (`D:/...`) while
-`config.srcDir` resolves lower-case (`d:/...`), so
-`chunk.facadeModuleId === srcPath` never matches.
+## Search Architecture
 
-- **Fix**: `patch-package` patch at `patches/vitepress+1.6.4.patch`, applied by
-  `"postinstall": "patch-package"` in `package.json`. After `npm install`,
-  confirm `npm run postinstall` ran (`vitepress@1.6.4 ✔`). CI (Linux) is
-  unaffected.
+- 搜索索引外置为 `search-index.json`（dist 根，~110 KB / 196 篇），**不要内联回 HTML**。
+- 字段：`s` slug、`t` 标题、`e` 摘要、`g` tags、`d` 日期、`c` 领域、`o` 子主题。
+- 两处消费方：`search.html`（全字段、大小写归一）与首页「站内搜索」联想下拉
+  （t/g/c/o、键盘 ↑↓/Esc、ARIA listbox/activedescendant）。改字段名要同步两处。
 
-### Search-index slimming (`_render`)
+## Content Gotchas（文章 Markdown）
 
-`themeConfig.search.options._render(src, env, md)` truncates the body indexed
-by local search. Without it the `@localSearchIndex*.js` is ~4.3 MB (kills LCP);
-truncated to 1800 chars it is ~266 KB. Do not remove this hook.
+- **表格内不写 LaTeX**：静态构建不做 MathJax 渲染，`$...$` 在表格里是裸文本 →
+  用 Unicode 数学符号（λ·‖W‖²、O(N³) 等）或移出表格。
+- frontmatter 坏日期/缺字段要修正源文件，不要让构建静默掩盖。
+- `description` 用于 meta/og/搜索索引摘录；缺省回退正文摘录。
+- 标题 slug 已规范化（小写、连字符）；文章内锚点 id 由构建生成，TOC/目录链接
+  走同一套锚点（`catAnchor`：空格→连字符，不做百分号编码，浏览器会先解码再匹配）。
 
-### VitePress base / `withBase`
+## Git / Deploy
 
-- `posts-list.generated.js` yields `post.url` **without** base (e.g.
-  `/posts/xxx.html`). In Vue templates and home-page links you **must** use
-  `withBase(post.url)` → `/lanyuejie-blog/posts/xxx.html`; a bare `post.url`
-  404s under the subpath. `withBase` only applies to paths starting with `/`.
-- In markdown, image refs use root-absolute paths **without** base
-  (`![](/images/xxx.svg)`); VitePress adds the base automatically. Use
-  `withBase()` only inside Vue templates.
-- Verification: build then grep `dist/assets/chunks/posts-list.generated.*.js` —
-  entries like `/posts/...` prove the list is base-free.
-
-### Frontmatter must be parsed with gray-matter
-
-`metadata.js` used a hand-written per-line `key: value` parser. It cannot read
-YAML block sequences (`tags:` + `  - a`), so 48 posts lost their `tags` and 47
-lost their `categories` — which silently broke related-post scoring and the
-archive page's category counts. Always parse with `gray-matter`; a broken
-frontmatter should fail the build loudly, not drop the post.
-
-The admin backend has a **separate** lightweight reader
-(`server/utils/posts.js` → `readFrontmatter`) that does NOT use gray-matter
-(it reads only the frontmatter block, not the body, for stats/search/category
-endpoints). That reader was rewritten to handle YAML block sequences, inline
-arrays, and quoted strings. If you add new frontmatter fields that use block
-sequences, keep that reader in sync or the stats/search APIs will drop them.
-
-### createPost must reject an empty body
-
-`POST /api/posts` with `{}` used to silently write `docs/posts/undefined.md`
-(no slug, no title). The guard now throws `slug 或 title 至少提供一个`
-→ HTTP 400. If you add a code path that creates posts, keep that guard.
-
-### SVG upload is a stored-XSS vector
-
-`/api/upload` writes into `docs/public/images/`, which VitePress copies to
-`dist/images/` and ships to production. The old check only looked for the
-literal string `<svg` in the first 8 bytes, so
-`<svg><script>alert(1)</script></svg>` or
-`<svg><img src=x onerror=alert(1)/></svg>` passed and reached the live site.
-`verifyFileType` now reads the whole SVG and rejects
-`<script` / `javascript:` / `<img ` / `onload` / `onerror` / `onclick`.
-Do not weaken that regex; it is the only stored-XSS gate on the upload path.
-
-### Admin 404 vs 400 semantics
-
-`updatePost` / `deletePost` throw `文章不存在`. The routes map that to **404**
-(resource missing), and map real write/parse failures to **500**. The old
-code returned 400 for both, which mis-labelled a missing article as bad input.
-
-### lint.js no longer masks bad dates
-
-`formatDate` used to silently replace any unparseable `date` (e.g.
-`2099-13-45`, `2024-02-31`) with today's date, so dirty frontmatter looked
-clean after a lint run. It now keeps the original value and logs a
-`console.warn`, so an operator must fix it by hand.
-
-### Article data has one source of truth
-
-`docs/posts-list.generated.js` (written by the `generate-posts-list` plugin in
-`config.js` at `buildStart`) is the flat article index shared by the home page,
-the archive page and `PostFeatures.vue`. Do not reintroduce a second
-`createContentLoader` data file: `createContentLoader` returns a **nested**
-shape (`p.frontmatter.title`, `p.frontmatter.tags`), while the generated list is
-flat (`p.title`, `p.tags`) — reading the wrong shape silently yields `undefined`.
-
-### favicon absolute path
-
-In `head`, write the full base-qualified URL
-`['link',{rel:'icon',type:'image/svg+xml',href:'/lanyuejie-blog/favicon.svg'}]`.
-VitePress does not rewrite it; the browser hits `dist/favicon.svg` directly.
-Using `/favicon.svg` or `./favicon.svg` breaks on sub-path pages (404).
-
-### CSS editor trap
-
-When replacing large blocks in `style.css`, repeated fragments can leave
-duplicate selector blocks that break parsing. After editing, grep the
-selector to confirm uniqueness, then rebuild.
-
-### extractText must skip scripts/styles
-
-The `og:description` extraction in `config.js` must skip `<script>` /
-`<style>` and HTML tags, otherwise Vue SFC source leaks into meta.
-
-### Fonts
-
-Do not use Google Fonts. On mainland-China access to GitHub Pages,
-`fonts.googleapis.com` is unreliable and CJK falls back to a large
-sim-Hei face. Headings use weight-900 sans; numbers can use Georgia serif
-for an editorial feel.
-
-### VitePress preview cache
-
-`vitepress preview` keeps a file-list cache; after a rebuild, new hashed
-CSS/JS 404 until the preview process is restarted.
-
-### PowerShell / build notes
-
-- `Get-Content` needs explicit `-Encoding UTF8` or the agent security policy
-  blocks it; prefer the built-in read tool.
-- Background `npm run build` monitoring in PowerShell tends to time out and
-  misreport; just check `dist/` artifacts directly.
-- `vitepress` stderr progress gets wrapped as `NativeCommandError` under
-  PowerShell — that is noise, not a real error (exit 0 + `build complete`
-  confirms success).
-- `package.json` has `"type":"module"`; ad-hoc node scripts must be `.mjs`
-  or use `import` syntax.
-- After backend changes, if an old process holds the port, the API still
-  serves stale logic → `Get-Process node | Stop-Process -Force` before
-  debugging.
-
-## Deployment
-
-- Remote is SSH (`git@github.com:johboby/lanyuejie-blog.git`). Local network
-  has no outbound https to GitHub but ssh (22) works.
-- `git config core.sshCommand "ssh -o StrictHostKeyChecking=accept-new"`
-  is set, so a plain `git push` works.
-- PowerShell swallows git output as CLIXML; verify with
-  `git --no-pager push origin main > push.log 2>&1; echo $LASTEXITCODE`.
-- `.gitignore` ignores `.codebuddy/` and `111/` (workspace data, do not
-  commit).
-
-## Home-page editorial direction (final)
-
-- Magazine-cover centered Hero (no right-side visual panel — rejected twice,
-  do not reintroduce).
-- Georgia serif metric strip.
-- Featured card: brand-coverage media (no `mix-blend-mode:multiply`, which
-  crushes to a color block in dark mode).
-- Article-card thumbnails use `hueOf(title)` for a stable per-title hue
-  (brand green–gold range); featured uses `CATEGORY_GROUPS` keyword
-  clustering (7 groups) with hue + glyph + short label.
+- 远端 SSH（`git@github.com:johboby/lanyuejie-blog.git`）；本机无 GitHub https 出站，
+  ssh(22) 通。`git config core.sshCommand` 已配 accept-new，直接 `git push` 即可。
+- PowerShell 会把 git 输出包成 CLIXML：`git --no-pager push origin main > push.log 2>&1; echo $LASTEXITCODE` 验证。
+- `package.json` `"type":"module"`；临时脚本用 `.mjs` 或 import 语法。
+- Windows 换行：仓库 LF，工作区偶发 CRLF warning，无害。
+- `.gitignore`：`static/dist/`（构建产物）、`*.log`、本地调试脚本（`_*.mjs` 等）不入库。
 
 ## Online 404 triage order
 
-Before changing code, `web_fetch` the live URL to confirm the real status.
-User-reported "404" is often a hard browser cache; the live page is usually
-fine.
+Before changing code, fetch the live URL to confirm the real status.
+User-reported "404" is often a hard browser cache; the live page is usually fine.
 
 ## mailto console noise
 
-`Launched external handler for 'mailto:...'` in the console on click is
-normal, not an error.
+`Launched external handler for 'mailto:...'` on click is normal, not an error.
+
+## Legacy notes（历史，当前不再适用）
+
+仓库曾是 VitePress 1.6.4 + Express admin 架构（`server/`、`docs/.vitepress/`、
+`patches/vitepress+1.6.4.patch`、gray-matter frontmatter 解析、`_render` 搜索截断、
+SVG upload XSS 门禁等）。迁移为纯静态后这些文件已删除，相关经验仅存于 git 历史。
+`CLAUDE.md` 只写「见 AGENTS.md」。
