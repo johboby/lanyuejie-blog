@@ -5,7 +5,7 @@ description: >-
   2026年AI for Science在"可形式化、可验证、反馈闭环"的任务上完成了跨越：《科学》把"AI颠覆数学"评为年度头号突破，OpenAI用约1万个智能体、88小时给出纳维-斯托克斯证明，Anthropic与Claude合作的黎曼猜想证明留下约1700万行Lean代码，Google的AlphaProof Nexus一口气解决9个埃尔德什开放问题。但同一年，GNoME预测的38万种新稳定材料实验验证率不到0.2%，A-Lab被迫在《自然》更正、标题从"新材料"改为"无机材料"，AI制药至今没有一款管线药物获批上市。Allen Institute的端到端科学发现基准N2N，18个月里最好模型完成率停留在约3%。复盘2026，AI4S的真瓶颈不是模型不够聪明，而是验证可达性跟不上生成能力——证明已经过剩，验证仍然稀缺。
 tags:
   - AI for Science
-  - AI4S
+  - AI4Science
   - 科研范式
   - 数学
   - AlphaFold

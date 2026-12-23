@@ -7,7 +7,7 @@ description: >-
 tags:
   - 本地部署
   - Llama 4
-  - Qwen 3
+  - Qwen3
   - 开源大模型
   - Ollama
   - vLLM

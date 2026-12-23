@@ -10,7 +10,7 @@ tags:
   - 注意力机制
   - KV缓存
   - RoPE
-  - FlashAttention
+  - Flash Attention
   - 稀疏注意力
   - 上下文工程
   - RULER

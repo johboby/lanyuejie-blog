@@ -7,7 +7,7 @@ description: >-
 tags:
   - AI视频生成
   - Sora
-  - Kling可灵
+  - Kling
   - Runway
   - 商用版权
   - 视频制作

@@ -7,7 +7,7 @@ tags:
   - 设计空间搜索
   - ADAS
   - AgentSquare
-  - MaAS
+  - MaaS
   - Archon
   - 神经架构搜索
   - 元学习

@@ -7,7 +7,7 @@ tags:
   - DeepSeek
   - AI
   - 推理系统
-  - KV Cache
+  - KVCache
   - 分布式
   - 性能优化
   - 模型架构
