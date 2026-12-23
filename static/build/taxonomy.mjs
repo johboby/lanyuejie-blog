@@ -31,6 +31,19 @@ export const TAXONOMY = {
       "大模型与前沿模型"
     ]
   },
+  "2026-ai-agent-long-horizon-execution": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "智能体记忆与上下文"
+    ]
+  },
+  "2026-ai-video-commercialization-deepdive": {
+    "domain": "多模态与创作",
+    "topics": [
+      "AI视频与图像"
+    ]
+  },
   "2026-12-22-agent-landing-retrospective": {
     "domain": "智能体与工程",
     "topics": [

@@ -240,13 +240,13 @@ $$H^{(k+1)} = (1-\alpha)\tilde{A} H^{(k)} + \alpha H^{(0)}$$
 
 $$H = \sum_{k=0}^{\infty} \theta_k T^k X W$$
 
-其中 $T$ 是广义转移矩阵（可以是 $\tilde{A}$、随机游走矩阵等），$\theta_k$ 是扩散系数。不同的 $\theta_k$ 选择对应不同的经典方法：
+其中 $T$ 是广义转移矩阵（可以是 $\tilde{A}$、随机游走矩阵等），θ_k 是扩散系数。不同的 θ_k 选择对应不同的经典方法：
 
-| 扩散系数 $\theta_k$ | 对应方法 |
+| 扩散系数 θ_k | 对应方法 |
 |---|---|
-| $\alpha(1-\alpha)^k$ | Personalized PageRank (APPNP) |
-| $e^{-\tau} \tau^k / k!$ | Heat Kernel (图热扩散) |
-| $\frac{\alpha(1-\alpha)^k}{1-\alpha^{K+1}}$ (截断) | 截断PPR |
+| α(1−α)ᵏ | Personalized PageRank (APPNP) |
+| e^(−τ)·τᵏ/k! | Heat Kernel (图热扩散) |
+| α(1−α)ᵏ/(1−α^(K+1))（截断） | 截断PPR |
 
 **实践意义**：GDC允许你根据图的特性选择最合适的扩散过程，而不是被绑死在GCN的"一步邻接平均"上。
 
