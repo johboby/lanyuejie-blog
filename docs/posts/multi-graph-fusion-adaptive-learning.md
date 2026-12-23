@@ -448,7 +448,7 @@ $$\text{output}_i = \sum_{k=1}^K g_{i,k} \cdot \text{Expert}_k(h_i)$$
 | GLNN [citation:33] | 7.5 | 5.0 | 5.5 | 6.0 | 6.0 |
 | 多图融合GCN [citation:12] | 8.0 | 6.0 | 6.5 | 7.0 | 6.5 |
 | IDGL [citation:31] | 8.8 | 6.5 | 7.0 | 7.5 | 5.0* |
-| ProGNN [citation:32] | 8.5 | 6.0 | 6.0 | 7.0 | 4.0** |
+| ProGNN [citation:32] | 8.5 | 6.0 | 6.0 | 7.0 | 4.0 |
 | AMGF-GNN [citation:9] | 9.0 | 8.5 | 7.5 | 8.0 | 5.5 |
 | GATv2 [citation:44] | 6.0 | 8.5 | 7.0 | 8.0 | 8.0 |
 | GGNN [citation:40] | 5.5 | 8.0 | 8.0 | 7.0 | 7.0 |
@@ -460,7 +460,7 @@ $$\text{output}_i = \sum_{k=1}^K g_{i,k} \cdot \text{Expert}_k(h_i)$$
 > 评分说明：图结构质量 = 学到的图是否准确反映真实关系；信息流控制 = 能否精细调节邻居贡献；过平滑抗性 = 深层训练时表示是否趋同；异配适应 = 在邻居标签不同场景下的表现；可扩展性 = 大规模图上的计算和内存效率。
 >
 > *IDGL的 $O(N^2)$ 复杂度是主要瓶颈，IDGL-Anch缓解但未根除。
-> **ProGNN的SVD更新步骤复杂度 $O(N^3)$，仅适合中小图。
+> ProGNN的SVD更新步骤复杂度 $O(N^3)$，仅适合中小图。
 ---
 
 ## <span id="按场景选型一表搞定">按场景选型：一表搞定</span>
@@ -490,8 +490,8 @@ $$\min_{A} \underbrace{\mathcal{L}_{task}(A)}_{\text{任务损失}} + \underbrac
 
 | 方法 | 打分函数 | 特点 |
 |---|---|---|
-| GAT | $\vec{a}^\top \text{LeakyReLU}(W[h_i\|h_j])$ | 静态注意力，排序固定 |
-| GATv2 | $\vec{a}^\top \text{LeakyReLU}(W[h_i\|h_j])$ 重排 | 动态注意力，通用近似 |
+| GAT | $\vec{a}^\top \text{LeakyReLU}(W [h_i; h_j])$ | 静态注意力，排序固定 |
+| GATv2 | $\vec{a}^\top \text{LeakyReLU}(W [h_i; h_j])$ 重排 | 动态注意力，通用近似 |
 | AG | 解耦 $\vec{a}_s$ 和 $\vec{a}_n$ | 自/他信息独立控制 |
 | SFi | 网络流+L1正则 | 稀疏自适应 |
 

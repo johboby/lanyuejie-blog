@@ -399,10 +399,31 @@ const ICONS = {
   calendar: 'M3 5h18v16H3zm2 2v2h14V7zm2-5h2v3H7zm6 0h2v3h-2zM5 11h3v2H5zm5 0h3v2h-3zm5 0h4v2h-4zM5 15h3v2H5zm5 0h3v2h-3z',
   clock: 'M12 2a10 10 0 1 0 0 20 10 10 0 0 0 0-20zm1 5h-2v6l4.5 2.7 1-1.6-3.5-2.1z',
   rss: 'M6.18 15.82a3.18 3.18 0 1 0 3.18 3.18 3.18 3.18 0 0 0-3.18-3.18zm0-5.64v2.82A6 6 0 0 1 12.18 18H15a9 9 0 0 0-8.82-8.82zM6.18 4v2.82A11.18 11.18 0 0 1 17.36 18H20.18A14 14 0 0 0 6.18 4z',
+  chip: 'M15 9H9v6h6V9zm-2 8H7v3H4v-3H1V8h3V5h3v3h6V5h3v3h3v10h-3v3h-3v-3zm-8-8H3v8h2v-8zm14 0h-2v8h2v-8z',
+  bot: 'M11 1h2v3h-2zM6 5h12a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM7 20h10v3H7z',
+  cpu: 'M4 4h16a1 1 0 0 1 1 1v14a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V5a1 1 0 0 1 1-1zm2 3v10h12V7H6zm2 2h8v6h-8V9z',
+  play: 'M8 4l12 8-12 8z',
+  robot: 'M9 2h2v3H9zM7 5h10a2 2 0 0 1 2 2v2h2v3h-2v6a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-6H3V9h2V7a2 2 0 0 1 2-2zM8.9 12a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0zm5 0a1.6 1.6 0 1 0 3.2 0 1.6 1.6 0 1 0-3.2 0z',
+  flask: 'M10 2h4v7l5.2 8.9a2 2 0 0 1-1.7 3H6.5a2 2 0 0 1-1.7-3L10 9V2z',
+  shield: 'M12 2l9 4v6c0 5-3.8 9.3-9 10-5.2-.7-9-5-9-10V6z',
+  chart: 'M4 13h4v7H4zm6-6h4v13h-4zm6 3h4v10h-4z',
+  book: 'M5 2h12a2 2 0 0 1 2 2v16a2 2 0 0 1-2 2H5a1 1 0 0 1-1-1V3a1 1 0 0 1 1-1zm2 4v2h9V6H7zm0 4v2h9v-2H7z',
+  leaf: 'M21 3C11 3 4 8 4 16c0 1.2.3 2.3.7 3.3C7 12 13 7.5 21 3z',
 }
 function svgIcon(name) {
   const d = ICONS[name] || ''
   return `<svg class="icon-svg" viewBox="0 0 24 24" width="1em" height="1em" fill="currentColor" aria-hidden="true" focusable="false">${d ? `<path d="${d}"/>` : ''}</svg>`
+}
+
+// 领域 → 图标名映射（用于首页领域速览网格）
+function domainIcon(domain) {
+  const map = {
+    '模型与算法': 'chip', '智能体与工程': 'bot', '芯片与算力': 'cpu',
+    '多模态与创作': 'play', '具身智能与机器人': 'robot', 'AI for Science': 'flask',
+    '治理安全与伦理': 'shield', '产业经济与市场': 'chart', '人文社会与成长': 'book',
+    '农业能源与地球': 'leaf',
+  }
+  return map[domain] || 'grid'
 }
 
 // ---------- 站点模板函数（Editorial：#header 后直接放各 section，无 wrapper） ----------
@@ -529,6 +550,9 @@ function buildHome(posts) {
   const latest = posts.slice(0, SITE.perPage)
   const rest = posts.slice(SITE.perPage)
   const P = './'
+  const counts = {}
+  for (const p of posts) counts[p.domain] = (counts[p.domain] || 0) + 1
+  const tagCount = new Set(posts.flatMap(p => p.tags || [])).size
   let html = headOpen(SITE.nameZh + ' — ' + SITE.name, SITE.description, P, true, null, {
     path: 'index.html',
     image: 'images/pic10.jpg',
@@ -542,9 +566,14 @@ function buildHome(posts) {
 				<header>
 					<h1>${SITE.nameZh}<br />
 					by ${SITE.name}</h1>
-					<p>${escHtml(SITE.description)} · 共 ${posts.length} 篇</p>
+					<p>${escHtml(SITE.description)}</p>
 				</header>
 				<p>${escHtml(posts[0] ? posts[0].excerpt : SITE.description)}</p>
+				<div class="home-stats" aria-label="站点统计">
+					<span class="stat"><strong>${posts.length}</strong> 篇文章</span>
+					<span class="stat"><strong>${Object.keys(counts).length}</strong> 个领域</span>
+					<span class="stat"><strong>${tagCount}</strong> 个关键词</span>
+				</div>
 				<ul class="actions">
 					<li><a href="#content" class="button big">开始阅读</a></li>
 				</ul>
@@ -555,17 +584,13 @@ function buildHome(posts) {
 		</section>
 
 		<!-- Section: 分类速览 -->
-		<section class="home-cats">
+		<section class="home-cats reveal">
 			<div class="inner">
 				<header class="major">
 					<h2>按领域浏览</h2>
 				</header>
 				<ul class="home-cat-grid">
-` + (() => {
-    const counts = {}
-    for (const p of posts) counts[p.domain] = (counts[p.domain] || 0) + 1
-    return DOMAIN_ORDER.filter(d => counts[d]).map(d => `<li><a href="${P}categories.html#${catAnchor(d)}"><strong>${escHtml(d)}</strong><small>${counts[d]} 篇</small></a></li>`).join('\n')
-  })() + `
+` + DOMAIN_ORDER.filter(d => counts[d]).map(d => `<li><a href="${P}categories.html#${catAnchor(d)}"><span class="cat-ico">${svgIcon(domainIcon(d))}</span><span class="cat-txt"><strong>${escHtml(d)}</strong><small>${counts[d]} 篇</small></span></a></li>`).join('\n') + `
 				</ul>
 				<ul class="actions">
 					<li><a href="${P}categories.html" class="button alt">查看全部分类 →</a></li>
@@ -574,7 +599,7 @@ function buildHome(posts) {
 		</section>
 
 		<!-- Section: 最新文章 -->
-		<section id="content">
+		<section id="content" class="reveal">
 			<div class="inner">
 			<header class="major">
 				<h2>最新文章</h2>
@@ -590,7 +615,7 @@ function buildHome(posts) {
 		</section>
 
 		<!-- Section: 站内搜索 -->
-		<section class="alt">
+		<section class="alt reveal">
 			<div class="inner">
 			<header class="major">
 				<h2>站内搜索</h2>
@@ -607,14 +632,94 @@ function buildHome(posts) {
 		(function () {
 			var input = document.getElementById('site-search');
 			if (!input) return;
-			function go() {
-				var q = input.value.trim();
-				if (!q) { input.focus(); return; }
-				location.href = '${P}search.html' + '?q=' + encodeURIComponent(q);
+			var P = '${P}';
+			// 联想下拉容器：包住输入框，下拉项绝对定位
+			var wrap = document.createElement('div');
+			wrap.className = 'search-wrap';
+			input.parentNode.insertBefore(wrap, input);
+			wrap.appendChild(input);
+			var box = document.createElement('div');
+			box.className = 'search-suggest';
+			box.setAttribute('role', 'listbox');
+			box.setAttribute('aria-label', '搜索建议');
+			box.hidden = true;
+			wrap.appendChild(box);
+
+			var INDEX = null, pending = null, active = -1;
+			function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+			function hl(text, q) {
+				var t = String(text), i = t.toLowerCase().indexOf(q);
+				if (i < 0) return esc(t);
+				return esc(t.slice(0, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length));
 			}
+			function load() {
+				if (INDEX) return Promise.resolve(INDEX);
+				if (pending) return pending;
+				pending = fetch(P + 'search-index.json')
+					.then(function (r) { if (!r.ok) throw new Error('HTTP ' + r.status); return r.json(); })
+					.then(function (d) { INDEX = d; return d; })
+					.catch(function () { pending = null; return Promise.resolve([]); });
+				return pending;
+			}
+			function close() {
+				box.hidden = true;
+				active = -1;
+				Array.prototype.slice.call(box.querySelectorAll('.is-active')).forEach(function (a) {
+					a.classList.remove('is-active');
+					a.setAttribute('aria-selected', 'false');
+				});
+			}
+			function go(q) {
+				if (!q) { input.focus(); return; }
+				location.href = P + 'search.html?q=' + encodeURIComponent(q);
+			}
+			function render() {
+				var q = input.value.trim().toLowerCase();
+				if (!q) { close(); return; }
+				load().then(function (data) {
+					var items = data.filter(function (p) {
+						return p.t.toLowerCase().indexOf(q) >= 0 || p.g.some(function (g) { return g.toLowerCase().indexOf(q) >= 0 }) || (p.c && p.c.indexOf(q) >= 0);
+					}).slice(0, 7);
+					if (!items.length) {
+						box.innerHTML = '<div class="s-empty">没有匹配「' + esc(input.value.trim()) + '」的文章</div>';
+						box.hidden = false;
+						active = -1;
+						return;
+					}
+					box.innerHTML = items.map(function (p) {
+						return '<a href="' + P + 'posts/' + p.s + '.html" role="option" aria-selected="false"><span class="s-title">' + hl(p.t, q) + '</span><span class="s-meta">' + esc(p.c || '') + (p.d ? ' · ' + esc(p.d) : '') + '</span></a>';
+					}).join('');
+					box.hidden = false;
+					active = -1;
+				});
+			}
+			function move(delta) {
+				var links = Array.prototype.slice.call(box.querySelectorAll('a'));
+				if (!links.length) return;
+				active = (active + delta + links.length) % links.length;
+				links.forEach(function (a, i) {
+					var on = i === active;
+					a.classList.toggle('is-active', on);
+					a.setAttribute('aria-selected', on ? 'true' : 'false');
+				});
+				links[active].scrollIntoView({ block: 'nearest' });
+			}
+			var timer = null;
+			input.addEventListener('input', function () { clearTimeout(timer); timer = setTimeout(render, 120); });
 			input.addEventListener('keydown', function (e) {
-				if (e.key === 'Enter') { e.preventDefault(); go(); }
+				if (e.key === 'Enter') {
+					var links = Array.prototype.slice.call(box.querySelectorAll('a'));
+					if (active >= 0 && links[active]) { location.href = links[active].href; e.preventDefault(); return; }
+					e.preventDefault();
+					go(input.value.trim());
+					return;
+				}
+				if (e.key === 'ArrowDown') { if (!box.hidden) { e.preventDefault(); move(1); } }
+				else if (e.key === 'ArrowUp') { if (!box.hidden) { e.preventDefault(); move(-1); } }
+				else if (e.key === 'Escape') { close(); }
 			});
+			document.addEventListener('click', function (e) { if (!wrap.contains(e.target)) close(); });
+			box.addEventListener('mousedown', function (e) { e.preventDefault(); });
 		})();
 		</script>
 ` + footerClose(P)

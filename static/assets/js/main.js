@@ -267,3 +267,20 @@
 		window.scrollTo({ top: 0, behavior: scrollBehavior });
 	});
 })();
+
+// 滚动入场动画：给带 .reveal 的区块在进入视口时添加 .is-in
+(function () {
+	var body = document.body;
+	if (!body || !window.IntersectionObserver) return;
+	if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+	var els = Array.prototype.slice.call(document.querySelectorAll('.reveal'));
+	if (!els.length) return;
+	body.className += (body.className ? ' ' : '') + 'reveal-js';
+	els.forEach(function (el, i) { el.style.setProperty('--reveal-i', String(i % 6)); });
+	var io = new IntersectionObserver(function (entries) {
+		entries.forEach(function (en) {
+			if (en.isIntersecting) { en.target.classList.add('is-in'); io.unobserve(en.target); }
+		});
+	}, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+	els.forEach(function (el) { io.observe(el); });
+})();
