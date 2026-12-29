@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="法律 AI 的高采用率与低工作流重构：CLI 86% 使用对 19% 重构，Clio 98% 使用对 39% 嵌入，IDC 80.5% 使用对 23.2% 治理落地">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-cat { font-size: 13px; font-weight: 600; fill: var(--text, #47465c); }
+      .t-val-in { font-size: 12px; font-weight: 700; fill: #ffffff; }
+      .t-legend { font-size: 12px; fill: var(--text, #47465c); }
+      .b1 { fill: var(--accent, #4c48e5); opacity: 0.9; }
+      .b2 { fill: var(--accent-hover, #3f3bc4); opacity: 0.55; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">法律 AI：高采用率 vs 低工作流重构（2026）</text>
+
+  <line x1="200" y1="56" x2="200" y2="258" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- CLI: 86% vs 19% -->
+  <text class="t t-cat" x="192" y="96" text-anchor="end">CLI（英联邦）</text>
+  <rect class="b1" x="200" y="74" width="395.6" height="20" rx="3" />
+  <text class="t t-val-in" x="585" y="88" text-anchor="end">86% 使用 / 试点</text>
+  <rect class="b2" x="200" y="98" width="87.4" height="20" rx="3" />
+  <text class="t t-val-in" x="279" y="112" text-anchor="end">19%</text>
+
+  <!-- Clio: 98% vs 39% -->
+  <text class="t t-cat" x="192" y="164" text-anchor="end">Clio（澳）</text>
+  <rect class="b1" x="200" y="142" width="450.8" height="20" rx="3" />
+  <text class="t t-val-in" x="640" y="156" text-anchor="end">98% 使用</text>
+  <rect class="b2" x="200" y="166" width="179.4" height="20" rx="3" />
+  <text class="t t-val-in" x="371" y="180" text-anchor="end">39% 嵌入日常工作流</text>
+
+  <!-- IDC: 80.5% vs 23.2% -->
+  <text class="t t-cat" x="192" y="232" text-anchor="end">IDC / Relativity</text>
+  <rect class="b1" x="200" y="210" width="370.3" height="20" rx="3" />
+  <text class="t t-val-in" x="560" y="224" text-anchor="end">80.5% 当前使用</text>
+  <rect class="b2" x="200" y="234" width="106.7" height="20" rx="3" />
+  <text class="t t-val-in" x="298" y="248" text-anchor="end">23.2% 治理全面落地</text>
+
+  <rect class="b1" x="200" y="272" width="12" height="12" rx="2" />
+  <text class="t t-legend" x="218" y="282">使用 / 试点</text>
+  <rect class="b2" x="300" y="272" width="12" height="12" rx="2" />
+  <text class="t t-legend" x="318" y="282">重构 / 嵌入 / 治理落地</text>
+
+  <text class="t t-axis" x="20" y="302">来源：CLI 2026、Clio 2026（澳）、IDC/Relativity 六国调研（转引自 HSF Kramer 2026 年度回顾）</text>
+  <text class="t t-axis" x="20" y="316">IDC：91% 已建立或正在建立 AI 治理制度，但仅 23.2% 完全落地；澳新子样本仅 5%</text>
+</svg>

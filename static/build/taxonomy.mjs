@@ -17,6 +17,27 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2026-12-29-agentic-browser-security": {
+    "domain": "智能体与工程",
+    "topics": [
+      "AI安全与对抗",
+      "工具调用与MCP"
+    ]
+  },
+  "2026-12-29-ai-legal-2026": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "产业分析与市场",
+      "AI监管与合规"
+    ]
+  },
+  "2026-12-29-vibe-coding-security": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对抗",
+      "AI编程"
+    ]
+  },
   "2026-12-29-ai-chip-computing-chain-2026": {
     "domain": "芯片与算力",
     "topics": [

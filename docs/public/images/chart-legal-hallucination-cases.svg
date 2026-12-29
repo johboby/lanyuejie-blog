@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="AI 幻觉判例数量：2023 年 16 份、2024 年 63 份、2025 年 881 份、2026 年 1519 份">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text, #47465c); }
+      .t-val-in { font-size: 13px; font-weight: 700; fill: #ffffff; }
+      .t-legend { font-size: 12px; fill: var(--text, #47465c); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.85; }
+      .bar2 { fill: var(--accent-hover, #3f3bc4); opacity: 0.55; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">AI 幻觉判例的四年：16 → 63 → 881 → 1,519</text>
+
+  <g class="grid">
+    <line x1="80" y1="80" x2="680" y2="80" />
+    <line x1="80" y1="125" x2="680" y2="125" />
+    <line x1="80" y1="170" x2="680" y2="170" />
+    <line x1="80" y1="215" x2="680" y2="215" />
+  </g>
+  <line x1="80" y1="260" x2="680" y2="260" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="80" x2="80" y2="260" stroke="var(--table-border, #d9d8ea)" />
+
+  <text class="t t-axis" x="72" y="84" text-anchor="end">1,600</text>
+  <text class="t t-axis" x="72" y="129" text-anchor="end">1,200</text>
+  <text class="t t-axis" x="72" y="174" text-anchor="end">800</text>
+  <text class="t t-axis" x="72" y="219" text-anchor="end">400</text>
+  <text class="t t-axis" x="72" y="264" text-anchor="end">0</text>
+
+  <rect class="bar2" x="100" y="258.2" width="80" height="1.8" rx="1" />
+  <rect class="bar2" x="250" y="252.9" width="80" height="7.1" rx="2" />
+  <rect class="bar" x="400" y="160.9" width="80" height="99.1" rx="3" />
+  <rect class="bar" x="550" y="89.1" width="80" height="170.9" rx="3" />
+
+  <text class="t t-val" x="140" y="250" text-anchor="middle">16</text>
+  <text class="t t-val" x="290" y="245" text-anchor="middle">63</text>
+  <text class="t t-val" x="440" y="153" text-anchor="middle">881</text>
+  <text class="t t-val-in" x="590" y="110" text-anchor="middle">1,519</text>
+
+  <text class="t t-axis" x="140" y="282" text-anchor="middle">2023</text>
+  <text class="t t-axis" x="290" y="282" text-anchor="middle">2024</text>
+  <text class="t t-axis" x="440" y="282" text-anchor="middle">2025</text>
+  <text class="t t-axis" x="590" y="282" text-anchor="middle">2026</text>
+
+  <text class="t t-legend" x="20" y="300">数据库累计 2,479 份判决（截至 2026-12-23）：律师 999、自诉 1,395；美国 1,647</text>
+  <text class="t t-axis" x="20" y="316">来源：Damien Charlotin, AI Hallucination Cases Database（CC BY 4.0，2026-12-23 更新）</text>
+</svg>

@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="独立 Agentic 浏览器 Perplexity Comet 的流量份额从 2026 年 8 月的 40.7% 降至 11 月的 0.82%">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text, #47465c); }
+      .t-legend { font-size: 12px; fill: var(--text, #47465c); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.85; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">独立 Agentic 浏览器退潮：Comet 份额 40.7% → 0.82%（2026）</text>
+
+  <g class="grid">
+    <line x1="80" y1="80" x2="680" y2="80" />
+    <line x1="80" y1="116" x2="680" y2="116" />
+    <line x1="80" y1="152" x2="680" y2="152" />
+    <line x1="80" y1="188" x2="680" y2="188" />
+    <line x1="80" y1="224" x2="680" y2="224" />
+  </g>
+  <line x1="80" y1="260" x2="680" y2="260" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="80" x2="80" y2="260" stroke="var(--table-border, #d9d8ea)" />
+
+  <text class="t t-axis" x="72" y="84" text-anchor="end">50%</text>
+  <text class="t t-axis" x="72" y="120" text-anchor="end">40%</text>
+  <text class="t t-axis" x="72" y="156" text-anchor="end">30%</text>
+  <text class="t t-axis" x="72" y="192" text-anchor="end">20%</text>
+  <text class="t t-axis" x="72" y="228" text-anchor="end">10%</text>
+  <text class="t t-axis" x="72" y="264" text-anchor="end">0%</text>
+
+  <rect class="bar" x="108" y="113.5" width="84" height="146.5" rx="3" />
+  <rect class="bar" x="248" y="226.2" width="84" height="33.8" rx="3" />
+  <rect class="bar" x="388" y="247" width="84" height="13" rx="3" />
+  <rect class="bar" x="528" y="257.1" width="84" height="2.9" rx="2" />
+
+  <text class="t t-val" x="150" y="105" text-anchor="middle">40.7%</text>
+  <text class="t t-val" x="290" y="218" text-anchor="middle">9.4%</text>
+  <text class="t t-val" x="430" y="239" text-anchor="middle">3.6%</text>
+  <text class="t t-val" x="570" y="249" text-anchor="middle">0.82%</text>
+
+  <text class="t t-axis" x="150" y="282" text-anchor="middle">8 月</text>
+  <text class="t t-axis" x="290" y="282" text-anchor="middle">9 月</text>
+  <text class="t t-axis" x="430" y="282" text-anchor="middle">10 月</text>
+  <text class="t t-axis" x="570" y="282" text-anchor="middle">11 月</text>
+
+  <text class="t t-legend" x="20" y="300">同期 agentic 总流量约增长 8 倍（8→10 月）；Meta Muse 10 月单月占 59%</text>
+  <text class="t t-axis" x="20" y="316">来源：HUMAN Security《State of Agentic Traffic》2026-08 / 2026-10 / 2026-11</text>
+</svg>
