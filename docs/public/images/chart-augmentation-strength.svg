@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="数据增强强度与模型精度的关系：过度增强导致精度回落">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .ln { fill: none; stroke-width: 2.5; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">数据增强强度 vs 模型精度（倒 U 形）</text>
+
+  <!-- 图例 -->
+  <line x1="20" y1="55" x2="44" y2="55" class="ln" stroke="var(--accent, #4c48e5)" />
+  <text class="t legend" x="50" y="59" fill="var(--text, #47465c)">少样本（收益大）</text>
+  <line x1="180" y1="55" x2="204" y2="55" class="ln" stroke="var(--text, #47465c)" opacity="0.6" />
+  <text class="t legend" x="210" y="59" fill="var(--text, #47465c)">多样本（边际递减）</text>
+
+  <!-- 网格 -->
+  <g class="grid">
+    <line x1="70" y1="90" x2="690" y2="90" />
+    <line x1="70" y1="140" x2="690" y2="140" />
+    <line x1="70" y1="190" x2="690" y2="190" />
+    <line x1="70" y1="240" x2="690" y2="240" />
+  </g>
+  <line x1="70" y1="270" x2="690" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="70" y1="90" x2="70" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- Y 轴 -->
+  <text class="t t-axis" x="62" y="94" text-anchor="end">高</text>
+  <text class="t t-axis" x="62" y="144" text-anchor="end">中</text>
+  <text class="t t-axis" x="62" y="194" text-anchor="end">低</text>
+  <text class="t t-axis" x="380" y="290" text-anchor="middle">增强强度 →（弱 → 适中 → 过强）</text>
+
+  <!-- 最佳点参考线 -->
+  <line x1="350" y1="90" x2="350" y2="270" stroke="var(--accent, #4c48e5)" stroke-dasharray="3 4" opacity="0.4" />
+  <text class="t t-na" x="360" y="84">最佳强度</text>
+
+  <!-- 少样本：先升后降，峰更高 -->
+  <path class="ln" stroke="var(--accent, #4c48e5)"
+    d="M70,235 C160,180 260,120 350,105 C440,120 560,175 690,235" />
+
+  <!-- 多样本：较平缓，峰较低 -->
+  <path class="ln" stroke="var(--text, #47465c)" opacity="0.6"
+    d="M70,205 C170,178 270,145 350,138 C440,145 560,178 690,205" />
+
+  <!-- 标注 -->
+  <text class="t t-na" x="70" y="308">过度增强 → 类别边界模糊、细粒度判别受损（和稀泥）；少样本场景增强收益最大，多样本边际递减。</text>
+</svg>

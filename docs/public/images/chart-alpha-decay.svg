@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="量化策略 Alpha 随时间的衰减趋势">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .ln { fill: none; stroke-width: 2.5; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">量化策略 Alpha 随时间的衰减（示意）</text>
+
+  <!-- 图例 -->
+  <line x1="20" y1="55" x2="44" y2="55" class="ln" stroke="var(--accent, #4c48e5)" />
+  <text class="t legend" x="50" y="59" fill="var(--text, #47465c)">高频</text>
+  <line x1="110" y1="55" x2="134" y2="55" class="ln" stroke="var(--text, #47465c)" opacity="0.8" />
+  <text class="t legend" x="140" y="59" fill="var(--text, #47465c)">中频</text>
+  <line x1="200" y1="55" x2="224" y2="55" class="ln" stroke="var(--text, #47465c)" opacity="0.5" />
+  <text class="t legend" x="230" y="59" fill="var(--text, #47465c)">低频</text>
+
+  <!-- 网格与坐标 -->
+  <g class="grid">
+    <line x1="70" y1="90" x2="690" y2="90" />
+    <line x1="70" y1="140" x2="690" y2="140" />
+    <line x1="70" y1="190" x2="690" y2="190" />
+    <line x1="70" y1="240" x2="690" y2="240" />
+  </g>
+  <line x1="70" y1="266" x2="690" y2="266" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="70" y1="90" x2="70" y2="266" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- Y 轴刻度（Alpha 收益） -->
+  <text class="t t-axis" x="62" y="94" text-anchor="end">高</text>
+  <text class="t t-axis" x="62" y="144" text-anchor="end">中</text>
+  <text class="t t-axis" x="62" y="194" text-anchor="end">低</text>
+  <text class="t t-axis" x="380" y="288" text-anchor="middle">时间 →（2023 → 2026）</text>
+
+  <!-- 零收益参考线 -->
+  <line x1="70" y1="266" x2="690" y2="266" stroke="var(--accent, #4c48e5)" stroke-dasharray="2 4" opacity="0.4" />
+
+  <!-- 高频：快速衰减 -->
+  <path class="ln" stroke="var(--accent, #4c48e5)"
+    d="M70,104 C200,118 320,160 430,196 C530,228 620,252 690,262" />
+
+  <!-- 中频：中速衰减 -->
+  <path class="ln" stroke="var(--text, #47465c)" opacity="0.8"
+    d="M70,120 C210,132 340,168 460,204 C560,234 640,252 690,258" />
+
+  <!-- 低频：相对稳定 -->
+  <path class="ln" stroke="var(--text, #47465c)" opacity="0.5"
+    d="M70,138 C210,142 340,158 460,172 C560,184 640,192 690,196" />
+
+  <!-- 标注 -->
+  <text class="t t-na" x="70" y="306">Alpha 整体系统性衰减：高频最快见底，低频相对稳定——你的 Alpha 是别人的 Beta。</text>
+</svg>

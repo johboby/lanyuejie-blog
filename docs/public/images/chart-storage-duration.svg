@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="储能时长分类：12-48小时跨日调峰、48-150小时多日低风光、周月级季节性平衡">
+  <defs>
+    <style>
+      .t-title{fill:var(--text-heading,#3d4449);font-family:Georgia,serif;font-size:16px;font-weight:600}
+      .t-axis{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-label{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-sub{fill:var(--text-muted,#9a9490);font-family:system-ui,sans-serif;font-size:10px}
+      .t-note{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:10px}
+      .grid{stroke:var(--table-border,#d8d3cc);stroke-width:1}
+      .bar{fill:var(--accent,#b8452e)}
+      .bar2{fill:var(--accent-soft,#e8c4b8)}
+      .bar3{fill:var(--text-muted,#9a9490)}
+      .axis{stroke:var(--text,#47465c);stroke-width:1.5}
+    </style>
+  </defs>
+  <text class="t-title" x="360" y="28" text-anchor="middle">储能时长分类与应用场景</text>
+  <line class="axis" x1="80" y1="300" x2="680" y2="300"/>
+  <line class="axis" x1="80" y1="60" x2="80" y2="300"/>
+  <text class="t-axis" x="60" y="315" text-anchor="end">时长</text>
+  <g class="grid">
+    <line x1="80" y1="120" x2="680" y2="120"/>
+    <line x1="80" y1="190" x2="680" y2="190"/>
+    <line x1="80" y1="260" x2="680" y2="260"/>
+  </g>
+  <rect class="bar" x="140" y="120" width="120" height="180"/>
+  <rect class="bar2" x="330" y="190" width="120" height="110"/>
+  <rect class="bar3" x="520" y="260" width="120" height="40"/>
+  <text class="t-label" x="200" y="110" text-anchor="middle">12-48h</text>
+  <text class="t-label" x="390" y="180" text-anchor="middle">48-150h</text>
+  <text class="t-label" x="580" y="250" text-anchor="middle">周/月级</text>
+  <text class="t-sub" x="200" y="320" text-anchor="middle">跨日调峰</text>
+  <text class="t-sub" x="390" y="320" text-anchor="middle">多日低风/低光</text>
+  <text class="t-sub" x="580" y="320" text-anchor="middle">季节性平衡</text>
+  <text class="t-note" x="360" y="350" text-anchor="middle">关键判据：成本与效率、系统集成、占地、材料耐久、运维</text>
+</svg>

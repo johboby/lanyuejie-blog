@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="AI 编程补全与代理单任务 token 消耗对比条形图">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">单任务 token 消耗：补全 vs 代理（对数刻度）</text>
+
+  <!-- 图例 -->
+  <rect x="20" y="48" width="12" height="12" fill="var(--accent, #4c48e5)" opacity="0.8" rx="2" />
+  <text class="t legend" x="38" y="59" fill="var(--text, #47465c)">补全</text>
+  <rect x="90" y="48" width="12" height="12" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t legend" x="108" y="59" fill="var(--text, #47465c)">代理</text>
+
+  <!-- 网格：每格 10 倍，x=150 对应 10¹，格距 113 -->
+  <g stroke="var(--table-border, #e2e1ee)" stroke-dasharray="3 3">
+    <line x1="150" y1="72" x2="150" y2="266" />
+    <line x1="263" y1="72" x2="263" y2="266" />
+    <line x1="376" y1="72" x2="376" y2="266" />
+    <line x1="489" y1="72" x2="489" y2="266" />
+    <line x1="602" y1="72" x2="602" y2="266" />
+  </g>
+  <line x1="150" y1="266" x2="700" y2="266" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="150" y="286" text-anchor="middle">10</text>
+  <text class="t t-axis" x="263" y="286" text-anchor="middle">10²</text>
+  <text class="t t-axis" x="376" y="286" text-anchor="middle">10³</text>
+  <text class="t t-axis" x="489" y="286" text-anchor="middle">10⁴</text>
+  <text class="t t-axis" x="602" y="286" text-anchor="middle">10⁵</text>
+  <text class="t t-axis" x="20" y="306">横轴为 token 数量，每格 10 倍；柱长差异即单任务成本差异。</text>
+
+  <!-- 单函数实现：补全 500 / 代理 5,000（约 10 倍） -->
+  <text class="t t-axis" x="140" y="104" text-anchor="end">单函数实现</text>
+  <rect x="150" y="85" width="192" height="14" fill="var(--accent, #4c48e5)" opacity="0.8" rx="2" />
+  <text class="t t-val" x="350" y="96" fill="var(--accent, #4c48e5)">500</text>
+  <rect x="150" y="103" width="305" height="14" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t t-val" x="463" y="114" fill="var(--text, #47465c)">5,000</text>
+
+  <!-- 跨文件重构：补全不可行 / 代理 50,000 -->
+  <text class="t t-axis" x="140" y="174" text-anchor="end">跨文件重构</text>
+  <text class="t t-na" x="160" y="166">不可行</text>
+  <rect x="150" y="173" width="418" height="14" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t t-val" x="576" y="184" fill="var(--text, #47465c)">50,000</text>
+
+  <!-- 端到端特性：补全不可行 / 代理 200,000 -->
+  <text class="t t-axis" x="140" y="244" text-anchor="end">端到端特性</text>
+  <text class="t t-na" x="160" y="236">不可行</text>
+  <rect x="150" y="243" width="486" height="14" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t t-val" x="644" y="254" fill="var(--text, #47465c)">200,000</text>
+</svg>

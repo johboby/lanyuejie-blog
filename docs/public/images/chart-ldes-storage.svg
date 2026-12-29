@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="长时储能装机增长（2024-2030）与LDES技术分档：电化学占优、金属空气与液流竞争、抽蓄氢氨为周月级">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">全球长时储能装机（GW）：2024→2030 六倍增长</text>
+
+  <!-- 网格 -->
+  <g class="grid">
+    <line x1="80" y1="90" x2="420" y2="90" />
+    <line x1="80" y1="140" x2="420" y2="140" />
+    <line x1="80" y1="190" x2="420" y2="190" />
+    <line x1="80" y1="240" x2="420" y2="240" />
+  </g>
+  <line x1="80" y1="270" x2="420" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- 左轴 0-130GW -->
+  <text class="t t-axis" x="72" y="94" text-anchor="end">130</text>
+  <text class="t t-axis" x="72" y="144" text-anchor="end">90</text>
+  <text class="t t-axis" x="72" y="194" text-anchor="end">45</text>
+  <text class="t t-axis" x="72" y="244" text-anchor="end">0</text>
+
+  <!-- 柱：12.5, 18.8, 30.5, 120.5 -->
+  <rect class="bar" x="110" y="252" width="50" height="18" rx="3" />
+  <rect class="bar" x="190" y="241" width="50" height="29" rx="3" />
+  <rect class="bar" x="270" y="224" width="50" height="46" rx="3" />
+  <rect class="bar" x="350" y="96" width="50" height="174" rx="3" />
+
+  <text class="t t-val" x="135" y="248" text-anchor="middle" fill="var(--accent, #4c48e5)">12.5</text>
+  <text class="t t-val" x="215" y="237" text-anchor="middle" fill="var(--accent, #4c48e5)">18.8</text>
+  <text class="t t-val" x="295" y="220" text-anchor="middle" fill="var(--accent, #4c48e5)">30.5</text>
+  <text class="t t-val" x="375" y="90" text-anchor="middle" fill="var(--accent, #4c48e5)">120.5</text>
+
+  <text class="t t-axis" x="135" y="288" text-anchor="middle">2024</text>
+  <text class="t t-axis" x="215" y="288" text-anchor="middle">2025</text>
+  <text class="t t-axis" x="295" y="288" text-anchor="middle">2026</text>
+  <text class="t t-axis" x="375" y="288" text-anchor="middle">2030</text>
+
+  <!-- 右侧：LDES 技术分档 -->
+  <line x1="450" y1="90" x2="700" y2="90" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="450" y="80">LDES 技术分档（按放电时长）</text>
+
+  <rect x="450" y="100" width="250" height="38" rx="4" fill="var(--accent, #4c48e5)" opacity="0.25" />
+  <text class="t t-val" x="462" y="124" fill="var(--text, #47465c)">2–12h：电化学（锂/钠）占优</text>
+
+  <rect x="450" y="148" width="250" height="38" rx="4" fill="var(--accent, #4c48e5)" opacity="0.15" />
+  <text class="t t-val" x="462" y="172" fill="var(--text, #47465c)">12–100h：金属空气/液流/热储能竞争</text>
+
+  <rect x="450" y="196" width="250" height="38" rx="4" fill="var(--accent, #4c48e5)" opacity="0.08" />
+  <text class="t t-val" x="462" y="220" fill="var(--text, #47465c)">周月级：抽蓄/氢氨/季节热储能</text>
+
+  <!-- 说明 -->
+  <text class="t t-na" x="20" y="310">装机 2025 +50.4%、2026 +62.2%，2030 达 120.5GW；长时储能按放电时长分档，不同时长对应不同技术。</text>
+</svg>

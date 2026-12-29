@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="中国制造业景气与高技术产业：2026年3月PMI回升至扩张区间，高技术制造业高增长">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight:600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+      .bar2 { fill: var(--text, #47465c); opacity: 0.4; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">中国制造业：PMI 与规上工业增加值增速（%）</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="140" x2="680" y2="140" /><line x1="80" y1="190" x2="680" y2="190" /><line x1="80" y1="240" x2="680" y2="240" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">15</text><text class="t t-axis" x="72" y="144" text-anchor="end">10</text><text class="t t-axis" x="72" y="194" text-anchor="end">5</text><text class="t t-axis" x="72" y="244" text-anchor="end">0</text>
+  <text class="t t-na" x="80" y="84">PMI 荣枯线 50</text>
+  <line x1="80" y1="222" x2="680" y2="222" stroke="var(--accent, #4c48e5)" stroke-dasharray="3 4" opacity="0.5" />
+  <rect class="bar" x="120" y="220" width="55" height="50" rx="3" /><text class="t t-val" x="147" y="212" text-anchor="middle" fill="var(--accent, #4c48e5)">50.4</text>
+  <rect class="bar" x="220" y="214" width="55" height="56" rx="3" /><text class="t t-val" x="247" y="206" text-anchor="middle" fill="var(--accent, #4c48e5)">51.6</text>
+  <rect class="bar2" x="320" y="210" width="55" height="60" rx="3" /><text class="t t-val" x="347" y="202" text-anchor="middle" fill="var(--text, #47465c)">6.3</text>
+  <rect class="bar2" x="420" y="210" width="55" height="60" rx="3" /><text class="t t-val" x="447" y="202" text-anchor="middle" fill="var(--text, #47465c)">6.6</text>
+  <rect class="bar" x="520" y="94" width="55" height="176" rx="3" /><text class="t t-val" x="547" y="86" text-anchor="middle" fill="var(--accent, #4c48e5)">13.1</text>
+  <text class="t t-axis" x="147" y="288" text-anchor="middle">PMI</text><text class="t t-axis" x="247" y="288" text-anchor="middle">新订单</text><text class="t t-axis" x="347" y="288" text-anchor="middle">工业增</text><text class="t t-axis" x="447" y="288" text-anchor="middle">制造业</text><text class="t t-axis" x="547" y="288" text-anchor="middle">高技术</text>
+  <text class="t t-na" x="20" y="310">PMI 50.4%回扩张区（+1.4pct），新订单51.6%；规上工业+6.3%，制造业+6.6%，高技术制造业+13.1%领跑。</text>
+</svg>

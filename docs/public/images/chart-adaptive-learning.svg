@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="自适应学习三大技术支柱的接力关系图">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .card { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+      .arrow { stroke: var(--accent, #4c48e5); stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">自适应学习：三大技术支柱的接力</text>
+
+  <!-- 四个卡片 -->
+  <!-- 知识追踪 -->
+  <rect class="card" x="20" y="70" width="150" height="120" rx="8" />
+  <text class="t t-axis" x="34" y="96">知识追踪</text>
+  <text class="t t-val" x="34" y="122" fill="var(--accent, #4c48e5)">会了没</text>
+  <text class="t t-na" x="34" y="146">预测掌握概率</text>
+  <text class="t t-na" x="34" y="166">感知层</text>
+
+  <!-- 知识图谱 -->
+  <rect class="card" x="210" y="70" width="150" height="120" rx="8" />
+  <text class="t t-axis" x="224" y="96">知识图谱</text>
+  <text class="t t-val" x="224" y="122" fill="var(--text, #47465c)">卡在哪</text>
+  <text class="t t-na" x="224" y="146">建模先修关系</text>
+  <text class="t t-na" x="224" y="166">结构层</text>
+
+  <!-- 大模型 -->
+  <rect class="card" x="400" y="70" width="150" height="120" rx="8" />
+  <text class="t t-axis" x="414" y="96">大模型</text>
+  <text class="t t-val" x="414" y="122" fill="var(--accent, #4c48e5)">怎么学</text>
+  <text class="t t-na" x="414" y="146">生成学习路径</text>
+  <text class="t t-na" x="414" y="166">生成层</text>
+
+  <!-- 学生反馈 -->
+  <rect class="card" x="590" y="70" width="110" height="120" rx="8" />
+  <text class="t t-axis" x="604" y="96">学生反馈</text>
+  <text class="t t-val" x="604" y="122" fill="var(--text, #47465c)">闭环</text>
+  <text class="t t-na" x="604" y="146">更新追踪</text>
+
+  <!-- 箭头 -->
+  <line class="arrow" x1="170" y1="130" x2="210" y2="130" />
+  <polygon points="210,124 222,130 210,136" fill="var(--accent, #4c48e5)" />
+  <line class="arrow" x1="360" y1="130" x2="400" y2="130" />
+  <polygon points="400,124 412,130 400,136" fill="var(--accent, #4c48e5)" />
+  <line class="arrow" x1="550" y1="130" x2="590" y2="130" />
+  <polygon points="590,124 602,130 590,136" fill="var(--accent, #4c48e5)" />
+
+  <!-- 反馈回环箭头（从学生反馈回到知识追踪） -->
+  <path class="arrow" d="M645,190 C645,260 100,260 95,190" stroke-dasharray="4 3" />
+  <polygon points="95,190 88,200 102,200" fill="var(--accent, #4c48e5)" />
+
+  <!-- 说明 -->
+  <text class="t t-na" x="20" y="286">接力关系：感知（会了没）→ 结构（卡在哪）→ 生成（怎么学）→ 反馈 → 更新追踪，形成闭环。</text>
+  <text class="t t-na" x="20" y="306">三者缺一不可：只做追踪是「评分机器」，只做模型是「聊天机器人」。</text>
+</svg>

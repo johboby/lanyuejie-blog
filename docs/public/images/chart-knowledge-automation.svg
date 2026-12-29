@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="大模型驱动知识自动化：规则NLP到LLM的标注成本与准确率跃迁">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .ln { fill: none; stroke: var(--accent, #4c48e5); stroke-width: 2.5; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">知识自动化：规则 NLP → 大模型（LLM）</text>
+
+  <g class="grid">
+    <line x1="80" y1="90" x2="680" y2="90" />
+    <line x1="80" y1="140" x2="680" y2="140" />
+    <line x1="80" y1="190" x2="680" y2="190" />
+    <line x1="80" y1="240" x2="680" y2="240" />
+  </g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <text class="t t-axis" x="72" y="94" text-anchor="end">100%</text>
+  <text class="t t-axis" x="72" y="144" text-anchor="end">75%</text>
+  <text class="t t-axis" x="72" y="194" text-anchor="end">50%</text>
+  <text class="t t-axis" x="72" y="244" text-anchor="end">25%</text>
+
+  <!-- 标注成本柱：规则 100% → LLM 5% -->
+  <rect x="140" y="90" width="80" height="180" fill="var(--accent, #4c48e5)" opacity="0.55" rx="3" />
+  <rect x="340" y="261" width="80" height="9" fill="var(--accent, #4c48e5)" opacity="0.55" rx="3" />
+  <text class="t t-val" x="180" y="82" text-anchor="middle" fill="var(--accent, #4c48e5)">100%</text>
+  <text class="t t-val" x="380" y="258" text-anchor="middle" fill="var(--accent, #4c48e5)">~5%</text>
+  <text class="t t-axis" x="180" y="288" text-anchor="middle">规则 NLP</text>
+  <text class="t t-axis" x="380" y="288" text-anchor="middle">LLM</text>
+  <text class="t t-na" x="140" y="310">标注样本：数千条 → 5–10 个；标注成本降低 95%+；开发周期 4–8 周 → 2–3 天</text>
+
+  <!-- 准确率折线（右轴区域） -->
+  <line x1="540" y1="90" x2="680" y2="90" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="540" y="80">抽取准确率</text>
+  <path class="ln" d="M545,180 C570,170 590,145 620,128 C640,118 660,112 675,108" />
+  <circle cx="545" cy="180" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="545" y="172" fill="var(--accent, #4c48e5)">85–90%</text>
+  <circle cx="675" cy="108" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="675" y="100" text-anchor="end" fill="var(--accent, #4c48e5)">92–98%</text>
+  <text class="t t-na" x="540" y="310">幻觉率：通用大模型复杂金融问答高达 15–20%；RPA+LLM 财务共享人员 50→15 人、错误率降 90%</text>
+</svg>

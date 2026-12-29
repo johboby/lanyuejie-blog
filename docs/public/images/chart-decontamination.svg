@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="合成数据去污：四类污染机制与去污流程">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .box { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+      .arrow { stroke: var(--accent, #4c48e5); stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">合成数据去污：污染 → 四步过滤 → 干净数据</text>
+
+  <!-- 污染源 -->
+  <rect class="box" x="20" y="70" width="160" height="170" rx="8" />
+  <text class="t t-axis" x="34" y="96">污染源（三类）</text>
+  <text class="t t-na" x="34" y="120">· 分布偏移</text>
+  <text class="t t-na" x="34" y="142">· 教师偏置</text>
+  <text class="t t-na" x="34" y="164">· 评测泄漏</text>
+  <text class="t t-na" x="34" y="190">+ 退化螺旋</text>
+
+  <!-- 箭头 -->
+  <line class="arrow" x1="180" y1="155" x2="220" y2="155" />
+  <polygon points="220,149 232,155 220,161" fill="var(--accent, #4c48e5)" />
+
+  <!-- 去污管线（四步） -->
+  <rect class="box" x="232" y="70" width="250" height="170" rx="8" />
+  <text class="t t-axis" x="246" y="96">去污管线（四步）</text>
+  <text class="t t-val" x="246" y="122" fill="var(--accent, #4c48e5)">① 分布过滤</text>
+  <text class="t t-na" x="246" y="144">剔除非分布样本</text>
+  <text class="t t-val" x="246" y="168" fill="var(--text, #47465c)">② 置信度过滤</text>
+  <text class="t t-na" x="246" y="188">剔除低置信样本</text>
+  <text class="t t-val" x="246" y="212" fill="var(--text, #47465c)">③ 评测隔离</text>
+  <text class="t t-na" x="246" y="232">剔除泄漏样本</text>
+
+  <!-- 箭头 -->
+  <line class="arrow" x1="482" y1="155" x2="522" y2="155" />
+  <polygon points="522,149 534,155 522,161" fill="var(--accent, #4c48e5)" />
+
+  <!-- 输出 -->
+  <rect class="box" x="534" y="70" width="166" height="170" rx="8" />
+  <text class="t t-axis" x="548" y="96">干净数据</text>
+  <text class="t t-val" x="548" y="126" fill="var(--accent, #4c48e5)">少而净</text>
+  <text class="t t-na" x="548" y="150">宁严勿松</text>
+  <text class="t t-na" x="548" y="172">误杀正样本</text>
+  <text class="t t-na" x="548" y="194">代价 < 污染</text>
+
+  <!-- 说明 -->
+  <text class="t t-na" x="20" y="266">④ 多样性过滤（去重、覆盖度）在管线内隐含；去污阈值宁严勿松——合成数据宁可「少而净」，不可「多而污」。</text>
+  <text class="t t-na" x="20" y="290">不去污的代价远大于误杀少量正样本；退化螺旋（纯合成循环）的唯一解法是持续引入真实数据锚点。</text>
+</svg>

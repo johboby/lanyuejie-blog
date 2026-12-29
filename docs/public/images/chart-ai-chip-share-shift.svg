@@ -1,0 +1,52 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="NVIDIA与AMD的AI加速器收入份额：2023年92%与2%到2026年80%与6%">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-legend { font-size: 12px; fill: var(--text, #47465c); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.85; }
+      .bar2 { fill: var(--accent-hover, #3f3bc4); opacity: 0.55; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">AI 加速器收入份额：2023 → 2026（按收入口径）</text>
+
+  <g class="grid">
+    <line x1="80" y1="100" x2="680" y2="100" />
+    <line x1="80" y1="150" x2="680" y2="150" />
+    <line x1="80" y1="200" x2="680" y2="200" />
+    <line x1="80" y1="250" x2="680" y2="250" />
+  </g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="100" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <text class="t t-axis" x="72" y="104" text-anchor="end">100%</text>
+  <text class="t t-axis" x="72" y="154" text-anchor="end">66%</text>
+  <text class="t t-axis" x="72" y="204" text-anchor="end">33%</text>
+  <text class="t t-axis" x="72" y="254" text-anchor="end">0%</text>
+
+  <!-- NVIDIA: 2023=92%, 2026=80% -->
+  <rect class="bar2" x="130" y="100.4" width="60" height="165.6" rx="3" />
+  <rect class="bar" x="200" y="126" width="60" height="144" rx="3" />
+  <!-- AMD: 2023=2%, 2026=6% -->
+  <rect class="bar2" x="410" y="266.4" width="60" height="3.6" rx="2" />
+  <rect class="bar" x="480" y="259.2" width="60" height="10.8" rx="2" />
+
+  <text class="t t-val" x="160" y="94" text-anchor="middle" fill="var(--text, #47465c)">92%</text>
+  <text class="t t-val" x="230" y="120" text-anchor="middle" fill="var(--accent, #4c48e5)">80%</text>
+  <text class="t t-val" x="440" y="260" text-anchor="middle" fill="var(--text, #47465c)">2%</text>
+  <text class="t t-val" x="510" y="253" text-anchor="middle" fill="var(--accent, #4c48e5)">6%</text>
+
+  <text class="t t-axis" x="195" y="288" text-anchor="middle">NVIDIA</text>
+  <text class="t t-axis" x="475" y="288" text-anchor="middle">AMD</text>
+
+  <rect class="bar2" x="300" y="302" width="12" height="12" rx="2" />
+  <text class="t t-legend" x="318" y="312">2023</text>
+  <rect class="bar" x="370" y="302" width="12" height="12" rx="2" />
+  <text class="t t-legend" x="388" y="312">2026E</text>
+
+  <text class="t t-axis" x="480" y="312">云厂商自研约 7%，其他约 2%（2026E，第三方估算）</text>
+</svg>

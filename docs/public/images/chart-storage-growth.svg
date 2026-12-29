@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="全球长时储能装机增长：2024年12.5GW到2030年120.5GW，年均复合高增长">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">全球长时储能装机（GW）：2024 → 2030</text>
+
+  <g class="grid">
+    <line x1="80" y1="90" x2="680" y2="90" />
+    <line x1="80" y1="140" x2="680" y2="140" />
+    <line x1="80" y1="190" x2="680" y2="190" />
+    <line x1="80" y1="240" x2="680" y2="240" />
+  </g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <text class="t t-axis" x="72" y="94" text-anchor="end">130</text>
+  <text class="t t-axis" x="72" y="144" text-anchor="end">90</text>
+  <text class="t t-axis" x="72" y="194" text-anchor="end">45</text>
+  <text class="t t-axis" x="72" y="244" text-anchor="end">0</text>
+
+  <rect class="bar" x="120" y="252" width="70" height="18" rx="3" />
+  <rect class="bar" x="240" y="241" width="70" height="29" rx="3" />
+  <rect class="bar" x="360" y="224" width="70" height="46" rx="3" />
+  <rect class="bar" x="480" y="96" width="70" height="174" rx="3" />
+
+  <text class="t t-val" x="155" y="248" text-anchor="middle" fill="var(--accent, #4c48e5)">12.5</text>
+  <text class="t t-val" x="275" y="237" text-anchor="middle" fill="var(--accent, #4c48e5)">18.8</text>
+  <text class="t t-val" x="395" y="220" text-anchor="middle" fill="var(--accent, #4c48e5)">30.5</text>
+  <text class="t t-val" x="515" y="90" text-anchor="middle" fill="var(--accent, #4c48e5)">120.5</text>
+
+  <text class="t t-axis" x="155" y="288" text-anchor="middle">2024</text>
+  <text class="t t-axis" x="275" y="288" text-anchor="middle">2025</text>
+  <text class="t t-axis" x="395" y="288" text-anchor="middle">2026</text>
+  <text class="t t-axis" x="515" y="288" text-anchor="middle">2030</text>
+
+  <text class="t t-na" x="20" y="310">2025 +50.4%、2026 +62.2%、2030 达 120.5GW；储能是电气化时代的关键瓶颈技术。</text>
+</svg>

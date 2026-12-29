@@ -130,7 +130,7 @@ categories:
 
 
 
-![图示](/images/chart-placeholder.svg)
+![2025-2026 全球技术突破：全钒液流电池成本跌破2元/Wh，2030年降至1元/Wh](/images/chart-tech-cost.svg)
 
 ---
 
@@ -290,7 +290,7 @@ categories:
 
 
 
-![图示](/images/chart-placeholder.svg)
+![全钒液流电池成本拆解：回收率99%+、膜降50%+，2027年进入1.5元时代，2030年挑战1元/Wh](/images/chart-vrfb-cost-breakdown.svg)
 
 ### **2.2 医疗健康：精准化与智能化的新纪元**
 
@@ -324,7 +324,7 @@ CRISPR-Cas9等基因编辑技术已从实验室的微观手术刀，转变为临
 
 ---
 
-![图示](/images/chart-placeholder.svg)
+![AI 新药研发：周期从数年数亿美元压缩至数月，大幅降低成本](/images/chart-ai-drug-discovery.svg)
 
 ## **第三章：人文与科技的交响——计算人文学的兴起与实践**
 
@@ -409,7 +409,7 @@ HistText不仅仅是一套算法，更像是一个集成化的数字人文实验
 
 ---
 
-![图示](/images/chart-placeholder.svg)
+![计算人文学：NLP从词频统计到语义理解，LDA主题建模，多模态延伸至图像音频视频](/images/chart-digital-humanities.svg)
 
 # **第三部分：结论与展望**
 

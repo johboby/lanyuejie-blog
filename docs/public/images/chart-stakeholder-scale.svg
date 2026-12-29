@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="WEF Frontiers参与规模：120所机构、800+科学家、30个跨学科小组、40国200+企业、5万人100国">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); }
+      .box { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">WEF Frontiers 参与规模</text>
+  <rect class="box" x="20" y="70" width="130" height="170" rx="8" />
+  <text class="t t-val" x="34" y="100" fill="var(--accent, #4c48e5)">120</text>
+  <text class="t t-na" x="34" y="128">所研究机构</text>
+  <rect class="box" x="160" y="70" width="130" height="170" rx="8" />
+  <text class="t t-val" x="174" y="100" fill="var(--accent, #4c48e5)">800+</text>
+  <text class="t t-na" x="174" y="128">位科学家</text>
+  <rect class="box" x="300" y="70" width="130" height="170" rx="8" />
+  <text class="t t-val" x="314" y="100" fill="var(--accent, #4c48e5)">30</text>
+  <text class="t t-na" x="314" y="128">个跨学科小组</text>
+  <rect class="box" x="440" y="70" width="130" height="170" rx="8" />
+  <text class="t t-val" x="454" y="100" fill="var(--accent, #4c48e5)">40</text>
+  <text class="t t-na" x="454" y="128">个国家</text>
+  <rect class="box" x="580" y="70" width="120" height="170" rx="8" />
+  <text class="t t-val" x="594" y="100" fill="var(--accent, #4c48e5)">5万+</text>
+  <text class="t t-na" x="594" y="128">名普通人</text>
+  <text class="t t-na" x="20" y="266">来自100多个国家；WEF与30多个国家的科技决策部门建立常态化沟通渠道。</text>
+</svg>

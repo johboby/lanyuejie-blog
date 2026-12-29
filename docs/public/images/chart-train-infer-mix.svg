@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="AI芯片训练与推理需求占比：2023至2025年训练约70%、推理约30%，2028年预测推理占比升至50%以上">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .t-legend { font-size: 12px; fill: var(--text, #47465c); }
+      .train { fill: var(--accent-hover, #3f3bc4); opacity: 0.8; }
+      .infer { fill: var(--accent, #4c48e5); opacity: 0.9; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">AI 加速器需求结构：训练 → 推理的重心迁移</text>
+
+  <!-- stacked horizontal bars: 100% = 480px, x start = 160 -->
+  <!-- 2023-2025: train 70% = 336, infer 30% = 144 -->
+  <rect class="train" x="160" y="90" width="336" height="56" rx="3" />
+  <rect class="infer" x="496" y="90" width="144" height="56" rx="3" />
+  <text class="t t-val" x="328" y="124" text-anchor="middle" fill="#ffffff">训练 ~70%</text>
+  <text class="t t-val" x="568" y="124" text-anchor="middle" fill="var(--text, #47465c)">~30%</text>
+  <text class="t t-axis" x="152" y="124" text-anchor="end">2023–2025</text>
+
+  <!-- 2028E: train 50% = 240, infer 50% = 240 -->
+  <rect class="train" x="160" y="200" width="240" height="56" rx="3" />
+  <rect class="infer" x="400" y="200" width="240" height="56" rx="3" />
+  <text class="t t-val" x="280" y="234" text-anchor="middle" fill="#ffffff">训练 ~50%</text>
+  <text class="t t-val" x="520" y="234" text-anchor="middle" fill="var(--text, #47465c)">推理 ~50%</text>
+  <text class="t t-axis" x="152" y="234" text-anchor="end">2028E</text>
+
+  <rect class="train" x="200" y="284" width="12" height="12" rx="2" />
+  <text class="t t-legend" x="218" y="294">训练</text>
+  <rect class="infer" x="270" y="284" width="12" height="12" rx="2" />
+  <text class="t t-legend" x="288" y="294">推理</text>
+
+  <text class="t t-axis" x="360" y="294">来源：Bloomberg Intelligence 预测（2028 年推理占比升至 50% 以上）</text>
+</svg>

@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="量子计算术语表涵盖10个关键缩写：NISQ、FTQC、Surface Code、QAOA等，AI自动校准量子比特">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 600; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); }
+      .box { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">量子计算：10 个关键缩写与 AI 校准</text>
+  <rect class="box" x="20" y="70" width="140" height="170" rx="8" />
+  <text class="t t-val" x="34" y="100" fill="var(--accent, #4c48e5)">NISQ</text>
+  <text class="t t-na" x="34" y="128">含噪声中等规模</text>
+  <rect class="box" x="170" y="70" width="140" height="170" rx="8" />
+  <text class="t t-val" x="184" y="100" fill="var(--accent, #4c48e5)">FTQC</text>
+  <text class="t t-na" x="184" y="128">容错量子计算</text>
+  <rect class="box" x="320" y="70" width="140" height="170" rx="8" />
+  <text class="t t-val" x="334" y="100" fill="var(--accent, #4c48e5)">Surface Code</text>
+  <text class="t t-na" x="334" y="128">表面纠错码</text>
+  <rect class="box" x="470" y="70" width="140" height="170" rx="8" />
+  <text class="t t-val" x="484" y="100" fill="var(--accent, #4c48e5)">QAOA</text>
+  <text class="t t-na" x="484" y="128">量子近似优化</text>
+  <rect class="box" x="620" y="70" width="80" height="170" rx="8" />
+  <text class="t t-val" x="634" y="100" fill="var(--accent, #4c48e5)">等 10 个</text>
+  <text class="t t-na" x="634" y="128">关键缩写</text>
+  <text class="t t-na" x="20" y="266">谷歌 Willow 芯片研发中，AI 算法自动校准量子比特控制参数，大幅降低调试成本。</text>
+</svg>

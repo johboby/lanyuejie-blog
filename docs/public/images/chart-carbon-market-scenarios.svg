@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="碳市场四个应用场景：碳定价、碳资产、碳交易、碳金融">
+  <defs>
+    <style>
+      .t-title{fill:var(--text-heading,#3d4449);font-family:Georgia,serif;font-size:16px;font-weight:600}
+      .t-axis{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-label{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-sub{fill:var(--text-muted,#9a9490);font-family:system-ui,sans-serif;font-size:10px}
+      .t-note{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:10px}
+      .grid{stroke:var(--table-border,#d8d3cc);stroke-width:1}
+      .bar{fill:var(--accent,#b8452e)}
+      .bar2{fill:var(--accent-soft,#e8c4b8)}
+      .bar3{fill:var(--text-muted,#9a9490)}
+      .axis{stroke:var(--text,#47465c);stroke-width:1.5}
+    </style>
+  </defs>
+  <text class="t-title" x="360" y="28" text-anchor="middle">碳市场四个应用场景</text>
+  <line class="axis" x1="80" y1="300" x2="680" y2="300"/>
+  <line class="axis" x1="80" y1="60" x2="80" y2="300"/>
+  <text class="t-axis" x="60" y="315" text-anchor="end">应用</text>
+  <g class="grid">
+    <line x1="80" y1="120" x2="680" y2="120"/>
+    <line x1="80" y1="190" x2="680" y2="190"/>
+    <line x1="80" y1="260" x2="680" y2="260"/>
+  </g>
+  <rect class="bar" x="140" y="120" width="100" height="180"/>
+  <rect class="bar2" x="290" y="190" width="100" height="110"/>
+  <rect class="bar3" x="440" y="190" width="100" height="110"/>
+  <rect class="bar" x="590" y="260" width="100" height="40"/>
+  <text class="t-label" x="190" y="110" text-anchor="middle">碳定价</text>
+  <text class="t-label" x="340" y="180" text-anchor="middle">碳资产</text>
+  <text class="t-label" x="490" y="180" text-anchor="middle">碳交易</text>
+  <text class="t-label" x="640" y="250" text-anchor="middle">碳金融</text>
+  <text class="t-sub" x="360" y="350" text-anchor="middle">底层汇率：四个场景的定价逻辑与风险结构</text>
+</svg>

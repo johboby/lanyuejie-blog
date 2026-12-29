@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="景气兑现度四个指标：在手订单与合同负债、交付周期、应收与回款周期、质保与返工">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 600; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); }
+      .box { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">景气兑现度：四个指标把握「景气是否兑现」</text>
+  <rect class="box" x="20" y="70" width="160" height="170" rx="8" />
+  <text class="t t-val" x="34" y="100" fill="var(--accent, #4c48e5)">① 在手订单</text>
+  <text class="t t-na" x="34" y="128">与合同负债</text>
+  <text class="t t-na" x="34" y="150">订单是否真实</text>
+  <rect class="box" x="200" y="70" width="160" height="170" rx="8" />
+  <text class="t t-val" x="214" y="100" fill="var(--accent, #4c48e5)">② 交付周期</text>
+  <text class="t t-na" x="214" y="128">供需是否偏紧</text>
+  <rect class="box" x="380" y="70" width="160" height="170" rx="8" />
+  <text class="t t-val" x="394" y="100" fill="var(--accent, #4c48e5)">③ 应收回款</text>
+  <text class="t t-na" x="394" y="128">现金流压力</text>
+  <rect class="box" x="560" y="70" width="140" height="170" rx="8" />
+  <text class="t t-val" x="574" y="100" fill="var(--accent, #4c48e5)">④ 质保返工</text>
+  <text class="t t-na" x="574" y="128">质量与可靠性</text>
+  <text class="t t-na" x="20" y="266">不需要引入具体公司数据，四个指标写清「景气是否兑现」，文章会更像「商业研究」。</text>
+</svg>

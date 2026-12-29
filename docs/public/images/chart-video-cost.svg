@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340" role="img" aria-label="AI 视频生成相对计算成本对比（对数刻度）">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+    </style>
+  </defs>
+  <rect width="720" height="340" fill="transparent" />
+  <text class="t t-title" x="20" y="34">AI 视频生成相对计算成本（对数刻度，图像=1×）</text>
+
+  <!-- 对数网格：1,10,100,1000 -->
+  <g stroke="var(--table-border, #e2e1ee)" stroke-dasharray="3 3">
+    <line x1="60" y1="90" x2="680" y2="90" />
+    <line x1="60" y1="140" x2="680" y2="140" />
+    <line x1="60" y1="190" x2="680" y2="190" />
+    <line x1="60" y1="240" x2="680" y2="240" />
+    <line x1="60" y1="290" x2="680" y2="290" />
+  </g>
+  <text class="t t-axis" x="16" y="94">×1000</text>
+  <text class="t t-axis" x="16" y="144">×100</text>
+  <text class="t t-axis" x="16" y="194">×10</text>
+  <text class="t t-axis" x="16" y="244">×1</text>
+  <text class="t t-axis" x="16" y="294">基准</text>
+
+  <!-- 图像 1×：log10(1)=0 → 高 0 -->
+  <rect x="80" y="285" width="90" height="5" fill="var(--accent, #4c48e5)" opacity="0.8" rx="2" />
+  <text class="t t-axis" x="95" y="275">图像</text>
+  <text class="t t-val" x="118" y="308" fill="var(--accent, #4c48e5)">1×</text>
+
+  <!-- 5s 720p 10-30×：log10(30)=1.48 → 高 ~148 -->
+  <rect x="200" y="190" width="90" height="100" fill="var(--accent, #4c48e5)" opacity="0.55" rx="2" />
+  <text class="t t-axis" x="205" y="180">5s 720p</text>
+  <text class="t t-val" x="228" y="308" fill="var(--text, #47465c)">10–30×</text>
+
+  <!-- 8s 1080p 50-100×：log10(100)=2 → 高 200 -->
+  <rect x="330" y="140" width="90" height="150" fill="var(--accent, #4c48e5)" opacity="0.7" rx="2" />
+  <text class="t t-axis" x="330" y="130">8s 1080p</text>
+  <text class="t t-val" x="358" y="308" fill="var(--text, #47465c)">50–100×</text>
+
+  <!-- 60s 长视频：数百×，log10(300)=2.48 → 高 248 -->
+  <rect x="460" y="42" width="90" height="248" fill="var(--accent, #4c48e5)" opacity="0.85" rx="2" />
+  <text class="t t-axis" x="460" y="32">60s 长视频</text>
+  <text class="t t-val" x="488" y="308" fill="var(--text, #47465c)">数百×</text>
+
+  <!-- 标注 -->
+  <text class="t t-axis" x="570" y="180">B 端营销片</text>
+  <text class="t t-axis" x="570" y="198">= 高价值低量</text>
+</svg>

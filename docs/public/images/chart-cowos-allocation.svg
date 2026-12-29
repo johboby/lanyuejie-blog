@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="2025年台积电CoWoS先进封装产能分配：NVIDIA约60.3%、Google约13.5%、AMD约8.4%、Amazon约7.4%、其他约10.4%">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text, #47465c); }
+      .b1 { fill: var(--accent, #4c48e5); opacity: 0.9; }
+      .b2 { fill: var(--accent-hover, #3f3bc4); opacity: 0.75; }
+      .b3 { fill: var(--accent-active, #3431a3); opacity: 0.6; }
+      .b4 { fill: var(--accent, #4c48e5); opacity: 0.45; }
+      .b5 { fill: var(--accent-hover, #3f3bc4); opacity: 0.35; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">CoWoS 先进封装产能分配（2025，按客户）</text>
+
+  <!-- horizontal bars: 100% = 540px, start x=150 -->
+  <!-- NVIDIA 60.3% -->
+  <rect class="b1" x="150" y="60" width="325.6" height="34" rx="3" />
+  <text class="t t-axis" x="142" y="82" text-anchor="end">NVIDIA</text>
+  <text class="t t-val" x="484" y="82">60.3%</text>
+  <!-- Google 13.5% -->
+  <rect class="b2" x="150" y="110" width="72.9" height="34" rx="3" />
+  <text class="t t-axis" x="142" y="132" text-anchor="end">Google</text>
+  <text class="t t-val" x="231" y="132">13.5%</text>
+  <!-- AMD 8.4% -->
+  <rect class="b3" x="150" y="160" width="45.4" height="34" rx="3" />
+  <text class="t t-axis" x="142" y="182" text-anchor="end">AMD</text>
+  <text class="t t-val" x="203" y="182">8.4%</text>
+  <!-- Amazon 7.4% -->
+  <rect class="b4" x="150" y="210" width="40" height="34" rx="3" />
+  <text class="t t-axis" x="142" y="232" text-anchor="end">Amazon</text>
+  <text class="t t-val" x="198" y="232">7.4%</text>
+  <!-- Others 10.4% -->
+  <rect class="b5" x="150" y="260" width="56.2" height="34" rx="3" />
+  <text class="t t-axis" x="142" y="282" text-anchor="end">其他</text>
+  <text class="t t-val" x="214" y="282">10.4%</text>
+
+  <line x1="150" y1="50" x2="150" y2="300" stroke="var(--table-border, #d9d8ea)" />
+
+  <text class="t t-axis" x="20" y="310">来源：Epoch AI（2025）。NVIDIA 一家消耗约六成 CoWoS 产能——先进封装是 AI 芯片的真瓶颈。</text>
+</svg>

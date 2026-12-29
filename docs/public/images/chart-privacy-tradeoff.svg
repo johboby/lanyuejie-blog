@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="隐私计算三大技术路径的隐私强度、精度影响与性能代价对比">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .bar { fill: var(--accent, #4c48e5); }
+      .bar2 { fill: var(--text, #47465c); opacity: 0.55; }
+      .bar3 { fill: var(--text, #47465c); opacity: 0.3; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">隐私计算三大路径：隐私强度 / 精度代价 / 性能代价</text>
+
+  <!-- 图例 -->
+  <rect x="20" y="50" width="12" height="12" class="bar" />
+  <text class="t legend" x="38" y="61" fill="var(--text, #47465c)">隐私强度</text>
+  <rect x="112" y="50" width="12" height="12" class="bar2" />
+  <text class="t legend" x="130" y="61" fill="var(--text, #47465c)">精度代价</text>
+  <rect x="204" y="50" width="12" height="12" class="bar3" />
+  <text class="t legend" x="222" y="61" fill="var(--text, #47465c)">性能代价</text>
+
+  <!-- 网格 -->
+  <g class="grid">
+    <line x1="230" y1="90" x2="700" y2="90" />
+    <line x1="230" y1="150" x2="700" y2="150" />
+    <line x1="230" y1="210" x2="700" y2="210" />
+  </g>
+  <line x1="230" y1="270" x2="700" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- 三类技术 -->
+  <!-- 联邦学习 FL -->
+  <text class="t t-axis" x="150" y="112" text-anchor="end">联邦学习 FL</text>
+  <rect x="230" y="92" width="330" height="20" class="bar" rx="3" />
+  <text class="t t-val" x="568" y="107" fill="var(--accent, #4c48e5)">高</text>
+  <rect x="360" y="92" width="215" height="20" class="bar2" rx="3" />
+  <text class="t t-val" x="583" y="107" fill="var(--text, #47465c)">中（Non-IID）</text>
+  <rect x="520" y="92" width="150" height="20" class="bar3" rx="3" />
+  <text class="t t-val" x="678" y="107" fill="var(--text, #47465c)">通信开销</text>
+
+  <!-- 差分隐私 DP -->
+  <text class="t t-axis" x="150" y="172" text-anchor="end">差分隐私 DP</text>
+  <rect x="230" y="152" width="390" height="20" class="bar" rx="3" />
+  <text class="t t-val" x="628" y="167" fill="var(--accent, #4c48e5)">最强</text>
+  <rect x="230" y="152" width="255" height="20" class="bar2" rx="3" />
+  <text class="t t-val" x="493" y="167" fill="var(--text, #47465c)">随 ε 下降</text>
+  <rect x="520" y="152" width="90" height="20" class="bar3" rx="3" />
+  <text class="t t-val" x="618" y="167" fill="var(--text, #47465c)">较低</text>
+
+  <!-- 可信执行环境 TEE -->
+  <text class="t t-axis" x="150" y="232" text-anchor="end">可信环境 TEE</text>
+  <rect x="230" y="212" width="300" height="20" class="bar" rx="3" />
+  <text class="t t-val" x="538" y="227" fill="var(--accent, #4c48e5)">硬件级</text>
+  <rect x="360" y="212" width="0" height="20" class="bar2" rx="3" />
+  <text class="t t-val" x="540" y="227" fill="var(--text, #47465c)">精度无损</text>
+  <rect x="520" y="212" width="180" height="20" class="bar3" rx="3" />
+  <text class="t t-val" x="708" y="227" fill="var(--text, #47465c)">吞吐下降</text>
+
+  <!-- 说明 -->
+  <text class="t t-na" x="20" y="300">三者组合使用：FL 管数据不出域，DP 管个体不可识别，TEE 管计算可信——代价叠加。</text>
+</svg>

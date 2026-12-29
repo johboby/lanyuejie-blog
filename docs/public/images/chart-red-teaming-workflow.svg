@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="AI安全Red Teaming四步流程：攻击面枚举→对抗生成→影响评估→防御加固">
+  <defs>
+    <style>
+      .t-title{fill:var(--text-heading,#3d4449);font-family:Georgia,serif;font-size:16px;font-weight:600}
+      .t-axis{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-label{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-sub{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:10px}
+      .t-note{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:10px}
+      .grid{stroke:var(--table-border,#d8d3cc);stroke-width:1}
+      .bar{fill:var(--accent,#b8452e)}
+      .bar2{fill:var(--accent-hover,#5f5bee)}
+      .bar3{fill:var(--accent-active,#3d39c4)}
+      .axis{stroke:var(--text,#47465c);stroke-width:1.5}
+    </style>
+  </defs>
+  <text class="t-title" x="360" y="28" text-anchor="middle">AI 安全 Red Teaming 四步流程</text>
+  <line class="axis" x1="80" y1="300" x2="680" y2="300"/>
+  <line class="axis" x1="80" y1="60" x2="80" y2="300"/>
+  <text class="t-axis" x="60" y="315" text-anchor="end">阶段</text>
+  <g class="grid">
+    <line x1="80" y1="120" x2="680" y2="120"/>
+    <line x1="80" y1="190" x2="680" y2="190"/>
+    <line x1="80" y1="260" x2="680" y2="260"/>
+  </g>
+  <rect class="bar" x="140" y="120" width="100" height="180"/>
+  <rect class="bar2" x="290" y="190" width="100" height="110"/>
+  <rect class="bar3" x="440" y="190" width="100" height="110"/>
+  <rect class="bar" x="590" y="260" width="100" height="40"/>
+  <text class="t-label" x="190" y="110" text-anchor="middle">攻击面枚举</text>
+  <text class="t-label" x="340" y="180" text-anchor="middle">对抗生成</text>
+  <text class="t-label" x="490" y="180" text-anchor="middle">影响评估</text>
+  <text class="t-label" x="640" y="250" text-anchor="middle">防御加固</text>
+  <text class="t-sub" x="360" y="350" text-anchor="middle">红队对抗→评估→修复闭环，持续迭代</text>
+</svg>

@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="WEF 2025 十大技术到 2030 年撬动 30 万亿美元市场，相当于三个日本 GDP 总量">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">WEF 2025 十大技术到 2030 年市场空间（万亿美元）</text>
+  <g class="grid"><line x1="80" y1="90" x2="400" y2="90" /><line x1="80" y1="150" x2="400" y2="150" /><line x1="80" y1="210" x2="400" y2="210" /></g>
+  <line x1="80" y1="270" x2="400" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">30</text><text class="t t-axis" x="72" y="154" text-anchor="end">20</text><text class="t t-axis" x="72" y="214" text-anchor="end">10</text>
+  <rect class="bar" x="140" y="92" width="90" height="178" rx="3" />
+  <text class="t t-val" x="185" y="84" text-anchor="middle" fill="var(--accent, #4c48e5)">30</text>
+  <text class="t t-axis" x="185" y="288" text-anchor="middle">十大技术</text>
+  <text class="t t-na" x="20" y="310">WEF估算：到2030年十大技术撬动30万亿美元市场，相当于三个日本GDP总量；编制组织37场全球研讨会、超1200位利益相关者参与。</text>
+</svg>

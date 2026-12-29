@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="2025年全球协同感知产业链规模1.2万亿美元，中国占35%，传感器十年降5美元至0.2美元">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">2025 全球协同感知产业链：1.2 万亿美元</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="150" x2="680" y2="150" /><line x1="80" y1="210" x2="680" y2="210" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">1.2万亿</text><text class="t t-axis" x="72" y="154" text-anchor="end">35%</text><text class="t t-axis" x="72" y="214" text-anchor="end">0</text>
+  <rect class="bar" x="120" y="92" width="80" height="178" rx="3" /><text class="t t-val" x="160" y="84" text-anchor="middle" fill="var(--accent, #4c48e5)">1.2万亿</text>
+  <rect class="bar" x="280" y="130" width="80" height="140" rx="3" /><text class="t t-val" x="320" y="122" text-anchor="middle" fill="var(--accent, #4c48e5)">35%</text>
+  <rect class="bar" x="440" y="210" width="80" height="60" rx="3" /><text class="t t-val" x="480" y="202" text-anchor="middle" fill="var(--accent, #4c48e5)"><30%</text>
+  <rect class="bar" x="600" y="110" width="80" height="160" rx="3" /><text class="t t-val" x="640" y="102" text-anchor="middle" fill="var(--accent, #4c48e5)">850亿</text>
+  <text class="t t-axis" x="160" y="288" text-anchor="middle">产业链规模</text><text class="t t-axis" x="320" y="288" text-anchor="middle">中国份额</text><text class="t t-axis" x="480" y="288" text-anchor="middle">国产化率</text><text class="t t-axis" x="640" y="288" text-anchor="middle">风投</text>
+  <text class="t t-na" x="20" y="310">CMOS传感器 5→0.2美元；Jetson Orin NX 25W/200TOPS；2024-2025风投850亿美元同比+40%。</text>
+</svg>

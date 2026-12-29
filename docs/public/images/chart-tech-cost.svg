@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="2025-2026 全球技术突破：全钒液流电池成本跌破2元每瓦时，2030年降至1元每瓦时">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .ln { fill: none; stroke: var(--accent, #4c48e5); stroke-width: 2.5; }
+      .area { fill: var(--accent, #4c48e5); opacity: 0.12; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">全钒液流电池成本路径（元/Wh）：储能成本跳水</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="140" x2="680" y2="140" /><line x1="80" y1="190" x2="680" y2="190" /><line x1="80" y1="240" x2="680" y2="240" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">2.5</text><text class="t t-axis" x="72" y="144" text-anchor="end">2.0</text><text class="t t-axis" x="72" y="194" text-anchor="end">1.5</text><text class="t t-axis" x="72" y="244" text-anchor="end">1.0</text>
+  <path class="area" d="M100,102 L300,148 L500,194 L660,238 L660,270 L100,270 Z" />
+  <path class="ln" d="M100,102 L300,148 L500,194 L660,238" />
+  <circle cx="100" cy="102" r="4" fill="var(--accent, #4c48e5)" /><text class="t t-val" x="100" y="92" text-anchor="middle" fill="var(--accent, #4c48e5)">>2.5</text>
+  <circle cx="300" cy="148" r="4" fill="var(--accent, #4c48e5)" /><text class="t t-val" x="300" y="138" text-anchor="middle" fill="var(--accent, #4c48e5)">1.958</text>
+  <circle cx="500" cy="194" r="4" fill="var(--accent, #4c48e5)" /><text class="t t-val" x="500" y="184" text-anchor="middle" fill="var(--accent, #4c48e5)">1.5</text>
+  <circle cx="660" cy="238" r="4" fill="var(--accent, #4c48e5)" /><text class="t t-val" x="660" y="228" text-anchor="end" fill="var(--accent, #4c48e5)">1.0</text>
+  <text class="t t-axis" x="100" y="288" text-anchor="middle">2024</text><text class="t t-axis" x="300" y="288" text-anchor="middle">2025</text><text class="t t-axis" x="500" y="288" text-anchor="middle">2027</text><text class="t t-axis" x="660" y="288" text-anchor="middle">2030</text>
+  <text class="t t-na" x="20" y="310">2025首次跌破2元/Wh（最低1.958）；2030预测1元/Wh。同期谷歌Willow 105量子比特，逻辑错误率0.143%。</text>
+</svg>

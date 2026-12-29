@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 340" role="img" aria-label="钢铁脱碳投资分层：短期2026-2028示范项目及设备端，中长期2028-2032碳价与绿氢成本交叉">
+  <defs>
+    <style>
+      .t-title{fill:var(--text-heading,#3d4449);font-family:Georgia,serif;font-size:16px;font-weight:600}
+      .t-axis{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-label{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:11px}
+      .t-sub{fill:var(--text-muted,#9a9490);font-family:system-ui,sans-serif;font-size:10px}
+      .t-note{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:10px}
+      .grid{stroke:var(--table-border,#d8d3cc);stroke-width:1}
+      .bar{fill:var(--accent,#b8452e)}
+      .bar2{fill:var(--accent-soft,#e8c4b8)}
+      .bar3{fill:var(--accent-active,#3d39c4)}
+      stroke:var(--text,#47465c);stroke-width:1.5}
+    </style>
+  </defs>
+  <text class="t-title" x="360" y="28" text-anchor="middle">H₂-DRI 钢铁脱碳投资分层</text>
+  <line class="axis" x1="80" y1="300" x2="680" y2="300"/>
+  <line class="axis" x1="80" y1="60" x2="80" y2="300"/>
+  <text class="t-axis" x="60" y="315" text-anchor="end">阶段</text>
+  <g class="grid">
+    <line x1="80" y1="130" x2="680" y2="130"/>
+    <line x1="80" y1="210" x2="680" y2="210"/>
+  </g>
+  <rect class="bar" x="140" y="130" width="180" height="170"/>
+  <rect class="bar2" x="390" y="210" width="180" height="90"/>
+  <text class="t-label" x="230" y="120" text-anchor="middle">短期 2026-2028</text>
+  <text class="t-label" x="480" y="200" text-anchor="middle">中长期 2028-2032</text>
+  <text class="t-sub" x="230" y="320" text-anchor="middle">示范项目+设备端</text>
+  <text class="t-sub" x="480" y="320" text-anchor="middle">碳价×绿氢成本交叉</text>
+  <text class="t-note" x="360" y="350" text-anchor="middle">吨钢碳排放从1.8-2.2吨降至0.4吨以下；绿氢需降至$2/kg以下</text>
+</svg>

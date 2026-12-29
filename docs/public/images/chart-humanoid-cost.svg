@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="人形机器人制造成本下降与全球部署量增长（2023-2026）：成本腰斩、部署量四倍">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .ln { fill: none; stroke-width: 2.5; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.75; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">人形机器人：制造成本下降 & 全球部署量增长（2023–2026）</text>
+
+  <!-- 图例 -->
+  <rect x="20" y="48" width="12" height="12" class="bar" />
+  <text class="t legend" x="38" y="59" fill="var(--text, #47465c)">部署量（万台）</text>
+  <line x1="160" y1="54" x2="184" y2="54" class="ln" stroke="var(--accent, #4c48e5)" />
+  <text class="t legend" x="190" y="59" fill="var(--text, #47465c)">平均制造成本（万美元，右轴）</text>
+
+  <!-- 左轴网格 -->
+  <g class="grid">
+    <line x1="80" y1="90" x2="440" y2="90" />
+    <line x1="80" y1="135" x2="440" y2="135" />
+    <line x1="80" y1="180" x2="440" y2="180" />
+    <line x1="80" y1="225" x2="440" y2="225" />
+  </g>
+  <line x1="80" y1="270" x2="440" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- 部署量柱（左轴 0-160万台） -->
+  <rect class="bar" x="120" y="234" width="55" height="36" rx="3" />
+  <rect class="bar" x="220" y="204" width="55" height="66" rx="3" />
+  <rect class="bar" x="320" y="174" width="55" height="96" rx="3" />
+  <rect class="bar" x="420" y="120" width="55" height="150" rx="3" />
+
+  <!-- 柱标签 -->
+  <text class="t t-val" x="147" y="228" text-anchor="middle" fill="var(--accent, #4c48e5)">35</text>
+  <text class="t t-val" x="247" y="198" text-anchor="middle" fill="var(--accent, #4c48e5)">~80</text>
+  <text class="t t-val" x="347" y="168" text-anchor="middle" fill="var(--accent, #4c48e5)">~110</text>
+  <text class="t t-val" x="447" y="114" text-anchor="middle" fill="var(--accent, #4c48e5)">150</text>
+
+  <!-- 部署量 X 轴 -->
+  <text class="t t-axis" x="147" y="288" text-anchor="middle">2023</text>
+  <text class="t t-axis" x="247" y="288" text-anchor="middle">2024</text>
+  <text class="t t-axis" x="347" y="288" text-anchor="middle">2025</text>
+  <text class="t t-axis" x="447" y="288" text-anchor="middle">2026</text>
+
+  <!-- 成本折线（右轴，成本 8.9 → 3-4 万美元） -->
+  <path class="ln" stroke="var(--accent, #4c48e5)" d="M120,110 C160,130 200,150 247,160 C300,175 380,185 447,190" />
+  <circle cx="120" cy="110" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="120" y="100" text-anchor="middle" fill="var(--accent, #4c48e5)">8.9万</text>
+  <circle cx="447" cy="190" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="447" y="210" text-anchor="middle" fill="var(--accent, #4c48e5)">3–4万</text>
+
+  <!-- 说明 -->
+  <text class="t t-na" x="20" y="310">部署量从 35 万台（2023）→ 150 万台（2026E），约 4 倍；平均制造成本从 8.9 万美元降至 3–4 万美元（-55%）。</text>
+</svg>

@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="需求侧可响应资产三类：可中断、可移峰、可替代，推动配网数字化">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 600; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .box { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+      .arrow { stroke: var(--accent, #4c48e5); stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">需求侧可响应资产：三类客户 × 三类资产</text>
+  <rect class="box" x="20" y="70" width="200" height="170" rx="8" />
+  <text class="t t-axis" x="34" y="96">三类客户</text>
+  <text class="t t-na" x="34" y="124">工业客户：负荷大、连续性强</text>
+  <text class="t t-na" x="34" y="150">服务业/新型负荷：增长快、敏感</text>
+  <text class="t t-na" x="34" y="176">居民与公共服务：民生属性强</text>
+  <line class="arrow" x1="220" y1="155" x2="260" y2="155" />
+  <polygon points="260,149 272,155 260,161" fill="var(--accent, #4c48e5)" />
+  <rect class="box" x="272" y="70" width="200" height="170" rx="8" />
+  <text class="t t-axis" x="286" y="96">三类可响应资产</text>
+  <text class="t t-val" x="286" y="124" fill="var(--accent, #4c48e5)">① 可中断</text>
+  <text class="t t-val" x="286" y="150" fill="var(--text, #47465c)">② 可移峰</text>
+  <text class="t t-val" x="286" y="176" fill="var(--text, #47465c)">③ 可替代</text>
+  <line class="arrow" x1="472" y1="155" x2="512" y2="155" />
+  <polygon points="512,149 524,155 512,161" fill="var(--accent, #4c48e5)" />
+  <rect class="box" x="524" y="70" width="176" height="170" rx="8" />
+  <text class="t t-axis" x="538" y="96">推动配网</text>
+  <text class="t t-na" x="538" y="124">采集点增加</text>
+  <text class="t t-na" x="538" y="150">通信/边缘升级</text>
+  <text class="t t-na" x="538" y="176">自动化/调度升级</text>
+  <text class="t t-na" x="538" y="202">计量/结算升级</text>
+  <text class="t t-na" x="20" y="266">需求响应既是「市场化工具」，也是「数字化投资的需求端」。</text>
+</svg>

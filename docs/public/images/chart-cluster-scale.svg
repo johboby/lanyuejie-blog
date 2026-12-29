@@ -1,0 +1,47 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="GPU 集群规模与单位算力成本：U 型曲线存在最优集群规模">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .ln { fill: none; stroke-width: 2.5; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">GPU 集群规模 vs 单位算力成本（U 型）</text>
+
+  <!-- 网格 -->
+  <g class="grid">
+    <line x1="70" y1="90" x2="690" y2="90" />
+    <line x1="70" y1="140" x2="690" y2="140" />
+    <line x1="70" y1="190" x2="690" y2="190" />
+    <line x1="70" y1="240" x2="690" y2="240" />
+  </g>
+  <line x1="70" y1="270" x2="690" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="70" y1="90" x2="70" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- Y 轴 -->
+  <text class="t t-axis" x="62" y="94" text-anchor="end">高</text>
+  <text class="t t-axis" x="62" y="144" text-anchor="end">中</text>
+  <text class="t t-axis" x="62" y="194" text-anchor="end">低</text>
+  <text class="t t-axis" x="380" y="290" text-anchor="middle">集群规模 →（8卡 → 64卡 → 256卡 → 1000+卡）</text>
+
+  <!-- 最优规模参考线 -->
+  <line x1="350" y1="90" x2="350" y2="270" stroke="var(--accent, #4c48e5)" stroke-dasharray="3 4" opacity="0.4" />
+  <text class="t t-na" x="360" y="84">最优规模</text>
+
+  <!-- U 型成本曲线 -->
+  <path class="ln" stroke="var(--accent, #4c48e5)"
+    d="M70,140 C180,190 260,215 350,222 C440,215 560,190 690,240" />
+
+  <!-- 标注区间 -->
+  <text class="t t-na" x="70" y="120">规模经济（网络/人力摊薄）</text>
+  <text class="t t-na" x="540" y="120">规模不经济（通信/故障）</text>
+
+  <!-- 说明 -->
+  <text class="t t-na" x="70" y="308">单位算力成本随规模呈 U 型：8→64 卡规模效应显著，超过最优规模后通信/调度/故障成本上升。2026 年工程是找到 U 型底部，而非无限扩卡。</text>
+</svg>

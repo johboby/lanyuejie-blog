@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="全球价值链韧性与安全：地缘政治成为供应链首要风险，本土化与数字化双轮">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+      .bar2 { fill: var(--text, #47465c); opacity: 0.45; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">供应链韧性调查：管理者关注与应对（%）</text>
+  <rect x="20" y="48" width="12" height="12" class="bar" /><text class="t legend" x="38" y="59" fill="var(--text, #47465c)">关注/采取</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="150" x2="680" y2="150" /><line x1="80" y1="210" x2="680" y2="210" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">100</text><text class="t t-axis" x="72" y="154" text-anchor="end">50</text>
+  <rect class="bar" x="120" y="94" width="70" height="176" rx="3" /><text class="t t-val" x="155" y="86" text-anchor="middle" fill="var(--accent, #4c48e5)">82</text>
+  <rect class="bar2" x="250" y="94" width="70" height="176" rx="3" /><text class="t t-val" x="285" y="86" text-anchor="middle" fill="var(--text, #47465c)">77</text>
+  <rect class="bar" x="380" y="94" width="70" height="130" rx="3" /><text class="t t-val" x="415" y="86" text-anchor="middle" fill="var(--accent, #4c48e5)">47</text>
+  <rect class="bar2" x="510" y="230" width="70" height="40" rx="3" /><text class="t t-val" x="545" y="222" text-anchor="middle" fill="var(--text, #47465c)">19</text>
+  <text class="t t-axis" x="155" y="288" text-anchor="middle">本土化</text><text class="t t-axis" x="285" y="288" text-anchor="middle">成本降</text><text class="t t-axis" x="415" y="288" text-anchor="middle">地缘风险</text><text class="t t-axis" x="545" y="288" text-anchor="middle">2020基线</text>
+  <text class="t t-na" x="20" y="310">82%公司本土化/区域化提韧，77%受益成本降；地缘政治风险关注从19%(2020)升至47%(2024，+28pct)。价值链贸易占全球46%。</text>
+</svg>

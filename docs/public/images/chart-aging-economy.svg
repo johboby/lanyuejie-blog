@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="人口老龄化经济影响：医疗费用增速持续超过GDP增速，银发经济背后社会成本上升">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .ln { fill: none; stroke: var(--accent, #4c48e5); stroke-width: 2.5; }
+      .ln2 { fill: none; stroke: var(--text, #47465c); stroke-width: 2.5; stroke-dasharray: 6 4; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">老龄化下的支出结构：医疗费用增速 vs GDP 增速</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="140" x2="680" y2="140" /><line x1="80" y1="190" x2="680" y2="190" /><line x1="80" y1="240" x2="680" y2="240" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">高</text><text class="t t-axis" x="72" y="144" text-anchor="end">中</text><text class="t t-axis" x="72" y="194" text-anchor="end">低</text>
+  <path class="ln" d="M100,150 C200,130 300,110 400,95 C500,85 600,80 680,78" />
+  <path class="ln2" d="M100,200 C200,185 300,175 400,168 C500,162 600,158 680,155" />
+  <text class="t t-val" x="100" y="142" fill="var(--accent, #4c48e5)">医疗</text>
+  <text class="t t-val" x="100" y="192" fill="var(--text, #47465c)">GDP</text>
+  <text class="t t-na" x="20" y="310">医疗费用增速持续超过 GDP 增速，给医保基金与家庭带来压力；老年人口边际消费倾向低于年轻人口，消费集中于医疗健康。</text>
+</svg>

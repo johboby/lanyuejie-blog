@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="能源项目可投可建五维评估框架：项目追踪、成本路径、供应链与安全、政策与商业模式、MRV/合规">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; font-weight: 600; fill: var(--text, #47465c); }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); }
+      .box { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+      .arrow { stroke: var(--accent, #4c48e5); stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">能源项目「可投可建」五维评估框架</text>
+
+  <!-- 左侧：论文突破 -->
+  <rect class="box" x="20" y="70" width="150" height="170" rx="8" />
+  <text class="t t-axis" x="34" y="96">论文突破</text>
+  <text class="t t-na" x="34" y="122">实验室指标</text>
+  <text class="t t-na" x="34" y="142">效率/成本声称</text>
+  <text class="t t-na" x="34" y="164">（MPP 追踪</text>
+  <text class="t t-na" x="34" y="184">~826 个</text>
+  <text class="t t-na" x="34" y="204">商业规模项目，</text>
+  <text class="t t-na" x="34" y="222">覆盖近 70 国）</text>
+
+  <!-- 箭头 -->
+  <line class="arrow" x1="170" y1="155" x2="210" y2="155" />
+  <polygon points="210,149 222,155 210,161" fill="var(--accent, #4c48e5)" />
+
+  <!-- 右侧：五维 -->
+  <rect class="box" x="222" y="70" width="478" height="170" rx="8" />
+  <text class="t t-axis" x="236" y="96">五维筛选</text>
+  <text class="t t-na" x="236" y="124">① 项目追踪：是否已有融资/FID/在运（占比不高）</text>
+  <text class="t t-na" x="236" y="148">② 成本路径：学习曲线在哪、材料成本是否被低估</text>
+  <text class="t t-na" x="236" y="172">③ 供应链与安全：关键材料是否稀缺/高风险</text>
+  <text class="t t-na" x="236" y="196">④ 政策与商业模式：只靠补贴还是可持续需求</text>
+  <text class="t t-na" x="236" y="220">⑤ MRV/合规：结果能否被核证（绿色溢价可证明）</text>
+
+  <!-- 说明 -->
+  <text class="t t-na" x="20" y="266">“论文突破”不等于“可投可建”：MPP 追踪显示商业规模项目中已融资/FID/在运占比不高，需经五维筛选才能落地。</text>
+  <text class="t t-na" x="20" y="290">五维任一项缺失，论文里的效率/成本声称就无法转化为可持续的商业项目。</text>
+</svg>

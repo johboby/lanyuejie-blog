@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="油气-炼化-化工耦合链：上游供给稳定性、中游裂解价差与开工率、下游分品类价差与出口">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; font-weight: 600; fill: var(--text, #47465c); }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); }
+      .box { fill: var(--bg-card, #f4f3fb); stroke: var(--table-border, #d9d8ea); }
+      .arrow { stroke: var(--accent, #4c48e5); stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">油气—炼化—化工耦合链</text>
+  <rect class="box" x="20" y="70" width="190" height="170" rx="8" />
+  <text class="t t-axis" x="34" y="96">上游（原油/天然气）</text>
+  <text class="t t-na" x="34" y="124">供给稳定性</text>
+  <text class="t t-na" x="34" y="150">外部价格传导</text>
+  <line class="arrow" x1="210" y1="155" x2="250" y2="155" />
+  <polygon points="250,149 262,155 250,161" fill="var(--accent, #4c48e5)" />
+  <rect class="box" x="262" y="70" width="190" height="170" rx="8" />
+  <text class="t t-axis" x="276" y="96">中游（炼化）</text>
+  <text class="t t-na" x="276" y="124">裂解价差</text>
+  <text class="t t-na" x="276" y="150">装置开工与库存周期</text>
+  <line class="arrow" x1="452" y1="155" x2="492" y2="155" />
+  <polygon points="492,149 504,155 492,161" fill="var(--accent, #4c48e5)" />
+  <rect class="box" x="504" y="70" width="196" height="170" rx="8" />
+  <text class="t t-axis" x="518" y="96">下游（化工）</text>
+  <text class="t t-na" x="518" y="124">分品类价差</text>
+  <text class="t t-na" x="518" y="150">开工率、出口与认证</text>
+  <text class="t t-na" x="20" y="266">共同语言是价差与开工率，不是单一价格；2026年1—2月规上工业利润增长15.2%作为宏观背景。</text>
+</svg>

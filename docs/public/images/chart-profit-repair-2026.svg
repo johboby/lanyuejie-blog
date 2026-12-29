@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="规上工业企业利润增长15.2%，装备制造业压舱石，高技术制造业带动引领">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">2026年1—2月规上工业企业利润增长 15.2%</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="150" x2="680" y2="150" /><line x1="80" y1="210" x2="680" y2="210" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">20%</text><text class="t t-axis" x="72" y="154" text-anchor="end">10%</text><text class="t t-axis" x="72" y="214" text-anchor="end">0</text>
+  <rect class="bar" x="140" y="100" width="90" height="170" rx="3" /><text class="t t-val" x="185" y="92" text-anchor="middle" fill="var(--accent, #4c48e5)">15.2%</text>
+  <rect class="bar" x="310" y="120" width="90" height="150" rx="3" /><text class="t t-val" x="355" y="112" text-anchor="middle" fill="var(--accent, #4c48e5)">装备</text>
+  <rect class="bar" x="480" y="110" width="90" height="160" rx="3" /><text class="t t-val" x="525" y="102" text-anchor="middle" fill="var(--accent, #4c48e5)">高技术</text>
+  <text class="t t-axis" x="185" y="288" text-anchor="middle">工业利润</text><text class="t t-axis" x="355" y="288" text-anchor="middle">装备压舱</text><text class="t t-axis" x="525" y="288" text-anchor="middle">高技术引领</text>
+  <text class="t t-na" x="20" y="310">利润修复来自成本下降与价格改善双重驱动；若产能扩张超前，行业会重新陷入价格竞争。</text>
+</svg>

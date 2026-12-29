@@ -88,6 +88,53 @@ function isTinyImage(src) {
 
 // 相对路径前缀：首页/关于/搜索/归档用 './'，文章页在 posts/ 下用 '../'
 
+// ---------- 零依赖 CSS 压缩（构建期，跳过字符串与注释） ----------
+function minifyCss(src) {
+  let out = ''
+  let i = 0
+  const n = src.length
+  const ws = (c) => c === ' ' || c === '\t' || c === '\n' || c === '\r' || c === '\f'
+  while (i < n) {
+    const c = src[i]
+    // 注释：直接丢弃
+    if (c === '/' && src[i + 1] === '*') {
+      const end = src.indexOf('*/', i + 2)
+      i = end === -1 ? n : end + 2
+      continue
+    }
+    // 字符串：原样保留（含转义）
+    if (c === '"' || c === "'") {
+      const q = c
+      out += c
+      i++
+      while (i < n) {
+        if (src[i] === '\\') { out += src[i] + (src[i + 1] || ''); i += 2; continue }
+        out += src[i]
+        i++
+        if (src[i - 1] === q) break
+      }
+      continue
+    }
+    if (c === '{' || c === '}' || c === ';') { out += c; i++; continue }
+    if (ws(c)) {
+      i++
+      while (i < n && ws(src[i])) i++
+      // 花括号/分号/结尾前的空白无意义
+      const nx = src[i]
+      if (nx === undefined || nx === '{' || nx === '}' || nx === ';') continue
+      out += ' '
+      continue
+    }
+    out += c
+    i++
+  }
+  return out
+    .replace(/\s*,\s*/g, ',')
+    .replace(/ !important/g, '!important')
+    .replace(/:\s*(})/g, ':$1')
+    .replace(/;\s*}/g, '}')
+}
+
 // ---------- markdown → HTML（零依赖） ----------
 function escHtml(s) {
   return String(s)
@@ -97,12 +144,57 @@ function escHtml(s) {
     .replace(/"/g, '&quot;')
 }
 
-function inline(text) {
+// 解析文章内图片路径：加相对前缀 P。
+// 占位图（chart-placeholder/photo-placeholder）保留原路径——由 mdToHtml 渲染成诚实的占位块，
+// 不再替换成 pic11/pic04（海浪/风景照片）：把与内容无关的照片当配图，读者会误以为是真实图表。
+function resolveImage(src, P = '') {
+  if (/^(https?:|data:)/.test(src)) return src
+  let p = src.replace(/^\//, '')
+  return P + p
+}
+
+// 内联数据图表 SVG（docs/public/images/chart-*.svg，不含 placeholder）。
+// 通过 <img> 外链加载的 SVG 是独立文档，无法继承宿主 CSS 变量——暗色主题下
+// var(--text-heading) 求值失败落回浅色回退值，深灰字压在深底上不可读（对比度 1.88:1）。
+// 内联后 var() 实时随主题切换，且恢复 .bar:hover 等交互。style 用唯一 id 前缀作用域隔离。
+const _chartCache = new Map()
+function inlineChartSvg(src, alt) {
+  const name = String(src).replace(/^(\.\.\/|\.\/|\/)+/, '').split('/').pop()
+  if (!/^chart-[^.]+\.svg$/.test(name) || /placeholder/.test(name)) return null
+  let svg
+  if (_chartCache.has(name)) svg = _chartCache.get(name)
+  else {
+    try {
+      svg = readFileSync(join(DOCS, 'public', 'images', name), 'utf8')
+    } catch { return null }
+    _chartCache.set(name, svg)
+  }
+  // 作用域隔离：给 <style> 里的类选择器加 .chart-svg-<name> 前缀
+  const scope = 'chart-svg-' + name.replace(/\.svg$/, '').replace(/[^a-z0-9-]/gi, '-')
+  svg = svg.replace(/<style>([\s\S]*?)<\/style>/, (m, css) => {
+    const scoped = css.replace(/(^|})([^{}]*?)\s*\{/g, (mm, lead, sel) => {
+      if (sel.indexOf('.') !== 0) return mm
+      return lead + '.' + scope + ' ' + sel + ' {'
+    })
+    return '<style>' + scoped + '</style>'
+  })
+  // 注入 scope 类到根 svg，并用 aria-label 作为无障碍名称
+  svg = svg.replace('<svg ', `<svg class="${scope}" `)
+  // 源 SVG 自带 aria-label/role，此处统一移除后重设，避免重复属性（非法 HTML）
+  svg = svg.replace(/<svg([^>]*)>/, (m, attrs) => {
+    const clean = attrs.replace(/\s*(?:aria-label|role)="[^"]*"/g, '')
+    return `<svg${clean} role="img" aria-label="${escHtml(alt)}">`
+  })
+  return svg
+}
+
+function inline(text, P = '') {
   let t = escHtml(text)
   // 图片：支持 ![alt](src) 与 ![alt](src "title")（title 经 escHtml 变为 &quot;...&quot;）
   t = t.replace(/!\[([^\]]*)\]\(([^)\s]+)(?:\s+&quot;[\s\S]*?&quot;)?\)/g, (m, alt, src) => {
-    const p = src.replace(/^\//, '')
-    return `<img src="${p}" alt="${alt}"${imgDimAttrs(p)} loading="lazy" decoding="async" />`
+    const inlined = inlineChartSvg(src, alt)
+    if (inlined) return inlined
+    return `<img src="${resolveImage(src, P)}" alt="${alt}"${imgDimAttrs(src)} loading="lazy" decoding="async" />`
   })
   t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, href) => {
     if (/^(#|https?:|\.?\/)/.test(href)) return `<a href="${href}">${txt}</a>`
@@ -185,13 +277,7 @@ function mdToHtml(md, P = '') {
     usedIds.add(id)
     return id
   }
-  const fixSrc = s => {
-    if (/^(https?:|data:)/.test(s)) return s
-    let p = s.replace(/^\//, '')
-    if (/chart-placeholder/.test(p)) p = 'images/pic11.jpg'
-    else if (/photo-placeholder/.test(p)) p = 'images/pic04.jpg'
-    return P + p
-  }
+  const fixSrc = s => resolveImage(s, P)
   const lines = md.replace(/\r\n/g, '\n').split('\n')
   const out = []
   let i = 0
@@ -273,12 +359,17 @@ function mdToHtml(md, P = '') {
     const buf = []
     while (i < lines.length && lines[i].trim() !== '' && !/^(#{1,6}\s|```|[-*]\s|\d+[.)]\s|\s*>|<table|<img)/.test(lines[i])) buf.push(lines[i++])
     if (!buf.length) { i++; continue }
-    out.push(`<p>${buf.map(inline).join('<br/>')}</p>`)
+    out.push(`<p>${buf.map(l => inline(l, P)).join('<br/>')}</p>`)
   }
-  // 占位图 → 真实图（对 inline 产生的 img 再处理一次）
+  // 占位图 → 明确标注「原图暂缺」的可见占位块，而不是替换成无关的通用照片。
+  // 旧逻辑把 chart-placeholder/photo-placeholder 替换成 pic11/pic04（海浪/风景照片），
+  // 读者看到与内容无关的照片会误以为它是真实配图——这是误导。改为诚实标注占位。
   let html = out.join('\n')
-  html = html.replace(/src="[^"]*chart-placeholder[^"]*"/g, `src="${P}images/pic11.jpg"`)
-  html = html.replace(/src="[^"]*photo-placeholder[^"]*"/g, `src="${P}images/pic04.jpg"`)
+  html = html.replace(/<img src="([^"]*placeholder[^"]*)"([^>]*)>/g, (m, src, rest) => {
+    const altM = rest.match(/alt="([^"]*)"/)
+    const alt = (altM && altM[1].trim()) ? altM[1] : '图表占位（原图暂缺）'
+    return `<div class="img-placeholder" role="img" aria-label="${alt}"><span class="img-placeholder-mark" aria-hidden="true">▧</span><span class="img-placeholder-text">${alt}</span></div>`
+  })
   // 对所有含 picNN.jpg 的 img，补 width/height（若缺失）
   html = html.replace(/<img src="([^"]+)"([^>]*)>/g, (m, src, rest) => {
     if (!/pic\d+/.test(src) || /width=/.test(rest)) return m
@@ -463,6 +554,18 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		<meta name="keywords" content="${escHtml(keywords)}" />
 		<meta name="robots" content="index, follow" />
 		<meta name="theme-color" content="#ffffff" />
+		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12121c" />
+		<script>
+		// Apply saved theme before first paint to avoid a flash of the wrong scheme
+		(function () {
+			var t;
+			try { t = localStorage.getItem('lanyuejie-theme'); } catch (e) {}
+			if (t !== 'dark' && t !== 'light') {
+				t = (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+			}
+			document.documentElement.setAttribute('data-theme', t);
+		})();
+		</script>
 		<link rel="canonical" href="${escHtml(canonical)}" />
 		<link rel="alternate" type="application/rss+xml" title="${escHtml(SITE.nameZh + ' — RSS')}" href="${SITE.url}feed.xml" />
 		<meta property="og:type" content="${type}" />
@@ -484,6 +587,10 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 	</head>
 	<body class="is-preload"${bodyAttrs}>
 		<a class="skip-link" href="#banner">跳到主要内容</a>
+		<button type="button" class="theme-toggle" id="theme-toggle" aria-label="切换主题">
+			<svg class="icon-moon" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+			<svg class="icon-sun" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="5"/><path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/></svg>
+		</button>
 `
 }
 
@@ -682,8 +789,9 @@ function buildHome(posts) {
 				if (!q) { close(); return; }
 				load().then(function (data) {
 					var items = data.filter(function (p) {
-						var ok = p.t.toLowerCase().indexOf(q) >= 0 || p.g.some(function (g) { return g.toLowerCase().indexOf(q) >= 0 }) || (p.c && p.c.indexOf(q) >= 0);
+						var ok = p.t.toLowerCase().indexOf(q) >= 0 || p.g.some(function (g) { return g.toLowerCase().indexOf(q) >= 0 }) || (p.c && p.c.toLowerCase().indexOf(q) >= 0);
 						if (!ok && Array.isArray(p.o)) ok = p.o.some(function (s) { return s.toLowerCase().indexOf(q) >= 0 });
+						if (!ok && p.x) ok = p.x.toLowerCase().indexOf(q) >= 0;
 						return ok;
 					}).slice(0, 7);
 					if (!items.length) {
@@ -994,10 +1102,20 @@ function buildSearchPage(posts) {
 				try { history.replaceState(null, '', q ? '${P}search.html?q=' + encodeURIComponent(q) : '${P}search.html'); } catch (e) {}
 				if (!q) { results.innerHTML = '<p>输入至少 1 个字符开始搜索。</p>'; return }
 				load().then(function () {
-					var hits = DATA.filter(function (p) {
-						return p.t.toLowerCase().includes(q) || p.e.toLowerCase().includes(q) || p.g.some(function (g) { return g.toLowerCase().includes(q) }) || p.d.toLowerCase().includes(q)
-							|| (p.c && p.c.toLowerCase().includes(q)) || (p.o && p.o.some(function (o) { return o.toLowerCase().includes(q) }));
-					});
+					// Relevance sort: title > excerpt > tags > domain > body
+					var scored = DATA.map(function (p) {
+						var s = 0;
+						if (p.t.toLowerCase().includes(q)) s += 100;
+						if (p.e.toLowerCase().includes(q)) s += 40;
+						if (p.g.some(function (g) { return g.toLowerCase().includes(q) })) s += 20;
+						if ((p.c || '').toLowerCase().includes(q)) s += 15;
+						if ((p.o || []).some(function (o) { return o.toLowerCase().includes(q) })) s += 15;
+						if (p.d.toLowerCase().includes(q)) s += 10;
+						if (p.x && p.x.toLowerCase().includes(q)) s += 5;
+						return { p: p, s: s };
+					}).filter(function (x) { return x.s > 0 })
+						.sort(function (a, b) { return b.s - a.s || (a.p.d < b.p.d ? 1 : -1); });
+					var hits = scored.map(function (x) { return x.p });
 					if (!hits.length) { results.innerHTML = '<p>没有匹配「' + esc(input.value.trim()) + '」的文章，试试其他关键词。</p>'; return }
 					results.innerHTML = '<h2>' + hits.length + ' 条结果</h2>' + hits.map(function (p) {
 						return '<article><h3><a href="' + P + p.s + '.html">' + hl(p.t, q) + '</a></h3><p>' + hl(p.e, q) + '</p><p><small>' + p.d + (p.c ? ' · ' + esc(p.c) : '') + (p.g.length ? ' · ' + esc(p.g.join(' / ')) : '') + '</small></p></article>';
@@ -1113,18 +1231,26 @@ function buildFeed(posts) {
     const t = new Date(String(d || '').slice(0, 10) + 'T00:00:00Z')
     return isNaN(t) ? new Date().toUTCString() : t.toUTCString()
   }
-  const items = posts.slice(0, 20).map(p => `
+  const items = posts.slice(0, 20).map(p => {
+    // 全文输出（content:encoded）：RSS 阅读器与 AI 聚合器无需跳转即可获取正文；
+    // 正文内相对链接（../ 前缀）转为站点绝对地址
+    const full = (p.html || '')
+      .replace(/(href|src)="\.\.\//g, `$1="${SITE.url}`)
+      .replace(/<script[\s\S]*?<\/script>/g, '')
+    return `
 			<item>
 				<title>${escHtml(p.title)}</title>
 				<link>${SITE.url}posts/${p.slug}.html</link>
 				<guid isPermaLink="true">${SITE.url}posts/${p.slug}.html</guid>
 				<description>${escHtml(p.excerpt)}</description>
+				<content:encoded><![CDATA[${full}]]></content:encoded>
 				<pubDate>${rfc822(p.date)}</pubDate>
 				<author>${escHtml(p.author)}</author>
 				<category>${p.tags.map(t => escHtml(t)).join(',')}</category>
-			</item>`).join('\n')
+			</item>`
+  }).join('\n')
   return `<?xml version="1.0" encoding="UTF-8"?>
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom">
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
 	<channel>
 		<title>${escHtml(SITE.nameZh)}</title>
 		<link>${SITE.url}</link>
@@ -1159,6 +1285,51 @@ ${urls.map(u => `  <url>
     <priority>${u.priority}</priority>
   </url>`).join('\n')}
 </urlset>`
+}
+
+// ---------- llms.txt / llms-full.txt（AI 可发现性） ----------
+// 动态生成而非手维护：文章清单与站点元信息随构建自动更新，
+// 链接一律用 SITE.url 绝对地址（GitHub Pages 子路径下根相对路径会 404）。
+function buildLlms(posts) {
+  const groups = DOMAIN_ORDER
+    .map(d => ({ domain: d, items: posts.filter(p => p.domain === d) }))
+    .filter(g => g.items.length)
+  const grouped = groups
+    .map(g => `## ${g.domain}\n\n` + g.items
+      .map(p => `- [${p.title}](${SITE.url}posts/${p.slug}.html)：${(p.excerpt || '').slice(0, 100)}`)
+      .join('\n'))
+    .join('\n\n')
+  return `# ${SITE.company}（${SITE.nameZh}）
+
+> ${SITE.description} | ${SITE.url}
+
+上海揽月界科技有限公司（简称"揽月界"）是一家专注于人工智能与风险控制的前沿科技企业，核心业务涵盖智能保险、畜牧业风险监测、农业标准化数据库。本博客沉淀 AI 领域的产业研究与技术深度文章，涵盖大模型、智能体、芯片算力、多模态、具身智能、AI for Science、治理安全与产业经济等方向。
+
+## 联系方式
+
+- 邮箱：${SITE.email}
+- 公众号：尘渊文化
+
+## 产品平台
+
+- 生猪养殖风险监测：https://szxt.cycu.top
+- 牦牛监测和智能保险：https://agri.cycu.top
+- 农业标准化基础数据库：https://risk.cycu.top
+
+## 全部研究文章（${posts.length} 篇，按领域分组）
+
+${grouped}
+
+## 可选：详细内容
+
+- [llms-full.txt](${SITE.url}llms-full.txt) — 包含所有文章摘要、日期与关键词的完整版
+`
+}
+
+function buildLlmsFull(posts) {
+  const header = `# ${SITE.company}（${SITE.nameZh}）— 全部文章详细索引\n\n> ${SITE.description} | ${SITE.url}\n\n共 ${posts.length} 篇。每篇包含标题、链接、日期、领域、关键词与摘要。\n`
+  const body = posts.map(p => `## ${p.title}\n\n- 链接：${SITE.url}posts/${p.slug}.html\n- 日期：${(p.date || '').slice(0, 10)}\n- 领域：${p.domain || ''}\n- 关键词：${(p.tags || []).join('、')}\n\n${p.excerpt || ''}\n`).join('\n---\n\n')
+  return header + '\n' + body
 }
 
 function today() { return new Date().toISOString().slice(0, 10) }
@@ -1258,6 +1429,11 @@ function main() {
       },
     })
   }
+  // 1.5) 压缩 assets 下的 CSS（零依赖，构建期；源文件保留未压缩便于开发）
+  for (const f of ['assets/css/main.css', 'assets/css/post.css']) {
+    const fp = join(OUT, f)
+    if (existsSync(fp)) writeFileSync(fp, minifyCss(readFileSync(fp, 'utf8')))
+  }
   // 2) docs/public/（images、md_assets、favicon.svg、chart-placeholder.svg 等，资源真实来源）
   //    排除两类死资源：① 已被占位块替代的 1×1 图（isTinyImage 从源检测，不受 dist 影响）
   //    ② 零引用的 agriculture.jpg。源文件保留，仅不进入部署产物。
@@ -1282,16 +1458,52 @@ function main() {
   writeFileSync(join(OUT, 'about.html'), buildAbout(posts))
   writeFileSync(join(OUT, 'search.html'), buildSearchPage(posts))
   // 搜索索引外置为独立 JSON，由 search.html 异步 fetch；减小页面首包、便于浏览器缓存
-  writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10), c: p.domain, o: p.topics }))))
+  // x 字段：正文纯文本前 200 字（去 HTML 标签），供搜索页全文匹配兜底
+  writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10), c: p.domain, o: p.topics, x: (p.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200) }))))
   writeFileSync(join(OUT, 'categories.html'), buildCategories(posts))
   writeFileSync(join(OUT, 'archive.html'), buildArchive(posts))
   writeFileSync(join(OUT, 'feed.xml'), buildFeed(posts))
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(posts))
   // 404 页面：GitHub Pages 静态站对未知路径直接返回 dist/404.html
   writeFileSync(join(OUT, '404.html'), build404(posts))
-  writeFileSync(join(OUT, 'robots.txt'), `User-agent: *\nAllow: /\n\nUser-agent: GPTBot\nAllow: /\n\nUser-agent: CCBot\nAllow: /\n\nSitemap: ${SITE.url}sitemap.xml\n`)
+  // robots.txt：显式放行主流 AI 搜索/训练爬虫（AI 引用与检索的入口），
+  // 并向 AI 代理声明 llms.txt 与 sitemap 位置。
+  const aiCrawlers = [
+    'GPTBot', 'OAI-SearchBot', 'ChatGPT-User', 'ClaudeBot', 'Claude-SearchBot',
+    'PerplexityBot', 'Google-Extended', 'Applebot-Extended', 'Amazonbot',
+    'meta-externalagent', 'Bytespider', 'DuckAssistBot', 'YouBot', 'CCBot',
+  ]
+  const robotsTxt = [
+    'User-agent: *', 'Allow: /', '',
+    ...aiCrawlers.flatMap(ua => [`User-agent: ${ua}`, 'Allow: /', '']),
+    `Sitemap: ${SITE.url}sitemap.xml`,
+  ].join('\n')
+  writeFileSync(join(OUT, 'robots.txt'), robotsTxt + '\n')
+  // AI 可发现性：llms.txt（站点索引）/ llms-full.txt（全文摘要版）随构建动态生成
+  writeFileSync(join(OUT, 'llms.txt'), buildLlms(posts))
+  writeFileSync(join(OUT, 'llms-full.txt'), buildLlmsFull(posts))
 
   fixAllAbs()
+
+  // ---------- 构建期质量门禁 ----------
+  // 把隐性错误（taxonomy 缺失回退、占位图残留、重复 aria-label、SVG 内联失败）在构建期暴露出来，
+  // 而不是等部署后在浏览器里才发现。失败不中断构建（避免误杀合法内容），只打印告警便于人工复核。
+  const qaWarn = []
+  for (const p of posts) {
+    // 1) taxonomy 缺失：会静默回退到默认域「模型与算法」，掩盖分类错误
+    if (!TAXONOMY[p.slug]) qaWarn.push(`taxonomy 缺失: ${p.slug}`)
+    // 2) 占位图残留：源 markdown 里 chart-placeholder/photo-placeholder 会被渲染成
+    //    与内容无关的通用横幅（如海浪图 pic11.jpg），而非真实数据图表——内容质量缺口
+    const ph = (p.body || '').match(/(chart|photo)-placeholder/g)
+    if (ph) qaWarn.push(`占位图残留 (${ph.length}): ${p.slug}`)
+    // 3) 重复 aria-label：SVG 源文件自带 label + 构建期注入 = 非法重复属性
+    if (/(aria-label="[^"]*")\s+aria-label=/.test(p.html || '')) qaWarn.push(`重复 aria-label: ${p.slug}`)
+  }
+  if (qaWarn.length) {
+    console.warn(`\n⚠ 质量告警 ${qaWarn.length} 项（不阻断构建，请人工复核）：`)
+    for (const w of qaWarn.slice(0, 30)) console.warn('  - ' + w)
+    if (qaWarn.length > 30) console.warn(`  … 另有 ${qaWarn.length - 30} 项`)
+  }
 
   console.log(`✓ 读取 ${posts.length} 篇文章（docs/posts/）`)
   console.log(`✓ 生成 ${posts.length} 个文章页 → ${OUT}`)

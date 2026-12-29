@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="2025年技术遴选：2024年全球气温高出工业化前1.5°C，突破不可逾越的红线">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">2025 技术遴选的核心议题：气候红线与可行解方</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="150" x2="680" y2="150" /><line x1="80" y1="210" x2="680" y2="210" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">2030</text><text class="t t-axis" x="72" y="154" text-anchor="end">2050</text><text class="t t-axis" x="72" y="214" text-anchor="end">2024</text>
+  <rect class="bar" x="140" y="92" width="90" height="178" rx="3" /><text class="t t-val" x="185" y="84" text-anchor="middle" fill="var(--accent, #4c48e5)">2030</text>
+  <rect class="bar" x="310" y="110" width="90" height="160" rx="3" /><text class="t t-val" x="355" y="102" text-anchor="middle" fill="var(--accent, #4c48e5)">2050</text>
+  <rect class="bar" x="480" y="210" width="90" height="60" rx="3" /><text class="t t-val" x="525" y="202" text-anchor="middle" fill="var(--accent, #4c48e5)">+1.5°C</text>
+  <text class="t t-axis" x="185" y="288" text-anchor="middle">气候贡献节点</text><text class="t t-axis" x="355" y="288" text-anchor="middle">气候贡献节点</text><text class="t t-axis" x="525" y="288" text-anchor="middle">2024气温</text>
+  <text class="t t-na" x="20" y="310">2024年全球平均气温较工业化前高出1.5°C，突破不可逾越的红线；碳排放核算体系量化候选技术在2030和2050两个关键节点的气候贡献。</text>
+</svg>

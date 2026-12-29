@@ -17,6 +17,153 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2026-12-29-ai-chip-computing-chain-2026": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与算力",
+      "产业分析与市场"
+    ]
+  },
+  "2026-12-26-data-cleaning": {
+    "domain": "模型与算法",
+    "topics": [
+      "数据与数据工程",
+      "模型架构与训练"
+    ]
+  },
+  "2026-12-26-gpu-cluster-tco": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与算力",
+      "产业分析与市场"
+    ]
+  },
+  "2026-12-26-synthetic-data-contamination": {
+    "domain": "模型与算法",
+    "topics": [
+      "数据与数据工程",
+      "模型架构与训练"
+    ]
+  },
+  "2026-12-26-data-augmentation": {
+    "domain": "模型与算法",
+    "topics": [
+      "数据与数据工程",
+      "模型架构与训练"
+    ]
+  },
+  "2026-12-26-privacy-computing": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI监管与合规",
+      "模型架构与训练"
+    ]
+  },
+  "2026-12-26-ai-education": {
+    "domain": "人文社会与成长",
+    "topics": [
+      "学习方法与心理",
+      "效率工具与知识管理"
+    ]
+  },
+  "2026-12-26-ai-finance": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "产业分析与市场",
+      "大模型与前沿模型"
+    ]
+  },
+  "2026-12-26-data-engineering": {
+    "domain": "模型与算法",
+    "topics": [
+      "模型架构与训练",
+      "数据与数据工程"
+    ]
+  },
+  "2026-12-26-embodied-data-supply-chain": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "具身智能与人形机器人",
+      "产业分析与市场"
+    ]
+  },
+  "2026-12-26-ai-coding-agents": {
+    "domain": "智能体与工程",
+    "topics": [
+      "AI编程",
+      "智能体框架与编排"
+    ]
+  },
+  "2026-12-25-ai-video-generation-veo-sora": {
+    "domain": "多模态与创作",
+    "topics": [
+      "AI视频与图像",
+      "模型架构与训练"
+    ]
+  },
+  "2026-12-25-on-device-ai-inference": {
+    "domain": "芯片与算力",
+    "topics": [
+      "推理优化与端侧部署",
+      "大模型与前沿模型"
+    ]
+  },
+  "2026-12-25-ai-for-science-alphafold-kinome": {
+    "domain": "模型与算法",
+    "topics": [
+      "大模型与前沿模型",
+      "投资与经济"
+    ]
+  },
+  "2026-12-25-ai-power-infrastructure": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与推理优化",
+      "投资与经济"
+    ]
+  },
+  "2026-12-25-world-action-models-gr00t-genie": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "世界模型与具身",
+      "智能体框架与编排"
+    ]
+  },
+  "2026-12-25-ai-search-traffic-shift": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "投资与经济",
+      "大模型与前沿模型"
+    ]
+  },
+  "2026-12-25-agentic-commerce-protocol-war": {
+    "domain": "智能体与工程",
+    "topics": [
+      "工具调用与MCP",
+      "投资与经济"
+    ]
+  },
+  "2026-12-25-ai-chip-design-gpt-ada-voyager": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与推理优化",
+      "大模型与前沿模型"
+    ]
+  },
+  "2026-12-25-recursive-self-improvement-rsi": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐"
+    ]
+  },
+  "2026-12-25-storage-chip-structural-inflation": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与推理优化",
+      "投资与经济"
+    ]
+  },
   "2026-12-23-agent-reliability-engineering": {
     "domain": "智能体与工程",
     "topics": [
@@ -786,7 +933,7 @@ export const TAXONOMY = {
       "AI视频与图像"
     ]
   },
-  "AI Hallucination When Machines Confidently Make Things Up": {
+  "ai-hallucination-when-machines-confidently-make-things-up": {
     "domain": "模型与算法",
     "topics": [
       "模型评测与对齐",
@@ -815,7 +962,7 @@ export const TAXONOMY = {
       "AI制药与蛋白质"
     ]
   },
-  "The Rise of AI-Powered Data Analytic": {
+  "the-rise-of-ai-powered-data-analytic": {
     "domain": "智能体与工程",
     "topics": [
       "智能体框架与编排",
@@ -1405,6 +1552,13 @@ export const TAXONOMY = {
     "domain": "产业经济与市场",
     "topics": [
       "产业分析与市场"
+    ]
+  },
+  "2026-12-27-ai-red-teaming-system": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对抗",
+      "模型评测与对齐"
     ]
   }
 }

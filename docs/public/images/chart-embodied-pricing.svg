@@ -1,0 +1,58 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="具身数据定价模式演进：从按小时到按能力订阅">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .legend { font-size: 12px; }
+      .arrow { stroke: var(--accent, #4c48e5); stroke-width: 2; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">具身数据定价模式演进：从「按字节」到「按能力」</text>
+
+  <!-- 图例 -->
+  <rect x="20" y="48" width="12" height="12" fill="var(--accent, #4c48e5)" opacity="0.8" rx="2" />
+  <text class="t legend" x="38" y="59" fill="var(--text, #47465c)">当前（2026）</text>
+  <rect x="130" y="48" width="12" height="12" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t legend" x="148" y="59" fill="var(--text, #47465c)">演进方向（2027+）</text>
+
+  <!-- 三阶段卡片 -->
+  <!-- 阶段1：按小时计费 -->
+  <rect x="20" y="80" width="200" height="150" rx="8" fill="var(--bg-card, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="34" y="106">① 按小时计费</text>
+  <text class="t t-val" x="34" y="132" fill="var(--accent, #4c48e5)">200–1000 元/h</text>
+  <text class="t t-na" x="34" y="156">真机遥操作数据</text>
+  <text class="t t-na" x="34" y="176">采集成本 + 毛利</text>
+  <text class="t t-na" x="34" y="204">卖的是「字节」</text>
+
+  <!-- 箭头 -->
+  <line class="arrow" x1="228" y1="155" x2="256" y2="155" />
+  <polygon points="256,149 268,155 256,161" fill="var(--accent, #4c48e5)" />
+
+  <!-- 阶段2：按授权 -->
+  <rect x="276" y="80" width="200" height="150" rx="8" fill="var(--bg-card, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="290" y="106">② 按授权 licensing</text>
+  <text class="t t-val" x="290" y="132" fill="var(--text, #47465c)">一次性买断</text>
+  <text class="t t-na" x="290" y="156">特定任务数据集</text>
+  <text class="t t-na" x="290" y="176">授权协议</text>
+  <text class="t t-na" x="290" y="204">卖的是「使用权」</text>
+
+  <!-- 箭头 -->
+  <line class="arrow" x1="484" y1="155" x2="512" y2="155" />
+  <polygon points="512,149 524,155 512,161" fill="var(--accent, #4c48e5)" />
+
+  <!-- 阶段3：按能力订阅 -->
+  <rect x="532" y="80" width="168" height="150" rx="8" fill="var(--bg-card, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="546" y="106">③ 按能力订阅</text>
+  <text class="t t-val" x="546" y="132" fill="var(--accent, #4c48e5)">SaaS 逻辑</text>
+  <text class="t t-na" x="546" y="156">预训练模型/技能</text>
+  <text class="t t-na" x="546" y="176">边际成本 ≈ 0</text>
+  <text class="t t-na" x="546" y="204">卖的是「能力」</text>
+
+  <!-- 底部说明 -->
+  <text class="t t-axis" x="20" y="262">演进主线：数据从「资源」变成「服务」——按能力订阅是产业链的终极形态。</text>
+  <text class="t t-axis" x="20" y="284">前提：先有「语义化技能」的标准化中间表示，才有可交易的标的。</text>
+</svg>

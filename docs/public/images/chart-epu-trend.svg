@@ -1,0 +1,67 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="全球经济政策不确定性EPU指数年度走势（2016-2025）：中枢抬升与波动加剧">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .ln { fill: none; stroke: var(--accent, #4c48e5); stroke-width: 2.5; }
+      .area { fill: var(--accent, #4c48e5); opacity: 0.12; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">全球经济政策不确定性指数（EPU）年度走势（2016–2025）</text>
+
+  <!-- 网格 -->
+  <g class="grid">
+    <line x1="80" y1="90" x2="700" y2="90" />
+    <line x1="80" y1="135" x2="700" y2="135" />
+    <line x1="80" y1="180" x2="700" y2="180" />
+    <line x1="80" y1="225" x2="700" y2="225" />
+  </g>
+  <line x1="80" y1="270" x2="700" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- 中枢线（约100） -->
+  <line x1="80" y1="248" x2="700" y2="248" stroke="var(--accent, #4c48e5)" stroke-dasharray="3 4" opacity="0.4" />
+  <text class="t t-na" x="600" y="242">2016 年前中枢 ≈ 100</text>
+
+  <!-- Y 轴 -->
+  <text class="t t-axis" x="72" y="94" text-anchor="end">380</text>
+  <text class="t t-axis" x="72" y="139" text-anchor="end">280</text>
+  <text class="t t-axis" x="72" y="184" text-anchor="end">180</text>
+  <text class="t t-axis" x="72" y="229" text-anchor="end">100</text>
+
+  <!-- X 轴标签 -->
+  <text class="t t-axis" x="95" y="288" text-anchor="middle">2016</text>
+  <text class="t t-axis" x="172" y="288" text-anchor="middle">2018</text>
+  <text class="t t-axis" x="249" y="288" text-anchor="middle">2020</text>
+  <text class="t t-axis" x="326" y="288" text-anchor="middle">2022</text>
+  <text class="t t-axis" x="403" y="288" text-anchor="middle">2024</text>
+  <text class="t t-axis" x="480" y="288" text-anchor="middle">2025</text>
+
+  <!-- 面积 -->
+  <path class="area" d="M95,232 L172,196 L249,90 L326,128 L403,140 L480,148 L480,270 L95,270 Z" />
+
+  <!-- 折线 -->
+  <path class="ln" d="M95,232 L172,196 L249,90 L326,128 L403,140 L480,148" />
+
+  <!-- 数据点 -->
+  <circle cx="95" cy="232" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="95" y="222" text-anchor="middle" fill="var(--accent, #4c48e5)">142</text>
+  <circle cx="172" cy="196" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="172" y="186" text-anchor="middle" fill="var(--accent, #4c48e5)">189</text>
+  <circle cx="249" cy="90" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="249" y="82" text-anchor="middle" fill="var(--accent, #4c48e5)">382</text>
+  <circle cx="326" cy="128" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="326" y="118" text-anchor="middle" fill="var(--accent, #4c48e5)">312</text>
+  <circle cx="403" cy="140" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="403" y="130" text-anchor="middle" fill="var(--accent, #4c48e5)">298</text>
+  <circle cx="480" cy="148" r="4" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="480" y="138" text-anchor="middle" fill="var(--accent, #4c48e5)">285</text>
+
+  <!-- 说明 -->
+  <text class="t t-na" x="20" y="310">EPU 中枢从疫情前的 ~100 抬升至 2020 峰值 382，此后高位徘徊；不确定性上升抑制投资、消费与贸易。</text>
+</svg>

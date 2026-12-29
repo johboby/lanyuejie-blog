@@ -7,6 +7,38 @@
 (function () {
 	'use strict';
 
+	// ---- 主题切换：跟随系统 + 手动覆盖（localStorage 记忆）----
+	var themeBtn = document.getElementById('theme-toggle');
+	if (themeBtn) {
+		var root = document.documentElement;
+		function currentTheme() {
+			var t = root.getAttribute('data-theme');
+			if (t === 'dark' || t === 'light') return t;
+			return (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches) ? 'dark' : 'light';
+		}
+		function applyTheme(t, persist) {
+			root.setAttribute('data-theme', t);
+			themeBtn.setAttribute('aria-label', t === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+			if (persist) { try { localStorage.setItem('lanyuejie-theme', t); } catch (e) {} }
+		}
+		themeBtn.addEventListener('click', function () {
+			applyTheme(currentTheme() === 'dark' ? 'light' : 'dark', true);
+		});
+		// 系统主题变化时，若用户未手动覆盖则跟随
+		if (window.matchMedia) {
+			var mq = window.matchMedia('(prefers-color-scheme: dark)');
+			var onChange = function (e) {
+				var saved;
+				try { saved = localStorage.getItem('lanyuejie-theme'); } catch (err) {}
+				if (saved !== 'dark' && saved !== 'light') applyTheme(e.matches ? 'dark' : 'light', false);
+			};
+			if (mq.addEventListener) mq.addEventListener('change', onChange);
+			else if (mq.addListener) mq.addListener(onChange);
+		}
+		// 初始 aria-label
+		themeBtn.setAttribute('aria-label', currentTheme() === 'dark' ? '切换到亮色主题' : '切换到暗色主题');
+	}
+
 	var body = document.body;
 
 	// ---- 解除 is-preload：DOM 就绪即恢复过渡，不再等待外部字体/图标字体加载完成 ----
@@ -124,7 +156,8 @@
 		var fontIdx = 1;
 		try { var saved = parseInt(localStorage.getItem(fontKey), 10); if (saved >= 0 && saved < fontSteps.length) fontIdx = saved; } catch (e) {}
 		function applyFont(persist) {
-			content.style.fontSize = (1.05 * fontSteps[fontIdx]) + 'rem';
+			// 缩放因子挂在根元素上，移动端媒体查询可替换基线字号
+			document.documentElement.style.setProperty('--reading-scale', fontSteps[fontIdx]);
 			fontBtns.forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-font') === (fontIdx === 1 ? 'reset' : '')); });
 			if (persist) { try { localStorage.setItem(fontKey, String(fontIdx)); } catch (e) {} }
 		}

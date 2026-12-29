@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="端侧与云端推理延迟对比条形图">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 13px; font-weight: 700; }
+      .legend { font-size: 12px; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">推理延迟对比：端侧 vs 云端（毫秒）</text>
+
+  <!-- 图例 -->
+  <rect x="20" y="48" width="12" height="12" fill="var(--accent, #4c48e5)" opacity="0.8" />
+  <text class="t legend" x="38" y="59" fill="var(--text, #47465c)">端侧</text>
+  <rect x="90" y="48" width="12" height="12" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t legend" x="108" y="59" fill="var(--text, #47465c)">云端</text>
+
+  <!-- 网格 -->
+  <g stroke="var(--table-border, #e2e1ee)" stroke-dasharray="3 3">
+    <line x1="60" y1="90" x2="680" y2="90" />
+    <line x1="60" y1="145" x2="680" y2="145" />
+    <line x1="60" y1="200" x2="680" y2="200" />
+    <line x1="60" y1="255" x2="680" y2="255" />
+  </g>
+
+  <!-- 输入法 联想：端侧 50 / 云端 200-500 -->
+  <text class="t t-axis" x="60" y="112">输入法联想</text>
+  <rect x="230" y="92" width="28" height="20" fill="var(--accent, #4c48e5)" opacity="0.8" rx="2" />
+  <rect x="230" y="92" width="190" height="20" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t t-val" x="428" y="107" fill="var(--accent, #4c48e5)">50</text>
+  <text class="t t-val" x="470" y="107" fill="var(--text, #47465c)">200–500</text>
+
+  <!-- 相册搜索：端侧 100 / 云端 300-800 -->
+  <text class="t t-axis" x="60" y="167">相册搜索</text>
+  <rect x="230" y="147" width="55" height="20" fill="var(--accent, #4c48e5)" opacity="0.8" rx="2" />
+  <rect x="230" y="147" width="300" height="20" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t t-val" x="455" y="162" fill="var(--accent, #4c48e5)">100</text>
+  <text class="t t-val" x="497" y="162" fill="var(--text, #47465c)">300–800</text>
+
+  <!-- 语音助理：端侧 150 / 云端 400-900 -->
+  <text class="t t-axis" x="60" y="222">语音助理</text>
+  <rect x="230" y="202" width="82" height="20" fill="var(--accent, #4c48e5)" opacity="0.8" rx="2" />
+  <rect x="230" y="202" width="340" height="20" fill="var(--table-stripe, #f4f3fb)" stroke="var(--table-border, #d9d8ea)" rx="2" />
+  <text class="t t-val" x="482" y="217" fill="var(--accent, #4c48e5)">150</text>
+  <text class="t t-val" x="524" y="217" fill="var(--text, #47465c)">400–900</text>
+
+  <!-- 说明 -->
+  <text class="t t-axis" x="60" y="280">长文档总结（云端必选，端侧不可行）→ 数据点超出图表范围</text>
+</svg>

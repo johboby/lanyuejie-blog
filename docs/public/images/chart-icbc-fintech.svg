@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320" role="img" aria-label="工商银行智能投顾：外汇交易响应速度提升80%，执行效率提高3倍，反欺诈识别率超80%">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-na { font-size: 12px; fill: var(--text, #47465c); font-style: italic; }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .bar { fill: var(--accent, #4c48e5); opacity: 0.8; }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">工商银行「工银智涌」大模型平台：重构金融交易</text>
+  <g class="grid"><line x1="80" y1="90" x2="680" y2="90" /><line x1="80" y1="150" x2="680" y2="150" /><line x1="80" y1="210" x2="680" y2="210" /></g>
+  <line x1="80" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" /><line x1="80" y1="90" x2="80" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <text class="t t-axis" x="72" y="94" text-anchor="end">4x</text><text class="t t-axis" x="72" y="154" text-anchor="end">2x</text><text class="t t-axis" x="72" y="214" text-anchor="end">1x</text>
+  <rect class="bar" x="140" y="110" width="90" height="160" rx="3" /><text class="t t-val" x="185" y="102" text-anchor="middle" fill="var(--accent, #4c48e5)">+80%</text>
+  <rect class="bar" x="310" y="90" width="90" height="180" rx="3" /><text class="t t-val" x="355" y="82" text-anchor="middle" fill="var(--accent, #4c48e5)">3x</text>
+  <rect class="bar" x="480" y="130" width="90" height="140" rx="3" /><text class="t t-val" x="525" y="122" text-anchor="middle" fill="var(--accent, #4c48e5)">>80%</text>
+  <text class="t t-axis" x="185" y="288" text-anchor="middle">响应速度</text><text class="t t-axis" x="355" y="288" text-anchor="middle">执行效率</text><text class="t t-axis" x="525" y="288" text-anchor="middle">反欺诈识别</text>
+  <text class="t t-na" x="20" y="310">外汇交易决策响应速度提升80%、执行效率提高3倍；上海银行反欺诈微模型识别率超80%、误识率低于0.01%。</text>
+</svg>
