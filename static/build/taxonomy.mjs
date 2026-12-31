@@ -94,6 +94,20 @@ export const TAXONOMY = {
       "工具调用与MCP"
     ]
   },
+  "glm-rate-pricing-actuarial": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "产业分析与市场",
+      "AI监管与合规"
+    ]
+  },
+  "llm-unit-economics-cost": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "产业分析与市场",
+      "AI监管与合规"
+    ]
+  },
   "labs-10-projects-research-story": {
     "domain": "智能体与工程",
     "topics": [
