@@ -17,6 +17,20 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "why-i-keep-writing-tech-blog-2026": {
+    "domain": "人文社会与成长",
+    "topics": [
+      "效率工具与知识管理",
+      "学习方法与心理"
+    ]
+  },
+  "labs-10-projects-research-story": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "模型评测与对齐"
+    ]
+  },
   "2026-12-29-agentic-browser-security": {
     "domain": "智能体与工程",
     "topics": [
