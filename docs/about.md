@@ -25,6 +25,21 @@ title: 关于揽月界
 - **马铃薯晚疫病智能监测系统** — [访问平台](https://risk.cycu.top)
 - **水利综合监控雷达软件**
 
+## 项目落地页
+
+技术研究报告与产品方案落地页（[cycu.top/labs](https://cycu.top/labs/)）：
+
+- [让 AI 学会说「我不知道」· 高维空间与可靠性](https://cycu.top/labs/01-high-dim-reliability/)
+- [区分「想得更久」和「学会适应」· 元学习与适应协议](https://cycu.top/labs/02-meta-learning/)
+- [长任务，为什么越走越难 · 智能体长时程可靠性](https://cycu.top/labs/03-agent-long-horizon/)
+- [让不同模型协同，先立规矩再谈性能 · 混合 AI 架构](https://cycu.top/labs/04-hybrid-ai-arch/)
+- [安全保证的账，一分不多一分不少 · 感知编程](https://cycu.top/labs/05-perception-programming/)
+- [哪些「更优选择」，其实无法被预判 · 贝叶斯优化](https://cycu.top/labs/06-bayesian-optimization/)
+- [把每一块地、每一张保单对上号 · 智慧农险数字化平台](https://cycu.top/labs/07-smart-agri-insurance/)
+- [看见之后，得有人管 · 空天地智能感知平台](https://cycu.top/labs/08-space-air-ground-sensing/)
+- [让风险在赔付之前就被处理 · 八戒安心生猪平台](https://cycu.top/labs/09-bajie-pig-platform/)
+- [图层即代码 · LAC 可运行参考实现](https://cycu.top/labs/10-lac/)
+
 ## 技术底座
 
 - **五层脑启发架构**：感知→认知→决策→执行→价值
