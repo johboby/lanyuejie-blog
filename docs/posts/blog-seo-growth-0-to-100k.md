@@ -20,71 +20,11 @@ categories:
   - 增长实战
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约18分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [先说结论：18个月增长曲线背后的真相](#先说结论18个月增长曲线背后的真相)
-- [起点：2025年1月，从零开始的配置](#起点2025年1月从零开始的配置)
-  - [初始条件（完全透明）](#初始条件-完全透明)
-  - [为什么选"AI工具实战"？](#为什么选-ai工具实战)
-- [Phase 1（Month 1-3）：地基期——关键词体系搭建](#phase-1month-1-3地基期关键词体系搭建)
-  - [数据表现](#数据表现)
-  - [我在Phase 1做的事（按重要性排序）](#我在phase-1做的事-按重要性排序)
-  - [Phase 1踩的坑](#phase-1踩的坑)
-- [Phase 2（Month 4-6）：破冰期——第一波长尾词排名](#phase-2month-4-6破冰期第一波长尾词排名)
-  - [数据表现](#数据表现)
-  - [这个阶段发生了什么？](#这个阶段发生了什么)
-  - [Phase 2踩的坑](#phase-2踩的坑)
-- [Phase 3（Month 7-12）：复利期——内容集群开始滚雪球](#phase-3month-7-12复利期内容集群开始滚雪球)
-  - [数据表现](#数据表现)
-  - [这个阶段的核心变化：内容集群生效](#这个阶段的核心变化-内容集群生效)
-  - [邮件飞轮启动](#邮件飞轮启动)
-  - [Phase 3踩的坑](#phase-3踩的坑)
-- [Phase 4（Month 13-18）：起飞期——10万粉与瓶颈突破](#phase-4month-13-18起飞期10万粉与瓶颈突破)
-  - [数据表现](#数据表现)
-  - [这个阶段发生了什么？](#这个阶段发生了什么)
-- [18个月完整数据看板](#18个月完整数据看板)
-  - [流量增长曲线](#流量增长曲线)
-  - [关键指标汇总表](#关键指标汇总表)
-  - [投入产出比分析](#投入产出比分析)
-- [内容集群策略：从散兵游勇到集团军](#内容集群策略从散兵游勇到集团军)
-  - [我的5大集群（截至Month 18）](#我的5大集群-截至month-18)
-  - [集群搭建SOP（可复制的流程）](#集群搭建sop-可复制的流程)
-  - [集群 vs 散文的对比数据](#集群-vs-散文的对比数据)
-- [流量漏斗：从访客到粉丝的转化设计](#流量漏斗从访客到粉丝的转化设计)
-  - [全链路漏斗](#全链路漏斗)
-  - [我在每个环节做的优化](#我在每个环节做的优化)
-- [AI搜索适配：2026年的新战场](#ai搜索适配2026年的新战场)
-  - [为什么必须关注AI引用？](#为什么必须关注ai引用)
-  - [我的AI适配策略](#我的ai适配策略)
-  - [AI引用率审计方法](#ai引用率审计方法)
-- [踩过的10个大坑](#踩过的10个大坑)
-- [工具栈：我用过的和最终留下的](#工具栈我用过的和最终留下的)
-  - [当前工具栈（Month 18）](#当前工具栈-month-18)
-  - [试过但最终弃用的](#试过但最终弃用的)
-- [如果重来我会怎么做](#如果重来我会怎么做)
-  - [会提前做的事](#会提前做的事)
-  - [会少做的事](#会少做的事)
-  - [会不变的事](#会不变的事)
-- [FAQ](#faq)
-  - [1. 新博客多久能看到SEO流量？](#_1-新博客多久能看到seo流量)
-  - [2. 一个博客需要多少篇文章才能起量？](#_2-一个博客需要多少篇文章才能起量)
-  - [3. 2026年SEO最大的变化是什么？](#_3-2026年seo最大的变化是什么)
-  - [4. 内容集群（Content Cluster）到底怎么搭？](#_4-内容集群-content-cluster-到底怎么搭)
-  - [5. 邮件列表和SEO是什么关系？](#_5-邮件列表和seo是什么关系)
-  - [6. AI时代还需要写博客吗？不会都被AI回答了？](#_6-ai时代还需要写博客吗-不会都被ai回答了)
-- [写在最后](#写在最后)
-  - [三个值得记住的数字](#三个值得记住的数字)
-  - [最后一句话](#最后一句话)
-  - [🚀 你的18个月，从今天开始](#🚀-你的18个月-从今天开始)
-
-</div>
 ---
 
-## <span id="先说结论18个月增长曲线背后的真相">先说结论：18个月增长曲线背后的真相</span>
+## 先说结论：18个月增长曲线背后的真相
 
 > 2025年1月，我在一个空白域名上发布了第一篇文章。2026年7月，博客订阅者突破10万人，月自然搜索流量稳定在28万+。这不是一个"天才少年3个月爆红"的故事——**这是一条充满弯路、停滞和错误的指数曲线。**
 
@@ -109,7 +49,7 @@ categories:
 > **③ 流量≠粉丝≠收入。** 10万粉听起来很美，但真正有价值的是"高质量订阅者"——那些打开你邮件、点击你链接、信任你推荐的人。2000个活跃粉 > 20000个僵尸粉。
 ---
 
-## <span id="起点2025年1月从零开始的配置">起点：2025年1月，从零开始的配置</span>
+## 起点：2025年1月，从零开始的配置
 
 ### 初始条件（完全透明）
 
@@ -136,7 +76,7 @@ categories:
 > **关键决策**：不追热点、不写"AI将改变世界"的宏大叙事，只写"我用AI做了XX，效果如下"的执行级内容。这个定位决定了后面所有关键词策略。
 ---
 
-## <span id="phase-1month-1-3地基期关键词体系搭建">Phase 1（Month 1-3）：地基期——关键词体系搭建</span>
+## Phase 1（Month 1-3）：地基期——关键词体系搭建
 
 ### 数据表现
 
@@ -199,7 +139,7 @@ categories:
 | 文章太短（500-800字）| 排名上不去 | 后续全部扩展到1500+字 |
 ---
 
-## <span id="phase-2month-4-6破冰期第一波长尾词排名">Phase 2（Month 4-6）：破冰期——第一波长尾词排名</span>
+## Phase 2（Month 4-6）：破冰期——第一波长尾词排名
 
 ### 数据表现
 
@@ -253,7 +193,7 @@ Month 5发现：有12篇文章在Search Console里显示"曝光不错但点击�
 | 没做移动端速度优化 | 移动跳出率62% | Month 6用WebP+延迟加载修复 |
 ---
 
-## <span id="phase-3month-7-12复利期内容集群开始滚雪球">Phase 3（Month 7-12）：复利期——内容集群开始滚雪球</span>
+## Phase 3（Month 7-12）：复利期——内容集群开始滚雪球
 
 ### 数据表现
 
@@ -322,7 +262,7 @@ Month 8是一个关键时刻：**邮件列表突破1500人，开始产生可观�
 | 没追踪AI引用率 | 错过新流量来源 | Month 12起每月审计AI引用 |
 ---
 
-## <span id="phase-4month-13-18起飞期10万粉与瓶颈突破">Phase 4（Month 13-18）：起飞期——10万粉与瓶颈突破</span>
+## Phase 4（Month 13-18）：起飞期——10万粉与瓶颈突破
 
 ### 数据表现
 
@@ -391,7 +331,7 @@ Month 16我遇到了一个真实的瓶颈：流量增长从月增30%骤降到月
 | 竞争加剧 | 大媒体入场"AI工具"赛道 | 差异化——更深度的实操+独家数据 |
 ---
 
-## <span id="18个月完整数据看板">18个月完整数据看板</span>
+## 18个月完整数据看板
 
 ### 流量增长曲线
 
@@ -436,7 +376,7 @@ Month 16我遇到了一个真实的瓶颈：流量增长从月增30%骤降到月
 | 内容制作 | 187篇文章 | 月被动收入$18.5K | 持续增长中 |
 ---
 
-## <span id="内容集群策略从散兵游勇到集团军">内容集群策略：从散兵游勇到集团军</span>
+## 内容集群策略：从散兵游勇到集团军
 
 ### 我的5大集群（截至Month 18）
 
@@ -473,7 +413,7 @@ Step 8: 刷新迭代 → 每季度更新数据、补充新子话题
 | 用户平均浏览页数 | 1.3 | 2.8 |
 ---
 
-## <span id="流量漏斗从访客到粉丝的转化设计">流量漏斗：从访客到粉丝的转化设计</span>
+## 流量漏斗：从访客到粉丝的转化设计
 
 ### 全链路漏斗
 
@@ -529,7 +469,7 @@ CTA互动者（月~1,035）
 | Day 7 | 邀请回复：你现在最大的痛点是什么？| 互动+收集需求 |
 ---
 
-## <span id="ai搜索适配2026年的新战场">AI搜索适配：2026年的新战场</span>
+## AI搜索适配：2026年的新战场
 
 ### 为什么必须关注AI引用？
 
@@ -567,7 +507,7 @@ CTA互动者（月~1,035）
 ```
 ---
 
-## <span id="踩过的10个大坑">踩过的10个大坑</span>
+## 踩过的10个大坑
 
 | # | 坑 | 发生阶段 | 代价 | 修复方法 |
 |---|---|---|---|---|
@@ -583,7 +523,7 @@ CTA互动者（月~1,035）
 | 10 | 追逐热点忽略集群 | M10-12 | 流量碎片化 | M13起回归集群策略 |
 ---
 
-## <span id="工具栈我用过的和最终留下的">工具栈：我用过的和最终留下的</span>
+## 工具栈：我用过的和最终留下的
 
 ### 当前工具栈（Month 18）
 
@@ -610,7 +550,7 @@ CTA互动者（月~1,035）
 | Yoast SEO | 静态站不需要，Schema手动写更精准 |
 ---
 
-## <span id="如果重来我会怎么做">如果重来我会怎么做</span>
+## 如果重来我会怎么做
 
 > 这是一个"时光机问题"——如果回到2025年1月，我会改变什么？
 
@@ -639,7 +579,7 @@ CTA互动者（月~1,035）
 > **持续输出这件事本身。** 18个月187篇文章，没有一个月断更。如果只能给一个建议，那就是：**选一个你真的感兴趣的细分领域，然后写，一直写。算法会追上你，读者会找到你，收入会来。**
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. 新博客多久能看到SEO流量？
 
@@ -667,7 +607,7 @@ CTA互动者（月~1,035）
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 ### 三个值得记住的数字
 
@@ -686,8 +626,6 @@ CTA互动者（月~1,035）
 > 2025年1月我坐在电脑前写第一篇"如何用AI做XX"的时候，不会想到18个月后会有10万人等着看我写下一个字。但回头看数据曲线，**一切都是确定的**——只要你理解复利的数学，并且愿意在前6个月的黑暗里继续输出。
 ---
 
-<div class="cta-box">
-
 ### 🚀 你的18个月，从今天开始
 
 1. **选一个你真正懂/真正想研究的细分领域** — 不要追热点
@@ -698,109 +636,12 @@ CTA互动者（月~1,035）
 
 > 18个月后回头看，你会感谢今天开始写的自己。
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月28日。本文为第一人称实战复盘，数据来自Google Search Console、Google Analytics 4、Beehiiv后台及Ahrefs仪表盘的真实记录。部分收入为估算值（affiliate佣金按公开费率计算），非承诺。SEO算法持续更新，具体策略请以Google最新指南为准。</small></p>
+**数据更新至：**2026年7月28日。本文为第一人称实战复盘，数据来自Google Search Console、Google Analytics 4、Beehiiv后台及Ahrefs仪表盘的真实记录。部分收入为估算值（affiliate佣金按公开费率计算），非承诺。SEO算法持续更新，具体策略请以Google最新指南为准。
 
-<p><small><strong>参考链接：</strong> <a href="https://ahrefs.com" target="_blank" rel="noopener">Ahrefs</a> · <a href="https://search.google.com/search-console" target="_blank" rel="noopener">Google Search Console</a> · <a href="https://analytics.google.com" target="_blank" rel="noopener">Google Analytics 4</a> · <a href="https://beehiiv.com" target="_blank" rel="noopener">Beehiiv</a> · <a href="https://surferseo.com" target="_blank" rel="noopener">Surfer SEO</a> · <a href="https://schema.org" target="_blank" rel="noopener">Schema.org</a> · <a href="https://developers.google.com/search/docs" target="_blank" rel="noopener">Google Search Central</a> · <a href="https://www.thebloggersblog.co.uk" target="_blank" rel="noopener">The Bloggers Blog</a> · <a href="https://blog.theseoengine.com" target="_blank" rel="noopener">The SEO Engine</a></small></p>
+**参考链接：** [Ahrefs](https://ahrefs.com) · [Google Search Console](https://search.google.com/search-console) · [Google Analytics 4](https://analytics.google.com) · [Beehiiv](https://beehiiv.com) · [Surfer SEO](https://surferseo.com) · [Schema.org](https://schema.org) · [Google Search Central](https://developers.google.com/search/docs) · [The Bloggers Blog](https://www.thebloggersblog.co.uk) · [The SEO Engine](https://blog.theseoengine.com)
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/feynman-technique-ai-2026">费曼学习法+AI</a> · <a href="/posts/humanoid-robot-home-2026">人形机器人进家庭2026</a> · <a href="/posts/local-llm-deployment-guide-llama4-qwen3">本地部署开源大模型</a> · <a href="/posts/2026-h2-economy-save-or-invest">2026下半年经济展望</a></small></p>
-
-<style>
-.reading-time {
-  background: #F0FFF4;
-  border-left: 4px solid #38A169;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #276749;
-}
-.toc {
-  background: #F0FFF4;
-  border: 1px solid #9AE6B4;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-  color: #276749;
-}
-.toc a {
-  color: #276749;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #38A169;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #276749 0%, #38A169 50%, #48BB78 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #F0FFF4;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.85em;
-}
-th {
-  background: #276749;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #9AE6B4;
-}
-tr:nth-child(even) {
-  background: #F0FFF4;
-}
-tr:hover {
-  background: #C6F6D5;
-}
-blockquote {
-  border-left: 4px solid #38A169;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #F0FFF4;
-  font-style: italic;
-  color: #276749;
-}
-code {
-  background: #F1F3F5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-</style>
+**相关阅读：** [费曼学习法+AI](/posts/feynman-technique-ai-2026) · [人形机器人进家庭2026](/posts/humanoid-robot-home-2026) · [本地部署开源大模型](/posts/local-llm-deployment-guide-llama4-qwen3) · [2026下半年经济展望](/posts/2026-h2-economy-save-or-invest)

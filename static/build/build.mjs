@@ -153,6 +153,15 @@ function resolveImage(src, P = '') {
   return P + p
 }
 
+// 跨文章链接归一：VitePress 迁移遗留的干净 URL（/posts/slug 或 ../posts/slug，无 .html）
+// 在静态 .html 站点下会 404。此处仅在「目标确为 posts/ 下裸 slug 且无扩展名/片段」时补 .html，
+// 不触碰已带扩展名、片段或外部链接，避免误伤。
+function fixPostHref(href) {
+  const m = href.match(/^((?:\.\.\/|\/)?posts\/)([a-z0-9-]+)$/)
+  if (m && !/\.[a-z0-9]+$/.test(href)) return m[1] + m[2] + '.html'
+  return href
+}
+
 // 内联数据图表 SVG（docs/public/images/chart-*.svg，不含 placeholder）。
 // 通过 <img> 外链加载的 SVG 是独立文档，无法继承宿主 CSS 变量——暗色主题下
 // var(--text-heading) 求值失败落回浅色回退值，深灰字压在深底上不可读（对比度 1.88:1）。
@@ -197,7 +206,7 @@ function inline(text, P = '') {
     return `<img src="${resolveImage(src, P)}" alt="${alt}"${imgDimAttrs(src)} loading="lazy" decoding="async" />`
   })
   t = t.replace(/\[([^\]]+)\]\(([^)]+)\)/g, (m, txt, href) => {
-    if (/^(#|https?:|\.?\/)/.test(href)) return `<a href="${href}">${txt}</a>`
+    if (/^(#|https?:|\.?\/)/.test(href)) return `<a href="${fixPostHref(href)}">${txt}</a>`
     return txt
   })
   t = t.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>')
@@ -1546,8 +1555,8 @@ function clipDesc(s, max = 160) {
 function calcReading(body) {
   const cjk = (body.match(/[\u4e00-\u9fa5]/g) || []).length
   const words = body.replace(/[\u4e00-\u9fa5]/g, '').split(/\s+/).filter(Boolean).length
-  const sec = cjk / 400 + words / 200
-  const m = Math.max(1, Math.round(sec / 60))
+  const min = cjk / 400 + words / 200
+  const m = Math.max(1, Math.round(min))
   return m + ' 分钟阅读'
 }
 

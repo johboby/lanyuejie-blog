@@ -3,7 +3,7 @@ title: "AI4Science 制药 2026：从蛋白结构到 Phase 3 的十年路径走�
 description: 'AlphaFold 3 让"预测蛋白结构"从难题变成日常。但结构 ≠ 药物。这篇文章把 2026 年 10 月的 AI 制药公司管线、蛋白结构模型、抗体设计模型、生物医学 LLM 评测放在一起，用一条清晰的时间线回答"AI 制药到底走到哪了"。'
 date: 2026-10-24
 categories: [前沿观察, 行业分析]
-tags: [AI4Science, AI 制药, AlphaFold, 蛋白设计, 抗体设计, Isomorphic, Insilico, Recursion, Xaira, 深势, 晶泰]
+tags: [AI4Science, AI制药, AlphaFold, 蛋白设计, 抗体设计, Isomorphic, Insilico, Recursion, Xaira, 深势, 晶泰]
 enKeywords: "AI4Science, AI drug discovery, AlphaFold 3, protein design, antibody design, Isomorphic Labs, Insilico Medicine, Recursion, Xaira, XtalPi, DeepModeling"
 author: 蓝月亮
 ---

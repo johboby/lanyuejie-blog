@@ -3,7 +3,7 @@ title: "AI 视频工业化 2026：从短片生成到长片制作的技术拐点"
 description: '2026 年 AI 视频从"能不能生成"转向"能不能被导演用"——长时长、多参考、关键帧、原生音频、4K、可控性。这篇文章把 OpenAI、Google、Runway、快手、MiniMax、腾讯、阿里的最新模型放到一起，用 VBench 2.0 与 Artificial Analysis 榜单交叉验证，回答"AI 视频到底能不能进入工业管线"这个 2026 年被反复问的问题。'
 date: 2026-10-24
 categories: [前沿观察, 行业分析]
-tags: [AI 视频, Sora 2, Veo 3, Kling, MiniMax, 混元, VBench, 好莱坞, 电影工业]
+tags: [AI视频, Sora 2, Veo 3, Kling, MiniMax, 混元, VBench, 好莱坞, 电影工业]
 enKeywords: "AI video generation, Sora 2, Veo 3, Kling, MiniMax H3, HunyuanVideo, VBench, Hollywood, film production"
 author: 蓝月亮
 ---

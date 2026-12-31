@@ -186,7 +186,7 @@ $$f(n) = g(n) + h(n)$$
 - **可接纳性（Admissibility）**：h(n) ≤ h*(n)（从不高估真实代价）→ 保证最优性
 - **一致性（Consistency）**：h(n) ≤ c(n,n') + h(n') → 保证图搜索版A*最优
 
-**2026年应用实例**：Tesla FSD和Waymo的实时路径规划使用A*变体；LLM推理中的Beam Search本质是一种有信息搜索[citation:50][citation:53]。
+**2026年应用实例**：Tesla FSD和Waymo的实时路径规划使用A*变体；LLM推理中的Beam Search本质是一种有信息搜索。
 
 #### 贪心最佳优先搜索 vs A*
 
@@ -197,7 +197,7 @@ f_greedy(n) = h(n)        # 快但不最优
 f_astar(n) = g(n) + h(n)  # 稍慢但保证最优
 ```
 
-**代价对比**：在15-puzzle问题中，好的启发式（曼哈顿距离）比盲目搜索减少**99%以上的扩展节点数**[citation:50]。
+**代价对比**：在15-puzzle问题中，好的启发式（曼哈顿距离）比盲目搜索减少**99%以上的扩展节点数**。
 
 ### 2.3 局部搜索与优化
 
@@ -274,7 +274,7 @@ $$w_t = w_{t-1} - η \cdot \hat{m}_t / (\sqrt{\hat{v}_t} + ε)$$
 
 #### Sophia：曲率感知的二阶优化器
 
-Stanford团队（Hong Liu等）提出的Sophia直接估计**对角Hessian**（二阶导数）作为预条件矩阵[citation:12]：
+Stanford团队（Hong Liu等）提出的Sophia直接估计**对角Hessian**（二阶导数）作为预条件矩阵：
 
 $$θ_t = θ_{t-1} - η \cdot \text{clip}\left(\frac{m_t}{h_t}, ρ\right)$$
 
@@ -282,11 +282,11 @@ $$θ_t = θ_{t-1} - η \cdot \text{clip}\left(\frac{m_t}{h_t}, ρ\right)$$
 - $h_t$：对角Hessian的EMA（**真正的曲率信息**，不是梯度的平方）
 - **核心洞察**：在陡峭方向（大Hessian）走小步，在平坦方向（小Hessian）走大步
 
-**实测效果**：在GPT-2（125M~770M）上，Sophia达到相同loss只需Adam **50%的训练步数**，相当于约**2倍墙钟加速**[citation:12]。
+**实测效果**：在GPT-2（125M~770M）上，Sophia达到相同loss只需Adam **50%的训练步数**，相当于约**2倍墙钟加速**。
 
 #### PISA：预条件非精确随机交替方向乘子法
 
-北京交通大学周声龙、罗自炎团队发表在*Nature Machine Intelligence*（2026）的成果[citation:29]：
+北京交通大学周声龙、罗自炎团队发表在*Nature Machine Intelligence*（2026）的成果：
 
 - **突破**：通过预条件化框架整合**二阶信息+动量+正交化**
 - **理论**：在弱假设下实现**线性收敛**（不需要i.i.d.、梯度有界、方差有界等强约束）
@@ -295,7 +295,7 @@ $$θ_t = θ_{t-1} - η \cdot \text{clip}\left(\frac{m_t}{h_t}, ρ\right)$$
 
 #### MuonClip：Kimi的"注意力防爆"优化器
 
-Kimi团队（杨植麟）在GTC 2026披露：将Muon（基于Newton-Schulz迭代的二阶优化器）扩展到大规模训练时，遭遇了**注意力分数爆炸**——点积结果从正常的10-20飙升至1000+，导致梯度发散、NaN[citation:33]。
+Kimi团队（杨植麟）在GTC 2026披露：将Muon（基于Newton-Schulz迭代的二阶优化器）扩展到大规模训练时，遭遇了**注意力分数爆炸**——点积结果从正常的10-20飙升至1000+，导致梯度发散、NaN。
 
 **MuonClip的创新**：
 - 不是简单修剪权重，而是**负反馈控制器**
@@ -305,7 +305,7 @@ Kimi团队（杨植麟）在GTC 2026披露：将Muon（基于Newton-Schulz迭代
 
 #### NAMO：UCLA的信号强度调节器
 
-UCLA数学系团队（2026.02，arXiv:2602.17080）提出NAMO/NAMO-D[citation:37]：
+UCLA数学系团队（2026.02，arXiv:2602.17080）提出NAMO/NAMO-D：
 
 - **方向保持器**：继承Muon的正交性保持能力
 - **速度调节器**：借鉴Adam的自适应特性，动态调整学习速度
@@ -313,7 +313,7 @@ UCLA数学系团队（2026.02，arXiv:2602.17080）提出NAMO/NAMO-D[citation:37
 
 #### SW-Adam：滑动窗口自适应学习率
 
-南宁师范大学团队（2026）提出的方法[citation:4]：
+南宁师范大学团队（2026）提出的方法：
 
 - **滑动窗口方差估计**：用Welford在线算法，窗口内均匀权重1/k
 - 响应延迟从EMA的O(1/(1-β))≈1000步降至O(k)（k通常取50）
@@ -322,7 +322,7 @@ UCLA数学系团队（2026.02，arXiv:2602.17080）提出NAMO/NAMO-D[citation:37
 
 #### MVN-Grad：方差归一化动量
 
-2026年2月提出的优化器，结合方差归一化和动量[citation:8]：
+2026年2月提出的优化器，结合方差归一化和动量：
 
 - 对每个坐标用梯度不确定性的EMA进行缩放
 - 在归一化**之后**施加动量（消除陈旧动量与随机归一化之间的跨时间耦合）
@@ -429,7 +429,7 @@ Apriori算法、FP-Growth在**购物篮分析、推荐系统、网络日志分�
 
 ### 6.2 XGBoost：工业级标准
 
-Tianqi Chen于2016年提出的**极限梯度提升**，是Kaggle比赛的常胜将军[citation:51][citation:54]。
+Tianqi Chen于2016年提出的**极限梯度提升**，是Kaggle比赛的常胜将军。
 
 **核心创新**：
 - **二阶泰勒展开**：用梯度+Hessian信息，比一阶GBDT收敛更快
@@ -446,7 +446,7 @@ $$h_t = \arg\min_h \sum_i \left[g_i h(x_i) + \frac{1}{2} h_i h^2(x_i)\right] + �
 
 ### 6.3 LightGBM：速度与效率之王
 
-微软2017年开源，针对XGBoost在大数据上的瓶颈做了两个关键创新[citation:54][citation:60]：
+微软2017年开源，针对XGBoost在大数据上的瓶颈做了两个关键创新：
 
 **GOSS（基于梯度的单侧采样）**：
 - 保留所有**大梯度**样本（贡献大）
@@ -461,7 +461,7 @@ $$h_t = \arg\min_h \sum_i \left[g_i h(x_i) + \frac{1}{2} h_i h^2(x_i)\right] + �
 
 ### 6.4 CatBoost：开箱即用的类别特征专家
 
-Yandex 2017年发布，名字来自"Category + Boosting"[citation:54][citation:60]：
+Yandex 2017年发布，名字来自"Category + Boosting"：
 
 - **Ordered Target Encoding**：用排序统计编码类别特征，**从根本避免目标泄漏**
 - **Ordered Boosting**：每个树用不同的数据排列训练，减少过拟合
@@ -480,7 +480,7 @@ Yandex 2017年发布，名字来自"Category + Boosting"[citation:54][citation:6
 | 默认性能 | 强 | 强 | **类别数据最强** |
 | 小数据过拟合风险 | 低 | **较高**（leaf-wise） | 低（ordered boosting） |
 
-> **2026年选型建议**：类别特征多→CatBoost，纯速度→LightGBM，需要精细调参+正则→XGBoost[citation:51]。
+> **2026年选型建议**：类别特征多→CatBoost，纯速度→LightGBM，需要精细调参+正则→XGBoost。
 ---
 
 ## 七、神经网络基础算法
@@ -505,7 +505,7 @@ $$a^l = σ(z^l) \quad \text{（非线性激活）}$$
 
 ### 7.2 反向传播：链式法则的工程实现
 
-反向传播不是什么神秘算法——它就是**链式法则**的系统化应用[citation:52][citation:55]。
+反向传播不是什么神秘算法——它就是**链式法则**的系统化应用。
 
 **输出层误差**：
 $$δ^L = (a^L - y) ⊙ σ'(z^L) \quad \text{（MSE损失）}$$
@@ -551,7 +551,7 @@ $$\frac{∂L}{∂W^l} = δ^l · (a^{l-1})^T, \quad \frac{∂L}{∂b^l} = δ^l$$
 
 ### 8.1 卷积神经网络（CNN）
 
-CNN的核心三大思想：**局部连接、权重共享、层次化特征**[citation:55]。
+CNN的核心三大思想：**局部连接、权重共享、层次化特征**。
 
 ```
 输入图像 (224×224×3)
@@ -640,7 +640,7 @@ $$head_i = Attention(QW_i^Q, KW_i^K, VW_i^V)$$
 
 ### 9.3 2026年混合架构：第三条道路
 
-纯Transformer的O(n²)复杂度和纯Mamba的检索短板，催生了**混合架构**成为2026年的主流方向[citation:26][citation:34][citation:46]：
+纯Transformer的O(n²)复杂度和纯Mamba的检索短板，催生了**混合架构**成为2026年的主流方向：
 
 **架构配置示例（Jamba风格）**：
 ```
@@ -658,7 +658,7 @@ $$head_i = Attention(QW_i^Q, KW_i^K, VW_i^V)$$
 
 ### 9.4 稀疏注意力机制
 
-中国信通院2026年报告指出，以DeepSeek的NSA、Kimi的MoBA为代表的稀疏注意力是提升推理效率的核心技术路径[citation:45]：
+中国信通院2026年报告指出，以DeepSeek的NSA、Kimi的MoBA为代表的稀疏注意力是提升推理效率的核心技术路径：
 
 > **直觉类比**：想象你坐在一个万人大礼堂——传统注意力是"听每一个人说话"，稀疏注意力是"只听关键人物发言"。
 ---
@@ -667,18 +667,18 @@ $$head_i = Attention(QW_i^Q, KW_i^K, VW_i^V)$$
 
 ### 10.1 生成对抗网络（GAN）
 
-GAN的核心是**双人博弈**：生成器G试图骗过判别器D，判别器D试图分辨真假[citation:62][citation:68]。
+GAN的核心是**双人博弈**：生成器G试图骗过判别器D，判别器D试图分辨真假。
 
 $$\min_G \max_D V(D,G) = \mathbb{E}_{x\sim p_{data}}[\log D(x)] + \mathbb{E}_{z\sim p_z}[\log(1-D(G(z)))]$$
 
 **2026年GAN新进展**：
-- **GAT（Generative Adversarial Transformer）**：在VAE潜空间用纯Transformer做生成器和判别器，ImageNet 256×256达到FID **2.18**（单步生成SOTA），训练仅需60 epoch，比强基线少4倍代价[citation:68]
-- **M-VAEGAN**：用高斯混合模型替代单模态先验，解决模式崩溃，脑肿瘤MRI增强分类精度显著提升[citation:65]
-- **CE-LSWGAN**：因果增强的Wasserstein GAN，在VAE潜空间嵌入因果DAG，生成数据因果一致性达0.6088，分类F1提升最高60%[citation:73]
+- **GAT（Generative Adversarial Transformer）**：在VAE潜空间用纯Transformer做生成器和判别器，ImageNet 256×256达到FID **2.18**（单步生成SOTA），训练仅需60 epoch，比强基线少4倍代价
+- **M-VAEGAN**：用高斯混合模型替代单模态先验，解决模式崩溃，脑肿瘤MRI增强分类精度显著提升
+- **CE-LSWGAN**：因果增强的Wasserstein GAN，在VAE潜空间嵌入因果DAG，生成数据因果一致性达0.6088，分类F1提升最高60%
 
 ### 10.2 变分自编码器（VAE）
 
-VAE用**变分推断**学习数据的潜在表示[citation:66]。
+VAE用**变分推断**学习数据的潜在表示。
 
 **核心公式**：
 $$ELBO = \mathbb{E}_{q(z|x)}[\log p(x|z)] - KL(q(z|x) || p(z))$$
@@ -690,7 +690,7 @@ $$ELBO = \mathbb{E}_{q(z|x)}[\log p(x|z)] - KL(q(z|x) || p(z))$$
 
 ### 10.3 扩散模型：2026年AIGC的绝对主力
 
-扩散模型通过**逐步去噪**从随机噪声中生成数据，是2026年图像/视频/音频生成的主流方法[citation:5][citation:9][citation:13]。
+扩散模型通过**逐步去噪**从随机噪声中生成数据，是2026年图像/视频/音频生成的主流方法。
 
 **两种等价视角**：
 - **扩散过程**：逐步加噪 $x_t = \sqrt{α_t}x_{t-1} + \sqrt{1-α_t}ε$
@@ -723,7 +723,7 @@ $$p_X(x) = p_Z(f^{-1}(x)) \cdot |\det J_{f^{-1}}(x)|$$
 
 ### 11.1 为什么自监督学习重要？
 
-标注数据是AI的瓶颈。自监督学习（SSL）从数据本身构造监督信号，用海量无标注数据预训练通用表征[citation:63][citation:66]。
+标注数据是AI的瓶颈。自监督学习（SSL）从数据本身构造监督信号，用海量无标注数据预训练通用表征。
 
 ### 11.2 四大对比学习框架
 
@@ -770,7 +770,7 @@ $$L = -\log\frac{\exp(sim(z_i, z_j)/τ)}{\sum_{k\neq i}\exp(sim(z_i, z_k)/τ)}$$
 
 ### 12.2 元学习：学会如何学习
 
-元学习的目标是学习一个**可快速适应新任务的初始化**[citation:67][citation:70]。
+元学习的目标是学习一个**可快速适应新任务的初始化**。
 
 **MAML（Model-Agnostic Meta-Learning）**：
 1. 在多个任务上训练一个"好起点"θ
@@ -804,7 +804,7 @@ $$θ' = θ - α∇_θ L_{task}(θ)$$
 
 > **直觉类比**：不是让所有专家都参与每个问题，而是让"路由器"把问题分发给最相关的几个专家。
 
-MoE将传统FFN层替换为**多个专家网络 + 路由器**[citation:2][citation:6][citation:10]：
+MoE将传统FFN层替换为**多个专家网络 + 路由器**：
 
 **路由计算**：
 $$G(x) = Softmax(W_r · x)$$
@@ -814,7 +814,7 @@ $$y = \sum_{i \in TopK} G(x)_i · E_i(x)$$
 
 ### 13.2 负载均衡：MoE的工程核心
 
-没有约束时，路由器会"偷懒"——反复把token送给少数专家，其他专家"饿死"[citation:6]。
+没有约束时，路由器会"偷懒"——反复把token送给少数专家，其他专家"饿死"。
 
 | 方法 | 机制 | 代表模型 |
 |------|------|---------|
@@ -831,7 +831,7 @@ $$y = \sum_{i \in TopK} G(x)_i · E_i(x)$$
 | Kimi K2.5 | ~1.6T | ~52B | 384 | 8+1 | 3.2% |
 | GLM-5.2 | 753B | — | — | — | — |
 
-> **关键洞察**：稀疏率从2024年的28%压缩到2026年的3.1%——**两年9倍压缩**。前沿模型用10~30倍于同等吞吐量密集模型的参数量驻留在显存中[citation:6][citation:10]。
+> **关键洞察**：稀疏率从2024年的28%压缩到2026年的3.1%——**两年9倍压缩**。前沿模型用10~30倍于同等吞吐量密集模型的参数量驻留在显存中。
 
 ### 13.4 MoE的代价
 
@@ -846,7 +846,7 @@ $$y = \sum_{i \in TopK} G(x)_i · E_i(x)$$
 
 ### 14.1 为什么需要神经符号？
 
-统计模型（LLM）的根本缺陷：**它们预测下一个token，但不真正推理**[citation:3]。
+统计模型（LLM）的根本缺陷：**它们预测下一个token，但不真正推理**。
 
 - LLM会自信地说"乔治·华盛顿发明了互联网"
 - 统计模型是"模糊"的——概率高≠逻辑正确
@@ -854,12 +854,12 @@ $$y = \sum_{i \in TopK} G(x)_i · E_i(x)$$
 
 ### 14.2 2026年神经符号架构
 
-**逻辑门控Transformer（Logic-Gated Transformers）**[citation:3]：
+**逻辑门控Transformer（Logic-Gated Transformers）**：
 1. 神经组件理解自然语言意图，生成草稿
 2. 符号组件将草稿转换为"逻辑代码"，对照验证知识图谱
 3. 如果发现矛盾→强制神经组件重新生成该段
 
-**Yann LeCun的NSS架构（ICML 2026）**[citation:7]：
+**Yann LeCun的NSS架构（ICML 2026）**：
 - 神经网络与形式化逻辑引擎**深度耦合**为动态协同单元
 - 每个推理步骤生成**可追溯的符号轨迹**
 - 支持人类专家**实时插入语义约束**

@@ -19,79 +19,27 @@ categories:
   - AI技术实战
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约 15 分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [为什么要在本地跑大模型](#为什么要在本地跑大模型)
-- [硬件选型：你的电脑能跑多大](#硬件选型你的电脑能跑多大)
-  - [GPU 显存对照表](#gpu-显存对照表)
-  - [Apple Silicon 实测](#apple-silicon-实测)
-  - [纯 CPU 方案](#纯-cpu-方案)
-- [模型选型：2026年值得部署的开源模型](#模型选型2026年值得部署的开源模型)
-  - [Llama 4 家族](#llama-4-家族)
-  - [Qwen 3 家族](#qwen-3-家族)
-  - [量化对质量的影响（实测数据）](#量化对质量的影响-实测数据)
-  - [其他值得关注](#其他值得关注)
-- [量化：用一半显存跑几乎同样的模型](#量化用一半显存跑几乎同样的模型)
-  - [常用量化格式速查](#常用量化格式速查)
-  - [llama.cpp 量化工作流](#llama-cpp-量化工作流)
-- [三大工具路线：Ollama / vLLM / llama.cpp](#三大工具路线ollama--vllm--llamacpp)
-  - [路线A：Ollama 一条命令](#路线aollama-一条命令)
-  - [路线B：llama.cpp 极致控制](#路线bllamacpp-极致控制)
-  - [路线C：vLLM 生产级吞吐](#路线cvllm-生产级吞吐)
-  - [三者对比一览](#三者对比)
-- [实战：Llama 4 Scout 本地部署完整步骤](#实战llama-4-scout-本地部署完整步骤)
-  - [环境准备](#环境准备)
-  - [下载模型](#下载模型)
-  - [启动推理](#启动推理)
-  - [用 Ollama 跑（更省事）](#用-ollama-跑-更省事)
-- [实战：Qwen3 全尺寸部署实测](#实战qwen3-全尺寸部署实测)
-  - [Ollama 一行部署](#ollama-一行部署)
-  - [Qwen3 的"思考模式"切换](#qwen3-的-思考模式-切换)
-  - [速度实测（RTX 4090 24GB）](#速度实测-rtx-4090-24gb)
-  - [vLLM 部署 Qwen3-14B（生产级）](#vllm-部署-qwen3-14b-生产级)
-  - [LM Studio 图形化方案（零代码）](#lm-studio-图形化方案-零代码)
-- [性能实测数据汇总](#性能实测数据汇总)
-  - [综合 Benchmark 排名（开源模型，2026年7月）](#综合-benchmark-排名-开源模型-2026年7月)
-  - [不同硬件跑 Qwen3-30B-A3B 速度对比](#不同硬件跑-qwen3-30b-a3b-速度对比)
-- [常见问题排查](#常见问题排查)
-- [进阶：从本地到生产](#进阶从本地到生产)
-  - [架构演进路线](#架构演进路线)
-  - [中间件推荐](#中间件推荐)
-  - [Docker 一键部署](#docker-一键部署)
-- [FAQ](#faq)
-  - [1. 本地部署大模型需要什么硬件？最低配置是多少？](#_1-本地部署大模型需要什么硬件-最低配置是多少)
-  - [2. Q4量化会损失多少质量？日常用值得吗？](#_2-q4量化会损失多少质量-日常用值得吗)
-  - [3. Ollama、vLLM、llama.cpp 怎么选？](#_3-ollama、vllm、llama-cpp-怎么选)
-  - [4. Llama 4 Scout 的 MoE 架构对本地部署有什么影响？](#_4-llama-4-scout-的-moe-架构对本地部署有什么影响)
-  - [5. 本地部署比 API 调用划算吗？](#_5-本地部署比-api-调用划算吗)
-  - [6. Apple Silicon Mac 能跑大模型吗？M系列芯片够用吗？](#_6-apple-silicon-mac-能跑大模型吗-m系列芯片够用吗)
-- [写在最后](#写在最后)
-  - [🚀 准备开始你的本地AI之旅？](#🚀-准备开始你的本地ai之旅)
-
-</div>
 ---
 
-## <span id="为什么要在本地跑大模型">为什么要在本地跑大模型</span>
+## 为什么要在本地跑大模型
 
 2026年，本地大模型已经从"极客玩具"变成了"生产选项"。如果你还在纠结该选哪个AI助手，可以先看这篇[三大AI模型深度对比](../posts/chatgpt-vs-claude-vs-gemini-2026)，了解云端模型的边界在哪里——看完你会更清楚为什么需要本地方案。
 
 三个最实际的理由：
 
-**1. 隐私/IP 零泄露。** 你的代码、客户数据、内部文档永远不出本机。对金融、医疗、法律等受监管行业，这不是"加分项"而是"硬要求" [citation:3]。
+**1. 隐私/IP 零泄露。** 你的代码、客户数据、内部文档永远不出本机。对金融、医疗、法律等受监管行业，这不是"加分项"而是"硬要求"。
 
-**2. 边际成本为零。** 一次性硬件投入后，每生成一百万token的成本趋近于电费。当你的API月账单超过$500，本地部署6-12个月就能回本 [citation:3]。
+**2. 边际成本为零。** 一次性硬件投入后，每生成一百万token的成本趋近于电费。当你的API月账单超过$500，本地部署6-12个月就能回本。
 
-**3. 零延迟 + 永不下线。** 本地推理首token延迟50ms vs API的300-800ms。而且你的模型不会因为 OpenAI 机房宕机而罢工 [citation:3]。
+**3. 零延迟 + 永不下线。** 本地推理首token延迟50ms vs API的300-800ms。而且你的模型不会因为 OpenAI 机房宕机而罢工。
 
 当然也有代价——你得管硬件、管更新、管显存不够时的各种奇怪报错。这篇文章就是帮你把这条曲线压到最陡。
 
 ---
 
-## <span id="硬件选型你的电脑能跑多大">硬件选型：你的电脑能跑多大</span>
+## 硬件选型：你的电脑能跑多大
 
 大模型推理的瓶颈几乎永远是**显存（VRAM）**，不是CPU也不是硬盘速度。模型权重必须全程驻留在VRAM中，KV cache（注意力缓存）也吃显存。一个简单的公式：
 
@@ -99,7 +47,7 @@ categories:
 
 每参数字节数取决于精度：FP16 = 2字节，INT8 = 1字节，INT4 = 0.5字节。一个7B模型在FP16下约占14GB，Q4量化后约3.5-4.5GB。
 
-### <span id="gpu-显存对照表">GPU 显存对照表</span>
+### GPU 显存对照表
 
 | GPU | 显存 | 推荐量化 | 能跑的最大实用模型 | 参考价格 |
 |---|---|---|---|---|
@@ -112,9 +60,9 @@ categories:
 | 2x RTX 4090 | 48GB | Q6 | 70B 流畅 | ~$3200 |
 | H100 80GB | 80GB | FP8 | Llama 4 Maverick | ~$25000 |
 
-<p><em>价格参考2026年零售价，H100为企业级定价。来源：<a href="https://bestgpuforllm.com/articles/how-much-vram-for-llama-4" target="_blank" rel="noopener">BestGPUForLLM VRAM指南</a></em></p>
+*价格参考2026年零售价，H100为企业级定价。来源：[BestGPUForLLM VRAM指南](https://bestgpuforllm.com/articles/how-much-vram-for-llama-4)*
 
-### <span id="apple-silicon-实测">Apple Silicon 实测</span>
+### Apple Silicon 实测
 
 Apple 的统一内存架构对大模型出奇地友好——CPU和GPU共享同一块内存池，没有传统"显存墙"。
 
@@ -127,37 +75,37 @@ Apple 的统一内存架构对大模型出奇地友好——CPU和GPU共享同�
 
 > Mac 的短板是速度——同级别模型比 NVIDIA GPU 慢 3-5 倍。但优势是"静音、低功耗、大内存"，适合长时间后台跑模型。
 
-### <span id="纯-cpu-方案">纯 CPU 方案</span>
+### 纯 CPU 方案
 
 没有独显也能跑，只是慢。DDR5 6000MHz + 64GB 内存的配置下：
 
 - Qwen3-4B (Q4)：约 8-12 tok/s（够日常对话）
 - Qwen3-14B (Q4)：约 2-4 tok/s（能跑但急人）
-- Llama 4 Scout (IQ2_XXS)：约 20 tok/s（Unsloth 极限量化）[citation:4]
+- Llama 4 Scout (IQ2_XXS)：约 20 tok/s（Unsloth 极限量化）
 
 > 💡 **结论**：CPU 模式适合"能跑就行"的轻量场景，主力推理还是建议至少一张 RTX 4070 以上的显卡。关于硬件投入的ROI分析，可以参考AI API成本优化完全手册，里面有本地vs云端的经济学模型。
 ---
 
-## <span id="模型选型2026年值得部署的开源模型">模型选型：2026年值得部署的开源模型</span>
+## 模型选型：2026年值得部署的开源模型
 
-### <span id="llama-4-家族">Llama 4 家族</span>
+### Llama 4 家族
 
-Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混合专家）架构 [citation:1][citation:37]。
+Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混合专家）架构。
 
 | 模型 | 总参数 | 激活参数 | 上下文 | MMLU | HumanEval | 核心定位 |
 |---|---|---|---|---|---|---|
 | **Scout** | 109B | 17B | **10M** | 68% | 72% | 高速长上下文 |
 | **Maverick** | 400B | 17B | 1M | 88% | 89% | 强推理 |
 
-**关键理解**：Scout 和 Maverick 的"激活参数"都是 17B——意味着每个 token 的计算量相近。差异在于"知识容量"：Maverick 的 400B 总参数能装更多知识，但推理时也更慢、更吃资源 [citation:37]。
+**关键理解**：Scout 和 Maverick 的"激活参数"都是 17B——意味着每个 token 的计算量相近。差异在于"知识容量"：Maverick 的 400B 总参数能装更多知识，但推理时也更慢、更吃资源。
 
-**Scout 的定位**是"快、长、便宜"——10M token 上下文窗口意味着你可以把一整本书甚至一个代码仓库塞进去。首token延迟 sub-200ms，适合实时应用 [citation:37]。
+**Scout 的定位**是"快、长、便宜"——10M token 上下文窗口意味着你可以把一整本书甚至一个代码仓库塞进去。首token延迟 sub-200ms，适合实时应用。
 
-**Maverick 的定位**是"慢但聪明"——复杂推理、多步逻辑、深度分析。需要 8x H100 集群，首token延迟 500-800ms [citation:37]。
+**Maverick 的定位**是"慢但聪明"——复杂推理、多步逻辑、深度分析。需要 8x H100 集群，首token延迟 500-800ms。
 
-### <span id="qwen-3-家族">Qwen 3 家族</span>
+### Qwen 3 家族
 
-阿里云的通义千问 3 系列是当前开源模型的"Benchmark 之王"——在多数评测上超过同级别 Llama 和 DeepSeek，且采用最宽松的 Apache 2.0 许可证 [citation:6][citation:35]。
+阿里云的通义千问 3 系列是当前开源模型的"Benchmark 之王"——在多数评测上超过同级别 Llama 和 DeepSeek，且采用最宽松的 Apache 2.0 许可证。
 
 | 模型 | 参数量 | 类型 | MMLU | GSM8K | HumanEval | 显存(Q4) |
 |---|---|---|---|---|---|---|
@@ -170,14 +118,14 @@ Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混
 | Qwen3-32B | 32B | Dense | 82.0 | 74.5 | 37.8 | ~20GB |
 | **Qwen3-235B-A22B** | 235B | MoE | **86.3** | 85.3 | 27.4 | ~143GB |
 
-<p><em>数据来源：<a href="https://insiderllm.com/pdfs/qwen3-complete-guide.pdf" target="_blank" rel="noopener">Qwen3 Complete Guide (InsiderLLM)</a> 及 <a href="https://angelslim.readthedocs.io/zh-cn/latest/performance/quantization/benchmarks.html" target="_blank" rel="noopener">量化Benchmark报告</a></em></p>
+*数据来源：[Qwen3 Complete Guide (InsiderLLM)](https://insiderllm.com/pdfs/qwen3-complete-guide.pdf) 及 [量化Benchmark报告](https://angelslim.readthedocs.io/zh-cn/latest/performance/quantization/benchmarks.html)*
 
 **重点型号解读**：
 
 - **Qwen3-4B**：6GB显存设备的"甜点"——MMLU 70分，中文能力碾压同级别 Llama，Ollama 一行命令就能跑。
-- **Qwen3-14B**：16GB显卡的"黄金尺寸"——GSM8K 88.4分，数学推理逼近 GPT-4o，写代码、做分析都够用 [citation:38]。
-- **Qwen3-30B-A3B**：MoE 架构的神作。总参30B但每token只激活3B，所以速度极快（RTX 4090 上 90 tok/s），质量却接近 30B Dense 模型 [citation:2][citation:25]。
-- **Qwen3-235B-A22B**：开源旗舰，MMLU 86.3 分超过 GPT-4o（~88）和 Claude 3.5（~92）之间的区间，但需要 143GB 显存 [citation:2]。
+- **Qwen3-14B**：16GB显卡的"黄金尺寸"——GSM8K 88.4分，数学推理逼近 GPT-4o，写代码、做分析都够用。
+- **Qwen3-30B-A3B**：MoE 架构的神作。总参30B但每token只激活3B，所以速度极快（RTX 4090 上 90 tok/s），质量却接近 30B Dense 模型。
+- **Qwen3-235B-A22B**：开源旗舰，MMLU 86.3 分超过 GPT-4o（~88）和 Claude 3.5（~92）之间的区间，但需要 143GB 显存。
 
 ### 量化对质量的影响（实测数据）
 
@@ -189,11 +137,11 @@ Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混
 | Qwen3-14B | **Q4_K_M** | **77.9** | 87.3 | 57.9 |
 | Qwen3-14B | Q3 | 77.0 | 84.2 | — |
 
-<p><em>来源：<a href="https://angelslim.readthedocs.io/zh-cn/latest/performance/quantization/benchmarks.html" target="_blank" rel="noopener">量化Benchmark完整报告</a></em></p>
+*来源：[量化Benchmark完整报告](https://angelslim.readthedocs.io/zh-cn/latest/performance/quantization/benchmarks.html)*
 
 > 🔑 **核心结论**：Q4_K_M 量化下质量损失约 1 个百分点，日常使用**完全感知不到差异**。Q3 开始明显退化。所以"Q4 甜点"是经过数据验证的结论。
 
-### <span id="其他值得关注">其他值得关注</span>
+### 其他值得关注
 
 | 模型 | 亮点 | 适合谁 |
 |---|---|---|
@@ -203,7 +151,7 @@ Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混
 | Qwen3-Coder 30B-A3B | 代码专项，配 Qwen Code CLI | 程序员本地AI编程 |
 ---
 
-## <span id="量化用一半显存跑几乎同样的模型">量化：用一半显存跑几乎同样的模型</span>
+## 量化：用一半显存跑几乎同样的模型
 
 量化的本质是把模型权重从高精度（FP16=2字节/参数）压缩到低精度（INT4=0.5字节/参数），从而减少显存占用。
 
@@ -217,7 +165,7 @@ Meta 在2025年底到2026年初发布了 Llama 4 系列，全面转向 MoE（混
 | **Q4_K_M** | ~0.5字节 | ~95-97% | **日常推荐甜点** |
 | Q3_K_M | ~0.375字节 | ~90-93% | 显存紧张时的妥协 |
 | Q2_K | ~0.25字节 | ~80-88% | 极限压缩，质量明显下降 |
-| Unsloth IQ2_XXS | ~0.22字节 | ~82% | Llama 4 Scout 在24GB卡的黑科技 [citation:4] |
+| Unsloth IQ2_XXS | ~0.22字节 | ~82% | Llama 4 Scout 在24GB卡的黑科技 |
 
 ### llama.cpp 量化工作流
 
@@ -231,14 +179,14 @@ python convert-hf-to-gguf.py path/to/model --outfile model-fp16.gguf
 ./llama.cpp/llama-cli -m model-q4_k_m.gguf -p "测试一下量化后质量" -n 128
 ```
 
-> 也可以用 Unsloth 的 imatrix 量化——它用约25万token的校准数据来优化量化参数，比标准量化精度更高 [citation:4]。
+> 也可以用 Unsloth 的 imatrix 量化——它用约25万token的校准数据来优化量化参数，比标准量化精度更高。
 ---
 
-## <span id="三大工具路线ollama--vllm--llamacpp">三大工具路线：Ollama / vLLM / llama.cpp</span>
+## 三大工具路线：Ollama / vLLM / llama.cpp
 
 这是本地部署最关键的选型决策。三个工具不是竞争关系，而是**三条不同复杂度的路线**。
 
-### <span id="路线aollama-一条命令">路线A：Ollama 一条命令</span>
+### 路线A：Ollama 一条命令
 
 **哲学**：把一切复杂度打包，让用户只管 `ollama run`。
 
@@ -258,15 +206,15 @@ ollama run llama4:scout
 ollama run deepseek-r1:14b
 ```
 
-安装后自动暴露 OpenAI 兼容 API（localhost:11434），可以直接接入任何支持 OpenAI 格式的前端（Open WebUI、Chatbox、Continue 等）[citation:20][citation:23]。
+安装后自动暴露 OpenAI 兼容 API（localhost:11434），可以直接接入任何支持 OpenAI 格式的前端（Open WebUI、Chatbox、Continue 等）。
 
 **优点**：3分钟从零到对话、跨平台、自动管理模型、API 开箱即用。
 
-**缺点**：并发吞吐不如 vLLM（高并发下差距2-5倍）、调度策略简单、对推理参数的控制粒度有限 [citation:5]。
+**缺点**：并发吞吐不如 vLLM（高并发下差距2-5倍）、调度策略简单、对推理参数的控制粒度有限。
 
 > 📌 **适合**：个人开发者、想快速试模型的人、不需要高并发的场景。
 
-### <span id="路线bllamacpp-极致控制">路线B：llama.cpp 极致控制</span>
+### 路线B：llama.cpp 极致控制
 
 **哲学**：纯 C/C++ 引擎，零依赖，给你所有旋钮。
 
@@ -285,7 +233,7 @@ LLAMA_METAL=1 make -j$(sysctl -n hw.ncpu)
 ./main -h | head -5  # 输出应包含 "metal: true"
 ```
 
-> ⚠️ 别下 GitHub 预编译版——那些是为 Intel Mac 编译的，M系列跑会触发 Rosetta 2，性能掉30% [citation:21]。
+> ⚠️ 别下 GitHub 预编译版——那些是为 Intel Mac 编译的，M系列跑会触发 Rosetta 2，性能掉30%。
 
 #### Linux / NVIDIA GPU 编译
 
@@ -331,11 +279,11 @@ shasum -a 256 ~/models/Qwen3-14B.Q4_K_M.gguf
 
 **优点**：最快推理（无中间层开销）、跨平台（连树莓派都能跑）、支持 CPU/GPU/混合推理、参数完全可控。
 
-**缺点**：需要手动编译、手动管模型、没有图形界面 [citation:24]。
+**缺点**：需要手动编译、手动管模型、没有图形界面。
 
 > 📌 **适合**：极客、嵌入式部署、需要精细调参的场景、没有 N 卡但想用 Metal/Vulkan 加速的用户。
 
-### <span id="路线cvllm-生产级吞吐">路线C：vLLM 生产级吞吐</span>
+### 路线C：vLLM 生产级吞吐
 
 **哲学**：高并发、低延迟、OpenAI API 完全兼容——为上线产品而生。
 
@@ -368,27 +316,27 @@ print(response.choices[0].message.content)
 
 **核心黑科技**：
 
-- **PagedAttention**：把 KV cache 当虚拟内存分页管理，解决显存碎片导致的并发瓶颈 [citation:5]。
-- **Continuous Batching**：token 级别连续批处理，高并发下吞吐量是无批处理的 2-5 倍 [citation:5]。
+- **PagedAttention**：把 KV cache 当虚拟内存分页管理，解决显存碎片导致的并发瓶颈。
+- **Continuous Batching**：token 级别连续批处理，高并发下吞吐量是无批处理的 2-5 倍。
 - **Speculative Decoding**：用小模型"猜"大模型输出，加速 decode 阶段。
 
 **vLLM vs SGLang 怎么选**？
 
 | 维度 | vLLM | SGLang |
 |---|---|---|
-| 总吞吐量 | 基准 | +4-29%（小模型更明显）[citation:33] |
-| 前缀缓存 | 块级（有对齐损耗）| 令牌级 RadixTree（无损）[citation:33] |
+| 总吞吐量 | 基准 | +4-29%（小模型更明显） |
+| 前缀缓存 | 块级（有对齐损耗）| 令牌级 RadixTree（无损） |
 | 多轮对话 | 一般 | 缓存命中率 95%+ |
 | Agent/工具调用 | 一般 | 原生优化 |
 | 结构化输出(JSON) | 支持 | 招牌特性 |
 | 上手难度 | 中等 | 中等 |
 | 生态成熟度 | ★★★★★ | ★★★★ |
 
-<p><em>实测数据来源：<a href="https://turion.ai/blog/vllm-vs-sglang-inference-comparison-2026" target="_blank" rel="noopener">Turion AI vLLM vs SGLang 2026</a> 及 <a href="https://stackpulsar.com/blog/vllm-sglang-ollama-comparison" target="_blank" rel="noopener">StackPulsar 三引擎对比</a></em></p>
+*实测数据来源：[Turion AI vLLM vs SGLang 2026](https://turion.ai/blog/vllm-vs-sglang-inference-comparison-2026) 及 [StackPulsar 三引擎对比](https://stackpulsar.com/blog/vllm-sglang-ollama-comparison)*
 
-> 📌 **选型口诀**：拼并发吞吐选 vLLM；拼 Agent/对话/前缀复用选 SGLang；拼上手速度选 Ollama [citation:5]。
+> 📌 **选型口诀**：拼并发吞吐选 vLLM；拼 Agent/对话/前缀复用选 SGLang；拼上手速度选 Ollama。
 
-### <span id="三者对比">三者对比一览</span>
+### 三者对比一览
 
 | 维度 | Ollama | llama.cpp | vLLM |
 |---|---|---|---|
@@ -403,9 +351,9 @@ print(response.choices[0].message.content)
 | 社区生态 | 120K+ Stars | 70K+ Stars | 40K+ Stars |
 ---
 
-## <span id="实战llama-4-scout-本地部署完整步骤">实战：Llama 4 Scout 本地部署完整步骤</span>
+## 实战：Llama 4 Scout 本地部署完整步骤
 
-Llama 4 Scout（109B MoE，17B 激活）是目前能在单张消费级 GPU 上跑的最强开源长上下文模型。以下是基于 Unsloth 优化的完整部署流程 [citation:4]。
+Llama 4 Scout（109B MoE，17B 激活）是目前能在单张消费级 GPU 上跑的最强开源长上下文模型。以下是基于 Unsloth 优化的完整部署流程。
 
 ### 环境准备
 
@@ -446,7 +394,7 @@ snapshot_download(
 )
 ```
 
-> 💡 **显存不够 32GB？** 用 Unsloth 的 IQ2_XXS 版本（~14GB），Scout 在 RTX 4090 24GB 上也能跑，速度约 20 tok/s [citation:4]。
+> 💡 **显存不够 32GB？** 用 Unsloth 的 IQ2_XXS 版本（~14GB），Scout 在 RTX 4090 24GB 上也能跑，速度约 20 tok/s。
 
 ### 启动推理
 
@@ -465,7 +413,7 @@ snapshot_download(
 ```
 
 **关键参数解释**：
-- `-ot ".ffn_.*_exps.=CPU"`：MoE 模型专属技巧——把不活跃的专家层放到 CPU 内存，只把当前激活的专家留 GPU，大幅节省显存 [citation:4]。
+- `-ot ".ffn_.*_exps.=CPU"`：MoE 模型专属技巧——把不活跃的专家层放到 CPU 内存，只把当前激活的专家留 GPU，大幅节省显存。
 - `--ctx-size 16384`：Scout 支持 10M 上下文，但 16K 是显存和实用性的平衡点。
 - `--temp 0.6`：官方推荐温度，太低会重复，太高会跑偏。
 
@@ -480,9 +428,9 @@ ollama run llama4:scout
 ```
 ---
 
-## <span id="实战qwen3-全尺寸部署实测">实战：Qwen3 全尺寸部署实测</span>
+## 实战：Qwen3 全尺寸部署实测
 
-Qwen3 的部署比 Llama 4 简单得多——Ollama 官方库直接支持，一行命令拉下来就能跑 [citation:2]。
+Qwen3 的部署比 Llama 4 简单得多——Ollama 官方库直接支持，一行命令拉下来就能跑。
 
 ### Ollama 一行部署
 
@@ -497,7 +445,7 @@ ollama run qwen3:30b-a3b # 16-24GB 显存，MoE 黑科技
 
 ### Qwen3 的"思考模式"切换
 
-Qwen3 支持推理时动态开关"思维链"——写代码/数学时开启，闲聊时关闭省token [citation:2]。
+Qwen3 支持推理时动态开关"思维链"——写代码/数学时开启，闲聊时关闭省token。
 
 ```
 # 开启思考（输出推理过程）
@@ -517,9 +465,9 @@ Qwen3 支持推理时动态开关"思维链"——写代码/数学时开启，�
 | Qwen3-30B-A3B | Q4_K_M | ~23.4GB | **~90 tok/s** | ~230ms |
 | Qwen3-32B | Q4_K_M | ~22GB | ~55 tok/s | ~300ms |
 
-<p><em>数据来源：<a href="https://www.willitrunai.com/models/qwen-3-30b-a3b" target="_blank" rel="noopener">WillItRunAI 实测数据库</a> 及 <a href="https://juejin.cn/post/7641802314249093156" target="_blank" rel="noopener">稀土掘金 vLLM/SGLang/Ollama 三框架对比</a></em></p>
+*数据来源：[WillItRunAI 实测数据库](https://www.willitrunai.com/models/qwen-3-30b-a3b) 及 [稀土掘金 vLLM/SGLang/Ollama 三框架对比](https://juejin.cn/post/7641802314249093156)*
 
-> 🔥 **最惊喜的数据**：Qwen3-30B-A3B 在 RTX 4090 上 90 tok/s——这是一个 30B 参数的模型，因为 MoE 架构只激活 3B，所以速度比 14B Dense 还快，质量却接近 32B [citation:25]。2026年消费级显卡的"性价比之王"。
+> 🔥 **最惊喜的数据**：Qwen3-30B-A3B 在 RTX 4090 上 90 tok/s——这是一个 30B 参数的模型，因为 MoE 架构只激活 3B，所以速度比 14B Dense 还快，质量却接近 32B。2026年消费级显卡的"性价比之王"。
 
 ### vLLM 部署 Qwen3-14B（生产级）
 
@@ -546,21 +494,21 @@ curl http://localhost:8000/v1/chat/completions \
 
 ### LM Studio 图形化方案（零代码）
 
-不想碰命令行？[LM Studio](https://lmstudio.ai) 提供图形界面 [citation:28]：
+不想碰命令行？[LM Studio](https://lmstudio.ai) 提供图形界面：
 
 1. 下载安装 LM Studio（Win/Mac/Linux）
 2. 搜索模型 → 下载 Qwen3-14B（Q4）
 3. 图形化界面聊天 + 一键开启 API Server
 4. 调参滑块控制温度、TopP、上下文长度
 
-**推荐参数**（来自社区实测）[citation:28]：
+**推荐参数**（来自社区实测）：
 - 温度 Temperature = 0.7（平衡创意与准确）
 - TopP = 0.8
 - TopK = 20
 - Min P = 0
 ---
 
-## <span id="性能实测数据汇总">性能实测数据汇总</span>
+## 性能实测数据汇总
 
 ### 综合 Benchmark 排名（开源模型，2026年7月）
 
@@ -576,7 +524,7 @@ curl http://localhost:8000/v1/chat/completions \
 | 8 | Qwen3-8B | 74.8 | 87.8 | 63.4 | ~120 tok/s |
 | 9 | Phi-4 14B | ~75 | ~80 | ~55 | ~80 tok/s |
 
-<p><em>数据综合自 <a href="https://toolhalla.ai/blog/deepseek-vs-llama-vs-qwen-2026" target="_blank" rel="noopener">Toolhalla 2026评测</a>、<a href="https://topclanker.com/blog/qwen3-dominates-local-llms-2026/" target="_blank" rel="noopener">TopClanker Benchmark</a>、官方技术报告</em></p>
+*数据综合自 [Toolhalla 2026评测](https://toolhalla.ai/blog/deepseek-vs-llama-vs-qwen-2026)、[TopClanker Benchmark](https://topclanker.com/blog/qwen3-dominates-local-llms-2026/)、官方技术报告*
 
 ### 不同硬件跑 Qwen3-30B-A3B 速度对比
 
@@ -590,10 +538,11 @@ curl http://localhost:8000/v1/chat/completions \
 | Mac Studio M2 Ultra | 192GB 统一 | Q5 | ~35 tok/s |
 | CPU only (i9+64GB DDR5) | 64GB RAM | Q4 | ~22 tok/s |
 
-<p><em>来源：<a href="https://www.willitrunai.com/can-run/qwen-3-30b-a3b-on-rtx-4090-24gb" target="_blank" rel="noopener">WillItRunAI 实测数据库</a></em></p>
+*来源：[WillItRunAI 实测数据库](https://www.willitrunai.com/can-run/qwen-3-30b-a3b-on-rtx-4090-24gb)*
+
 ---
 
-## <span id="常见问题排查">常见问题排查</span>
+## 常见问题排查
 
 | 问题 | 原因 | 解决方案 |
 |---|---|---|
@@ -607,7 +556,7 @@ curl http://localhost:8000/v1/chat/completions \
 | Apple Silicon 编译报错 | Xcode Command Line Tools 缺失 | `xcode-select --install` |
 ---
 
-## <span id="进阶从本地到生产">进阶：从本地到生产</span>
+## 进阶：从本地到生产
 
 本地跑通后，下一步是把它变成可靠的服务。
 
@@ -660,7 +609,7 @@ docker run -d \
 
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. 本地部署大模型需要什么硬件？最低配置是多少？
 
@@ -688,7 +637,7 @@ MoE 意味着虽然 Scout 有 109B 总参数，但每个 token 只激活 17B。�
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 回顾一下这篇指南的核心结论：
 
@@ -702,118 +651,16 @@ MoE 意味着虽然 Scout 有 109B 总参数，但每个 token 只激活 17B。�
 
 ---
 
-<div class="cta-box">
-
 ### 🚀 准备开始你的本地AI之旅？
 
 1. **收藏**这篇指南——部署踩坑时翻出来对照
 2. **评论**告诉我你用的什么硬件、跑了什么模型、速度多少——好用的配置我来补充
 3. **订阅**本博客——后续会出《Qwen3 微调实战：从 LoRA 到全参数》和《多卡部署 Llama 4 Maverick 完整记录》
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月26日。Benchmark 数据来自 InsiderLLM、WillItRunAI、Toolhalla、TopClanker、官方技术报告等公开来源。价格数据为2026年零售参考价，实际以购买时为准。本文不含付费推广，所有推荐基于实测。模型迭代极快，部署前请以官方文档为准。</small></p>
+**数据更新至：**2026年7月26日。Benchmark 数据来自 InsiderLLM、WillItRunAI、Toolhalla、TopClanker、官方技术报告等公开来源。价格数据为2026年零售参考价，实际以购买时为准。本文不含付费推广，所有推荐基于实测。模型迭代极快，部署前请以官方文档为准。
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/ai-image-generators-ultimate-comparison">AI绘画工具终极对决：Midjourney vs DALL·E vs Stable Diffusion</a> · <a href="/posts/chatgpt-vs-claude-vs-gemini-2026">ChatGPT vs Claude vs Gemini 2026深度对比</a> · <a href="/posts/ai-10000-word-article-workflow">用AI一天写完万字长文：完整工作流拆解</a></small></p>
-
-<style>
-.reading-time {
-  background: #f0fdf4;
-  border-left: 4px solid #22c55e;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #166534;
-}
-.toc {
-  background: #fafbfc;
-  border: 1px solid #e4e6eb;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-}
-.toc a {
-  color: #4a5568;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #22c55e;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #22c55e 0%, #3b82f6 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #fde68a;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.9em;
-}
-th {
-  background: #22c55e;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #e4e6eb;
-}
-tr:nth-child(even) {
-  background: #f0fdf4;
-}
-tr:hover {
-  background: #dcfce7;
-}
-blockquote {
-  border-left: 4px solid #3b82f6;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #eff6ff;
-  font-style: italic;
-  color: #1e40af;
-}
-code {
-  background: #f1f3f5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-pre code {
-  background: none;
-  padding: 0;
-  color: inherit;
-}
-</style>
+**相关阅读：** [AI绘画工具终极对决：Midjourney vs DALL·E vs Stable Diffusion](/posts/ai-image-generators-ultimate-comparison) · [ChatGPT vs Claude vs Gemini 2026深度对比](/posts/chatgpt-vs-claude-vs-gemini-2026) · [用AI一天写完万字长文：完整工作流拆解](/posts/ai-10000-word-article-workflow)

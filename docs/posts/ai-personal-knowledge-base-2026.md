@@ -16,76 +16,11 @@ categories:
   - 知识管理
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约 17 分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [先说结论：知识库的ROI藏在"可问性"里](#先说结论知识库的roi藏在可问性里)
-- [RAG是什么：三句话讲透原理](#rag是什么三句话讲透原理)
-- [三种路线总览：从零门槛到硬核](#三种路线总览从零门槛到硬核)
-- [路线A：NotebookLM（零门槛·云端）](#路线anotebooklm零门槛云端)
-  - [它是什么](#它是什么)
-  - [核心功能](#核心功能)
-  - [为什么它特别](#为什么它特别)
-  - [定价（2026年）](#定价-2026年)
-  - [优缺点](#优缺点)
-  - [适合谁](#适合谁)
-- [路线B：AnythingLLM（低门槛·可本地）](#路线banythingllm低门槛可本地)
-  - [它是什么](#它是什么)
-  - [2026年最新状态](#_2026年最新状态)
-  - [安装（两种方式）](#安装-两种方式)
-  - [硬件要求](#硬件要求)
-  - [实测体验](#实测体验)
-  - [定价](#定价)
-  - [适合谁](#适合谁)
-- [路线C：Obsidian+Ollama（硬核·完全本地）](#路线cobsidianollama硬核完全本地)
-  - [为什么这条路最强大](#为什么这条路最强大)
-  - [工具组合](#工具组合)
-  - [三种集成方式对比](#三种集成方式对比)
-- [8款工具六维度横评](#8款工具六维度横评)
-  - [综合评分矩阵](#综合评分矩阵)
-  - [关键差异一览](#关键差异一览)
-- [Obsidian vault架构规范（让AI读得懂你的笔记）](#obsidian-vault架构规范让ai读得懂你的笔记)
-  - [为什么"写笔记的方式"决定AI回答质量](#为什么-写笔记的方式-决定ai回答质量)
-  - [好的笔记 vs 差的笔记](#好的笔记-vs-差的笔记)
-  - [推荐的笔记模板](#推荐的笔记模板)
-  - [让AI更懂你的5条写作规则](#让ai更懂你的5条写作规则)
-- [完整配置教程：Obsidian+Copilot+Ollama](#完整配置教程obsidiancopilotollama)
-  - [前置准备](#前置准备)
-  - [Step 1：安装Ollama并启动](#step-1-安装ollama并启动)
-  - [Step 2：拉取模型](#step-2-拉取模型)
-  - [Step 3：安装Copilot插件](#step-3-安装copilot插件)
-  - [Step 4：配置Copilot](#step-4-配置copilot)
-  - [Step 5：开始对话](#step-5-开始对话)
-  - [Step 6（进阶）：Claude Code + MCP](#step-6-进阶-claude-code-mcp)
-- [5种日常AI工作流](#5种日常ai工作流)
-  - [工作流1：晨间知识回顾](#工作流1-晨间知识回顾)
-  - [工作流2：会议后自动整理](#工作流2-会议后自动整理)
-  - [工作流3：跨笔记综合回答](#工作流3-跨笔记综合回答)
-  - [工作流4：写作时自动联想](#工作流4-写作时自动联想)
-  - [工作流5：周期性知识复盘](#工作流5-周期性知识复盘)
-- [常见问题排查](#常见问题排查)
-  - [问题速查表](#问题速查表)
-- [按人群选型指南](#按人群选型指南)
-  - [我的实际配置（供参考）](#我的实际配置-供参考)
-- [FAQ](#faq)
-  - [1. RAG是什么？为什么个人知识库需要它？](#_1-rag是什么-为什么个人知识库需要它)
-  - [2. Obsidian+AI和Notion AI哪个更适合个人知识库？](#_2-obsidian-ai和notion-ai哪个更适合个人知识库)
-  - [3. 完全不懂技术能搭建AI知识库吗？](#_3-完全不懂技术能搭建ai知识库吗)
-  - [4. 本地运行和云端方案哪个好？](#_4-本地运行和云端方案哪个好)
-  - [5. 知识库多少笔记才有效果？](#_5-知识库多少笔记才有效果)
-  - [6. AI回答会编造我的笔记里没有的内容吗？](#_6-ai回答会编造我的笔记里没有的内容吗)
-- [写在最后](#写在最后)
-  - [三个行动建议](#三个行动建议)
-  - [最后三句话](#最后三句话)
-  - [🧠 开始搭建你的AI知识库](#🧠-开始搭建你的ai知识库)
-
-</div>
 ---
 
-## <span id="先说结论知识库的roi藏在可问性里">先说结论：知识库的ROI藏在"可问性"里</span>
+## 先说结论：知识库的ROI藏在"可问性"里
 
 大多数人的知识库是**"写了就忘"的坟场**——每天往里塞笔记，半年后搜索都找不到。2026年的解法不是"更努力地整理"，而是**让AI帮你用起来**。
 
@@ -100,9 +35,9 @@ categories:
 > 核心认知：**知识库的价值不取决于"存了多少"，而取决于"能问出什么"。** AI把你的笔记从"死档案"变成"活顾问"——前提是你的笔记有实质内容可检索。
 ---
 
-## <span id="rag是什么三句话讲透原理">RAG是什么：三句话讲透原理</span>
+## RAG是什么：三句话讲透原理
 
-RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私人笔记问题的核心技术 [citation:2]。
+RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私人笔记问题的核心技术。
 
 ```
 ┌─────────────────────────────────────────────────────────────────┐
@@ -124,10 +59,10 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 **为什么RAG是对的，微调是错的？**
 - RAG = 检索事实（"我之前怎么决定的"）
 - 微调 = 学习风格（"用我的语气写"）
-- 个人知识库要的是事实准确性，不是风格模仿 [citation:2]
+- 个人知识库要的是事实准确性，不是风格模仿
 ---
 
-## <span id="三种路线总览从零门槛到硬核">三种路线总览：从零门槛到硬核</span>
+## 三种路线总览：从零门槛到硬核
 
 ```
 技术门槛
@@ -160,11 +95,11 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 > 选择原则：**先用路线A体验"对话式问答"的威力，再根据需要升级到B或C。** 不要一上来就折腾技术栈——先确认你真的会持续往知识库里写东西。
 ---
 
-## <span id="路线anotebooklm零门槛云端">路线A：NotebookLM（零门槛·云端）</span>
+## 路线A：NotebookLM（零门槛·云端）
 
 ### 它是什么
 
-Google出品的AI研究助手，2024年发布后迅速成为"最被低估的AI产品"。Andrej Karpathy评价："可能是ChatGPT以来最compelling的LLM产品形态" [citation:19]。
+Google出品的AI研究助手，2024年发布后迅速成为"最被低估的AI产品"。Andrej Karpathy评价："可能是ChatGPT以来最compelling的LLM产品形态"。
 
 ### 核心功能
 
@@ -179,7 +114,7 @@ Google出品的AI研究助手，2024年发布后迅速成为"最被低估的AI�
 
 ### 为什么它特别
 
-> NotebookLM物理上**无法**回答你资料之外的问题。这不是缺陷，而是特性——对于高可信度场景（法律/医疗/学术研究），"我不知道"比"我编一个"有价值一万倍 [citation:23]。
+> NotebookLM物理上**无法**回答你资料之外的问题。这不是缺陷，而是特性——对于高可信度场景（法律/医疗/学术研究），"我不知道"比"我编一个"有价值一万倍。
 
 ### 定价（2026年）
 
@@ -208,11 +143,11 @@ Google出品的AI研究助手，2024年发布后迅速成为"最被低估的AI�
 
 ---
 
-## <span id="路线banythingllm低门槛可本地">路线B：AnythingLLM（低门槛·可本地）</span>
+## 路线B：AnythingLLM（低门槛·可本地）
 
 ### 它是什么
 
-AnythingLLM是一个**自托管的文档对话应用**——把RAG管线（摄取→分块→嵌入→存储→检索→生成）打包成一个桌面应用或Docker容器 [citation:21]。
+AnythingLLM是一个**自托管的文档对话应用**——把RAG管线（摄取→分块→嵌入→存储→检索→生成）打包成一个桌面应用或Docker容器。
 
 ### 2026年最新状态
 
@@ -293,17 +228,17 @@ docker run -d \
 
 ---
 
-## <span id="路线cobsidianollama硬核完全本地">路线C：Obsidian+Ollama（硬核·完全本地）</span>
+## 路线C：Obsidian+Ollama（硬核·完全本地）
 
 ### 为什么这条路最强大
 
-Obsidian在2026年2月突破**150万用户**，年增长22% [citation:4]。核心优势：
+Obsidian在2026年2月突破**150万用户**，年增长22%。核心优势：
 
 | 特性 | 为什么重要 |
 |---|---|
 | **纯Markdown本地文件** | 数据100%属于你，任何AI都能读取，零锁定 |
 | **2700+插件** | AI相关插件100+，可接任何模型 |
-| **Claude Code + MCP** | 让AI Agent直接读写你的笔记（Karpathy的gist一周14k stars）[citation:33] |
+| **Claude Code + MCP** | 让AI Agent直接读写你的笔记（Karpathy的gist一周14k stars） |
 | **Ollama本地模型** | 完全离线运行，零月费，零隐私泄露 |
 | **Dataview插件** | 用SQL式查询你的笔记库 |
 
@@ -338,7 +273,7 @@ Obsidian在2026年2月突破**150万用户**，年增长22% [citation:4]。核�
 | **Smart Connections** | Smart Connections插件 | 常驻语义搜索侧栏，看哪篇相关 | 写作时自动联想 |
 ---
 
-## <span id="8款工具六维度横评">8款工具六维度横评</span>
+## 8款工具六维度横评
 
 ### 综合评分矩阵
 
@@ -367,11 +302,11 @@ Obsidian在2026年2月突破**150万用户**，年增长22% [citation:4]。核�
 | 跨设备同步 | 天然支持 | 需自行配置（iCloud/Git/Sync）|
 ---
 
-## <span id="obsidian-vault架构规范让ai读得懂你的笔记">Obsidian vault架构规范（让AI读得懂你的笔记）</span>
+## Obsidian vault架构规范（让AI读得懂你的笔记）
 
 ### 为什么"写笔记的方式"决定AI回答质量
 
-> 这是整个知识库最容易被忽略、却最致命的环节。RAG只能检索到你**实际写了的内容**——如果你的笔记是"开会了/讨论了/跟进"，AI检索到的也是垃圾 [citation:5]。
+> 这是整个知识库最容易被忽略、却最致命的环节。RAG只能检索到你**实际写了的内容**——如果你的笔记是"开会了/讨论了/跟进"，AI检索到的也是垃圾。
 
 ### 好的笔记 vs 差的笔记
 
@@ -426,7 +361,7 @@ project: ABC-续约
 | **5. 每笔记≥200字** | 太短无法提供实质上下文 | 三行流水账 → 至少一段完整叙述 |
 ---
 
-## <span id="完整配置教程obsidiancopilotollama">完整配置教程：Obsidian+Copilot+Ollama</span>
+## 完整配置教程：Obsidian+Copilot+Ollama
 
 ### 前置准备
 
@@ -517,7 +452,7 @@ ollama list
 
 ### Step 6（进阶）：Claude Code + MCP
 
-如果你想让Claude Code直接操作你的笔记库 [citation:33]：
+如果你想让Claude Code直接操作你的笔记库：
 
 ```json
 // ~/.claude/settings.json
@@ -546,7 +481,7 @@ npm install -g obsidian-claude-code-mcp
 - "找出所有tag包含'待决策'的笔记"
 ---
 
-## <span id="5种日常ai工作流">5种日常AI工作流</span>
+## 5种日常AI工作流
 
 ### 工作流1：晨间知识回顾
 
@@ -607,7 +542,7 @@ npm install -g obsidian-claude-code-mcp
 ```
 ---
 
-## <span id="常见问题排查">常见问题排查</span>
+## 常见问题排查
 
 ### 问题速查表
 
@@ -623,7 +558,7 @@ npm install -g obsidian-claude-code-mcp
 | 笔记改了但AI不知道 | 索引未更新 | 设置里开启"Auto-reindex on save" |
 ---
 
-## <span id="按人群选型指南">按人群选型指南</span>
+## 按人群选型指南
 
 | 你是谁 | 推荐方案 | 月成本 | 理由 |
 |---|---|---|---|
@@ -655,35 +590,35 @@ npm install -g obsidian-claude-code-mcp
 ```
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. RAG是什么？为什么个人知识库需要它？
 
-RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私人笔记问题的核心技术 [citation:2]。原理三步骤：① Embed——每条笔记切分后用嵌入模型转成向量（捕捉语义的数值列表）；② Retrieve——你提问时，问题也被转成向量，系统找语义最接近的笔记片段；③ Generate——把这些片段作为上下文塞给大模型回答并附引用。RAG的优势：模型不需要重新训练，数据随时更新，回答有出处。对个人知识库来说，RAG是"让AI真正了解你"的关键 [citation:2]。
+RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私人笔记问题的核心技术。原理三步骤：① Embed——每条笔记切分后用嵌入模型转成向量（捕捉语义的数值列表）；② Retrieve——你提问时，问题也被转成向量，系统找语义最接近的笔记片段；③ Generate——把这些片段作为上下文塞给大模型回答并附引用。RAG的优势：模型不需要重新训练，数据随时更新，回答有出处。对个人知识库来说，RAG是"让AI真正了解你"的关键。
 
 ### 2. Obsidian+AI和Notion AI哪个更适合个人知识库？
 
-个人深度积累选Obsidian，团队协作选Notion。Obsidian数据自主权强（纯Markdown本地文件，零锁定），AI灵活度高（可接任何模型——本地Ollama/OpenAI/Claude/Gemini），插件生态2700+，完全免费（Sync可选$5/月）[citation:4]。Notion胜在实时协作和结构化数据库，但AI只能用Notion AI（每月$10附加费），数据存在云端 [citation:3]。关键差异：Obsidian的笔记是"你的文件"，Notion的笔记是"它的数据库" [citation:4]。
+个人深度积累选Obsidian，团队协作选Notion。Obsidian数据自主权强（纯Markdown本地文件，零锁定），AI灵活度高（可接任何模型——本地Ollama/OpenAI/Claude/Gemini），插件生态2700+，完全免费（Sync可选$5/月）。Notion胜在实时协作和结构化数据库，但AI只能用Notion AI（每月$10附加费），数据存在云端。关键差异：Obsidian的笔记是"你的文件"，Notion的笔记是"它的数据库"。
 
 ### 3. 完全不懂技术能搭建AI知识库吗？
 
-可以。三条路线按门槛从低到高：① NotebookLM（零门槛）——打开浏览器、上传文件、直接对话，完全免费零配置，但数据在Google云端；② AnythingLLM桌面版（低门槛）——下载安装包、5步向导、拖入文件夹即可，MIT开源60.4k stars，支持本地模型完全离线 [citation:21]；③ Obsidian+Copilot插件（中等门槛）——需安装Obsidian、开启社区插件、配置Ollama，约15分钟。最推荐非技术用户从NotebookLM开始 [citation:19]。
+可以。三条路线按门槛从低到高：① NotebookLM（零门槛）——打开浏览器、上传文件、直接对话，完全免费零配置，但数据在Google云端；② AnythingLLM桌面版（低门槛）——下载安装包、5步向导、拖入文件夹即可，MIT开源60.4k stars，支持本地模型完全离线；③ Obsidian+Copilot插件（中等门槛）——需安装Obsidian、开启社区插件、配置Ollama，约15分钟。最推荐非技术用户从NotebookLM开始。
 
 ### 4. 本地运行和云端方案哪个好？
 
-取决于优先级。本地方案（Obsidian+Ollama/AnythingLLM本地）：数据不出设备、零月费、可断网使用，但需要8GB+内存、首次配置有学习曲线、模型质量受硬件限制（14B模型需约10GB显存）。云端方案（NotebookLM/Notion AI/Mem）：零配置、随时访问、模型质量最高，但数据在第三方、有订阅费、需联网。建议：敏感数据用本地，一般笔记用云端。Obsidian的灵活之处在于同一套笔记既能接本地模型也能接云端API [citation:4]。
+取决于优先级。本地方案（Obsidian+Ollama/AnythingLLM本地）：数据不出设备、零月费、可断网使用，但需要8GB+内存、首次配置有学习曲线、模型质量受硬件限制（14B模型需约10GB显存）。云端方案（NotebookLM/Notion AI/Mem）：零配置、随时访问、模型质量最高，但数据在第三方、有订阅费、需联网。建议：敏感数据用本地，一般笔记用云端。Obsidian的灵活之处在于同一套笔记既能接本地模型也能接云端API。
 
 ### 5. 知识库多少笔记才有效果？
 
-质量比数量重要100倍。实测：50条有实质内容的笔记（每条200+字、含具体决策/数据/引用）就能产生有价值的问答；500条以上AI的"知识复利"开始显现（能跨笔记综合回答）；5000条以上进入"同事级"体验 [citation:4]。相反，5000条"开会了/讨论了/跟进"三行流水账，AI检索到的也是垃圾。关键原则：写笔记时多写"为什么"和"具体数据"，少写"待办"和"话题标记" [citation:5]。
+质量比数量重要100倍。实测：50条有实质内容的笔记（每条200+字、含具体决策/数据/引用）就能产生有价值的问答；500条以上AI的"知识复利"开始显现（能跨笔记综合回答）；5000条以上进入"同事级"体验。相反，5000条"开会了/讨论了/跟进"三行流水账，AI检索到的也是垃圾。关键原则：写笔记时多写"为什么"和"具体数据"，少写"待办"和"话题标记"。
 
 ### 6. AI回答会编造我的笔记里没有的内容吗？
 
-会，这是RAG的固有风险。当检索到的片段信息不够时，模型会"脑补"。防范方法：① 永远检查引用——好的工具（Copilot/NotebookLM/AnythingLLM）会显示答案来源；② 问题要具体——"上个月客户讨论定价时说了什么"比"那个定价的事"好10倍；③ 笔记写实质内容——含原始引文/决策/推理的笔记检索质量远高于标题党；④ 高可信场景用NotebookLM——它物理上无法回答笔记外的内容 [citation:23]。实测：带引用的答案可信度约85-90%，不带引用的约50-60%。
+会，这是RAG的固有风险。当检索到的片段信息不够时，模型会"脑补"。防范方法：① 永远检查引用——好的工具（Copilot/NotebookLM/AnythingLLM）会显示答案来源；② 问题要具体——"上个月客户讨论定价时说了什么"比"那个定价的事"好10倍；③ 笔记写实质内容——含原始引文/决策/推理的笔记检索质量远高于标题党；④ 高可信场景用NotebookLM——它物理上无法回答笔记外的内容。实测：带引用的答案可信度约85-90%，不带引用的约50-60%。
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 搭建AI知识库不是"装好工具就完了"——工具只是10%，剩下90%是**养成写"AI可读"笔记的习惯**。
 
@@ -700,121 +635,18 @@ RAG（Retrieval-Augmented Generation，检索增强生成）是让AI回答你私
 3. **AI不会让你变聪明，但会让你的知识"可被找到"。** 这才是知识管理的终极目标——不是存，而是用。
 ---
 
-<div class="cta-box">
-
 ### 🧠 开始搭建你的AI知识库
 
 1. **零门槛起步**：打开 NotebookLM（免费），上传你的第一篇文档，问它一个问题——今天就开始
 2. **评论区告诉我**：你目前用什么工具管理知识？最想解决的痛点是什么？
 3. **订阅本博客**：后续会出《Obsidian插件完全指南》和《Claude Code + MCP 实战》
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月26日。本文基于作者实测（Obsidian 1.5M+用户生态、AnythingLLM v1.12.1、Ollama本地部署）+ 多家评测机构数据（ToolChase Best AI Second Brain 2026、CortexHub Best AI Note Apps 2026、AIsoTools Best AI KM Tools 2026、NotebookLM Review 2026、Mem AI Review 2026、Think Different RAG Guide、InsiderLLM Obsidian Guide）。定价为2026年零售参考价，实际以官网实时报价为准。本文不含付费推广，所有推荐基于实测。本地运行大模型需要相应硬件，低配设备建议从云端方案起步。</small></p>
+**数据更新至：**2026年7月26日。本文基于作者实测（Obsidian 1.5M+用户生态、AnythingLLM v1.12.1、Ollama本地部署）+ 多家评测机构数据（ToolChase Best AI Second Brain 2026、CortexHub Best AI Note Apps 2026、AIsoTools Best AI KM Tools 2026、NotebookLM Review 2026、Mem AI Review 2026、Think Different RAG Guide、InsiderLLM Obsidian Guide）。定价为2026年零售参考价，实际以官网实时报价为准。本文不含付费推广，所有推荐基于实测。本地运行大模型需要相应硬件，低配设备建议从云端方案起步。
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/ai-bulk-seo-30-day-experiment">AI SEO 30天实验</a> · <a href="/posts/ai-solo-social-media-sop-2026">AI自媒体全自动化SOP</a> · <a href="/posts/ai-data-analysis-excel-to-charts">用AI做数据分析</a> · <a href="/posts/local-llm-deployment-guide-llama4-qwen3">本地部署开源大模型指南</a> · <a href="/posts/ai-search-vs-google-2026">AI搜索vs Google 2026</a></small></p>
+**相关阅读：** [AI SEO 30天实验](/posts/ai-bulk-seo-30-day-experiment) · [AI自媒体全自动化SOP](/posts/ai-solo-social-media-sop-2026) · [用AI做数据分析](/posts/ai-data-analysis-excel-to-charts) · [本地部署开源大模型指南](/posts/local-llm-deployment-guide-llama4-qwen3) · [AI搜索vs Google 2026](/posts/ai-search-vs-google-2026)
 
-<p><small><strong>工具官网：</strong> <a href="https://obsidian.md" target="_blank" rel="noopener">Obsidian</a> · <a href="https://ollama.com" target="_blank" rel="noopener">Ollama</a> · <a href="https://anythingllm.com" target="_blank" rel="noopener">AnythingLLM</a> · <a href="https://notebooklm.google.com" target="_blank" rel="noopener">NotebookLM</a> · <a href="https://mem.ai" target="_blank" rel="noopener">Mem AI</a> · <a href="https://heptabase.com" target="_blank" rel="noopener">Heptabase</a> · <a href="https://tana.inc" target="_blank" rel="noopener">Tana</a> · <a href="https://capacities.io" target="_blank" rel="noopener">Capacities</a> · <a href="https://notion.so" target="_blank" rel="noopener">Notion</a> · <a href="https://qdrant.tech" target="_blank" rel="noopener">Qdrant 向量数据库</a> · <a href="https://github.com/abdibrokhim/obsidian-claude-code-mcp" target="_blank" rel="noopener">obsidian-claude-code-mcp</a></small></p>
-
-<style>
-.reading-time {
-  background: #f0f9ff;
-  border-left: 4px solid #0ea5e9;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #0c4a6e;
-}
-.toc {
-  background: #fafbfc;
-  border: 1px solid #e4e6eb;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-}
-.toc a {
-  color: #0c4a6e;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #0ea5e9;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #fde68a;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.85em;
-}
-th {
-  background: #0ea5e9;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #e4e6eb;
-}
-tr:nth-child(even) {
-  background: #f0f9ff;
-}
-tr:hover {
-  background: #bae6fd;
-}
-blockquote {
-  border-left: 4px solid #6366f1;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #eef2ff;
-  font-style: italic;
-  color: #1e1b4b;
-}
-code {
-  background: #f1f3f5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-pre code {
-  background: none;
-  color: inherit;
-  padding: 0;
-}
-</style>
+**工具官网：** [Obsidian](https://obsidian.md) · [Ollama](https://ollama.com) · [AnythingLLM](https://anythingllm.com) · [NotebookLM](https://notebooklm.google.com) · [Mem AI](https://mem.ai) · [Heptabase](https://heptabase.com) · [Tana](https://tana.inc) · [Capacities](https://capacities.io) · [Notion](https://notion.so) · [Qdrant 向量数据库](https://qdrant.tech) · [obsidian-claude-code-mcp](https://github.com/abdibrokhim/obsidian-claude-code-mcp)

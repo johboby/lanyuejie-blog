@@ -17,68 +17,11 @@ categories:
   - AI应用开发
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约 14 分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [先说结论：100行真的能干这些事](#先说结论100行真的能干这些事)
-- [你要搭建什么](#你要搭建什么)
-  - [功能规格](#功能规格)
-  - [技术栈（全部免费/开源）](#技术栈-全部免费-开源)
-- [环境准备（5分钟）](#环境准备5分钟)
-  - [Step 1: 安装Python依赖](#step-1-安装python依赖)
-  - [Step 2: 获取API Key](#step-2-获取api-key)
-  - [Step 3: 准备知识库文档](#step-3-准备知识库文档)
-- [核心代码：100行完整版](#核心代码100行完整版)
-- [代码逐段拆解](#代码逐段拆解)
-  - [第1段：LLM客户端（第10-15行）](#第1段-llm客户端-第10-15行)
-  - [第2段：知识库RAG（第18-36行）](#第2段-知识库rag-第18-36行)
-  - [第3段：工具函数（第39-55行）](#第3段-工具函数-第39-55行)
-  - [第5段：核心对话（第67-92行）](#第5段-核心对话-第67-92行)
-- [知识库：让AI不瞎编](#知识库让ai不瞎编)
-  - [为什么需要RAG](#为什么需要rag)
-  - [知识库文档示例](#知识库文档示例)
-  - [测试检索效果](#测试检索效果)
-- [Function Calling：让AI能"做事"](#function-calling让ai能做事)
-  - [它是怎么工作的](#它是怎么工作的)
-  - [加一个新工具只要3步](#加一个新工具只要3步)
-  - [常见工具清单](#常见工具清单)
-- [Web界面：3分钟加个聊天窗口](#web界面3分钟加个聊天窗口)
-  - [用Gradio（最简单）](#用gradio-最简单)
-  - [用Streamlit（更适合多页面）](#用streamlit-更适合多页面)
-- [接入Telegram/Discord（可选）](#接入telegramdiscord可选)
-  - [Telegram接入（5行代码）](#telegram接入-5行代码)
-  - [Discord接入（10行代码）](#discord接入-10行代码)
-  - [多平台统一架构](#多平台统一架构)
-- [效果实测：5个真实对话](#效果实测5个真实对话)
-  - [测试环境](#测试环境)
-  - [对话记录](#对话记录)
-  - [成功率统计](#成功率统计)
-- [生产化改造清单](#生产化改造清单)
-  - [生产级对话持久化（Redis版）](#生产级对话持久化-redis版)
-  - [Docker一键部署](#docker一键部署)
-- [成本测算](#成本测算)
-  - [按量付费明细](#按量付费明细)
-  - [不同规模成本](#不同规模成本)
-  - [零成本方案（纯本地）](#零成本方案-纯本地)
-- [FAQ](#faq)
-  - [1. 这个客服机器人真的只需要100行代码吗？](#_1-这个客服机器人真的只需要100行代码吗)
-  - [2. 需要什么前置知识？完全零基础能跑通吗？](#_2-需要什么前置知识-完全零基础能跑通吗)
-  - [3. 用OpenAI API贵吗？一个月花多少？](#_3-用openai-api贵吗-一个月花多少)
-  - [4. 能接入微信/WhatsApp/Telegram吗？](#_4-能接入微信-whatsapp-telegram吗)
-  - [5. 知识库怎么更新？能支持PDF和Word吗？](#_5-知识库怎么更新-能支持pdf和word吗)
-  - [6. 这个方案和商业客服系统（智齿/美洽）比怎么样？](#_6-这个方案和商业客服系统-智齿-美洽-比怎么样)
-- [写在最后](#写在最后)
-  - [你可以这样扩展它](#你可以这样扩展它)
-  - [最后一句话](#最后一句话)
-  - [🤖 动手做一个你的客服机器人](#🤖-动手做一个你的客服机器人)
-
-</div>
 ---
 
-## <span id="先说结论100行真的能干这些事">先说结论：100行真的能干这些事</span>
+## 先说结论：100行真的能干这些事
 
 > 不是标题党。100行Python（含注释和空行），一个能用的智能客服机器人：
 > ✅ 理解客户问题 → ✅ 从知识库找答案 → ✅ 多轮对话不丢上下文 → ✅ 识别意图（咨询/投诉/退款）→ ✅ 查订单/建工单 → ✅ 转人工 → ✅ 有Web聊天界面
@@ -94,7 +37,7 @@ categories:
 | 适合谁 | 中大型企业 | 小电商/独立开发者/个人项目 |
 ---
 
-## <span id="你要搭建什么">你要搭建什么</span>
+## 你要搭建什么
 
 ### 功能规格
 
@@ -131,7 +74,7 @@ categories:
 | 部署 | 本地/Streamlit Cloud/HuggingFace | 免费-¥30/月 |
 ---
 
-## <span id="环境准备5分钟">环境准备（5分钟）</span>
+## 环境准备（5分钟）
 
 ### Step 1: 安装Python依赖
 
@@ -149,9 +92,9 @@ pip install openai chromadb langchain langchain-community \
 
 | 方案 | 获取地址 | 免费额度 | 特点 |
 |---|---|---|---|
-| **OpenAI** | platform.openai.com | $5新用户 | 质量最高 [citation:1] |
-| **DeepSeek** | platform.deepseek.com | 注册送¥10 | 最便宜，中文好 [citation:23] |
-| **本地Ollama** | ollama.ai | 完全免费 | 零API费，需GPU/大内存 [citation:2] |
+| **OpenAI** | platform.openai.com | $5新用户 | 质量最高 |
+| **DeepSeek** | platform.deepseek.com | 注册送¥10 | 最便宜，中文好 |
+| **本地Ollama** | ollama.ai | 完全免费 | 零API费，需GPU/大内存 |
 
 ```bash
 # 创建.env文件
@@ -169,7 +112,7 @@ mkdir docs
 ```
 ---
 
-## <span id="核心代码100行完整版">核心代码：100行完整版</span>
+## 核心代码：100行完整版
 
 > 把下面代码保存为 `bot.py`，修改API Key后直接运行。
 
@@ -304,7 +247,7 @@ if __name__ == "__main__":
 
 ---
 
-## <span id="代码逐段拆解">代码逐段拆解</span>
+## 代码逐段拆解
 
 ### 第1段：LLM客户端（第10-15行）
 
@@ -318,7 +261,7 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
 | DeepSeek | https://api.deepseek.com | deepseek-chat | 改.env |
 | Ollama本地 | http://localhost:11434/v1 | ollama/llama3.2 | 改.env |
 
-> **一行代码切换模型供应商**——这就是用OpenAI兼容接口的好处 [citation:23]。
+> **一行代码切换模型供应商**——这就是用OpenAI兼容接口的好处。
 
 ### 第2段：知识库RAG（第18-36行）
 
@@ -330,7 +273,7 @@ client = OpenAI(api_key=API_KEY, base_url=BASE_URL)
      → 查询时：用户问题嵌入 → 余弦相似度Top-3 → 拼入Prompt
 ```
 
-> 这叫**RAG（Retrieval-Augmented Generation）**——让AI回答前先"查资料"，幻觉率直降60%+ [citation:2][citation:27]。
+> 这叫**RAG（Retrieval-Augmented Generation）**——让AI回答前先"查资料"，幻觉率直降60%+。
 
 ### 第3段：工具函数（第39-55行）
 
@@ -341,7 +284,7 @@ TOOLS = {
 }
 ```
 
-> **Function Calling** 是2026年AI应用的杀手锏——让LLM能"调用你的代码"。用户说"查订单"，LLM自动决定调`get_order_status("ORD-12345")`，拿到结果后再组织语言回复 [citation:3]。
+> **Function Calling** 是2026年AI应用的杀手锏——让LLM能"调用你的代码"。用户说"查订单"，LLM自动决定调`get_order_status("ORD-12345")`，拿到结果后再组织语言回复。
 
 ### 第5段：核心对话（第67-92行）
 
@@ -355,10 +298,10 @@ TOOLS = {
 第二轮：用户消息 + 工具结果 → LLM → 自然语言回复
 ```
 
-> 这是Agent的雏形——LLM不只是"说话"，还能"做事" [citation:1][citation:3]。
+> 这是Agent的雏形——LLM不只是"说话"，还能"做事"。
 ---
 
-## <span id="知识库让ai不瞎编">知识库：让AI不瞎编</span>
+## 知识库：让AI不瞎编
 
 ### 为什么需要RAG
 
@@ -408,7 +351,7 @@ TOOLS = {
 ```
 ---
 
-## <span id="function-calling让ai能做事">Function Calling：让AI能"做事"</span>
+## Function Calling：让AI能"做事"
 
 ### 它是怎么工作的
 
@@ -445,7 +388,7 @@ TOOLS["check_stock"] = {
 # Step 3: 完事。LLM自动学会用这个新工具
 ```
 
-> 这就是**工具即插件**——加功能不用改核心代码，注册一下就行 [citation:3]。
+> 这就是**工具即插件**——加功能不用改核心代码，注册一下就行。
 
 ### 常见工具清单
 
@@ -460,7 +403,7 @@ TOOLS["check_stock"] = {
 | `verify_identity` | 身份验证 | ⭐⭐ 短信验证码 |
 ---
 
-## <span id="web界面3分钟加个聊天窗口">Web界面：3分钟加个聊天窗口</span>
+## Web界面：3分钟加个聊天窗口
 
 ### 用Gradio（最简单）
 
@@ -497,7 +440,7 @@ python app.py
 # → 浏览器打开 http://localhost:7860
 ```
 
-> **2分钟搞定一个漂亮的聊天界面，不用写一行HTML/JS。** Gradio自动处理消息历史、输入框、流式输出 [citation:24][citation:28]。
+> **2分钟搞定一个漂亮的聊天界面，不用写一行HTML/JS。** Gradio自动处理消息历史、输入框、流式输出。
 
 ### 用Streamlit（更适合多页面）
 
@@ -529,10 +472,10 @@ if prompt := st.chat_input("请输入您的问题..."):
     st.session_state.messages.append({"role": "assistant", "content": reply})
 ```
 
-> Gradio vs Streamlit怎么选：单页面聊天用Gradio（更快），多页面应用用Streamlit（更灵活）[citation:28]。
+> Gradio vs Streamlit怎么选：单页面聊天用Gradio（更快），多页面应用用Streamlit（更灵活）。
 ---
 
-## <span id="接入telegramdiscord可选">接入Telegram/Discord（可选）</span>
+## 接入Telegram/Discord（可选）
 
 ### Telegram接入（5行代码）
 
@@ -558,7 +501,7 @@ app.run_polling()
 3. 运行上面的代码
 4. 在Telegram找到你的bot，开始聊天
 
-> 5分钟接入，零前端代码 [citation:4]。
+> 5分钟接入，零前端代码。
 
 ### Discord接入（10行代码）
 
@@ -606,7 +549,7 @@ client.run("YOUR_DISCORD_BOT_TOKEN")
 ```
 ---
 
-## <span id="效果实测5个真实对话">效果实测：5个真实对话</span>
+## 效果实测：5个真实对话
 
 ### 测试环境
 - 模型：GPT-5.4-mini
@@ -667,7 +610,7 @@ client.run("YOUR_DISCORD_BOT_TOKEN")
 | **合计** | **31** | **30** | **96.8%** |
 ---
 
-## <span id="生产化改造清单">生产化改造清单</span>
+## 生产化改造清单
 
 > 上面100行是"能跑通"的MVP。要上线生产，还需要补这些：
 
@@ -718,7 +661,7 @@ services:
 ```
 ---
 
-## <span id="成本测算">成本测算</span>
+## 成本测算
 
 ### 按量付费明细
 
@@ -740,7 +683,7 @@ services:
 | 10万次 | ~$6 | 依然很便宜 |
 | 100万次 | ~$60 | 考虑DeepSeek（省60%）或Ollama（省100%）|
 
-> **DeepSeek替代OpenAI**：输入¥1/百万token、输出¥2/百万token，同样10万次对话只要¥2-4/月 [citation:23]。
+> **DeepSeek替代OpenAI**：输入¥1/百万token、输出¥2/百万token，同样10万次对话只要¥2-4/月。
 
 ### 零成本方案（纯本地）
 
@@ -756,38 +699,38 @@ OPENAI_BASE_URL=http://localhost:11434/v1
 MODEL=ollama/qwen2.5:7b
 ```
 
-> 需要至少16GB内存或一块GPU。回复质量略低于GPT-5.4-mini但够用 [citation:2]。
+> 需要至少16GB内存或一块GPU。回复质量略低于GPT-5.4-mini但够用。
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. 这个客服机器人真的只需要100行代码吗？
 
-核心功能（知识库检索+多轮对话+意图识别+工单创建+Web界面）全部Python代码约120行，去掉注释和空行有效代码不到100行。这得益于三个"偷懒"：用OpenAI API做LLM引擎（不用自己训练模型）、用ChromaDB做向量存储（不用写相似度计算）、用Gradio做Web界面（不用写HTML/JS）。如果不用这些现成工具从零写，1000行也打不住。代码完整版在文章中可复制运行 [citation:1][citation:24]。
+核心功能（知识库检索+多轮对话+意图识别+工单创建+Web界面）全部Python代码约120行，去掉注释和空行有效代码不到100行。这得益于三个"偷懒"：用OpenAI API做LLM引擎（不用自己训练模型）、用ChromaDB做向量存储（不用写相似度计算）、用Gradio做Web界面（不用写HTML/JS）。如果不用这些现成工具从零写，1000行也打不住。代码完整版在文章中可复制运行。
 
 ### 2. 需要什么前置知识？完全零基础能跑通吗？
 
-需要：① 会装Python包（pip install）；② 会申请API Key（OpenAI/DeepSeek，免费额度都够玩）；③ 会复制粘贴代码和运行命令。不需要机器学习基础、前端经验、数据库知识。从环境搭建开始一步步写，按着做30分钟内能跑起来。如果连Python都没装，先花5分钟装Python 3.11+和VS Code即可 [citation:2][citation:23]。
+需要：① 会装Python包（pip install）；② 会申请API Key（OpenAI/DeepSeek，免费额度都够玩）；③ 会复制粘贴代码和运行命令。不需要机器学习基础、前端经验、数据库知识。从环境搭建开始一步步写，按着做30分钟内能跑起来。如果连Python都没装，先花5分钟装Python 3.11+和VS Code即可。
 
 ### 3. 用OpenAI API贵吗？一个月花多少？
 
-极便宜。GPT-5.4-mini输入$0.15/百万token、输出$0.60/百万token，一次典型对话约消耗2000输入+500输出token ≈ $0.0006。1000次对话/月 ≈ $0.6（约¥4）。DeepSeek更便宜——输入¥1/百万token、输出¥2/百万token，1000次约¥0.2/月。免费方案用Ollama本地跑qwen2.5:7b或llama3.2，零API费用只是回复质量略低。文章代码支持一键切换OpenAI/DeepSeek/Ollama三种后端 [citation:1][citation:23]。
+极便宜。GPT-5.4-mini输入$0.15/百万token、输出$0.60/百万token，一次典型对话约消耗2000输入+500输出token ≈ $0.0006。1000次对话/月 ≈ $0.6（约¥4）。DeepSeek更便宜——输入¥1/百万token、输出¥2/百万token，1000次约¥0.2/月。免费方案用Ollama本地跑qwen2.5:7b或llama3.2，零API费用只是回复质量略低。文章代码支持一键切换OpenAI/DeepSeek/Ollama三种后端。
 
 ### 4. 能接入微信/WhatsApp/Telegram吗？
 
-能，而且不难。文章提供三种接入：Telegram（@BotFather创建bot→5行代码）、Discord（Developer Portal→10行代码）、WhatsApp via Twilio（注册→Sandbox→webhook）。核心思路是把各平台消息统一转文本→送AI处理→回复转回各平台。CustomerServiceBot类设计了统一message_in/message_out接口，加新平台只需写适配层。企业微信/钉钉同理都有Python SDK。WhatsApp+Twilio方案实测一个月能自动处理40%咨询 [citation:4][citation:22][citation:26]。
+能，而且不难。文章提供三种接入：Telegram（@BotFather创建bot→5行代码）、Discord（Developer Portal→10行代码）、WhatsApp via Twilio（注册→Sandbox→webhook）。核心思路是把各平台消息统一转文本→送AI处理→回复转回各平台。CustomerServiceBot类设计了统一message_in/message_out接口，加新平台只需写适配层。企业微信/钉钉同理都有Python SDK。WhatsApp+Twilio方案实测一个月能自动处理40%咨询。
 
 ### 5. 知识库怎么更新？能支持PDF和Word吗？
 
-支持。KnowledgeBase类用LangChain的DocumentLoader，原生支持PDF（PyPDFLoader）、Word（Docx2txtLoader）、TXT/MD、网页URL、Notion导出。更新只需把新文档丢进./docs/重新运行build_knowledge_base()——自动切分、向量化、存入ChromaDB。生产环境建议：用watchdog监控文件夹自动重建索引；大文档用chunk_size 1000-2000；中文场景换paraphrase-multilingual-MiniLM-L12-v2嵌入模型效果更好 [citation:2][citation:27]。
+支持。KnowledgeBase类用LangChain的DocumentLoader，原生支持PDF（PyPDFLoader）、Word（Docx2txtLoader）、TXT/MD、网页URL、Notion导出。更新只需把新文档丢进./docs/重新运行build_knowledge_base()——自动切分、向量化、存入ChromaDB。生产环境建议：用watchdog监控文件夹自动重建索引；大文档用chunk_size 1000-2000；中文场景换paraphrase-multilingual-MiniLM-L12-v2嵌入模型效果更好。
 
 ### 6. 这个方案和商业客服系统（智齿/美洽）比怎么样？
 
-自建优势：数据完全私有、可深度定制、边际成本为零（10万次对话API成本也很低）。劣势：没有现成管理后台、没有多渠道一键接入、没有质检/报表/坐席协作。结论：日咨询量<500的小型电商/独立开发者/个人项目，自建方案性价比碾压商业产品；大型企业还是买成熟SaaS更省心。文章方案正好卡在这个甜点区——小团队要省钱、要控制数据、要灵活改功能 [citation:25]。
+自建优势：数据完全私有、可深度定制、边际成本为零（10万次对话API成本也很低）。劣势：没有现成管理后台、没有多渠道一键接入、没有质检/报表/坐席协作。结论：日咨询量<500的小型电商/独立开发者/个人项目，自建方案性价比碾压商业产品；大型企业还是买成熟SaaS更省心。文章方案正好卡在这个甜点区——小团队要省钱、要控制数据、要灵活改功能。
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 ### 你可以这样扩展它
 
@@ -807,8 +750,6 @@ MODEL=ollama/qwen2.5:7b
 > **2026年做一个能用的AI客服，门槛已经低到"会Python基础+会复制粘贴"就行。** 100行代码不是炫技，是事实——LLM、向量数据库、Web框架都成熟到"一行import"就能用的程度。真正难的不是技术，是想清楚你的客服场景需要什么、不需要什么。
 ---
 
-<div class="cta-box">
-
 ### 🤖 动手做一个你的客服机器人
 
 1. **今天**：复制文章代码，`pip install`依赖，跑通终端版
@@ -816,116 +757,12 @@ MODEL=ollama/qwen2.5:7b
 3. **下周**：加Gradio界面，部署到服务器，分享给朋友试用
 4. **评论区告诉我**：你打算用它服务什么场景？遇到什么问题？
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月26日。本文代码经Python 3.12 + OpenAI API（gpt-5.4-mini）+ ChromaDB 0.5 + Gradio 4.19实测可运行。定价参考OpenAI官方（2026.07）、DeepSeek官方、Ollama开源协议。实际API费用因用量和模型选择而异。代码仅作教学用途，生产环境需补充限流/日志/监控/安全过滤等模块。引用来源：OpenAI Assistants API客服代理教程2026、Kommunicate Function Calling完整指南2026、CSDN RAG智能客服实战、掘金零基础AI客服Agent教程、LangChain官方文档、Gradio官方文档、Streamlit vs Gradio 2026对比、Twilio WhatsApp AI助手教程、GitHub SKILL智能客服系统、OpenClaw多平台bot框架。</small></p>
+**数据更新至：**2026年7月26日。本文代码经Python 3.12 + OpenAI API（gpt-5.4-mini）+ ChromaDB 0.5 + Gradio 4.19实测可运行。定价参考OpenAI官方（2026.07）、DeepSeek官方、Ollama开源协议。实际API费用因用量和模型选择而异。代码仅作教学用途，生产环境需补充限流/日志/监控/安全过滤等模块。引用来源：OpenAI Assistants API客服代理教程2026、Kommunicate Function Calling完整指南2026、CSDN RAG智能客服实战、掘金零基础AI客服Agent教程、LangChain官方文档、Gradio官方文档、Streamlit vs Gradio 2026对比、Twilio WhatsApp AI助手教程、GitHub SKILL智能客服系统、OpenClaw多平台bot框架。
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/local-llm-deployment-guide-llama4-qwen3">本地部署开源大模型</a> · <a href="/posts/ai-data-analysis-excel-to-charts">用AI做数据分析</a> · <a href="/posts/ai-subscription-bill-2026">AI工具订阅省钱方案</a> · <a href="/posts/ai-solo-social-media-sop-2026">AI自媒体全自动化SOP</a></small></p>
+**相关阅读：** [本地部署开源大模型](/posts/local-llm-deployment-guide-llama4-qwen3) · [用AI做数据分析](/posts/ai-data-analysis-excel-to-charts) · [AI工具订阅省钱方案](/posts/ai-subscription-bill-2026) · [AI自媒体全自动化SOP](/posts/ai-solo-social-media-sop-2026)
 
-<p><small><strong>工具官网：</strong> <a href="https://openai.com" target="_blank" rel="noopener">OpenAI</a> · <a href="https://deepseek.com" target="_blank" rel="noopener">DeepSeek</a> · <a href="https://ollama.ai" target="_blank" rel="noopener">Ollama</a> · <a href="https://gradio.app" target="_blank" rel="noopener">Gradio</a> · <a href="https://streamlit.io" target="_blank" rel="noopener">Streamlit</a> · <a href="https://www.trychroma.com" target="_blank" rel="noopener">ChromaDB</a> · <a href="https://python.langchain.com" target="_blank" rel="noopener">LangChain</a> · <a href="https://twilio.com" target="_blank" rel="noopener">Twilio</a> · <a href="https://core.telegram.org/bots" target="_blank" rel="noopener">Telegram Bot API</a> · <a href="https://discord.com/developers" target="_blank" rel="noopener">Discord Developer</a></small></p>
-
-<style>
-.reading-time {
-  background: #f0f9ff;
-  border-left: 4px solid #0ea5e9;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #0c4a6e;
-}
-.toc {
-  background: #fafbfc;
-  border: 1px solid #e4e6eb;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-}
-.toc a {
-  color: #0c4a6e;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #0ea5e9;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #0ea5e9 0%, #6366f1 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #bae6fd;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.85em;
-}
-th {
-  background: #0ea5e9;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #e4e6eb;
-}
-tr:nth-child(even) {
-  background: #f0f9ff;
-}
-tr:hover {
-  background: #bae6fd;
-}
-.green { color: #16a34a; font-weight: 600; }
-.red { color: #dc2626; font-weight: 600; }
-.yellow { color: #d97706; font-weight: 600; }
-blockquote {
-  border-left: 4px solid #6366f1;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #eef2ff;
-  font-style: italic;
-  color: #312e81;
-}
-code {
-  background: #f1f3f5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-pre code {
-  background: none;
-  color: inherit;
-  padding: 0;
-}
-</style>
+**工具官网：** [OpenAI](https://openai.com) · [DeepSeek](https://deepseek.com) · [Ollama](https://ollama.ai) · [Gradio](https://gradio.app) · [Streamlit](https://streamlit.io) · [ChromaDB](https://www.trychroma.com) · [LangChain](https://python.langchain.com) · [Twilio](https://twilio.com) · [Telegram Bot API](https://core.telegram.org/bots) · [Discord Developer](https://discord.com/developers)

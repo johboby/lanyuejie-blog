@@ -3,7 +3,7 @@ title: "AI 芯片与算力电力 2026：7200 亿美元资本开支买到了什�
 description: '从 NVIDIA Rubin 平台在 2026 年 3 月 GTC 上的七芯片量产、AMD MI355X 288GB 的正面挑战，到 hyperscaler 2026 年 7200-7450 亿美元的资本开支合计、IEA 全球数据中心耗电接近 500 TWh——AI 硬件与算力的军备竞赛已经进入"物理约束"阶段。这篇文章把芯片、封装、HBM、电力、土地五个瓶颈放在一起看。'
 date: 2026-10-24
 categories: [行业分析, 前沿观察]
-tags: [AI 芯片, NVIDIA Rubin, AMD MI355X, Huawei Ascend, 数据中心, 算力, 电力, 资本开支]
+tags: [AI芯片, NVIDIA Rubin, AMD MI355X, Huawei Ascend, 数据中心, 算力, 电力, 资本开支]
 enKeywords: "AI chip, NVIDIA Rubin, Blackwell, AMD MI355X, Huawei Ascend, HBM, data center power, hyperscaler capex"
 author: 蓝月亮
 ---

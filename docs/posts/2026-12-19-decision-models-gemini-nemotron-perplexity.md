@@ -15,23 +15,7 @@ categories:
   - 科技前沿
   - AI深度
 ---
-<p class="reading-time">⏱️ 阅读时间：约 14 分钟</p>
 
-<div class="toc">
-
-## 📑 目录
-
-- [先说结论](#先说结论)
-- [一、什么是决策模型](#一、什么是决策模型)
-- [二、48小时的三个信号](#二、48小时的三个信号)
-  - [2.1 Gemini Decision 2：云端全模态天花板](#_2-1-gemini-decision-2云端全模态天花板)
-  - [2.2 Nemotron 3.5 Decision 8B：开源的18毫秒](#_2-2-nemotron-35-decision-8b开源的18毫秒)
-  - [2.3 Perplexity Guardian 1 Decider：安全垂直](#_2-3-perplexity-guardian-1-decider安全垂直)
-- [三、为什么是"输出零收费"](#三、为什么是输出零收费)
-- [四、四大阵营全景](#四、四大阵营全景)
-- [五、这对Agent架构意味着什么](#五、这对agent架构意味着什么)
-- [六、普通开发者怎么用](#六、普通开发者怎么用)
-</div>
 
 ## 先说结论
 

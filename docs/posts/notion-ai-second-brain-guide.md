@@ -16,72 +16,11 @@ categories:
   - 知识管理
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约 16 分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [先说结论：2小时搭好，从此告别"收藏即遗忘"](#先说结论2小时搭好从此告别收藏即遗忘)
-- [为什么大多数"第二大脑"变成了墓地](#为什么大多数第二大脑变成了墓地)
-  - [问题从来不是存储，是检索](#问题从来不是存储-是检索)
-  - [传统系统的三个假设（都错了）](#传统系统的三个假设-都错了)
-- [Notion AI 2026：三个真正有用的能力](#notion-ai-2026三个真正有用的能力)
-  - [不是花哨功能，是改变工作方式的三种能力](#不是花哨功能-是改变工作方式的三种能力)
-- [架构设计：PARA + 6个数据库](#架构设计para--6个数据库)
-  - [核心方法论：PARA（Tiago Forte）](#核心方法论-para-tiago-forte)
-  - [我的6个数据库](#我的6个数据库)
-  - [数据库关系图](#数据库关系图)
-  - [每个数据库的关键属性](#每个数据库的关键属性)
-- [实操Step by Step（从零搭建）](#实操step-by-step从零搭建)
-  - [Step 1：创建主页面（5分钟）](#step-1-创建主页面-5分钟)
-  - [Step 2：创建6个数据库（20分钟）](#step-2-创建6个数据库-20分钟)
-  - [Step 3：设置视图（15分钟）](#step-3-设置视图-15分钟)
-  - [Step 4：安装Web Clipper（5分钟）](#step-4-安装web-clipper-5分钟)
-  - [Step 5：开启AI Autofill（10分钟）](#step-5-开启ai-autofill-10分钟)
-  - [Step 6：设置每周回顾（5分钟）](#step-6-设置每周回顾-5分钟)
-- [AI Autofill实战：让数据库自己填自己](#ai-autofill实战让数据库自己填自己)
-  - [5个最实用的Autofill属性](#_5个最实用的autofill属性)
-  - [Autofill注意事项](#autofill注意事项)
-- [AI Q&A：用自然语言检索一切](#ai-qa用自然语言检索一切)
-  - [使用方式](#使用方式)
-  - [实测效果](#实测效果)
-  - [提示：让AI回答更好的技巧](#提示-让ai回答更好的技巧)
-- [自动化公式：减少手动维护](#自动化公式减少手动维护)
-  - [3个必装公式](#_3个必装公式)
-  - [自动化触发器（Notion Automation）](#自动化触发器-notion-automation)
-- [每周回顾工作流](#每周回顾工作流)
-  - [我的15分钟回顾流程](#我的15分钟回顾流程)
-  - [回顾模板（直接复制用）](#回顾模板-直接复制用)
-- [Connectors：让Notion读你的Slack和GitHub](#connectors让notion读你的slack和github)
-  - [开启方式](#开启方式)
-  - [实际效果](#实际效果)
-- [模板免费分享](#模板免费分享)
-  - [模板包含](#模板包含)
-  - [导入方式](#导入方式)
-  - [导入后必做的5件事](#导入后必做的5件事)
-- [定价分析：免费版够不够](#定价分析免费版够不够)
-  - [2026年Notion定价一览](#_2026年notion定价一览)
-  - [免费版能力评估](#免费版能力评估)
-  - [我的建议](#我的建议)
-- [常见翻车与对策](#常见翻车与对策)
-- [FAQ](#faq)
-  - [1. 免费版Notion够用吗？需要升级Plus吗？](#_1-免费版notion够用吗-需要升级plus吗)
-  - [2. PARA是什么？为什么不用文件夹分类？](#_2-para是什么-为什么不用文件夹分类)
-  - [3. AI Autofill怎么设置？能自动做什么？](#_3-ai-autofill怎么设置-能自动做什么)
-  - [4. Notion AI会拿我的笔记去训练模型吗？](#_4-notion-ai会拿我的笔记去训练模型吗)
-  - [5. 和Obsidian/Logseq等本地工具比，Notion的AI优势在哪？](#_5-和obsidian-logseq等本地工具比-notion的ai优势在哪)
-  - [6. 模板能直接导入吗？导入后怎么适配我的内容？](#_6-模板能直接导入吗-导入后怎么适配我的内容)
-- [写在最后](#写在最后)
-  - [三个核心认知](#三个核心认知)
-  - [你的行动清单](#你的行动清单)
-  - [最后一句话](#最后一句话)
-  - [🧠 开始搭建你的第二大脑](#🧠-开始搭建你的第二大脑)
-
-</div>
 ---
 
-## <span id="先说结论2小时搭好从此告别收藏即遗忘">先说结论：2小时搭好，从此告别"收藏即遗忘"</span>
+## 先说结论：2小时搭好，从此告别"收藏即遗忘"
 
 > 过去3年我试过Obsidian、Logseq、Roam、甚至自建Wiki——最后留在Notion。不是因为它功能最强，而是**2026年的Notion AI让"记笔记"变成了"养一个会自己长大的知识库"**。
 
@@ -98,7 +37,7 @@ categories:
 
 ---
 
-## <span id="为什么大多数第二大脑变成了墓地">为什么大多数"第二大脑"变成了墓地</span>
+## 为什么大多数"第二大脑"变成了墓地
 
 ### 问题从来不是存储，是检索
 
@@ -115,7 +54,7 @@ categories:
   关键词搜索 = 字符串匹配 ≠ 语义理解
 ```
 
-> **2026年的解法：Notion AI把整个工作区变成了"可问的"——你不用记得存在哪，问它就行** [citation:2]。
+> **2026年的解法：Notion AI把整个工作区变成了"可问的"——你不用记得存在哪，问它就行**。
 
 ### 传统系统的三个假设（都错了）
 
@@ -125,10 +64,10 @@ categories:
 | 人会正确分类 | 一个笔记到底属于"工作"还是"学习"？纠结 |
 | 人会手动连接 | 200条笔记时能连，20000条时放弃 |
 
-> Notion AI不要求你"正确分类"——它直接读全文语义，你问什么它找什么 [citation:2][citation:7]。
+> Notion AI不要求你"正确分类"——它直接读全文语义，你问什么它找什么。
 ---
 
-## <span id="notion-ai-2026三个真正有用的能力">Notion AI 2026：三个真正有用的能力</span>
+## Notion AI 2026：三个真正有用的能力
 
 ### 不是花哨功能，是改变工作方式的三种能力
 
@@ -151,7 +90,7 @@ Notion AI:
   - 风险：技术资源不足（标注为High）
 ```
 
-> **它不只搜Notion页面，还能搜Slack消息、Google Drive文档、GitHub Issue（需开启Connectors）** [citation:1][citation:3][citation:7]。
+> **它不只搜Notion页面，还能搜Slack消息、Google Drive文档、GitHub Issue（需开启Connectors）**。
 
 #### ② AI Autofill —— 数据库字段自动填
 
@@ -169,7 +108,7 @@ Notion AI:
   原本手动标注需要2小时 → AI Autofill 5分钟搞定
 ```
 
-> 这是2026年Notion最被低估的功能。它把"数据库"变成了"活的语义仪表盘" [citation:7][citation:27][citation:31]。
+> 这是2026年Notion最被低估的功能。它把"数据库"变成了"活的语义仪表盘"。
 
 #### ③ Custom Agents —— 多步自动化
 
@@ -187,10 +126,10 @@ Notion AI:
 你做的工作：创建Agent（15分钟，只做一次）
 ```
 
-> Custom Agents 2026年2月发布，5月4日起用Notion Credits计费 [citation:1][citation:6][citation:27]。
+> Custom Agents 2026年2月发布，5月4日起用Notion Credits计费。
 ---
 
-## <span id="架构设计para--6个数据库">架构设计：PARA + 6个数据库</span>
+## 架构设计：PARA + 6个数据库
 
 ### 核心方法论：PARA（Tiago Forte）
 
@@ -207,7 +146,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
   而是"按用途取"（这个东西服务于哪个项目/领域？）
 ```
 
-> PARA不是我的发明，是Tiago Forte的经典方法论。Notion是实现它的最佳工具 [citation:4][citation:26][citation:30]。
+> PARA不是我的发明，是Tiago Forte的经典方法论。Notion是实现它的最佳工具。
 
 ### 我的6个数据库
 
@@ -284,7 +223,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 | 明日计划 | Rich Text | 明天要做什么 |
 ---
 
-## <span id="实操step-by-step从零搭建">实操Step by Step（从零搭建）</span>
+## 实操Step by Step（从零搭建）
 
 ### Step 1：创建主页面（5分钟）
 
@@ -317,7 +256,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 → AI自动创建数据库+属性+视图
 ```
 
-> Build模式是2026年Notion最大的更新之一——用自然语言描述需求，AI自动建库 [citation:6][citation:27]。
+> Build模式是2026年Notion最大的更新之一——用自然语言描述需求，AI自动建库。
 
 **手动方式（不用AI）：**
 
@@ -362,7 +301,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 4. 手机端用Notion App的"Quick Note"功能 → 也指向Inbox
 ```
 
-> 目标：**任何设备、任何时刻，想到什么/看到什么 → 1秒进入Inbox** [citation:26]。
+> 目标：**任何设备、任何时刻，想到什么/看到什么 → 1秒进入Inbox**。
 
 ### Step 5：开启AI Autofill（10分钟）
 
@@ -380,7 +319,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 - "AI行动建议"：提示词"基于这条笔记，建议下一步做什么"
 ```
 
-> 实测效果：200条历史笔记，AI Autofill全部填充耗时约5分钟。手动做同样的事需要2小时+ [citation:7][citation:27][citation:31]。
+> 实测效果：200条历史笔记，AI Autofill全部填充耗时约5分钟。手动做同样的事需要2小时+。
 
 ### Step 6：设置每周回顾（5分钟）
 
@@ -395,7 +334,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 ```
 ---
 
-## <span id="ai-autofill实战让数据库自己填自己">AI Autofill实战：让数据库自己填自己</span>
+## AI Autofill实战：让数据库自己填自己
 
 ### 5个最实用的Autofill属性
 
@@ -469,7 +408,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 | 不想每条都跑 | 设为"仅手动触发"而非"自动"（属性设置里改）|
 ---
 
-## <span id="ai-qa用自然语言检索一切">AI Q&A：用自然语言检索一切</span>
+## AI Q&A：用自然语言检索一切
 
 ### 使用方式
 
@@ -504,7 +443,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 > 原则：**问题越具体，AI检索越精准**。它是在你的内容里找答案，不是在编。
 ---
 
-## <span id="自动化公式减少手动维护">自动化公式：减少手动维护</span>
+## 自动化公式：减少手动维护
 
 ### 3个必装公式
 
@@ -565,10 +504,10 @@ Archives   → 已完成/已放弃的东西（历史存档）
 设置4: 每周一早上 → 自动创建"本周计划"页面
 ```
 
-> Notion Automation在Free版有限额（每月几次），Plus版无限制 [citation:29][citation:32]。
+> Notion Automation在Free版有限额（每月几次），Plus版无限制。
 ---
 
-## <span id="每周回顾工作流">每周回顾工作流</span>
+## 每周回顾工作流
 
 ### 我的15分钟回顾流程
 
@@ -626,7 +565,7 @@ Archives   → 已完成/已放弃的东西（历史存档）
 ```
 ---
 
-## <span id="connectors让notion读你的slack和github">Connectors：让Notion读你的Slack和GitHub</span>
+## Connectors：让Notion读你的Slack和GitHub
 
 ### 开启方式
 
@@ -645,10 +584,10 @@ Settings → Connections → Add Connector
 | "这个bug谁在修？" | GitHub Issues | 直接告诉你Assignee和进度 |
 | "上次1on1聊了什么？" | Notion会议笔记 + Slack DM | 综合给出要点 |
 
-> **注意：Connectors需要Business/Enterprise计划**（$20/用户/月）。个人用户免费版用不到，但不影响核心的第二大脑功能 [citation:1][citation:7][citation:29]。
+> **注意：Connectors需要Business/Enterprise计划**（$20/用户/月）。个人用户免费版用不到，但不影响核心的第二大脑功能。
 ---
 
-## <span id="模板免费分享">模板免费分享</span>
+## 模板免费分享
 
 ### 模板包含
 
@@ -690,7 +629,7 @@ Settings → Connections → Add Connector
 > **30分钟适配完毕，开始往里填内容。**
 ---
 
-## <span id="定价分析免费版够不够">定价分析：免费版够不够</span>
+## 定价分析：免费版够不够
 
 ### 2026年Notion定价一览
 
@@ -701,7 +640,7 @@ Settings → Connections → Add Connector
 | **Business** | $20/人/月 | AI Agent + Connectors + 高级功能 | 企业团队 |
 | **Enterprise** | 定制 | 全部 + 安全管控 | 大公司 |
 
-> 数据来源：Notion官方定价页2026年7月 [citation:29][citation:32]。
+> 数据来源：Notion官方定价页2026年7月。
 
 ### 免费版能力评估
 
@@ -738,7 +677,7 @@ Settings → Connections → Add Connector
 ```
 ---
 
-## <span id="常见翻车与对策">常见翻车与对策</span>
+## 常见翻车与对策
 
 | 翻车场景 | 症状 | 对策 |
 |---|---|---|
@@ -752,27 +691,27 @@ Settings → Connections → Add Connector
 | **链接断裂** | 搬动页面后Relation失效 | 用"Linked View"而非复制粘贴 |
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. 免费版Notion够用吗？需要升级Plus吗？
 
-对纯个人使用，免费版完全够用。2026年免费版支持无限页面和区块、7天版本历史、AI功能试用额度、最多10位访客。AI Autofill有试用额度，个人轻度使用基本够。需要升级Plus（$10/月）的信号：① AI Autofill大量使用超过免费额度；② 要和多人协作（>10位访客）；③ 需要30天版本历史；④ 需要发布网站去Notion品牌。建议先用免费版跑满2周，AI不够用再升级。绝大多数个人用户免费版就够 [citation:29][citation:32]。
+对纯个人使用，免费版完全够用。2026年免费版支持无限页面和区块、7天版本历史、AI功能试用额度、最多10位访客。AI Autofill有试用额度，个人轻度使用基本够。需要升级Plus（$10/月）的信号：① AI Autofill大量使用超过免费额度；② 要和多人协作（>10位访客）；③ 需要30天版本历史；④ 需要发布网站去Notion品牌。建议先用免费版跑满2周，AI不够用再升级。绝大多数个人用户免费版就够。
 
 ### 2. PARA是什么？为什么不用文件夹分类？
 
-PARA是Tiago Forte提出的四大分类法：Projects（项目/有截止日）→ Areas（领域/长期责任）→ Resources（资源/参考资料）→ Archives（归档/已完成）。它比文件夹好是因为：文件夹"按来源存"（文章/书摘/笔记分三个文件夹），PARA"按用途取"（这个笔记服务于哪个项目/领域？）。当你想"我在做XX项目需要什么资料"时PARA直接告诉你，文件夹要翻三个地方。加上Notion AI语义搜索后价值更大——AI能按"含义"跨数据库检索，不再依赖你记得路径 [citation:2][citation:26][citation:30]。
+PARA是Tiago Forte提出的四大分类法：Projects（项目/有截止日）→ Areas（领域/长期责任）→ Resources（资源/参考资料）→ Archives（归档/已完成）。它比文件夹好是因为：文件夹"按来源存"（文章/书摘/笔记分三个文件夹），PARA"按用途取"（这个笔记服务于哪个项目/领域？）。当你想"我在做XX项目需要什么资料"时PARA直接告诉你，文件夹要翻三个地方。加上Notion AI语义搜索后价值更大——AI能按"含义"跨数据库检索，不再依赖你记得路径。
 
 ### 3. AI Autofill怎么设置？能自动做什么？
 
-AI Autofill是Notion数据库的属性类型。设置：打开数据库→添加新属性→类型选"AI autofill"→写提示词→选择读取哪些属性。实用场景：① 自动摘要（读取正文→生成2句摘要）；② 自动标签（读取内容→分配分类标签）；③ 自动优先级（读取描述和截止日→评P0/P1/P2）；④ 自动行动项（读取会议记录→提取待办）；⑤ 自动SEO标题（读取标题+分类→生成优化标题）。实测200条笔记开启Autofill后，原本2小时的手动标注变"点一下全部生成"。注意每次运行消耗AI额度，大量数据建议分批处理 [citation:7][citation:27][citation:31]。
+AI Autofill是Notion数据库的属性类型。设置：打开数据库→添加新属性→类型选"AI autofill"→写提示词→选择读取哪些属性。实用场景：① 自动摘要（读取正文→生成2句摘要）；② 自动标签（读取内容→分配分类标签）；③ 自动优先级（读取描述和截止日→评P0/P1/P2）；④ 自动行动项（读取会议记录→提取待办）；⑤ 自动SEO标题（读取标题+分类→生成优化标题）。实测200条笔记开启Autofill后，原本2小时的手动标注变"点一下全部生成"。注意每次运行消耗AI额度，大量数据建议分批处理。
 
 ### 4. Notion AI会拿我的笔记去训练模型吗？
 
-不会。Notion官方明确声明：AI不会使用你的数据训练模型，除非你主动选择加入数据共享计划。Notion与AI子处理器有合同协议禁止将客户数据用于训练。数据全程加密。企业用户还有SAML SSO、审计日志、SCIM等安全控制。实操：Settings→AI→关闭"Improve AI models with my data"（默认就是关的）。但敏感信息（密码/身份证/财务详情）仍建议不要存Notion——任何云端工具都有泄露风险 [citation:1][citation:29]。
+不会。Notion官方明确声明：AI不会使用你的数据训练模型，除非你主动选择加入数据共享计划。Notion与AI子处理器有合同协议禁止将客户数据用于训练。数据全程加密。企业用户还有SAML SSO、审计日志、SCIM等安全控制。实操：Settings→AI→关闭"Improve AI models with my data"（默认就是关的）。但敏感信息（密码/身份证/财务详情）仍建议不要存Notion——任何云端工具都有泄露风险。
 
 ### 5. 和Obsidian/Logseq等本地工具比，Notion的AI优势在哪？
 
-核心差异：Notion的AI是"云端原生"——直接在页面和数据库里运行，不需要插件/配置/本地模型。Obsidian要装Copilot/Ollama插件才能用AI，且本地模型质量不如云端大模型。Notion AI 2026三大独家能力：① AI Autofill（数据库字段自动填充）Obsidian没有对等功能；② Connectors（跨Slack/GDrive/GitHub检索）本地工具做不到；③ Custom Agents（多步自动化）。劣势：Notion是云端（离线受限、数据在别人服务器），Obsidian是纯本地（隐私最强、可离线）。选Notion如果你想要开箱即用的AI、不排斥云端。选Obsidian如果你极度重视隐私、愿意折腾插件 [citation:2][citation:7]。
+核心差异：Notion的AI是"云端原生"——直接在页面和数据库里运行，不需要插件/配置/本地模型。Obsidian要装Copilot/Ollama插件才能用AI，且本地模型质量不如云端大模型。Notion AI 2026三大独家能力：① AI Autofill（数据库字段自动填充）Obsidian没有对等功能；② Connectors（跨Slack/GDrive/GitHub检索）本地工具做不到；③ Custom Agents（多步自动化）。劣势：Notion是云端（离线受限、数据在别人服务器），Obsidian是纯本地（隐私最强、可离线）。选Notion如果你想要开箱即用的AI、不排斥云端。选Obsidian如果你极度重视隐私、愿意折腾插件。
 
 ### 6. 模板能直接导入吗？导入后怎么适配我的内容？
 
@@ -780,7 +719,7 @@ AI Autofill是Notion数据库的属性类型。设置：打开数据库→添加
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 ### 三个核心认知
 
@@ -806,8 +745,6 @@ AI Autofill是Notion数据库的属性类型。设置：打开数据库→添加
 > **工具再好，空的系统 = 空的脑子。今天花2小时搭好框架，明天开始往里填第一条笔记——第二大脑是从"第一条"开始生长的，不是从"完美"开始的。**
 ---
 
-<div class="cta-box">
-
 ### 🧠 开始搭建你的第二大脑
 
 1. **现在**：复制文章模板到你的Notion工作区
@@ -815,116 +752,12 @@ AI Autofill是Notion数据库的属性类型。设置：打开数据库→添加
 3. **这周**：每天往Inbox丢3条东西，周五做一次回顾
 4. **评论区告诉我**：你搭好了吗？遇到什么问题？
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月26日。本文基于Notion官方文档（2026.07）、Tiago Forte PARA方法论、Notion AI 2026三大模式实测、AI Nexis Lab第二大脑架构分析、Notion伴侣PARA搭建指南、ProductiveTemply PARA模板评测、Minssam AI Workers实测、腾讯云开发者Notion指南、Fengniii Custom Agents教程。Notion定价和功能可能随时变化，请以官网实时信息为准。本文不含付费推广，模板为作者原创免费分享。AI Autofill效果因内容质量和提示词而异，建议先小批量测试再全量运行。</small></p>
+**数据更新至：**2026年7月26日。本文基于Notion官方文档（2026.07）、Tiago Forte PARA方法论、Notion AI 2026三大模式实测、AI Nexis Lab第二大脑架构分析、Notion伴侣PARA搭建指南、ProductiveTemply PARA模板评测、Minssam AI Workers实测、腾讯云开发者Notion指南、Fengniii Custom Agents教程。Notion定价和功能可能随时变化，请以官网实时信息为准。本文不含付费推广，模板为作者原创免费分享。AI Autofill效果因内容质量和提示词而异，建议先小批量测试再全量运行。
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/ai-personal-knowledge-base-2026">AI知识库搭建：Obsidian+Ollama方案</a> · <a href="/posts/ai-subscription-bill-2026">AI工具订阅省钱方案</a> · <a href="/posts/ai-data-analysis-excel-to-charts">用AI做数据分析</a> · <a href="/posts/ai-solo-social-media-sop-2026">AI自媒体全自动化SOP</a> · <a href="/posts/python-ai-customer-service-bot">Python+AI客服机器人</a></small></p>
+**相关阅读：** [AI知识库搭建：Obsidian+Ollama方案](/posts/ai-personal-knowledge-base-2026) · [AI工具订阅省钱方案](/posts/ai-subscription-bill-2026) · [用AI做数据分析](/posts/ai-data-analysis-excel-to-charts) · [AI自媒体全自动化SOP](/posts/ai-solo-social-media-sop-2026) · [Python+AI客服机器人](/posts/python-ai-customer-service-bot)
 
-<p><small><strong>工具官网：</strong> <a href="https://notion.com" target="_blank" rel="noopener">Notion</a> · <a href="https://notion.com/product/ai" target="_blank" rel="noopener">Notion AI</a> · <a href="https://notion.com/pricing" target="_blank" rel="noopener">Notion Pricing</a> · <a href="https://chromewebstore.google.com/detail/notion-web-clipper" target="_blank" rel="noopener">Notion Web Clipper</a> · <a href="https://notionsecondbrain.com" target="_blank" rel="noopener">Notion Second Brain Template</a> · <a href="https://fortelabs.com" target="_blank" rel="noopener">Tiago Forte / PARA方法论</a></small></p>
-
-<style>
-.reading-time {
-  background: #fdf2f8;
-  border-left: 4px solid #ec4899;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #831843;
-}
-.toc {
-  background: #fafbfc;
-  border: 1px solid #e4e6eb;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-}
-.toc a {
-  color: #831843;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #ec4899;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #ec4899 0%, #8b5cf6 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #fce7f3;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.85em;
-}
-th {
-  background: #ec4899;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #e4e6eb;
-}
-tr:nth-child(even) {
-  background: #fdf2f8;
-}
-tr:hover {
-  background: #fbcfe8;
-}
-.green { color: #16a34a; font-weight: 600; }
-.red { color: #dc2626; font-weight: 600; }
-.yellow { color: #d97706; font-weight: 600; }
-blockquote {
-  border-left: 4px solid #8b5cf6;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #f5f3ff;
-  font-style: italic;
-  color: #3b0764;
-}
-code {
-  background: #f1f3f5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-pre code {
-  background: none;
-  color: inherit;
-  padding: 0;
-}
-</style>
+**工具官网：** [Notion](https://notion.com) · [Notion AI](https://notion.com/product/ai) · [Notion Pricing](https://notion.com/pricing) · [Notion Web Clipper](https://chromewebstore.google.com/detail/notion-web-clipper) · [Notion Second Brain Template](https://notionsecondbrain.com) · [Tiago Forte / PARA方法论](https://fortelabs.com)

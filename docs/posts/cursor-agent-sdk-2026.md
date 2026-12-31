@@ -3,7 +3,7 @@ title: 'Cursor 的 Agent SDK：把"智能体"变成"代码文件夹"'
 description: 'Cursor 正式发布 Agent SDK——允许开发者以代码文件夹的形式定义智能体，用评估测试它，然后一条命令部署到 Cursor 或自有基础设施。官方用它构建了自己的 Bugbot、Security Reviewer、Rollouts 三个托管智能体。这篇文章写的是 Agent SDK 背后一个真正重要的产品判断：智能体不再是一段提示词，而是一个可以被版本管理、被测试、被部署的软件项目。'
 date: 2026-11-23
 categories: [前沿观察, 行业分析]
-tags: [Cursor, Agent SDK, agentic coding, 智能体, 产品设计, AI 编程]
+tags: [Cursor, Agent SDK, Agentic Coding, 智能体, 产品设计, AI编程]
 enKeywords: "Cursor, Agent SDK, agent as code, agentic coding, AI programming, deployment"
 author: 蓝月亮
 ---

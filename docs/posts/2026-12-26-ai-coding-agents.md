@@ -7,7 +7,7 @@ tags:
   - AI编程
   - 代理
   - Copilot
-  - ClaudeCode
+  - Claude Code
   - Cursor
   - 开发工具
   - 任务完成率

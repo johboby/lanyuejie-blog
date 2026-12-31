@@ -14,67 +14,11 @@ categories:
   - 效率方法论
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约15分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [先说结论：工具越少，系统越强](#先说结论工具越少系统越强)
-- [我的工具进化史：从47个到8个](#我的工具进化史从47个到8个)
-  - [三个阶段](#三个阶段)
-  - [关键转折点](#关键转折点)
-- [核心8个App全景图](#核心8个app全景图)
-  - [全景一览](#全景一览)
-  - [分类矩阵](#分类矩阵)
-- [深度拆解：每个工具为什么留下](#深度拆解每个工具为什么留下)
-  - [① Obsidian —— 写作+知识库（核心中的核心）](#_1-obsidian-——-写作-知识库-核心中的核心)
-  - [② Things 3 —— 任务管理（执行引擎）](#_2-things-3-——-任务管理-执行引擎)
-  - [③ Fantastical —— 日历（时间的地图）](#_3-fantastical-——-日历-时间的地图)
-  - [④ 1Password —— 密码管理（安全基石）](#_4-1password-——-密码管理-安全基石)
-  - [⑤ Notion —— 团队协作/轻量数据库（唯一保留的"多功能"工具）](#_5-notion-——-团队协作-轻量数据库-唯一保留的-多功能-工具)
-  - [⑥ Ledger —— 财务管理（开源极简）](#_6-ledger-——-财务管理-开源极简)
-  - [⑦ AutoSleep —— 健康追踪（睡眠+运动）](#_7-autosleep-——-健康追踪-睡眠-运动)
-  - [⑧ Signal —— 通讯（隐私优先）](#_8-signal-——-通讯-隐私优先)
-- [数据流设计：8个工具如何协同](#数据流设计8个工具如何协同)
-  - [核心数据流（信息如何流动）](#核心数据流-信息如何流动)
-  - [三个关键数据流规则](#三个关键数据流规则)
-  - [典型场景的完整流程](#典型场景的完整流程)
-- [删除名单：被我淘汰的47个工具](#删除名单被我淘汰的47个工具)
-  - [按类别统计](#按类别统计)
-  - [最"痛"的删除决定（Top 5）](#最-痛-的删除决定-top-5)
-  - ["删除测试"方法论](#删除测试-方法论)
-- [极简工具主义的5条原则](#极简工具主义的5条原则)
-  - [原则一：一个工具一个核心用途](#原则一-一个工具一个核心用途)
-  - [原则二：数据流优先于功能](#原则二-数据流优先于功能)
-  - [原则三：本地优先 > 云端优先](#原则三-本地优先-云端优先)
-  - [原则四：订阅焦虑 < 一次性付费 < 免费开源](#原则四-订阅焦虑-一次性付费-免费开源)
-  - [原则五：工具适应你，不是你适应工具](#原则五-工具适应你-不是你适应工具)
-- [不同角色的工具栈建议](#不同角色的工具栈建议)
-  - [不是所有人都该用我的8个](#不是所有人都该用我的8个)
-  - [通用骨架（任何人都能用）](#通用骨架-任何人都能用)
-- [AI层的正确用法](#ai层的正确用法)
-  - [AI不是第9个App，是"水电煤"](#ai不是第9个app-是-水电煤)
-  - [AI在我的8工具系统中的嵌入点](#ai在我的8工具系统中的嵌入点)
-- [季度审计SOP](#季度审计sop)
-  - [每90天做一次"工具健康检查"](#每90天做一次-工具健康检查)
-  - [最近一次审计记录（2026 Q2）](#最近一次审计记录-2026-q2)
-- [FAQ](#faq)
-  - [1. 为什么不用All-in-One工具（如Notion万能论）？](#_1-为什么不用all-in-one工具-如notion万能论)
-  - [2. 8个App不会太少了？有些场景覆盖不到吧？](#_2-8个app不会太少了-有些场景覆盖不到吧)
-  - [3. 如何处理"工具切换"的认知开销？](#_3-如何处理-工具切换-的认知开销)
-  - [4. 团队协作怎么办？个人工具和团队工具冲突时选哪个？](#_4-团队协作怎么办-个人工具和团队工具冲突时选哪个)
-  - [5. AI工具不算在这8个里吗？](#_5-ai工具不算在这8个里吗)
-  - [6. 多久做一次工具审计？怎么判断该删掉什么？](#_6-多久做一次工具审计-怎么判断该删掉什么)
-- [写在最后](#写在最后)
-  - [三个值得记住的数字](#三个值得记住的数字)
-  - [最后一句话](#最后一句话)
-  - [🧹 你的工具断舍离，从今天开始](#🧹-你的工具断舍离-从今天开始)
-
-</div>
 ---
 
-## <span id="先说结论工具越少系统越强">先说结论：工具越少，系统越强</span>
+## 先说结论：工具越少，系统越强
 
 > 2023年我的手机有63个App、电脑有89个程序。2026年的今天，**我只有8个App管理全部生活和工作**——写作、任务、日历、笔记、财务、健康、密码、通讯，一个不少。
 
@@ -98,7 +42,7 @@ categories:
 > **③ 工具系统的价值不在数量，在"数据流"。** 8个工具之间有清晰的信息流向——任务从哪来、笔记去哪存、日历怎么同步——设计好这条管道，比多装10个App有用100倍。
 ---
 
-## <span id="我的工具进化史从47个到8个">我的工具进化史：从47个到8个</span>
+## 我的工具进化史：从47个到8个
 
 ### 三个阶段
 
@@ -121,7 +65,7 @@ categories:
 > **核心顿悟**（2024年11月）：我删掉的30个App里，没有一个让我"回不去了"。每次删除后等一周，发现生活照常运转——那个App只是在"假装有用"。
 ---
 
-## <span id="核心8个app全景图">核心8个App全景图</span>
+## 核心8个App全景图
 
 ### 全景一览
 
@@ -148,7 +92,7 @@ categories:
 | **财务层**（物质保障）| Ledger | 钱是自由的基础，必须清晰 |
 ---
 
-## <span id="深度拆解每个工具为什么留下">深度拆解：每个工具为什么留下</span>
+## 深度拆解：每个工具为什么留下
 
 ### ① Obsidian —— 写作+知识库（核心中的核心）
 
@@ -249,7 +193,7 @@ categories:
 > **一句话**：通讯工具是"数字生活的空气"——你不会每天想着它，但没有它寸步难行。Signal做一件事：安全地把消息从A传到B，不做其他任何事。
 ---
 
-## <span id="数据流设计8个工具如何协同">数据流设计：8个工具如何协同</span>
+## 数据流设计：8个工具如何协同
 
 ### 核心数据流（信息如何流动）
 
@@ -313,7 +257,7 @@ categories:
 ```
 ---
 
-## <span id="删除名单被我淘汰的47个工具">删除名单：被我淘汰的47个工具</span>
+## 删除名单：被我淘汰的47个工具
 
 ### 按类别统计
 
@@ -360,7 +304,7 @@ Day 6-7：决定是否恢复
 > **核心发现**：45个没恢复的工具里，有41个在删除后的7天里**完全没有造成实际损失**。它们之前的存在只是"心理上的安全感"——让你觉得"我有工具可以用"，而不是"我真的在用"。
 ---
 
-## <span id="极简工具主义的5条原则">极简工具主义的5条原则</span>
+## 极简工具主义的5条原则
 
 ### 原则一：一个工具一个核心用途
 
@@ -413,7 +357,7 @@ Day 6-7：决定是否恢复
 | 为了用某个All-in-One，改变整个工作流 | 每个工具围绕我已有的习惯设计 |
 ---
 
-## <span id="不同角色的工具栈建议">不同角色的工具栈建议</span>
+## 不同角色的工具栈建议
 
 ### 不是所有人都该用我的8个
 
@@ -439,7 +383,7 @@ Day 6-7：决定是否恢复
 ```
 ---
 
-## <span id="ai层的正确用法">AI层的正确用法</span>
+## AI层的正确用法
 
 ### AI不是第9个App，是"水电煤"
 
@@ -466,7 +410,7 @@ Day 6-7：决定是否恢复
 > **关键原则**：AI是"增强层"不是"替代层"。它让每个工具更好用，但不替代工具本身。就像电动马达让螺丝刀更强，但你还是需要螺丝刀。
 ---
 
-## <span id="季度审计sop">季度审计SOP</span>
+## 季度审计SOP
 
 ### 每90天做一次"工具健康检查"
 
@@ -492,7 +436,7 @@ Day 6-7：决定是否恢复
 | 年度节省 | $72（取消3个订阅）|
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. 为什么不用All-in-One工具（如Notion万能论）？
 
@@ -520,7 +464,7 @@ All-in-One的代价是"每个功能都做到80分"。我的策略是"每个功�
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 ### 三个值得记住的数字
 
@@ -541,8 +485,6 @@ All-in-One的代价是"每个功能都做到80分"。我的策略是"每个功�
 > **推开它，你会发现：8个工具，够了。**
 ---
 
-<div class="cta-box">
-
 ### 🧹 你的工具断舍离，从今天开始
 
 1. **打开手机/电脑，数一下你装了多少个App** — 诚实面对数字
@@ -553,109 +495,12 @@ All-in-One的代价是"每个功能都做到80分"。我的策略是"每个功�
 
 > 工具越少，思考越多。断舍离的不是App，是认知负担。
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月28日。本文为第一人称长期使用复盘，工具使用数据来自Screen Time、RescueTime及个人记录。工具价格和功能的时效性强，请以各官网最新信息为准。本文不含商业推广内容，所有推荐基于个人真实使用体验。</small></p>
+**数据更新至：**2026年7月28日。本文为第一人称长期使用复盘，工具使用数据来自Screen Time、RescueTime及个人记录。工具价格和功能的时效性强，请以各官网最新信息为准。本文不含商业推广内容，所有推荐基于个人真实使用体验。
 
-<p><small><strong>参考链接：</strong> <a href="https://obsidian.md" target="_blank" rel="noopener">Obsidian</a> · <a href="https://culturedcode.com/things" target="_blank" rel="noopener">Things 3</a> · <a href="https://flexibits.com/fantastical" target="_blank" rel="noopener">Fantastical</a> · <a href="https://1password.com" target="_blank" rel="noopener">1Password</a> · <a href="https://notion.so" target="_blank" rel="noopener">Notion</a> · <a href="https://ledger-cli.org" target="_blank" rel="noopener">Ledger CLI</a> · <a href="https://autosleep.com" target="_blank" rel="noopener">AutoSleep</a> · <a href="https://signal.org" target="_blank" rel="noopener">Signal</a> · <a href="https://goblin.tools" target="_blank" rel="noopener">Goblin Tools（极简工具哲学）</a></small></p>
+**参考链接：** [Obsidian](https://obsidian.md) · [Things 3](https://culturedcode.com/things) · [Fantastical](https://flexibits.com/fantastical) · [1Password](https://1password.com) · [Notion](https://notion.so) · [Ledger CLI](https://ledger-cli.org) · [AutoSleep](https://autosleep.com) · [Signal](https://signal.org) · [Goblin Tools（极简工具哲学）](https://goblin.tools)
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/early-rising-100-days">早起100天实验</a> · <a href="/posts/feynman-technique-ai-2026">费曼学习法+AI</a> · <a href="/posts/blog-seo-growth-0-to-100k">博客SEO增长复盘</a> · <a href="/posts/humanoid-robot-home-2026">人形机器人进家庭2026</a></small></p>
-
-<style>
-.reading-time {
-  background: #F0FDF4;
-  border-left: 4px solid #16A34A;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #166534;
-}
-.toc {
-  background: #F0FDF4;
-  border: 1px solid #86EFAC;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-  color: #166534;
-}
-.toc a {
-  color: #166534;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #16A34A;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #166534 0%, #16A34A 50%, #22C55E 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #DCFCE7;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.85em;
-}
-th {
-  background: #166534;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #86EFAC;
-}
-tr:nth-child(even) {
-  background: #F0FDF4;
-}
-tr:hover {
-  background: #DCFCE7;
-}
-blockquote {
-  border-left: 4px solid #16A34A;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #F0FDF4;
-  font-style: italic;
-  color: #166534;
-}
-code {
-  background: #F1F3F5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-</style>
+**相关阅读：** [早起100天实验](/posts/early-rising-100-days) · [费曼学习法+AI](/posts/feynman-technique-ai-2026) · [博客SEO增长复盘](/posts/blog-seo-growth-0-to-100k) · [人形机器人进家庭2026](/posts/humanoid-robot-home-2026)

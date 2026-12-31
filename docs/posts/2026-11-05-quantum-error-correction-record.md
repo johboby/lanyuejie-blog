@@ -14,7 +14,7 @@ categories:
   - 科技前沿
   - 物理理论
 ---
-<p class="reading-time">⏱️ 阅读时间：约 20 分钟</p>
+
 
 ## 📑 目录
 

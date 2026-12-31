@@ -4,7 +4,7 @@ subtitle: 2026 数据分析智能化全景——从 ChatBI 到决策智能体 | 
 date: '2026-08-21'
 reading_time: 约 35 分钟
 tags:
-  - AI 数据分析
+  - AI数据分析
   - ChatBI
   - NL2SQL
   - 语义层

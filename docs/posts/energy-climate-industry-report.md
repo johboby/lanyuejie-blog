@@ -213,7 +213,6 @@ categories:
 ### 3.2 技术选型：主流与新选项
 #### 3.2.1 锂电（LFP 为主）——主力地位短期难撼动，但边界在显现
 
-
 截至 2025 年底，全球电网侧 BESS 装机中 LFP 的占比已超过 90%，短期内这一格局难以被撼动。其核心支撑在于极致的产业链成熟度：从电芯制造到系统集成，再到后期运维，全链条均已实现标准化与规模化，不仅交付周期高度可控，融资端对该技术路线的风险溢价也降至最低。
 
 **价格趋势：LFP 电芯已经跌到什么程度？**
@@ -296,8 +295,6 @@ PCS（储能变流器）、变压器、开关柜、继电保护、AGC/AVC 调度
 2. **设备交付与质保风险**：尤其在供应紧张或新技术导入时。
 3. **安全事件尾部风险**：一次事故改变整个地区审批与保险成本。
 
-
-
 ### 3.6中国电网侧储能市场深度观察
 
 这一节单独拿出来讲中国，是因为中国市场体量太大——全球 BESS 新增装机里中国占比超过 60%，而且增速仍然很快。但中国市场的底层逻辑和欧美市场化电力体系差异很大，投资人如果套用 NEM 或 ERCOT 的框架来分析中国市场，很容易得出错误结论。
@@ -348,8 +345,6 @@ LDES 真正的价值在于对抗系统的“尾部风险”：连续阴雨、低
 | 48–150h | 金属空气（100h 级）、更大规模液流/热储能 | 多日低风/低光 | 占地、材料耐久、运维 |
 | 周/月级 | 抽蓄、氢/氨、季节性热储能 | 季节性平衡 | 基础设施与效率链条 |
 ![储能时长分类：12-48小时跨日调峰、48-150小时多日低风光、周月级季节性平衡](/images/chart-storage-duration.svg)
-
-
 
 ### 4.3 重点路线 1：金属空气（以铁空气为代表）——用“便宜材料”换“更长时长”
 
@@ -495,8 +490,6 @@ IEA（热泵未来）与行业路线普遍认为：大型热泵目前可达约 1
 **投资研判**：钢铁脱碳的投资窗口呈现明显的分层特征。短期（2026–2028）的alpha主要存在于示范项目及配套设备端（如电解槽、DRI 核心部件、绿色钢铁 offtake 交易平台）；中长期（2028–2032）的核心博弈点在于碳价（如 EU ETS 突破 €100/tCO₂）与绿氢成本的交叉时点。若该交叉点如期而至，重资产属性的 H₂-DRI 一体化工厂将释放规模化红利。当前最大的不确定性在于各方对上述宏观变量拐点的预测存在较大方差。
 
 ![H₂-DRI钢铁脱碳投资分层：短期2026-2028示范项目及设备端，中长期2028-2032碳价与绿氢成本交叉](/images/chart-steel-decarbonization.svg)
-
-
 
 ### 5.4 水泥：过程排放决定 CCUS 仍是主干，但替代熟料和新型胶凝材料在加速
 水泥的脱碳难点在行业里是人尽皆知的：即使把窑炉的燃料 100% 换成电或氢，石灰石（CaCO₃）分解产生的过程 CO₂ 也无法避免——每生产 1 吨水泥熟料约产生 0.5–0.6 吨过程 CO₂，占总排放的 50–60%。换句话说水泥脱碳不可能只靠燃料替代，CCS/CCUS 几乎是必选项。
@@ -645,8 +638,6 @@ CBAM 的影响是结构性的：它把 EU ETS 的碳价信号传递到进口产�
 
 需要预先强调的是，CDR 的投资逻辑有其特殊性：项目的最终价值高度依赖外部框架（碳市场、企业净零承诺、政府政策），而非仅仅取决于自身的技术指标。例如，一个吨 CO₂ 移除成本
 
-
-
 ## 7. 跨场景基础设施：决定“能否规模化”的不是单点技术，而是系统拼图
 
 ### 7.1 电网与输电：没有"更强电网"，就没有"更高风光与电气化"
@@ -783,7 +774,6 @@ IEA 在其《关键矿产展望》中多次指出，清洁能源技术对关键�
 ### 8.3 重点案例清单
 > 目的：把趋势判断落到可核验的项目与论文上，便于后续做项目库/跟踪表。
 
-
 | 场景             | 项目/论文                                  | 地点               | 规模（公开口径）| 状态/时间                    | 这件事说明了什么                              | 来源                                                         |
 | :--------------- | :----------------------------------------- | :----------------- | :-------------------------------- | :--------------------------- | :-------------------------------------------- | :----------------------------------------------------------- |
 | 电网/LDES        | Xcel + Google + Form 铁空气                | 美国明尼苏达       | 300MW/30GWh（100h 级）| 2026 宣布；模块交付预计 2028 | 无排放容量开始出现超大订单级信号              | [Utility Dive](https://www.utilitydive.com/news/worlds-largest-grid-battery-part-of-google-xcel-energy-agreement/813793/) |
@@ -800,8 +790,6 @@ IEA 在其《关键矿产展望》中多次指出，清洁能源技术对关键�
 | 负排放（DAC）| Climeworks Mammoth                         | 冰岛               | 3.6 万吨 CO₂/年（名义）| 2024 启动                    | DAC 进入万级吨/年的连续迭代放大               | [Climeworks](https://climeworks.com/press-release/climeworks-switches-on-worlds-largest-direct-air-capture-plant-mammoth) |
 | 负排放（DAC）| STRATOS（Occidental）| 美国德州           | 50 万吨 CO₂/年（设计）| 2025 Class VI 许可           | DAC 进入十万—百万吨/年级许可与基建阶段        | [Occidental](https://www.oxy.com/news/news-releases/occidental-and-1pointfive-secure-class-vi-permits-for-stratos-direct-air-capture-facility/) |
 | 负排放（电化学）| MnO₂ 可逆表面矿化 DAC                      | —| 文献给出工程指标                  | 2026 发表                    | 电化学 DAC 开始以真实空气工程指标对标传统路线 | [Nature Energy](https://www.nature.com/articles/s41560-026-01989-9) |
-
-
 
 ### 8.4 资本市场动态：谁在投、怎么投
 
@@ -1042,32 +1030,32 @@ https://www.nature.com/articles/s41560-026-01989-9
 ---
 ## 10. 参考资料
 ### 10.1 储能/电池/材料
-- Layered-columnar cathode materials for sodium-ion batteries (Nature Communications, 2025) <a href="https://www.nature.com/articles/s41467-025-60823-0">https://www.nature.com/articles/s41467-025-60823-0</a>
-- Entropy-Driven Design of Stable High-Performance Sodium-Ion Battery Cathodes (EcoEnergy, 2026) <a href="https://cronfa.swan.ac.uk/Record/cronfa71363/Download/71363__36162__c515efec489b40d981783e3a6a1bfa62.pdf">https://cronfa.swan.ac.uk/Record/cronfa71363/Download/71363__36162__c515efec489b40d981783e3a6a1bfa62.pdf</a>
-- From Sodium Storage Mechanism to Design of High-Capacity Carbon-Based Anode: A Review (Materials, 2025) <a href="https://pdfs.semanticscholar.org/d44d/bf0c9030a07354c151148b2b95e6820fbcf5.pdf">https://pdfs.semanticscholar.org/d44d/bf0c9030a07354c151148b2b95e6820fbcf5.pdf</a>
-- Membrane-free redox flow battery with polymer electrolytes (Nature Communications, 2025) <a href="https://www.nature.com/articles/s41467-025-63878-1">https://www.nature.com/articles/s41467-025-63878-1</a>
+- Layered-columnar cathode materials for sodium-ion batteries (Nature Communications, 2025) [https://www.nature.com/articles/s41467-025-60823-0](https://www.nature.com/articles/s41467-025-60823-0)
+- Entropy-Driven Design of Stable High-Performance Sodium-Ion Battery Cathodes (EcoEnergy, 2026) [https://cronfa.swan.ac.uk/Record/cronfa71363/Download/71363__36162__c515efec489b40d981783e3a6a1bfa62.pdf](https://cronfa.swan.ac.uk/Record/cronfa71363/Download/71363__36162__c515efec489b40d981783e3a6a1bfa62.pdf)
+- From Sodium Storage Mechanism to Design of High-Capacity Carbon-Based Anode: A Review (Materials, 2025) [https://pdfs.semanticscholar.org/d44d/bf0c9030a07354c151148b2b95e6820fbcf5.pdf](https://pdfs.semanticscholar.org/d44d/bf0c9030a07354c151148b2b95e6820fbcf5.pdf)
+- Membrane-free redox flow battery with polymer electrolytes (Nature Communications, 2025) [https://www.nature.com/articles/s41467-025-63878-1](https://www.nature.com/articles/s41467-025-63878-1)
 - World’s Largest Flow Battery Energy Storage Station Connected to Grid（大连钒液流一期 100MW/400MWh，DICP，2022）http://english.dicp.cas.cn/nc/202210/t20221009_321157.html
-- Google bets big on 30GWh of Form Energy’s iron-air battery storage…(Energy-Storage.news, 行业报道) <a href="https://www.energy-storage.news/google-bets-big-on-30gwh-of-form-energys-iron-air-battery-storage-despite-efficiency-trade-offs/">https://www.energy-storage.news/google-bets-big-on-30gwh-of-form-energys-iron-air-battery-storage-despite-efficiency-trade-offs/</a>
+- Google bets big on 30GWh of Form Energy’s iron-air battery storage…(Energy-Storage.news, 行业报道) [https://www.energy-storage.news/google-bets-big-on-30gwh-of-form-energys-iron-air-battery-storage-despite-efficiency-trade-offs/](https://www.energy-storage.news/google-bets-big-on-30gwh-of-form-energys-iron-air-battery-storage-despite-efficiency-trade-offs/)
 - World’s ‘largest’ grid battery part of Google-Xcel Energy agreement（Utility Dive，2026）https://www.utilitydive.com/news/worlds-largest-grid-battery-part-of-google-xcel-energy-agreement/813793/
 - Great River Energy and Form Energy break ground…（Form Energy，2024）https://formenergy.com/great-river-energy-and-form-energy-break-ground-on-first-of-its-kind-multi-day-energy-storage-project/
 - Highview Launches…2.5GWh Hunterston（Highview Power，2024）https://highviewpower.com/news_announcement/highview-launches-second-phase-of-its-long-duration-energy-storage-ldes-programme-with-2-5gwh-power-plant-at-hunterston-ayrshire/
 - Hydrostor…Silver City 200MW/1,500MWh（Hydrostor，2022）https://www.hydrostor.ca/hydrostors-compressed-air-energy-storage-selected-as-preferred-option-by-transgrid-to-provide-back-up-electricity-for-broken-hill-new-south-wales/
-- Finland inaugurates world’s largest 1 MW/100 MWh sand battery (pv magazine, 行业报道) <a href="https://www.pv-magazine.com/2025/08/28/worlds-largest-sand-battery-inaugurated/">https://www.pv-magazine.com/2025/08/28/worlds-largest-sand-battery-inaugurated/</a>
+- Finland inaugurates world’s largest 1 MW/100 MWh sand battery (pv magazine, 行业报道) [https://www.pv-magazine.com/2025/08/28/worlds-largest-sand-battery-inaugurated/](https://www.pv-magazine.com/2025/08/28/worlds-largest-sand-battery-inaugurated/)
 - Fluence Chosen for 300 MW / 600 MWh Wellington BESS（Fluence，2025）https://ir.fluenceenergy.com/news-releases/news-release-details/fluence-chosen-300-mw-600-mwh-wellington-battery-energy-storage
 - S&P Report Names Fluence Energy Among Top Three Global BESS Providers（媒体转述，2025）https://www.thebatterymagazine.com/sp-report-names-fluence-energy-among-top-three-global-bess-providers/
 - Rondo Powers Up World’s Largest Industrial Heat Battery（Rondo Energy，2025）https://www.rondo.com/news-press/rondo-powers-up-worlds-largest-industrial-heat-battery
 ### 10.2 工业减碳/项目管线
 - MPP Global Project Tracker June 2025 Press Release（含项目数、投资管线、区域结构）https://www.missionpossiblepartnership.org/tracker-insights/jun-25/press-release
-- Green steel: design and cost analysis of hydrogen-based direct iron reduction (Argonne) <a href="https://www.anl.gov/argonne-scientific-publications/pub/181792">https://www.anl.gov/argonne-scientific-publications/pub/181792</a>
+- Green steel: design and cost analysis of hydrogen-based direct iron reduction (Argonne) [https://www.anl.gov/argonne-scientific-publications/pub/181792](https://www.anl.gov/argonne-scientific-publications/pub/181792)
 - High-Temperature Heat Pumps - Technology status and perspectives（OECD 研讨会材料）https://www.oecd.org/content/dam/oecd/en/events/2025/05/knowledge-sharing-workshop-on-industrial-heat-pumps/session-1-presentation-danish-technological-institute.pdf
 - Heat Pumps in Industrial Applications: Pioneering High-Temperature Solutions（Heat Pumping Technologies Magazine, 2025）https://heatpumpingtechnologies.org/content/uploads/2025/12/Heat-Pumping-Technologies-Magazine_Vol43_No3_2025.pdf
 - HYBRIT Demonstration（H₂-DRI 全尺度示范项目介绍）https://www.hybritdevelopment.se/en/hybrit-demonstration/
 - World premiere…Opening of CCS facility…Brevik CCS（Heidelberg Materials，2025）https://www.heidelbergcement.com/en/pr-2025-06-18
 - Hydrogen electrolyzer manufacturers（行业汇总文章，用于建立初始 OEM 清单）https://climatesort.com/hydrogen-electrolyzer-manufacturers/
 ### 10.3 负排放 / CDR
-- Carbon Dioxide Removal Multi-Year Program Plan (DOE, 2025-01) <a href="https://doe.gov/sites/default/files/2025-01/Carbon%20Dioxide%20Removal%20Multi-Year%20Program%20Plan.pdf">https://doe.gov/sites/default/files/2025-01/Carbon%20Dioxide%20Removal%20Multi-Year%20Program%20Plan.pdf</a>
-- Electrified reversible surface mineralization of CO2 for direct air capture (Nature Energy, 2026) <a href="https://www.nature.com/articles/s41560-026-01989-9">https://www.nature.com/articles/s41560-026-01989-9</a>
-- Sustainability analysis of electrochemical direct air capture technologies (RSC Sustainability, 2025) <a href="https://pubs.rsc.org/en/content/articlepdf/2025/su/d5su00227c">https://pubs.rsc.org/en/content/articlepdf/2025/su/d5su00227c</a>
+- Carbon Dioxide Removal Multi-Year Program Plan (DOE, 2025-01) [https://doe.gov/sites/default/files/2025-01/Carbon%20Dioxide%20Removal%20Multi-Year%20Program%20Plan.pdf](https://doe.gov/sites/default/files/2025-01/Carbon%20Dioxide%20Removal%20Multi-Year%20Program%20Plan.pdf)
+- Electrified reversible surface mineralization of CO2 for direct air capture (Nature Energy, 2026) [https://www.nature.com/articles/s41560-026-01989-9](https://www.nature.com/articles/s41560-026-01989-9)
+- Sustainability analysis of electrochemical direct air capture technologies (RSC Sustainability, 2025) [https://pubs.rsc.org/en/content/articlepdf/2025/su/d5su00227c](https://pubs.rsc.org/en/content/articlepdf/2025/su/d5su00227c)
 - Climeworks switches on world’s largest direct air capture plant Mammoth（Climeworks，2024）https://climeworks.com/press-release/climeworks-switches-on-worlds-largest-direct-air-capture-plant-mammoth
 - Occidental and 1PointFive Secure Class VI Permits for STRATOS…（Occidental，2025）https://www.oxy.com/news/news-releases/occidental-and-1pointfive-secure-class-vi-permits-for-stratos-direct-air-capture-facility/
 ---
@@ -1101,10 +1089,10 @@ https://www.nature.com/articles/s41560-026-01989-9
 ---
 ## 附录 B：参考资料补充（电源侧与电池前沿）
 ### 光伏与叠层
-- Perovskite crystallization control via an engineered self-assembled monolayer…(Nature Photonics, 2025/2026) <a href="https://www.nature.com/articles/s41566-025-01778-y">https://www.nature.com/articles/s41566-025-01778-y</a>
-- Amphoteric coplanar conjugated molecules enabling efficient and stable perovskite/silicon tandem…(Nature Communications, 2025) <a href="https://www.nature.com/articles/s41467-025-62700-2">https://www.nature.com/articles/s41467-025-62700-2</a>
+- Perovskite crystallization control via an engineered self-assembled monolayer…(Nature Photonics, 2025/2026) [https://www.nature.com/articles/s41566-025-01778-y](https://www.nature.com/articles/s41566-025-01778-y)
+- Amphoteric coplanar conjugated molecules enabling efficient and stable perovskite/silicon tandem…(Nature Communications, 2025) [https://www.nature.com/articles/s41467-025-62700-2](https://www.nature.com/articles/s41467-025-62700-2)
 ### 固态/下一代电池（用于“电网侧/车用边界”的理解）
-- Sulfide-Based Anode-Free Solid-State Batteries: Key Challenges and Emerging Solutions (ACS Energy Letters, 2025) <a href="https://pubs.acs.org/doi/10.1021/acsenergylett.5c00517">https://pubs.acs.org/doi/10.1021/acsenergylett.5c00517</a>
+- Sulfide-Based Anode-Free Solid-State Batteries: Key Challenges and Emerging Solutions (ACS Energy Letters, 2025) [https://pubs.acs.org/doi/10.1021/acsenergylett.5c00517](https://pubs.acs.org/doi/10.1021/acsenergylett.5c00517)
 ### 聚变磁体工程化信号
 - Jingtian Magnet Research Published in IEEE TAS Journal（含 DOI）https://www.energysingularity.cn/en/news/news-013.html
 ---
@@ -1126,7 +1114,6 @@ https://www.nature.com/articles/s41560-026-01989-9
 - 各项目开发商、设备商、公用事业的官方新闻稿和年报
 - Utility Dive、Energy-Storage.news、pv magazine、The Battery Magazine 等行业媒体
 
-
 **免责声明**
 本报告仅供投资研究和产业分析参考之用，不构成任何投资建议。报告中引用的所有数据、案例和分析均基于公开信息，作者不对信息的准确性、完整性或及时性做出保证。能源和气候行业变化迅速，报告中部分数据在发布时可能已经有所更新。读者在做出投资决策前，应自行进行独立研究和尽职调查。报告中对未来趋势的判断存在高度不确定性，实际结果可能与报告中所述产生重大差异。
 
@@ -1134,4 +1121,3 @@ https://www.nature.com/articles/s41560-026-01989-9
 - **邮箱：** [mlned@163.com](mailto:mlned@163.com)
 
 ![img](/images/photo-placeholder.svg)
-

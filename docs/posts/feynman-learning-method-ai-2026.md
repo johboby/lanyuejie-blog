@@ -15,99 +15,15 @@ categories:
   - AI应用
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约 14 分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [核心观点：教是最好的学](#核心观点教是最好的学)
-- [为什么费曼法有效：认知科学证据](#为什么费曼法有效认知科学证据)
-  - [1. 生成效应（Generation Effect）](#_1-生成效应-generation-effect)
-  - [2. 测试效应（Testing Effect）](#_2-测试效应-testing-effect)
-  - [3. 解释深度假说（Explanation Depth）](#_3-解释深度假说-explanation-depth)
-  - [4. 专家 vs 新手的知识结构](#_4-专家-vs-新手的知识结构)
-  - [5. 2024-2026年最新研究](#_5-2024-2026年最新研究)
-- [费曼四步法详解](#费曼四步法详解)
-  - [Step A：选定一个主题](#step-a-选定一个主题)
-  - [Step B：教给一个"小孩"](#step-b-教给一个-小孩)
-  - [Step C：找出"说不清楚"的地方](#step-c-找出-说不清楚-的地方)
-  - [Step D：简化+类比](#step-d-简化-类比)
-- [AI的角色：最好的"学习者"](#ai的角色最好的学习者)
-  - [为什么AI比真人更适合当"学习者"](#为什么ai比真人更适合当-学习者)
-  - [AI扮演的5种角色](#ai扮演的5种角色)
-- [完整工作流：7步从"学"到"会"](#完整工作流7步从学到会)
-  - [总览流程图](#总览流程图)
-- [Step 1：选定主题，建立基础认知](#step-1选定主题建立基础认知)
-  - [怎么选主题](#怎么选主题)
-  - [用AI快速建立基础认知](#用ai快速建立基础认知)
-- [Step 2：第一次教——用简单语言解释](#step-2第一次教用简单语言解释)
-  - [核心动作](#核心动作)
-  - [AI Prompt（扮演好奇小孩）](#ai-prompt-扮演好奇小孩)
-  - [真实对话示例（学Python装饰器）](#真实对话示例-学python装饰器)
-  - [关键洞察](#关键洞察)
-- [Step 3：找出盲区，回到源头](#step-3找出盲区回到源头)
-  - [盲区清单模板](#盲区清单模板)
-  - [回到源头](#回到源头)
-- [Step 4：用类比和故事简化](#step-4用类比和故事简化)
-  - [类比的力量](#类比的力量)
-  - [我的类比练习法](#我的类比练习法)
-  - [类比示例：梯度下降](#类比示例-梯度下降)
-- [Step 5：被AI考——反向验证](#step-5被ai考反向验证)
-  - [切换角色：AI当教授，你当学生](#切换角色-ai当教授-你当学生)
-  - [为什么这步不可替代](#为什么这步不可替代)
-- [Step 6：书面固化（Anki/笔记）](#step-6书面固化anki笔记)
-  - [为什么要"写下来"](#为什么要-写下来)
-  - [Anki卡片制作法](#anki卡片制作法)
-  - [笔记结构（用Notion/Obsidian）](#笔记结构-用notion-obsidian)
-- [Step 7：真实场景应用](#step-7真实场景应用)
-  - [不应用 = 没学会](#不应用-没学会)
-  - [应用方式（按技能类型）](#应用方式-按技能类型)
-  - [最小应用原则](#最小应用原则)
-- [3个真实案例](#3个真实案例)
-  - [案例1：学Python异步编程（async/await）](#案例1-学python异步编程-async-await)
-  - [案例2：学品牌定位理论](#案例2-学品牌定位理论)
-  - [案例3：学吉他指弹（Fingerstyle）](#案例3-学吉他指弹-fingerstyle)
-- [AI对话模板库（5种角色）](#ai对话模板库5种角色)
-  - [模板1：好奇小孩 🧒](#模板1-好奇小孩-🧒)
-  - [模板2：严厉教授 🎓](#模板2-严厉教授-🎓)
-  - [模板3：完全外行 🤔](#模板3-完全外行-🤔)
-  - [模板4：聪明同行 💡](#模板4-聪明同行-💡)
-  - [模板5：挑剔客户 💼](#模板5-挑剔客户-💼)
-- [7步变3步：快速版](#7步变3步快速版)
-  - [快速版流程](#快速版流程)
-  - [什么时候用完整版 vs 快速版](#什么时候用完整版-vs-快速版)
-- [效果验证：3层检查法](#效果验证3层检查法)
-  - [检查点1：口头解释（基础）](#检查点1-口头解释-基础)
-  - [检查点2：书面简化（进阶）](#检查点2-书面简化-进阶)
-  - [检查点3：行动应用（终极）](#检查点3-行动应用-终极)
-  - [学习日志模板](#学习日志模板)
-- [常见翻车场景](#常见翻车场景)
-- [工具矩阵](#工具矩阵)
-  - [我的组合方案（月费约¥250）](#我的组合方案-月费约¥250)
-- [学习日志模板](#学习日志模板)
-  - [Notion/Obsidian 模板（直接复制）](#notion-obsidian-模板-直接复制)
-- [FAQ](#faq)
-  - [1. 费曼+AI比传统学习好在哪？有没有研究支撑？](#_1-费曼-ai比传统学习好在哪-有没有研究支撑)
-  - [2. AI扮演"学生"真的有效吗？它不是什么都懂吗？](#_2-ai扮演-学生-真的有效吗-它不是什么都懂吗)
-  - [3. AI会不会给出错误反馈，误导我？](#_3-ai会不会给出错误反馈-误导我)
-  - [4. 这个方法适合所有技能吗？编程/语言/商业？](#_4-这个方法适合所有技能吗-编程-语言-商业)
-  - [5. 怎么判断自己真的"学会了"而不是"以为学会了"？](#_5-怎么判断自己真的-学会了-而不是-以为学会了)
-  - [6. 每天花多少时间？多久能看到效果？](#_6-每天花多少时间-多久能看到效果)
-- [写在最后](#写在最后)
-  - [三句话总结](#三句话总结)
-  - [你的启动清单](#你的启动清单)
-  - [最后一句话](#最后一句话)
-  - [🚀 开始你的第一次费曼+AI学习](#🚀-开始你的第一次费曼-ai学习)
-
-</div>
 ---
 
-## <span id="核心观点教是最好的学">核心观点：教是最好的学</span>
+## 核心观点：教是最好的学
 
 > **"如果你不能用简单的语言解释一个概念，你就没有真正理解它。"** —— 理查德·费曼
 
-这不是鸡汤。这是认知科学验证了60年的事实 [citation:1]。
+这不是鸡汤。这是认知科学验证了60年的事实。
 
 而2026年的特殊之处在于：**AI让你随时拥有一个"学习者"可以教。**
 
@@ -128,23 +44,23 @@ categories:
 
 ---
 
-## <span id="为什么费曼法有效认知科学证据">为什么费曼法有效：认知科学证据</span>
+## 为什么费曼法有效：认知科学证据
 
 ### 1. 生成效应（Generation Effect）
 
-> Slamecka & Graf 1978 发现：自己生成的信息比被动接收的信息**记忆留存率高40-50%** [citation:1]。
+> Slamecka & Graf 1978 发现：自己生成的信息比被动接收的信息**记忆留存率高40-50%**。
 
 教别人 = 强制生成解释 = 最高强度的"生成"。
 
 ### 2. 测试效应（Testing Effect）
 
-> Roediger & Karpicke 2006：主动回忆（测试自己）比重复学习**记忆效果好2倍**，且遗忘曲线更平缓 [citation:2]。
+> Roediger & Karpicke 2006：主动回忆（测试自己）比重复学习**记忆效果好2倍**，且遗忘曲线更平缓。
 
 费曼法的每一步都是"测试"：你能解释吗？能简化吗？能用类比吗？
 
 ### 3. 解释深度假说（Explanation Depth）
 
-> Chi et al. 1989：能给出"深层解释"（因果链/机制/为什么）的学习者，迁移能力远强于只给"表层描述"的 [citation:1]。
+> Chi et al. 1989：能给出"深层解释"（因果链/机制/为什么）的学习者，迁移能力远强于只给"表层描述"的。
 
 AI追问"为什么不是A而是B"→ 逼你从表层走向深层。
 
@@ -157,21 +73,21 @@ AI追问"为什么不是A而是B"→ 逼你从表层走向深层。
 | **解释能力** | "就是...那个..." | 多角度+类比 |
 | **盲区感知** | "我都会了" | "我知道我不知道什么" |
 
-> 费曼法的本质：**用"教"来强迫自己从新手模式切换到专家模式。** [citation:1]
+> 费曼法的本质：**用"教"来强迫自己从新手模式切换到专家模式。**
 
 ### 5. 2024-2026年最新研究
 
 | 研究 | 发现 |
 |---|---|
-| **MIT PBL + AI 2024** | 用AI对话学习的学生，概念理解深度比纯阅读组高 **37%** [citation:3] |
+| **MIT PBL + AI 2024** | 用AI对话学习的学生，概念理解深度比纯阅读组高 **37%** |
 | **Barbara Oakley 2025** | "Learning How to Learn"更新：主动提取+交错练习是最高效组合 |
-| **Scott Young 2025** | Ultralearning实验：AI扮演学习者，掌握速度比自学快 **2.3倍** [citation:5] |
-| **MIT Open Learning 2026** | 费曼方法被正式纳入MIT开放课程推荐学习法 [citation:7] |
+| **Scott Young 2025** | Ultralearning实验：AI扮演学习者，掌握速度比自学快 **2.3倍** |
+| **MIT Open Learning 2026** | 费曼方法被正式纳入MIT开放课程推荐学习法 |
 ---
 
-## <span id="费曼四步法详解">费曼四步法详解</span>
+## 费曼四步法详解
 
-> 费曼本人用的方法，被归纳为四步 [citation:1]：
+> 费曼本人用的方法，被归纳为四步：
 
 ### Step A：选定一个主题
 
@@ -199,7 +115,7 @@ AI追问"为什么不是A而是B"→ 逼你从表层走向深层。
 > 用类比、故事、图像重新组织。如果还是讲不清楚，说明还没真懂。
 ---
 
-## <span id="ai的角色最好的学习者">AI的角色：最好的"学习者"</span>
+## AI的角色：最好的"学习者"
 
 ### 为什么AI比真人更适合当"学习者"
 
@@ -223,7 +139,7 @@ AI追问"为什么不是A而是B"→ 逼你从表层走向深层。
 | 💼 **挑剔客户** | "这跟我有什么关系" | 实用价值/应用 |
 ---
 
-## <span id="完整工作流7步从学到会">完整工作流：7步从"学"到"会"</span>
+## 完整工作流：7步从"学"到"会"
 
 ### 总览流程图
 
@@ -261,7 +177,7 @@ AI追问"为什么不是A而是B"→ 逼你从表层走向深层。
 
 ---
 
-## <span id="step-1选定主题建立基础认知">Step 1：选定主题，建立基础认知</span>
+## Step 1：选定主题，建立基础认知
 
 ### 怎么选主题
 
@@ -292,7 +208,7 @@ Prompt模板：
 ```
 ---
 
-## <span id="step-2第一次教用简单语言解释">Step 2：第一次教——用简单语言解释</span>
+## Step 2：第一次教——用简单语言解释
 
 ### 核心动作
 
@@ -344,7 +260,7 @@ AI小孩：哦！那为什么不直接在函数里面写那些额外的事？
 > **你卡住的地方 = 你没真懂的地方。** 记下来，这就是Step 3要补的。
 ---
 
-## <span id="step-3找出盲区回到源头">Step 3：找出盲区，回到源头</span>
+## Step 3：找出盲区，回到源头
 
 ### 盲区清单模板
 
@@ -367,7 +283,7 @@ AI小孩：哦！那为什么不直接在函数里面写那些额外的事？
 ```
 ---
 
-## <span id="step-4用类比和故事简化">Step 4：用类比和故事简化</span>
+## Step 4：用类比和故事简化
 
 ### 类比的力量
 
@@ -400,7 +316,7 @@ Prompt模板：
 | 🚗 **倒车入库** | 你看后视镜发现偏了→打方向盘修正→再看→再修正。梯度=后视镜里看到的偏差大小。 |
 ---
 
-## <span id="step-5被ai考反向验证">Step 5：被AI考——反向验证</span>
+## Step 5：被AI考——反向验证
 
 ### 切换角色：AI当教授，你当学生
 
@@ -428,7 +344,7 @@ Prompt：
 > **这步是整个流程的"压力测试"。** 如果你能通过严厉教授的追问，才是真懂。
 ---
 
-## <span id="step-6书面固化anki笔记">Step 6：书面固化（Anki/笔记）</span>
+## Step 6：书面固化（Anki/笔记）
 
 ### 为什么要"写下来"
 
@@ -477,7 +393,7 @@ Prompt：
 ```
 ---
 
-## <span id="step-7真实场景应用">Step 7：真实场景应用</span>
+## Step 7：真实场景应用
 
 ### 不应用 = 没学会
 
@@ -505,7 +421,7 @@ Prompt：
 ```
 ---
 
-## <span id="3个真实案例">3个真实案例</span>
+## 3个真实案例
 
 ### 案例1：学Python异步编程（async/await）
 
@@ -540,7 +456,7 @@ Prompt：
 | Step 7 | 用Travis Picking模式改编了一首简单旋律 | 1周后能流畅弹《小星星》指弹版 |
 ---
 
-## <span id="ai对话模板库5种角色">AI对话模板库（5种角色）</span>
+## AI对话模板库（5种角色）
 
 ### 模板1：好奇小孩 🧒
 
@@ -598,7 +514,7 @@ Prompt：
 ```
 ---
 
-## <span id="7步变3步快速版">7步变3步：快速版</span>
+## 7步变3步：快速版
 
 > 不是每次都有1.5小时。以下是20分钟应急版：
 
@@ -628,7 +544,7 @@ Step 3（5min）：固化+应用
 | 系统学习一个领域 | 完整7步 | 构建知识体系 |
 ---
 
-## <span id="效果验证3层检查法">效果验证：3层检查法</span>
+## 效果验证：3层检查法
 
 ### 检查点1：口头解释（基础）
 
@@ -682,7 +598,7 @@ Step 3（5min）：固化+应用
 ```
 ---
 
-## <span id="常见翻车场景">常见翻车场景</span>
+## 常见翻车场景
 
 | 翻车场景 | 症状 | 对策 |
 |---|---|---|
@@ -696,7 +612,7 @@ Step 3（5min）：固化+应用
 | **AI给错误反馈** | AI幻觉→你学错了 | 关键知识交叉验证 |
 ---
 
-## <span id="工具矩阵">工具矩阵</span>
+## 工具矩阵
 
 | 工具 | 用途 | 价格 | 推荐 |
 |---|---|---|---|
@@ -722,7 +638,7 @@ Step 3（5min）：固化+应用
 ```
 ---
 
-## <span id="学习日志模板">学习日志模板</span>
+## 学习日志模板
 
 ### Notion/Obsidian 模板（直接复制）
 
@@ -778,35 +694,35 @@ Step 3（5min）：固化+应用
 ```
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. 费曼+AI比传统学习好在哪？有没有研究支撑？
 
-核心差异在"主动生成"vs"被动接收"。Bjork夫妇（UCLA）Desirable Difficulties理论：主动提取比被动阅读记忆留存率高40-50%。Roediger & Karpicke 2006：测试效应比学习效应强2倍。费曼法强制"生成解释"=最高强度主动提取。AI提供即时反馈+扮演任何水平学习者+永不疲倦。MIT 2024研究：AI对话学习的学生概念理解深度比纯阅读组高37% [citation:1][citation:2][citation:3]。
+核心差异在"主动生成"vs"被动接收"。Bjork夫妇（UCLA）Desirable Difficulties理论：主动提取比被动阅读记忆留存率高40-50%。Roediger & Karpicke 2006：测试效应比学习效应强2倍。费曼法强制"生成解释"=最高强度主动提取。AI提供即时反馈+扮演任何水平学习者+永不疲倦。MIT 2024研究：AI对话学习的学生概念理解深度比纯阅读组高37%。
 
 ### 2. AI扮演"学生"真的有效吗？它不是什么都懂吗？
 
-关键在于角色设定。不是让AI当全能AI，而是扮演"正在学这个的普通人"。Prompt："你是一个零基础大学生，正在学[主题]。你会问很基础的问题，会混淆概念，需要我用简单的话解释。"实测中AI扮演的困惑学生会：要求用比喻、故意曲解（逼你澄清）、问"为什么不是..."（逼你区分易混概念）。Scott Young 2025实验：用AI扮演学习者，概念掌握速度比自学快2.3倍 [citation:5]。
+关键在于角色设定。不是让AI当全能AI，而是扮演"正在学这个的普通人"。Prompt："你是一个零基础大学生，正在学[主题]。你会问很基础的问题，会混淆概念，需要我用简单的话解释。"实测中AI扮演的困惑学生会：要求用比喻、故意曲解（逼你澄清）、问"为什么不是..."（逼你区分易混概念）。Scott Young 2025实验：用AI扮演学习者，概念掌握速度比自学快2.3倍。
 
 ### 3. AI会不会给出错误反馈，误导我？
 
-会，所以必须设校验环节。AI反馈分三类：① 理解度判断（"能用更简单的词吗"）→ 基本可靠；② 知识纠错（"你说错了"）→ 可能幻觉，必须交叉验证；③ 深度追问（"那如果...呢"）→ 最有用但答案需自己查证。做法：教完一轮让AI扮演严厉教授来考我，但只把AI反馈当"提示"不当"答案"，每个关键知识点用第二来源验证（教科书/论文/官方文档）。核心原则：AI是陪练不是裁判 [citation:3][citation:6]。
+会，所以必须设校验环节。AI反馈分三类：① 理解度判断（"能用更简单的词吗"）→ 基本可靠；② 知识纠错（"你说错了"）→ 可能幻觉，必须交叉验证；③ 深度追问（"那如果...呢"）→ 最有用但答案需自己查证。做法：教完一轮让AI扮演严厉教授来考我，但只把AI反馈当"提示"不当"答案"，每个关键知识点用第二来源验证（教科书/论文/官方文档）。核心原则：AI是陪练不是裁判。
 
 ### 4. 这个方法适合所有技能吗？编程/语言/商业？
 
-最适合"概念密集型"技能，对纯体力技能帮助有限。✅ 极适合：编程/数学/物理/经济学/心理学/法律/医学理论/语言语法/商业分析/产品设计。⚠️ 部分适合：写作（教结构有效，文风需多读）/音乐理论（教乐理有效，演奏需练）。❌ 效果有限：纯肌肉记忆（游泳姿势/钢琴指法）/纯创意（写小说/作曲——AI会限制想象力）。判断标准：这个技能"想明白"占多大比重？越大越适合 [citation:1][citation:4]。
+最适合"概念密集型"技能，对纯体力技能帮助有限。✅ 极适合：编程/数学/物理/经济学/心理学/法律/医学理论/语言语法/商业分析/产品设计。⚠️ 部分适合：写作（教结构有效，文风需多读）/音乐理论（教乐理有效，演奏需练）。❌ 效果有限：纯肌肉记忆（游泳姿势/钢琴指法）/纯创意（写小说/作曲——AI会限制想象力）。判断标准：这个技能"想明白"占多大比重？越大越适合。
 
 ### 5. 怎么判断自己真的"学会了"而不是"以为学会了"？
 
-三个检查点：① 口头解释测试——关掉AI对着手机录音讲一遍，回放听有没有"嗯...就是说..."（=没真正理解）；② 书面简化测试——用Anki做5张卡片，每张"如果[条件]则[结果]"格式，3天后回测正确率>80%=真会；③ 行动测试——用学到的方法解决真实问题，能独立完成=掌握。费曼标准："不能用简单语言解释=没真正理解。" MIT Open Learning 2026费曼指南强调："简化不是dumb down，是找到本质" [citation:3][citation:7]。
+三个检查点：① 口头解释测试——关掉AI对着手机录音讲一遍，回放听有没有"嗯...就是说..."（=没真正理解）；② 书面简化测试——用Anki做5张卡片，每张"如果[条件]则[结果]"格式，3天后回测正确率>80%=真会；③ 行动测试——用学到的方法解决真实问题，能独立完成=掌握。费曼标准："不能用简单语言解释=没真正理解。" MIT Open Learning 2026费曼指南强调："简化不是dumb down，是找到本质"。
 
 ### 6. 每天花多少时间？多久能看到效果？
 
-每天30-60分钟足够，关键在"高密度"而非"长时间"。推荐节奏：前10分钟AI快速建立基础认知；中间30分钟核心环节（教AI+被AI考）；最后10分钟Anki/笔记固化。见效时间：第1天能用自己的话解释核心概念；第3天能回答AI"为什么不是..."追问（=深度理解）；第7天能解决一个真实问题（=迁移应用）；第30天能教一个真人学会（=mastery）。Scott Young学MIT CS课程实验：用类似方法4周掌握一学期内容 [citation:5]。
+每天30-60分钟足够，关键在"高密度"而非"长时间"。推荐节奏：前10分钟AI快速建立基础认知；中间30分钟核心环节（教AI+被AI考）；最后10分钟Anki/笔记固化。见效时间：第1天能用自己的话解释核心概念；第3天能回答AI"为什么不是..."追问（=深度理解）；第7天能解决一个真实问题（=迁移应用）；第30天能教一个真人学会（=mastery）。Scott Young学MIT CS课程实验：用类似方法4周掌握一学期内容。
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 ### 三句话总结
 
@@ -831,8 +747,6 @@ Step 3（5min）：固化+应用
 > AI不会让你变聪明，但会让你**没那么容易骗自己**。
 ---
 
-<div class="cta-box">
-
 ### 🚀 开始你的第一次费曼+AI学习
 
 1. **现在**：选一个"学过但没真懂"的主题
@@ -840,116 +754,12 @@ Step 3（5min）：固化+应用
 3. **记录盲区**：卡住的地方记下来
 4. **评论区告诉我**：你选了什么主题？教AI时卡在哪了？
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月27日。本文引用来源：Bjork & Bjork《Desirable Difficulties》(UCLA)、Roediger & Karpicke 2006《Test-Enhanced Learning》、Chi et al. 1989《Self-Explanations》、MIT Open Learning《Feynman Technique Guide 2026》、Scott Young《Ultralearning 2025 Update》、Barbara Oakley《Learning How to Learn 2025》、MIT OpenCourseWare、Khan Academy、Brilliant、Coursera、Anki官方、Notion、Obsidian、StudyFetch。工具定价随版本快速迭代，请以官网最新信息为准。本文为个人学习经验分享，不构成教育建议。</small></p>
+**数据更新至：**2026年7月27日。本文引用来源：Bjork & Bjork《Desirable Difficulties》(UCLA)、Roediger & Karpicke 2006《Test-Enhanced Learning》、Chi et al. 1989《Self-Explanations》、MIT Open Learning《Feynman Technique Guide 2026》、Scott Young《Ultralearning 2025 Update》、Barbara Oakley《Learning How to Learn 2025》、MIT OpenCourseWare、Khan Academy、Brilliant、Coursera、Anki官方、Notion、Obsidian、StudyFetch。工具定价随版本快速迭代，请以官网最新信息为准。本文为个人学习经验分享，不构成教育建议。
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/deep-work-2026-short-video-focus">深度工作实践</a> · <a href="/posts/notion-ai-second-brain-2026">Notion第二大脑</a> · <a href="/posts/ai-data-analysis-excel-to-charts">AI数据分析</a></small></p>
+**相关阅读：** [深度工作实践](/posts/deep-work-2026-short-video-focus) · [Notion第二大脑](/posts/notion-ai-second-brain-2026) · [AI数据分析](/posts/ai-data-analysis-excel-to-charts)
 
-<p><small><strong>工具官网：</strong> <a href="https://coursera.org" target="_blank" rel="noopener">Coursera</a> · <a href="https://brilliant.org" target="_blank" rel="noopener">Brilliant</a> · <a href="https://ankiweb.net" target="_blank" rel="noopener">Anki</a> · <a href="https://khanacademy.org" target="_blank" rel="noopener">Khan Academy</a> · <a href="https://notion.so" target="_blank" rel="noopener">Notion</a> · <a href="https://obsidian.md" target="_blank" rel="noopener">Obsidian</a> · <a href="https://ocw.mit.edu" target="_blank" rel="noopener">MIT OCW</a> · <a href="https://studyfetch.com" target="_blank" rel="noopener">StudyFetch</a></small></p>
-
-<style>
-.reading-time {
-  background: #f0f9ff;
-  border-left: 4px solid #0284c7;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #0c4a6e;
-}
-.toc {
-  background: #fafbfc;
-  border: 1px solid #e4e6eb;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-}
-.toc a {
-  color: #0c4a6e;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #0284c7;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #0284c7 0%, #2563eb 50%, #4f46e5 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #dbeafe;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.85em;
-}
-th {
-  background: #0284c7;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #e4e6eb;
-}
-tr:nth-child(even) {
-  background: #f0f9ff;
-}
-tr:hover {
-  background: #bae6fd;
-}
-.green { color: #16a34a; font-weight: 600; }
-.red { color: #dc2626; font-weight: 600; }
-.yellow { color: #d97706; font-weight: 600; }
-blockquote {
-  border-left: 4px solid #2563eb;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #eff6ff;
-  font-style: italic;
-  color: #1e3a5f;
-}
-code {
-  background: #f1f3f5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-pre code {
-  background: none;
-  color: inherit;
-  padding: 0;
-}
-</style>
+**工具官网：** [Coursera](https://coursera.org) · [Brilliant](https://brilliant.org) · [Anki](https://ankiweb.net) · [Khan Academy](https://khanacademy.org) · [Notion](https://notion.so) · [Obsidian](https://obsidian.md) · [MIT OCW](https://ocw.mit.edu) · [StudyFetch](https://studyfetch.com)

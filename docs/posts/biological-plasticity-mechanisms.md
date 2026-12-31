@@ -127,7 +127,7 @@ $$
 
 R-STDP 的核心思想极其优雅：**保留 STDP 的局部时间相关性检测，但乘以一个全局奖励信号**。这就好比每个突触都有一个"记事本"（资格迹），记录最近的活动历史；当大脑收到"好！"或"错！"的反馈时，翻看记事本，对刚才活跃的突触统一加分或扣分。
 
-Frémaux & Gerstner (2016) 在 *Frontiers in Neural Circuits* 上的经典综述中给出了统一的三因素公式框架 [citation:68]：
+Frémaux & Gerstner (2016) 在 *Frontiers in Neural Circuits* 上的经典综述中给出了统一的三因素公式框架：
 
 $$\dot{w} = F(M, \text{pre}, \text{post})$$
 
@@ -145,13 +145,13 @@ $$e_{ij}(t) = \int_{-\infty}^{t} \text{STDP}(\Delta s) \cdot \exp\left(-\frac{t 
 
 $$\Delta w_{ij} = \eta \cdot [R(t) - b] \cdot e_{ij}(t)$$
 
-这里 $b$ 是**基线奖励**（expected reward），减去它的作用是只学习"意外"部分——这正是多巴胺神经元的实际行为模式 [citation:50][citation:53]。
+这里 $b$ 是**基线奖励**（expected reward），减去它的作用是只学习"意外"部分——这正是多巴胺神经元的实际行为模式。
 
 > **直觉理解**：如果网络一直在做同一件事，基线 $b$ 会收敛到平均奖励，此时 $\Delta w ≈ 0$，学习停止。只有当实际奖励**偏离预期**时，突触才会被修改。这就是"惊喜驱动学习"。
 
 ### 3.3 三种理论家族
 
-Frémaux & Gerstner 将三因素规则分为三大理论家族 [citation:68][citation:52]：
+Frémaux & Gerstner 将三因素规则分为三大理论家族：
 
 | 家族 | 核心思想 | 典型应用 |
 |---|---|---|
@@ -163,13 +163,13 @@ TD 误差的形式为：
 
 $$\delta_t = r_t + \gamma V(s_{t+1}) - V(s_t)$$
 
-这与多巴胺神经元在实验中的放电模式**惊人一致**——Schultz 等人 1997 年发现，中脑多巴胺神经元的爆发式发放编码的正是这个量 [citation:68]。
+这与多巴胺神经元在实验中的放电模式**惊人一致**——Schultz 等人 1997 年发现，中脑多巴胺神经元的爆发式发放编码的正是这个量。
 
 ### 3.4 2025–2026 最新进展
 
 #### Spiking Variational Policy Gradient (SVPG)
 
-Yang 等人 2025 年在 *IEEE TPAMI* 上发表的 SVPG 方法，首次从**全局策略梯度**出发**理论推导**出 R-STDP 的更新规则，而非启发式地拼接 [citation:84][citation:10]。核心创新：
+Yang 等人 2025 年在 *IEEE TPAMI* 上发表的 SVPG 方法，首次从**全局策略梯度**出发**理论推导**出 R-STDP 的更新规则，而非启发式地拼接。核心创新：
 
 1. **策略推断**：从基于能量的策略函数出发，用 mean-field 推断得到策略
 2. **策略优化**：用"最后一步近似"替代完整的全局策略梯度
@@ -179,7 +179,7 @@ Yang 等人 2025 年在 *IEEE TPAMI* 上发表的 SVPG 方法，首次从**全�
 
 #### 两阶段机器人导航框架 (2026)
 
-Kausar 等人 2026 年在 *IEEE Robotics and Automation Letters* 上提出的两阶段框架 [citation:1][citation:85]：
+Kausar 等人 2026 年在 *IEEE Robotics and Automation Letters* 上提出的两阶段框架：
 
 - **第一阶段**：原始 360° LiDAR 数据 → 侧向抑制驱动的 STDP 网络 → 紧凑的障碍物状态编码
 - **第二阶段**：基于抽象状态，用 R-STDP 学习导航动作
@@ -188,7 +188,7 @@ Kausar 等人 2026 年在 *IEEE Robotics and Automation Letters* 上提出的两
 
 #### Meta-SpikePropamine：元学习调制
 
-2024–2025 年的另一重要方向是将 R-STDP 嵌入元学习框架 [citation:47]：突触不仅有一个 eligibility trace，还有一个**可学习的调制核**，让网络能快速适应新任务家族中的奖励结构变化。
+2024–2025 年的另一重要方向是将 R-STDP 嵌入元学习框架：突触不仅有一个 eligibility trace，还有一个**可学习的调制核**，让网络能快速适应新任务家族中的奖励结构变化。
 
 ### 3.5 R-STDP 的局限与对策
 
@@ -204,7 +204,7 @@ Kausar 等人 2026 年在 *IEEE Robotics and Automation Letters* 上提出的两
 
 ### 4.1 什么是 Intrinsic Plasticity
 
-如果说突触可塑性调节的是"连接强度"，那么**内在可塑性**调节的是**神经元自身的兴奋性**——即它把输入转化为输出的"灵敏度" [citation:5][citation:11]。
+如果说突触可塑性调节的是"连接强度"，那么**内在可塑性**调节的是**神经元自身的兴奋性**——即它把输入转化为输出的"灵敏度"。
 
 具体机制包括：
 
@@ -218,9 +218,9 @@ Kausar 等人 2026 年在 *IEEE Robotics and Automation Letters* 上提出的两
 
 ### 4.2 稳态 Intrinsic Plasticity：大脑的"恒温器"
 
-Turrigiano 等人 1994 年的经典实验发现 [citation:14]：用 TTX 阻断电压门控钠通道、阻止动作电位发生后，皮层神经元变得**过度兴奋**——一旦恢复活动，它们以远高于正常水平的频率放电。这种"缺什么补什么"的调节就是**稳态内在可塑性**。
+Turrigiano 等人 1994 年的经典实验发现：用 TTX 阻断电压门控钠通道、阻止动作电位发生后，皮层神经元变得**过度兴奋**——一旦恢复活动，它们以远高于正常水平的频率放电。这种"缺什么补什么"的调节就是**稳态内在可塑性**。
 
-数学上，一个简化的模型（Naudé et al. 2013）描述如下 [citation:2]：
+数学上，一个简化的模型（Naudé et al. 2013）描述如下：
 
 **阈值调节：**
 $$\theta_i^{(T+1)} = \bar{\theta} \cdot (A_\theta + B_\theta \cdot F_i^{(T)})$$
@@ -239,7 +239,7 @@ $$F_i^{(T+1)} = F_i^{(T)} + K_i^{(T)}(1 - F_i^{(T)}) - P_i^{(T)} \cdot F_i^{(T)}
 
 #### MPD-ATP：膜电位驱动的自适应阈值可塑性
 
-Shan 等人 2025 年在 *IEEE Transactions on Emerging Topics in Computational Intelligence* 上发表的 MPD-ATP 框架 [citation:71][citation:73][citation:79]，是内在可塑性工程化应用的典范。它基于两个神经生理学发现：
+Shan 等人 2025 年在 *IEEE Transactions on Emerging Topics in Computational Intelligence* 上发表的 MPD-ATP 框架，是内在可塑性工程化应用的典范。它基于两个神经生理学发现：
 
 1. **去极化速率越快 → 阈值越低**（瞬时效应）
 2. **平均膜电位越高 → 基线阈值越高**（稳态效应）
@@ -254,7 +254,7 @@ $$\theta_i(t) = \theta_{base} \cdot \left[1 + \alpha \cdot \frac{dV_i/dt}{\|dV/d
 
 #### AHSAR：即插即用的稳态"火花"
 
-2025 年的另一项工作"Plug-and-Play Homeostatic Spark"（AHSAR）[citation:54]，提出了一个零参数、零开销的稳态控制机制：
+2025 年的另一项工作"Plug-and-Play Homeostatic Spark"（AHSAR），提出了一个零参数、零开销的稳态控制机制：
 
 **三层控制环路：**
 1. **速率感知**：将原始脉冲转换为层级别的统计信号
@@ -271,7 +271,7 @@ g_e \cdot (1 - \delta), & p_e < 0 \text{ 且 } E_e \text{ 高}
 
 #### IP²-RSNN：双层内在可塑性实现"学会学习"
 
-Yu 等人 2025 年的 IP²-RSNN [citation:83][citation:86] 可能是内在可塑性领域**最具野心的作品**：
+Yu 等人 2025 年的 IP²-RSNN 可能是内在可塑性领域**最具野心的作品**：
 
 ```
 外层循环（慢速 / Meta-Intrinsic Plasticity）
@@ -301,7 +301,7 @@ Yu 等人 2025 年的 IP²-RSNN [citation:83][citation:86] 可能是内在可塑
 
 ### 4.4 小脑中的内在可塑性：恐惧记忆的稳态调节
 
-2024 年发表在 *Molecular Psychiatry* 上的研究 [citation:32] 发现：听觉恐惧条件反射后，小脑浦肯野细胞的**内在兴奋性下降**，这种下降与突触 LTP 形成**精确的稳态平衡**——突触增强让输入信号更强，阈值升高让神经元更"冷静"，两者配合将恐惧记忆维持在"正常"范围内。光遗传学操纵兴奋性可以**双向调节恐惧记忆强度**。
+2024 年发表在 *Molecular Psychiatry* 上的研究 发现：听觉恐惧条件反射后，小脑浦肯野细胞的**内在兴奋性下降**，这种下降与突触 LTP 形成**精确的稳态平衡**——突触增强让输入信号更强，阈值升高让神经元更"冷静"，两者配合将恐惧记忆维持在"正常"范围内。光遗传学操纵兴奋性可以**双向调节恐惧记忆强度**。
 
 这揭示了一个普适原理：**学习不是突触的独角戏，而是突触和内在属性的双人舞**。
 
@@ -311,7 +311,7 @@ Yu 等人 2025 年的 IP²-RSNN [citation:83][citation:86] 可能是内在可塑
 
 ### 5.1 什么是 Structural Plasticity
 
-如果说 Intrinsic Plasticity 调节的是单个神经元的"性格"，Structural Plasticity 改变的就是**整个网络的"社交关系图"** [citation:21][citation:56]：
+如果说 Intrinsic Plasticity 调节的是单个神经元的"性格"，Structural Plasticity 改变的就是**整个网络的"社交关系图"**：
 
 | 过程 | 描述 | 时间尺度 |
 |---|---|---|
@@ -323,13 +323,13 @@ Yu 等人 2025 年的 IP²-RSNN [citation:83][citation:86] 可能是内在可塑
 
 ### 5.2 生物学证据：从发育到成年
 
-发育过程中，人类大脑皮层经历**大规模突触过度生成**，随后按"用进废退"原则修剪 [citation:67][citation:70]：
+发育过程中，人类大脑皮层经历**大规模突触过度生成**，随后按"用进废退"原则修剪：
 
 - **产前~2岁**：突触数量激增，远超过成年水平
 - **2岁~青春期**：按区域特异性大量修剪
 - **成年期**：海马区仍保留神经发生能力，每天约 5–15% 的树突棘被替换
 
-2025 年发表在 *eLife* 上的研究（Lu et al.）[citation:90][citation:91] 通过活细胞显微镜追踪小鼠脑片中的树突棘，发现了一个**反直觉的双相规律**：
+2025 年发表在 *eLife* 上的研究（Lu et al.） 通过活细胞显微镜追踪小鼠脑片中的树突棘，发现了一个**反直觉的双相规律**：
 
 | NBQX 浓度 | 活动水平 | 树突棘密度变化 |
 |---|---|---|
@@ -342,7 +342,7 @@ Yu 等人 2025 年的 IP²-RSNN [citation:83][citation:86] 可能是内在可塑
 
 #### Nature Communications：有机材料实现结构可塑性
 
-Janzakova 等人 2023 年在 *Nature Communications* 上发表的工作 [citation:9][citation:3] 展示了用**电聚合 PEDOT:PSS 纤维**模拟树突生长：
+Janzakova 等人 2023 年在 *Nature Communications* 上发表的工作 展示了用**电聚合 PEDOT:PSS 纤维**模拟树突生长：
 
 - 在水基电解液中，通过交流电压驱动聚合反应
 - 纤维按 Hebbian 原则生长："共同激活的神经元连接更强"
@@ -350,7 +350,7 @@ Janzakova 等人 2023 年在 *Nature Communications* 上发表的工作 [citatio
 
 #### SD-SNN：自适应稀疏结构发育
 
-Han 等人 2025 年发表在 *Information Sciences* 上的 SD-SNN [citation:43][citation:72][citation:74] 是目前最完整的 SNN 结构可塑性框架之一：
+Han 等人 2025 年发表在 *Information Sciences* 上的 SD-SNN 是目前最完整的 SNN 结构可塑性框架之一：
 
 ```
 ┌─────────────────────────────────────────────────┐
@@ -389,7 +389,7 @@ $$\rho(t) = \rho_{min} + (\rho_{max} - \rho_{min}) \cdot \exp(-t / \tau_{decay})
 
 #### DPAP：发育可塑性启发的通用剪枝
 
-同一团队（Han et al.）2025 年发表在 *IEEE TPAMI* 上的 DPAP 方法 [citation:88][citation:49]，将结构可塑性推广到**深度 ANN 和 SNN 的统一框架**：
+同一团队（Han et al.）2025 年发表在 *IEEE TPAMI* 上的 DPAP 方法，将结构可塑性推广到**深度 ANN 和 SNN 的统一框架**：
 
 - 灵感来源：树突棘的"用进废退、逐步衰减"原则
 - 不需要预训练、不需要重训练
@@ -397,7 +397,7 @@ $$\rho(t) = \rho_{min} + (\rho_{max} - \rho_{min}) \cdot \exp(-t / \tau_{decay})
 
 #### GPU 加速的结构可塑性框架
 
-Knight 等人 2025–2026 年提出的 GeNN 扩展框架 [citation:87][citation:13][citation:92]，是**首个**在通用 GPU 硬件上实现高效结构可塑性的工作：
+Knight 等人 2025–2026 年提出的 GeNN 扩展框架，是**首个**在通用 GPU 硬件上实现高效结构可塑性的工作：
 
 **技术挑战与解法：**
 
@@ -414,7 +414,7 @@ Knight 等人 2025–2026 年提出的 GeNN 扩展框架 [citation:87][citation:
 
 ### 5.4 忆阻器上的结构可塑性
 
-2026 年 7 月发表在 *Nature Communications* 上的工作（黄安平团队，北航 + 中科院）[citation:69] 展示了用单个 CIPS 忆阻器实现 BCM（Bienenstock-Cooper-Munro）规则：
+2026 年 7 月发表在 *Nature Communications* 上的工作（黄安平团队，北航 + 中科院） 展示了用单个 CIPS 忆阻器实现 BCM（Bienenstock-Cooper-Munro）规则：
 
 - **滑动阈值**：根据历史活动动态调整 LTP/LTD 的临界点
 - **非单调增强抑制**：强活动不总是增强——超过某个阈值后反而抑制
@@ -428,7 +428,7 @@ Knight 等人 2025–2026 年提出的 GeNN 扩展框架 [citation:87][citation:
 
 ### 6.1 生物学中的协同图景
 
-这三种可塑性机制在生物大脑中**不是独立运行**的。2025 年 *eLife* 论文的关键结论 [citation:90]：
+这三种可塑性机制在生物大脑中**不是独立运行**的。2025 年 *eLife* 论文的关键结论：
 
 > **"突触缩放（synaptic scaling）和结构可塑性（structural plasticity）之间是竞争与补偿的关系——当一个机制失效时，另一个会上位补偿，共同维持发放率的稳态。"**
 
@@ -468,7 +468,7 @@ Knight 等人 2025–2026 年提出的 GeNN 扩展框架 [citation:87][citation:
 
 #### 实例：RSRN-SP 的两阶段训练
 
-Frontiers in Neuroscience 上的一项工作 [citation:48] 展示了三种机制的协同训练流程：
+Frontiers in Neuroscience 上的一项工作 展示了三种机制的协同训练流程：
 
 **第一阶段（交替 100 步）：**
 1. R-STDP 更新突触权重
@@ -580,11 +580,11 @@ for epoch in range(num_epochs):
 
 ### 9.2 有前景的方向
 
-1. **从"Zeroth-Order 优化"理解生物学习**：2025 年 Patterns 上的综述 [citation:12] 提出，生物学习本质上是一种**零阶优化**——利用神经噪声进行随机探索，用全局 neuromodulator 做奖励评估。这为设计噪声友好的 neuromorphic 芯片提供了理论依据。
+1. **从"Zeroth-Order 优化"理解生物学习**：2025 年 Patterns 上的综述 提出，生物学习本质上是一种**零阶优化**——利用神经噪声进行随机探索，用全局 neuromodulator 做奖励评估。这为设计噪声友好的 neuromorphic 芯片提供了理论依据。
 
 2. **神经形态硬件的原生可塑性**：Loihi 2、SpiNNaker 2、BrainScaleS-2 等平台正在将可塑性规则**烧入芯片**，实现真正的事件驱动、零功耗学习。
 
-3. **AI 安全视角**：2025 年 *Molecular Psychiatry* 的研究提醒我们，内在可塑性的失调与自闭症、精神分裂症密切相关 [citation:32]。在设计自主学习的 AI 系统时，需要内置类似的"安全上限"。
+3. **AI 安全视角**：2025 年 *Molecular Psychiatry* 的研究提醒我们，内在可塑性的失调与自闭症、精神分裂症密切相关。在设计自主学习的 AI 系统时，需要内置类似的"安全上限"。
 
 4. **发育时间轴的完整模拟**：从神经发生 → 突触爆发 → 修剪 → 稳态 → 老化，构建一个覆盖完整"生命周期"的可塑性模型，是理解大脑和学习设计算法的共同目标。
 ---

@@ -164,7 +164,7 @@ Schick 等人在开创性的 **Toolformer** 研究中首次系统证明：LLM �
 
 ### 2.1 核心思想
 
-**ReAct**（Reason + Act），由 Yao 等人在 2022 年（普林斯顿/Google）提出，是把 Chain-of-Thought 推理与外部工具调用结合的第一个系统性框架[citation:2][citation:8]。
+**ReAct**（Reason + Act），由 Yao 等人在 2022 年（普林斯顿/Google）提出，是把 Chain-of-Thought 推理与外部工具调用结合的第一个系统性框架。
 
 它的全部秘密就一行：**让模型交替输出"想法"和"动作"，形成 Thought → Action → Observation 的循环。**
 
@@ -195,7 +195,7 @@ Action:   Finish[keyboard]
 | FEVER（事实验证） | 58.9% | 56.3% | **60.9%** |
 | ALFWorld（文本游戏） | 45% | — | **71%** |
 
-数据来源：Yao et al. ReAct 原论文[citation:14]。ALFWorld 的提升最猛——因为这类环境**状态会变**，纯推理根本跟不上。
+数据来源：Yao et al. ReAct 原论文。ALFWorld 的提升最猛——因为这类环境**状态会变**，纯推理根本跟不上。
 
 ### 2.4 现代框架怎么实现 ReAct
 
@@ -228,7 +228,7 @@ agent = ReActAgent.from_tools([tool], llm=OpenAI(model="gpt-4o-mini"),
                                verbose=True, max_iterations=10)
 ```
 
-两者都在底层生成 Thought → Action → Observation 循环，只是把解析和派发封装好了[citation:14]。
+两者都在底层生成 Thought → Action → Observation 循环，只是把解析和派发封装好了。
 
 ### 2.5 ReAct 的局限
 
@@ -258,7 +258,7 @@ Function Calling 不是让模型"执行代码"，而是让模型**输出结构�
 
 ### 3.2 JSON Schema 决定准确率
 
-Gorilla 研究和 ToolAlpaca 实验都证实：**精确的工具描述和 enum 约束能把参数生成准确率提升 30% 以上**[citation:26]。
+Gorilla 研究和 ToolAlpaca 实验都证实：**精确的工具描述和 enum 约束能把参数生成准确率提升 30% 以上**。
 
 ```python
 # Good: 描述精确、约束充分
@@ -284,7 +284,7 @@ def get_flight_price(
 
 ### 3.4 MCP：工具集成的 USB 接口
 
-**Model Context Protocol (MCP)** 由 Anthropic 于 2024 年 11 月 25 日发布，本质是为 AI 连接外部工具和数据源制定**统一开放标准**（基于 JSON-RPC 2.0）[citation:28][citation:33]。
+**Model Context Protocol (MCP)** 由 Anthropic 于 2024 年 11 月 25 日发布，本质是为 AI 连接外部工具和数据源制定**统一开放标准**（基于 JSON-RPC 2.0）。
 
 **关键时间线：**
 
@@ -317,7 +317,7 @@ def get_flight_price(
 
 2025 年之前的研究都在解决"怎么让模型**更好地**调工具"，却忽略了一个更基本的问题：**什么时候根本不需要调工具？**
 
-Li 等人在 **MeCo**（Meta-Cognition Trigger）论文中给出了一组扎心的数据[citation:31]：
+Li 等人在 **MeCo**（Meta-Cognition Trigger）论文中给出了一组扎心的数据：
 
 - 不必要的工具调用 → 延迟增加 200-400ms/次
 - 工具返回错误结果 → 模型据此推理，错误率反而比不用工具**更高**
@@ -339,7 +339,7 @@ Step 3: 只有 σ < 阈值时才发起工具调用
 
 ### 4.3 When2Call 基准
 
-Ross 等人在 NAACL 2025 发布了 **When2Call** 基准，专门评估"该不该调工具"的决策力[citation:37]：
+Ross 等人在 NAACL 2025 发布了 **When2Call** 基准，专门评估"该不该调工具"的决策力：
 
 - 测试模型在三选一中的表现：调工具 / 追问用户 / 承认"我答不了"
 - 结果发现：SOTA 工具调用模型在这项基准上**还有显著提升空间**
@@ -355,11 +355,11 @@ Ross 等人在 NAACL 2025 发布了 **When2Call** 基准，专门评估"该不�
 
 长程任务（long-horizon，10+ 步）的最大敌人不是"不会做"，而是**走着走着忘了目标**。
 
-2025 年对 SWE-bench 上 Agent 失败案例的过程分析发现：失败的运行里**充满了低效模式**——同一个文件被反复 patch 却从不测试，问题根因明明在别处却视而不见[citation:39]。
+2025 年对 SWE-bench 上 Agent 失败案例的过程分析发现：失败的运行里**充满了低效模式**——同一个文件被反复 patch 却从不测试，问题根因明明在别处却视而不见。
 
 ### 5.2 ReCAP：递归上下文感知规划
 
-**ReCAP**（NeurIPS 2025）提出三层机制来解决长程规划[citation:24]：
+**ReCAP**（NeurIPS 2025）提出三层机制来解决长程规划：
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -386,7 +386,7 @@ Ross 等人在 NAACL 2025 发布了 **When2Call** 基准，专门评估"该不�
 
 ### 5.3 GLIDER：用离线分层强化学习做分治
 
-**GLIDER**（ICML 2025）把"分治"思想做到极致[citation:29]：
+**GLIDER**（ICML 2025）把"分治"思想做到极致：
 
 - **高层策略**（High-level Policy）：LLM 生成抽象的分步计划，只说"做什么"（如"先去厨房找肥皂"）
 - **低层控制器**（Low-level Controller）：把抽象指令翻译成具体动作序列（如"转身→走5步→伸手→抓"）
@@ -396,7 +396,7 @@ Ross 等人在 NAACL 2025 发布了 **When2Call** 基准，专门评估"该不�
 
 ### 5.4 Agent Square：模块化设计空间搜索
 
-ICLR 2025 的 **Agent Square** 把 16 个流行 Agent 抽象成 4 个模块（规划/推理/工具/记忆），组合出 1050 种可能的架构[citation:35]：
+ICLR 2025 的 **Agent Square** 把 16 个流行 Agent 抽象成 4 个模块（规划/推理/工具/记忆），组合出 1050 种可能的架构：
 
 ```
 Planning → Reasoning → Tool Use → Memory
@@ -412,7 +412,7 @@ Planning → Reasoning → Tool Use → Memory
 
 ### 6.1 核心思想
 
-Plan-and-Execute 不是一个单篇论文，而是 2024 年由多个团队并行演进形成的**架构模式共识**[citation:3]：
+Plan-and-Execute 不是一个单篇论文，而是 2024 年由多个团队并行演进形成的**架构模式共识**：
 
 | 组件 | 职责 | 特点 |
 |---|---|---|
@@ -434,7 +434,7 @@ Plan-and-Execute 不是一个单篇论文，而是 2024 年由多个团队并行
 
 ### 6.3 异构模型分工：降本 90% 的核心技巧
 
-**Plan-and-Act**（Erdogan et al., ICML 2025）的实验给出了量化依据[citation:9]：
+**Plan-and-Act**（Erdogan et al., ICML 2025）的实验给出了量化依据：
 
 > 即便 Executor 是**完全未经微调的基础模型**，仅凭高质量计划就能将执行性能提升 **34.39%**；与全程使用 frontier 模型相比，这种异构分工可以**降低约 90% 的成本**。
 
@@ -449,7 +449,7 @@ Executor → 用小模型或专用微调模型（Llama 3.1-8B / Qwen2.5-7B）→
 
 反直觉但经实证验证（He et al., 2025）：**人类在规划阶段介入容易被"看起来很有道理"的错误计划误导；但在执行阶段面对具体工具调用和结果时，能更有效地发现和纠正错误。**
 
-结论：**"自动规划 + 人工监督执行"优于"人工参与规划"**[citation:3]。
+结论：**"自动规划 + 人工监督执行"优于"人工参与规划"**。
 
 ---
 
@@ -466,7 +466,7 @@ Executor → 用小模型或专用微调模型（Llama 3.1-8B / Qwen2.5-7B）→
 
 ### 7.2 LLMCompiler：把 Agent 当编译器优化
 
-**LLMCompiler**（Kim et al., ICML 2024）直接把经典编译器的思路搬过来[citation:41][citation:47]：
+**LLMCompiler**（Kim et al., ICML 2024）直接把经典编译器的思路搬过来：
 
 | 编译器概念 | Agent 类比 |
 |---|---|
@@ -482,13 +482,13 @@ Executor → 用小模型或专用微调模型（Llama 3.1-8B / Qwen2.5-7B）→
 2. **Task Fetching Unit**：做拓扑排序，找出"依赖已满足"的任务，立即分发。
 3. **Executor**：并发执行分发的任务，结果写回依赖图。
 
-**效果：** 延迟加速最高 **3.7×**，成本节省最高 **6.7×**，准确率提升约 **9%**（相比 ReAct 串行执行）[citation:41]。
+**效果：** 延迟加速最高 **3.7×**，成本节省最高 **6.7×**，准确率提升约 **9%**（相比 ReAct 串行执行）。
 
 准确率提升的原因很妙：并行意味着中间推理步骤更少，context 污染更轻，模型反而不容易跑偏。
 
 ### 7.3 SPRINT：交错规划与并行执行
 
-**SPRINT**（Stanford, NeurIPS 2025）把并行化推进一步[citation:15]：
+**SPRINT**（Stanford, NeurIPS 2025）把并行化推进一步：
 
 - **训练时**：用 GPT-4o 把 DeepSeek-R1 的顺序推理轨迹拆解成 DAG 结构，再打包成"阶段"（同一深度的无依赖步骤放一起）
 - **推理时**：同一个微调后的模型交替扮演 Planner（规划独立子任务）和 Executor（并行执行子任务）
@@ -518,7 +518,7 @@ Stage 3:        [生成最终行程建议]
 
 ### 8.1 为什么"让模型自我评价"不靠谱
 
-**Reflexion**（Shinn et al., NeurIPS 2023）是 Agent 自纠的奠基性工作[citation:25]：失败后让模型用自然语言写一段反思，存入情景记忆，下次重试时注入 context。
+**Reflexion**（Shinn et al., NeurIPS 2023）是 Agent 自纠的奠基性工作：失败后让模型用自然语言写一段反思，存入情景记忆，下次重试时注入 context。
 
 ```
 执行任务 → 失败 → 生成反思文本 → 存入记忆 → 新任务时检索相关反思 → 改进执行
@@ -531,11 +531,11 @@ Stage 3:        [生成最终行程建议]
 | ALFWorld | 75% | **97%**（130/134） | +22% |
 | HumanEval | — | **91%** | 显著 |
 
-91% pass@1 超过了当时 GPT-4 的 80% 基线——而且**完全不需要微调权重**，只靠文本反思[citation:5]。
+91% pass@1 超过了当时 GPT-4 的 80% 基线——而且**完全不需要微调权重**，只靠文本反思。
 
 ### 8.2 自由反思的致命缺陷
 
-但后续研究（2026）对 Reflexion 做了深入分析，发现严重问题[citation:30]：
+但后续研究（2026）对 Reflexion 做了深入分析，发现严重问题：
 
 > **自由形式的反思（free-form reflection）完全不可靠**——生成的反思内容是幻觉，而非真实有用的经验。
 
@@ -549,7 +549,7 @@ Stage 3:        [生成最终行程建议]
 
 ### 8.3 三种自纠错范式
 
-2025-2026 年的研究把自纠错梳理成三个清晰的类别[citation:5][citation:34]：
+2025-2026 年的研究把自纠错梳理成三个清晰的类别：
 
 #### 范式一：内在自纠（Intrinsic）
 
@@ -589,7 +589,7 @@ Stage 3:        [生成最终行程建议]
 | 错误定位 | 看不到哪里错 | 能精确定位错误步骤 |
 | 典型表现 | 70% 准确率天花板 | 突破天花板，但标注成本高 |
 
-**PRM 的局限：** 在复杂推理任务上，即便用 PRM 引导搜索，准确率也常卡在 **70% 左右**——过程标注的质量和覆盖度是瓶颈[citation:5]。
+**PRM 的局限：** 在复杂推理任务上，即便用 PRM 引导搜索，准确率也常卡在 **70% 左右**——过程标注的质量和覆盖度是瓶颈。
 
 ### 8.5 2025-2026 自纠错新进展
 
@@ -605,7 +605,7 @@ Stage 3:        [生成最终行程建议]
 
 ### 9.1 SICA：让 Agent 改自己的源码
 
-**SICA**（Robeyns 2025）是最激进的方向之一：Agent 直接编辑自己的源码（prompt、启发式规则、架构），用 benchmark 验证效果，保留变好的改动[citation:11]。
+**SICA**（Robeyns 2025）是最激进的方向之一：Agent 直接编辑自己的源码（prompt、启发式规则、架构），用 benchmark 验证效果，保留变好的改动。
 
 ```
 当前代码 → 分析瓶颈 → 生成改进版 → 跑 benchmark → 变好了？→ 保留
@@ -617,11 +617,11 @@ Stage 3:        [生成最终行程建议]
 
 ### 9.2 Gödel Agent：自引用框架
 
-**Gödel Agent**（Yin 2024）提出：Agent 可以提议修改自身，但**必须通过预定义的改进测试**才能生效[citation:11]。本质是把"自我修改"变成一个形式化的验证问题。
+**Gödel Agent**（Yin 2024）提出：Agent 可以提议修改自身，但**必须通过预定义的改进测试**才能生效。本质是把"自我修改"变成一个形式化的验证问题。
 
 ### 9.3 HyperAgents：递归自我改进的突破
 
-**HyperAgents**（ICLR 2025/2026）把自我改进推向新高度[citation:43]：
+**HyperAgents**（ICLR 2025/2026）把自我改进推向新高度：
 
 **核心创新：** 传统系统里"任务 Agent"和"元 Agent（负责改进任务 Agent）"是分开的，而且元 Agent 的逻辑**从不更新**。HyperAgents 把两者合并成一个**可自我引用的程序**——Agent 既能改进任务执行能力，也能改进"改进能力的能力"。
 
@@ -654,7 +654,7 @@ Stage 3:        [生成最终行程建议]
 
 ### 10.1 Voyager 的核心设计
 
-**Voyager**（NVIDIA + Caltech, Wang et al. 2023）在 Minecraft 里实现了一个能**终身自主学习**的 Agent[citation:27][citation:38]：
+**Voyager**（NVIDIA + Caltech, Wang et al. 2023）在 Minecraft 里实现了一个能**终身自主学习**的 Agent：
 
 ```
 ┌──────────────────────────────────────────────┐
@@ -699,7 +699,7 @@ async function craftPlanks(bot) {
 | **自验证** | 技能必须通过自我验证（代码能跑通）才入库 |
 | **组合性** | 复杂行为由简单、已验证的原语组合而成 |
 
-**官方数据：** Voyager 获取的独特物品是基线的 **3.3 倍**，旅行距离是 **2.3 倍**，解锁关键技术树的速度提升 **15.3 倍**[citation:38]。
+**官方数据：** Voyager 获取的独特物品是基线的 **3.3 倍**，旅行距离是 **2.3 倍**，解锁关键技术树的速度提升 **15.3 倍**。
 
 ---
 
@@ -707,7 +707,7 @@ async function craftPlanks(bot) {
 
 ### 11.1 核心哲学
 
-**DSPy**（Stanford）的思路跟所有其他框架都不一样：它不让你手写 prompt，而是让你**定义程序结构**，然后**自动编译**出最优的 prompt 和 few-shot 示例[citation:32]。
+**DSPy**（Stanford）的思路跟所有其他框架都不一样：它不让你手写 prompt，而是让你**定义程序结构**，然后**自动编译**出最优的 prompt 和 few-shot 示例。
 
 ```python
 import dspy
@@ -730,7 +730,7 @@ compiled_qa = optimizer.compile(QA(), trainset=training_data)
 
 ### 11.2 编译过程（MIPROv2）
 
-三阶段优化[citation:32]：
+三阶段优化：
 
 1. **Bootstrap**：用 teacher 模块生成候选轨迹，通过用户定义指标的轨迹被保留为演示
 2. **Propose**：为每条轨迹生成候选指令文本
@@ -747,7 +747,7 @@ compiled_qa = optimizer.compile(QA(), trainset=training_data)
 
 ### 11.4 生产部署案例
 
-DSPy 已被多家公司用于生产[citation:32]：
+DSPy 已被多家公司用于生产：
 
 | 公司 | 用途 |
 |---|---|
@@ -764,7 +764,7 @@ DSPy 已被多家公司用于生产[citation:32]：
 
 ### 12.1 三大拓扑结构
 
-Zhu & Liu 在 *Future Internet* 2026 的综述中提出一个清晰的三拓扑分类[citation:13]：
+Zhu & Liu 在 *Future Internet* 2026 的综述中提出一个清晰的三拓扑分类：
 
 | 拓扑 | 结构 | 适用场景 |
 |---|---|---|
@@ -826,11 +826,11 @@ asyncio.run(main())
 - **Handoffs**：Agent 之间的路由转移（完整对话历史传递）
 - **Guardrails**：输入/输出/工具三级安全护栏
 
-**2026 年 4 月更新：** 新增沙箱原语（安全执行不可信代码）+ 长程任务 Harness（跨数小时/数天 checkpoint 状态）[citation:40]。
+**2026 年 4 月更新：** 新增沙箱原语（安全执行不可信代码）+ 长程任务 Harness（跨数小时/数天 checkpoint 状态）。
 
 ### 12.4 MCP 与 A2A：协议层的两层分工
 
-2026 年的协议栈已经清晰分层[citation:13][citation:28]：
+2026 年的协议栈已经清晰分层：
 
 ```
 ┌─────────────────────────────────────────────┐
@@ -899,8 +899,8 @@ asyncio.run(main())
 
 ### 15.1 技术前沿
 
-1. **推理时计算扩展**：Snell et al. (ICLR 2025) 提出 Agent 性能随推理时计算量呈幂律提升 $C(S) = 1 - \exp(-\lambda S^\alpha)$，最优策略随预算动态变化[citation:15]。
-2. **树搜索 + Agent**：LATS (ICML 2024) 把 MCTS 引入 Agent 规划，SWE-Search (ICLR 2025) 用混合价值函数做代码搜索[citation:39]。
+1. **推理时计算扩展**：Snell et al. (ICLR 2025) 提出 Agent 性能随推理时计算量呈幂律提升 $C(S) = 1 - \exp(-\lambda S^\alpha)$，最优策略随预算动态变化。
+2. **树搜索 + Agent**：LATS (ICML 2024) 把 MCTS 引入 Agent 规划，SWE-Search (ICLR 2025) 用混合价值函数做代码搜索。
 3. **神经符号融合**：LeCun 的 NSS 架构（ICML 2026）把符号推理嵌入神经网络，可验证、可编辑、可问责。
 4. **元认知成熟**：从 MeCo 的轻量触发到 HyperAgents 的递归自改，模型"知道自己不知道"的能力正在快速进步。
 

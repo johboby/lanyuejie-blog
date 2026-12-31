@@ -92,13 +92,13 @@ Agriculture is simultaneously the world's most important industry (feeding 8 bil
 
 > **Key insight**: Agriculture is not a single AI problem — it is a *system* of interconnected perception, prediction, and actuation problems operating under hard real-world constraints.
 
-The global AI-in-agriculture market reached **$47.3 billion in 2025** (up 58.7% from 2024) and is projected to exceed **$72.6 billion in 2026** [citation:55]. China's "15th Five-Year Plan" explicitly targets an agricultural technology contribution rate of **67%** by 2030, with AI as the central pillar [citation:63].
+The global AI-in-agriculture market reached **$47.3 billion in 2025** (up 58.7% from 2024) and is projected to exceed **$72.6 billion in 2026**. China's "15th Five-Year Plan" explicitly targets an agricultural technology contribution rate of **67%** by 2030, with AI as the central pillar.
 
 ---
 
 ## 2. The "Perception → Decision → Execution" Stack
 
-A useful framework for understanding agricultural AI is the three-layer architecture that mirrors the human farmer's workflow [citation:26]:
+A useful framework for understanding agricultural AI is the three-layer architecture that mirrors the human farmer's workflow:
 
 ```
 ┌─────────────────────────────────────────────────────────┐
@@ -133,7 +133,7 @@ $$NDVI = \frac{NIR - Red}{NIR + Red}$$
 
 Values range from -1 (water/cloud) to +1 (dense, healthy vegetation). Time-series NDVI reveals crop growth trajectories, enabling yield prediction before harvest.
 
-**Beyond NDVI**: Sentinel-1 C-band SAR provides all-weather soil moisture at 10m resolution. SMAP and SMOS passive microwave missions deliver global daily soil moisture products at 36km resolution. Thermal infrared sensors (Landsat TIRS, ECOSTRESS) estimate evapotranspiration via surface energy balance algorithms [citation:66].
+**Beyond NDVI**: Sentinel-1 C-band SAR provides all-weather soil moisture at 10m resolution. SMAP and SMOS passive microwave missions deliver global daily soil moisture products at 36km resolution. Thermal infrared sensors (Landsat TIRS, ECOSTRESS) estimate evapotranspiration via surface energy balance algorithms.
 
 ### 3.2 Drone-Based Multispectral & Hyperspectral Imaging
 
@@ -147,7 +147,7 @@ Drones bridge the gap between satellite (hectares, meters) and ground (plants, m
 | Thermal IR | 8–14 μm | Water stress (CWSI), canopy temperature |
 | LiDAR / 3D | — | Canopy volume, plant height, terrain |
 
-**SymbioMamba** (Wang et al., 2026) is a state-of-the-art dual-stream state-space model for maize disease detection on UAV platforms. It achieves **89.4% mAP@0.5** and **R² = 0.915** for yield prediction while running at **38.2 FPS** on NVIDIA Jetson AGX Orin with only 6.2M parameters [citation:49].
+**SymbioMamba** (Wang et al., 2026) is a state-of-the-art dual-stream state-space model for maize disease detection on UAV platforms. It achieves **89.4% mAP@0.5** and **R² = 0.915** for yield prediction while running at **38.2 FPS** on NVIDIA Jetson AGX Orin with only 6.2M parameters.
 
 ```python
 import torch
@@ -169,7 +169,7 @@ disease_logits, yield_pred = model(batch)
 
 ### 3.3 Computer Vision for Disease Detection
 
-The dominant approach is **CNN-based classification**, with the field shifting from heavy models (VGG, ResNet-50) to lightweight architectures (MobileNet, EfficientNet, YOLO variants) for edge deployment [citation:12].
+The dominant approach is **CNN-based classification**, with the field shifting from heavy models (VGG, ResNet-50) to lightweight architectures (MobileNet, EfficientNet, YOLO variants) for edge deployment.
 
 **Performance benchmarks** (2020–2025 literature review):
 
@@ -182,17 +182,17 @@ The dominant approach is **CNN-based classification**, with the field shifting f
 | YOLOv11n-seg | Weed dataset | mAP@50=0.48 | 2.6M | Canopy-aware spraying |
 | TillerPET | Rice RGB | R²=0.941 | Swin-Tiny | Tillering phenotyping |
 
-A global meta-analysis of 50+ studies found **average disease classification accuracy of 93.13%** across architectures, with reported ranges from 80% to 100% depending on dataset quality and environmental conditions [citation:2].
+A global meta-analysis of 50+ studies found **average disease classification accuracy of 93.13%** across architectures, with reported ranges from 80% to 100% depending on dataset quality and environmental conditions.
 
 ### 3.4 Soil Sensing: Seeing Beneath the Surface
 
-Soil is the least visible but most critical variable. Modern approaches fuse three data sources [citation:61][citation:71]:
+Soil is the least visible but most critical variable. Modern approaches fuse three data sources:
 
 1. **Proximal sensors** (in-soil probes): moisture, pH, EC, temperature at cm resolution
 2. **Spectroscopic sensors** (Vis-NIR, XRF): organic carbon, NPK, minerals at dm resolution
 3. **Remote sensing** (satellite, drone): large-area coverage, lower resolution
 
-**Multi-sensor fusion** at the feature level (SF-CNN) consistently outperforms single-sensor models. Studies show SF-CNN improves prediction of Mg, pH, and Na while reducing noise [citation:71].
+**Multi-sensor fusion** at the feature level (SF-CNN) consistently outperforms single-sensor models. Studies show SF-CNN improves prediction of Mg, pH, and Na while reducing noise.
 
 **Key startups in this space:**
 - **SoilOptix** (Canada): AI + gamma radiation mapping for ultra-high-resolution soil property maps
@@ -206,19 +206,19 @@ Soil is the least visible but most critical variable. Modern approaches fuse thr
 
 Yield prediction is the canonical agricultural AI problem. The state-of-the-art approaches in 2025–2026 are:
 
-**3D-CNN + Attention ConvLSTM** (Hariharan et al., 2026): This architecture fuses multispectral satellite imagery, weather patterns, soil characteristics, and farm management data. It achieves a **12.5% reduction in RMSE** and **10% improvement in MAE** over CNN-LSTM and DeepYield baselines [citation:5].
+**3D-CNN + Attention ConvLSTM** (Hariharan et al., 2026): This architecture fuses multispectral satellite imagery, weather patterns, soil characteristics, and farm management data. It achieves a **12.5% reduction in RMSE** and **10% improvement in MAE** over CNN-LSTM and DeepYield baselines.
 
 $$Yield = f_{3DCNN}(X_{spectral}) \oplus f_{ConvLSTM}(X_{weather}, X_{soil})$$
 
 where $\oplus$ denotes attention-weighted fusion across growth stages.
 
-**CropARNet** (Zhou et al., 2025, *Crop Design*): A deep learning framework for genomic prediction that integrates self-attention with deep residual networks. Evaluated on **53 agronomic traits across rice, maize, cotton, and millet**, CropARNet ranked **first in 29 traits** and consistently top-tier for the remainder, outperforming GBLUP, DNNGP, XGBoost, and CropFormer [citation:72].
+**CropARNet** (Zhou et al., 2025, *Crop Design*): A deep learning framework for genomic prediction that integrates self-attention with deep residual networks. Evaluated on **53 agronomic traits across rice, maize, cotton, and millet**, CropARNet ranked **first in 29 traits** and consistently top-tier for the remainder, outperforming GBLUP, DNNGP, XGBoost, and CropFormer.
 
 ### 4.2 Variable-Rate Application (VRA)
 
 VRA is the practice of varying input rates (fertilizer, seed, pesticide) across a field based on localized conditions. The AI contribution is generating **prescription maps** — spatial grids telling machinery where and how much to apply.
 
-**AI-VRI** (Variable Rate Irrigation) in a 2025 wheat trial achieved **27% energy savings** and **22% water reduction** versus uniform application, with no yield penalty [citation:8]. The system layers:
+**AI-VRI** (Variable Rate Irrigation) in a 2025 wheat trial achieved **27% energy savings** and **22% water reduction** versus uniform application, with no yield penalty. The system layers:
 - Real-time soil moisture grids
 - Crop growth stage (from drone phenotyping)
 - Topography (LiDAR-derived slope/aspect)
@@ -228,9 +228,9 @@ VRA is the practice of varying input rates (fertilizer, seed, pesticide) across 
 
 The economic case for AI weed control is compelling. Traditional broadcast spraying applies herbicide uniformly — including to weed-free areas — wasting chemicals and accelerating resistance.
 
-**See & Spray** (John Deere): Boom-mounted cameras scan **2,500+ sq ft/sec at 15 mph**, identifying weeds and firing individual nozzles. In 2025, it covered **5 million acres** (larger than New Jersey), saved **31 million gallons** of herbicide mix, and delivered yield bumps of **2–4.8 bushels/acre** [citation:47][citation:52].
+**See & Spray** (John Deere): Boom-mounted cameras scan **2,500+ sq ft/sec at 15 mph**, identifying weeds and firing individual nozzles. In 2025, it covered **5 million acres** (larger than New Jersey), saved **31 million gallons** of herbicide mix, and delivered yield bumps of **2–4.8 bushels/acre**.
 
-**Open-source alternative** (Rasool et al., 2025): A YOLO11n-based system on NVIDIA Jetson Orin Nano achieved **mAP@50 = 0.98** for weed detection and **precision = 0.99** for target spraying, with spray coverage of 24.22% in canopy zones — a **77% reduction** in herbicide use [citation:1].
+**Open-source alternative** (Rasool et al., 2025): A YOLO11n-based system on NVIDIA Jetson Orin Nano achieved **mAP@50 = 0.98** for weed detection and **precision = 0.99** for target spraying, with spray coverage of 24.22% in canopy zones — a **77% reduction** in herbicide use.
 
 ```python
 # Weed detection + canopy-aware spraying pseudocode
@@ -264,7 +264,7 @@ Beyond image classification, AI predicts *when* and *where* outbreaks will occur
 - Crop growth stage
 - Historical pesticide application records
 
-Random Forest and LSTM models achieve **85–95% accuracy** in predicting disease risk windows 7–14 days in advance [citation:7].
+Random Forest and LSTM models achieve **85–95% accuracy** in predicting disease risk windows 7–14 days in advance.
 
 ---
 
@@ -272,7 +272,7 @@ Random Forest and LSTM models achieve **85–95% accuracy** in predicting diseas
 
 ### 5.1 The Harvesting Robot Market
 
-The autonomous harvesting market reached **$6.9 billion in 2025** and is growing rapidly. Key players and performance data [citation:9]:
+The autonomous harvesting market reached **$6.9 billion in 2025** and is growing rapidly. Key players and performance data:
 
 | Company | Crop | Technology | Performance |
 |---|---|---|---|
@@ -295,7 +295,7 @@ The autonomous harvesting market reached **$6.9 billion in 2025** and is growing
 
 ### 5.3 Greenhouse Autonomy
 
-Greenhouses are the "killer app" for agricultural AI because they control the environment. The digital greenhouse market was **$2.13 billion in 2025** (CAGR 11.45% to 2032) [citation:59].
+Greenhouses are the "killer app" for agricultural AI because they control the environment. The digital greenhouse market was **$2.13 billion in 2025** (CAGR 11.45% to 2032).
 
 **The shift from "visibility" to "execution"** (Kogan, 2026):
 - **Source.ag**: Plant Balance Metrics (Sept 2025), AI harvest forecasting for tomato (Mar 2026) and pepper (Apr 2026)
@@ -303,7 +303,7 @@ Greenhouses are the "killer app" for agricultural AI because they control the en
 - **Ridder Synapse AI** (2025): Fully autonomous climate and irrigation control
 - **Agroz** (Malaysia): AI-driven CEA vertical farm growing Japanese strawberries with humanoid robot "Walker S" for monitoring
 
-**Plenty** (vertical farming): Reports **350× yield per sq ft** vs traditional farming, **95% less water**, **99% less land**, with AI making **50,000+ infrared images daily** to optimize growth [citation:70].
+**Plenty** (vertical farming): Reports **350× yield per sq ft** vs traditional farming, **95% less water**, **99% less land**, with AI making **50,000+ infrared images daily** to optimize growth.
 
 ---
 
@@ -333,11 +333,11 @@ Agriculture consumes **70% of global freshwater**. AI-powered irrigation is the 
 
 | Technology | Water Savings | Yield Impact | Notes |
 |---|---|---|---|
-| AI-VRI (wheat) | 22–27% | Neutral | 2025 trial [citation:8] |
-| Predictive ET (corn) | 24% | +17% kernel weight | 3-year data [citation:8] |
-| Edge AI pulse irrigation (tomato) | 42% | +19% marketable fruit | Greenhouse [citation:8] |
-| CNN thermal stress prediction | — | 92% accuracy | 48h before soil sensors [citation:8] |
-| Digital twin (generic) | 20–25% | Stable | 92% soil moisture accuracy [citation:28] |
+| AI-VRI (wheat) | 22–27% | Neutral | 2025 trial |
+| Predictive ET (corn) | 24% | +17% kernel weight | 3-year data |
+| Edge AI pulse irrigation (tomato) | 42% | +19% marketable fruit | Greenhouse |
+| CNN thermal stress prediction | — | 92% accuracy | 48h before soil sensors |
+| Digital twin (generic) | 20–25% | Stable | 92% soil moisture accuracy |
 
 ### 6.3 Edge AI for Irrigation
 
@@ -350,7 +350,7 @@ Model:     <50 MB (pruned TensorFlow Lite)
 Latency:   <200 ms sensor → valve command
 ```
 
-In a 2025 heatwave, one edge system detected a **3°C leaf temperature spike at 2:14 PM**, activated cooling mist for 4 minutes, and prevented sunburn on **92% of fruit** — without human intervention [citation:8].
+In a 2025 heatwave, one edge system detected a **3°C leaf temperature spike at 2:14 PM**, activated cooling mist for 4 minutes, and prevented sunburn on **92% of fruit** — without human intervention.
 
 ---
 
@@ -360,13 +360,13 @@ Breeding is where AI meets biology at the molecular level. Traditional breeding 
 
 ### 7.1 Genomic Prediction with Deep Learning
 
-**CropARNet** (Zhejiang University, 2025): Self-attention + residual network for genomic selection. Outperforms GBLUP, DNNGP, XGBoost, and CropFormer on 53 traits across rice, maize, cotton, and millet [citation:72].
+**CropARNet** (Zhejiang University, 2025): Self-attention + residual network for genomic selection. Outperforms GBLUP, DNNGP, XGBoost, and CropFormer on 53 traits across rice, maize, cotton, and millet.
 
-**"豆芯" DNA Breeding Model** (Zhejiang Academy, 2026): Specialized for legume crops. Uses **27 species, 120 genomes, 5,000+ germplasm accessions, 200,000+ genotype-phenotype pairs**. Can predict offspring traits (yield, protein, disease resistance) from parent genomes and recommend optimal parent combinations. **Compresses breeding cycle from 8–10 years to 2–5 years** [citation:67].
+**"豆芯" DNA Breeding Model** (Zhejiang Academy, 2026): Specialized for legume crops. Uses **27 species, 120 genomes, 5,000+ germplasm accessions, 200,000+ genotype-phenotype pairs**. Can predict offspring traits (yield, protein, disease resistance) from parent genomes and recommend optimal parent combinations. **Compresses breeding cycle from 8–10 years to 2–5 years**.
 
 ### 7.2 The "Ji'er" Robot
 
-China's first intelligent breeding robot, unveiled at the 2026 Seed Conference. Performs AI-guided hybrid pollination in **15 seconds per flower** — fully automating the most labor-intensive step in cross-breeding [citation:62].
+China's first intelligent breeding robot, unveiled at the 2026 Seed Conference. Performs AI-guided hybrid pollination in **15 seconds per flower** — fully automating the most labor-intensive step in cross-breeding.
 
 ### 7.3 Smart Breeding Platforms
 
@@ -380,22 +380,22 @@ China's first intelligent breeding robot, unveiled at the 2026 Seed Conference. 
 
 ## 8. Post-Harvest: AI on the Sorting Line
 
-Grading and sorting determine market value. Traditional manual sorting has **15–30% error rates** and costs **$9–15/ton** [citation:74].
+Grading and sorting determine market value. Traditional manual sorting has **15–30% error rates** and costs **$9–15/ton**.
 
 ### 8.1 Multi-Modal Sensing for Quality Grading
 
 | Sensor | What It Detects | Example Performance |
 |---|---|---|
-| RGB camera | Color, surface defects | YOLOv8: 99.6% ripeness classification [citation:69] |
-| Hyperspectral (400–1000nm) | Internal defects, sugar, bruising | 95% accuracy for internal quality [citation:64] |
-| 3D LiDAR / structured light | Size, shape, volume | 0.5mm error in cherry diameter [citation:69] |
+| RGB camera | Color, surface defects | YOLOv8: 99.6% ripeness classification |
+| Hyperspectral (400–1000nm) | Internal defects, sugar, bruising | 95% accuracy for internal quality |
+| 3D LiDAR / structured light | Size, shape, volume | 0.5mm error in cherry diameter |
 | Force/tactile | Firmness, ripeness | Real-time feedback |
 
 ### 8.2 Real-World Deployments
 
 - **German Bosch line**: 14 tons/hour apple sorting — **30× faster** than manual
-- **Ecuador tomato system** (YOLOv8 Small + CSPDarknet53): 99.6% ripeness accuracy, 97.1% size measurement accuracy [citation:69]
-- **Yantai cherry system**: 0.3s per fruit 3D scan, 5× human precision [citation:69]
+- **Ecuador tomato system** (YOLOv8 Small + CSPDarknet53): 99.6% ripeness accuracy, 97.1% size measurement accuracy
+- **Yantai cherry system**: 0.3s per fruit 3D scan, 5× human precision
 
 ### 8.3 Quality Improvements
 
@@ -409,15 +409,15 @@ Grading and sorting determine market value. Traditional manual sorting has **15�
 
 ## 9. Livestock: The Other Half of Agriculture
 
-The AI-in-livestock market was **$2.7 billion in 2025**, growing at **27.9% CAGR** to $8.01 billion by 2030 — **3× faster** than livestock genomics (9.3% CAGR) [citation:33].
+The AI-in-livestock market was **$2.7 billion in 2025**, growing at **27.9% CAGR** to $8.01 billion by 2030 — **3× faster** than livestock genomics (9.3% CAGR).
 
 ### 9.1 Computer Vision for Animal Behavior
 
 | Model | Species | Task | Key Metric |
 |---|---|---|---|
-| YOLOv11m | Swine | Behavior classification | mAP@0.5 = 0.969, precision = 0.925 [citation:33] |
+| YOLOv11m | Swine | Behavior classification | mAP@0.5 = 0.969, precision = 0.925 |
 | ByteTrack | Swine | Multi-object tracking | Validated on 28 videos (18 healthy + 10 sick) |
-| Random Forest | Cattle | Disease prediction | 95.77% accuracy [citation:33] |
+| Random Forest | Cattle | Disease prediction | 95.77% accuracy |
 | Wageningen model | Cattle | Facial recognition | Health scoring from nose/eye/ear |
 
 ### 9.2 What AI Tracks
@@ -463,9 +463,9 @@ Farm logs    ──┘                    Decision Output
 
 ### 10.2 Validated Results
 
-- **Soil moisture monitoring**: 92% accuracy; **crop yield prediction: 87% accuracy** [citation:28]
+- **Soil moisture monitoring**: 92% accuracy; **crop yield prediction: 87% accuracy**
 - **Citrus orchard**: 30% water reduction while maintaining yield
-- **Maize field**: 25% nitrogen reduction (31 kg/ha saved) [citation:29]
+- **Maize field**: 25% nitrogen reduction (31 kg/ha saved)
 - **Semi-arid region**: Demonstrated resilience under drought stress
 
 ### 10.3 Agentic AI in Agriculture
@@ -474,7 +474,7 @@ The newest frontier: AI agents that **autonomously pursue goals** rather than ju
 - Continuously monitor sensor/drone/satellite streams
 - Detect anomalies and trigger interventions
 - Schedule drone inspections or recommend treatments
-- Test strategies in simulation before field deployment [citation:32]
+- Test strategies in simulation before field deployment
 ---
 
 ## 11. Agricultural LLMs & Chatbots
@@ -509,7 +509,7 @@ This grounds the LLM in **verified agricultural knowledge** (government extensio
 
 ### 11.3 Measured Impact
 
-- **Farmer.Chat**: 70% of users apply recommendations within 30 days; 73% access digital advice for the first time; income increases up to **24%** [citation:58]
+- **Farmer.Chat**: 70% of users apply recommendations within 30 days; 73% access digital advice for the first time; income increases up to **24%**
 - **后稷**: 5–10 second response time; covers 10+ industries; deployed via WeChat mini-program
 - **AI农技宝典**: 5–10 second response; includes mnemonics (顺口溜) for memorability
 ---
@@ -554,7 +554,7 @@ torch.onnx.export(quantized, dummy_input, "weed_detect.onnx")
 
 ### 12.3 Federated Learning for Rural Privacy
 
-Farms contribute encrypted model updates to a central repository without sharing raw data. After three seasons, one consortium reported reducing water application error from **±18% to ±4%** — rivaling expert agronomist judgment [citation:8].
+Farms contribute encrypted model updates to a central repository without sharing raw data. After three seasons, one consortium reported reducing water application error from **±18% to ±4%** — rivaling expert agronomist judgment.
 
 ---
 
@@ -619,14 +619,14 @@ Farms contribute encrypted model updates to a central repository without sharing
 
 ### 15.3 The Chinese Context
 
-China's "15th Five-Year Plan" (2026) explicitly prioritizes [citation:63][citation:68]:
+China's "15th Five-Year Plan" (2026) explicitly prioritizes:
 - **Smart breeding** (智能设计育种)
 - **New energy agricultural machinery** (新能源农机)
 - **Agricultural low-altitude economy** (农业低空经济)
 - **Agricultural biomanufacturing** (农业生物制造)
 - **"AI + Agriculture" action plan** (人工智能+农业)
 
-With **67% technology contribution rate** as the 2030 target and a **$12.9 billion domestic AI-agriculture market** in 2025 (27.3% global share), China is the second-largest and fastest-growing regional market [citation:55][citation:63].
+With **67% technology contribution rate** as the 2030 target and a **$12.9 billion domestic AI-agriculture market** in 2025 (27.3% global share), China is the second-largest and fastest-growing regional market.
 
 ---
 

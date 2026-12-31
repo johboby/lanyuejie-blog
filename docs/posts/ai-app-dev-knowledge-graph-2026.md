@@ -20,71 +20,11 @@ categories:
   - 架构设计
   - 研究
 ---
-<p class="reading-time">⏱️ 阅读时间：约 18 分钟</p>
 
-<div class="toc">
 
-## 📑 目录
-
-- [为什么你需要这张知识图谱](#为什么你需要这张知识图谱)
-- [全局视图：AI应用开发的六层架构](#全局视图ai应用开发的六层架构)
-- [Layer 1：Prompt Engineering（提示词工程）](#layer-1prompt-engineering提示词工程)
-  - [从"写提示词"到"工程化提示"](#从-写提示词-到-工程化提示)
-  - [四层系统提示模型（Anthropic 2026标准）](#四层系统提示模型-anthropic-2026标准)
-  - [四层Prompt模板（直接抄）](#四层prompt模板-直接抄)
-  - [12种设计模式（精华6种）](#_12种设计模式-精华6种)
-  - [Prompt版本管理](#prompt版本管理)
-- [Layer 2：Context Engineering（上下文工程）](#layer-2context-engineering上下文工程)
-  - [核心认知：上下文是"有限的注意力预算"](#核心认知-上下文是-有限的注意力预算)
-  - [六大技术](#六大技术)
-- [Layer 3：RAG（检索增强生成）](#layer-3rag检索增强生成)
-  - [RAG质量在第一次查询之前就决定了](#rag质量在第一次查询之前就决定了)
-  - [完整RAG管道](#完整rag管道)
-  - [切分策略（按文档类型）](#切分策略-按文档类型)
-  - [嵌入模型选型](#嵌入模型选型)
-  - [元数据策略](#元数据策略)
-  - [重排（Reranking）](#重排-reranking)
-  - [RAG评估指标](#rag评估指标)
-- [Layer 4：Agent & Multi-Agent（智能体）](#layer-4agent--multi-agent智能体)
-  - [Agent Loop：2026年的核心抽象](#agent-loop-2026年的核心抽象)
-  - [Agent三大模块](#agent三大模块)
-  - [工具设计原则](#工具设计原则)
-  - [多Agent框架对比（2026）](#多agent框架对比-2026)
-  - [Agentic Loop的终止条件（必须有！）](#agentic-loop的终止条件-必须有)
-- [Layer 5：Eval & Observability（评估与可观测性）](#layer-5eval--observability评估与可观测性)
-  - [为什么Eval是AI开发的"测试金字塔"](#为什么eval是ai开发的-测试金字塔)
-  - [三层评估](#三层评估)
-  - [评估工具对比](#评估工具对比)
-  - [Eval集怎么建](#eval集怎么建)
-- [Layer 6：Production System Design（生产系统设计）](#layer-6production-system-design生产系统设计)
-  - [成熟LLM服务架构（五层）](#成熟llm服务架构-五层)
-  - [四种部署模式](#四种部署模式)
-  - [推荐生产栈（2026）](#推荐生产栈-2026)
-  - [关键SLO指标](#关键slo指标)
-  - [降级策略（必须有）](#降级策略-必须有)
-- [技术选型矩阵](#技术选型矩阵)
-  - [按场景选技术栈](#按场景选技术栈)
-  - [模型选型（2026参考）](#模型选型-2026参考)
-- [学习路径（6阶段）](#学习路径6阶段)
-  - [每阶段2-4周，做一个完整小项目](#每阶段2-4周-做一个完整小项目)
-- [常见架构反模式](#常见架构反模式)
-- [FAQ](#faq)
-  - [1. Prompt Engineering在2026年还重要吗？不是说模型越来越强了？](#_1-prompt-engineering在2026年还重要吗-不是说模型越来越强了)
-  - [2. RAG和Agent是什么关系？什么时候该用哪个？](#_2-rag和agent是什么关系-什么时候该用哪个)
-  - [3. LangGraph、CrewAI、AutoGen怎么选？](#_3-langgraph、crewai、autogen怎么选)
-  - [4. AI应用的评估（Eval）怎么做才不流于形式？](#_4-ai应用的评估-eval-怎么做才不流于形式)
-  - [5. Context Engineering是什么？和Prompt Engineering什么区别？](#_5-context-engineering是什么-和prompt-engineering什么区别)
-  - [6. 从零开始学AI应用开发，学习路径怎么规划？](#_6-从零开始学ai应用开发-学习路径怎么规划)
-- [写在最后](#写在最后)
-  - [三个核心认知](#三个核心认知)
-  - [你的行动清单](#你的行动清单)
-  - [最后一句话](#最后一句话)
-  - [🗺️ 开始绘制你的AI开发知识图谱](#🗺️-开始绘制你的ai开发知识图谱)
-
-</div>
 ---
 
-## <span id="为什么你需要这张知识图谱">为什么你需要这张知识图谱</span>
+## 为什么你需要这张知识图谱
 
 > AI应用开发在2026年已经不是"调个API加个Prompt"那么简单了。它是一套从**提示词→上下文→检索→智能体→评估→部署**的完整工程体系——缺任何一层，你的AI应用要么上不了线，要么上线就翻车。
 
@@ -92,7 +32,7 @@ categories:
 
 ---
 
-## <span id="全局视图ai应用开发的六层架构">全局视图：AI应用开发的六层架构</span>
+## 全局视图：AI应用开发的六层架构
 
 ```
 ┌─────────────────────────────────────────────────────────────────────┐
@@ -139,11 +79,11 @@ categories:
 > **每一层都是下一层的基础。** 跳层搭建的后果：Prompt没写好就上Agent → Agent疯狂调错工具；RAG没评估就上生产 → 幻觉率30%+；没有Eval就部署 → 翻车了都不知道为什么。
 ---
 
-## <span id="layer-1prompt-engineering提示词工程">Layer 1：Prompt Engineering（提示词工程）</span>
+## Layer 1：Prompt Engineering（提示词工程）
 
 ### 从"写提示词"到"工程化提示"
 
-> 2026年的共识：**把Prompt当成代码对待**——版本控制、单元测试、Code Review、回归测试。硬编码在应用代码里的字符串是反模式 [citation:1]。
+> 2026年的共识：**把Prompt当成代码对待**——版本控制、单元测试、Code Review、回归测试。硬编码在应用代码里的字符串是反模式。
 
 ### 四层系统提示模型（Anthropic 2026标准）
 
@@ -154,7 +94,7 @@ categories:
 | **Behavioral**（行为）| 输出格式、风格、"绝不X"、示例 | 200-600 tokens | 中等 |
 | **Context**（上下文）| 日期、用户、当前工作流 | 100-400 tokens | 每次变 |
 
-> 总长度：核心500-3000 tokens。太短→输出不稳定；太长→触发"lost in the middle"效应 [citation:21]。
+> 总长度：核心500-3000 tokens。太短→输出不稳定；太长→触发"lost in the middle"效应。
 
 ### 四层Prompt模板（直接抄）
 
@@ -214,7 +154,7 @@ categories:
 | 5 | Output Format | 机器可解析的输出 | "只输出JSON Schema OrderResult" |
 | 6 | Stop Criteria | 防无限循环 | "最多5轮工具调用，超限转人工" |
 
-> 2026年最大教训：**没有Stop Criteria的Agent无限循环是头号生产Bug**。每次循环加延迟和成本，失控的Agent能在一夜之间烧掉$500+ [citation:21]。
+> 2026年最大教训：**没有Stop Criteria的Agent无限循环是头号生产Bug**。每次循环加延迟和成本，失控的Agent能在一夜之间烧掉$500+。
 
 ### Prompt版本管理
 
@@ -230,11 +170,11 @@ categories:
 ```
 ---
 
-## <span id="layer-2context-engineering上下文工程">Layer 2：Context Engineering（上下文工程）</span>
+## Layer 2：Context Engineering（上下文工程）
 
 ### 核心认知：上下文是"有限的注意力预算"
 
-> Anthropic 2025年9月提出：**LLM的上下文窗口不是越大越好，而是越精准越好**。Transformer的n²注意力意味着token越多，每个token分到的注意力越薄。200K上下文 ≠ 200K都有效 [citation:23]。
+> Anthropic 2025年9月提出：**LLM的上下文窗口不是越大越好，而是越精准越好**。Transformer的n²注意力意味着token越多，每个token分到的注意力越薄。200K上下文 ≠ 200K都有效。
 
 ### 六大技术
 
@@ -306,7 +246,7 @@ Orchestrator-Worker模式：
      细节隔离在子窗口里
 
 效果：Anthropic内部测试 → 多Agent比单Agent强90.2%
-代价：token消耗~15x（只适合高价值任务）[citation:23]
+代价：token消耗~15x（只适合高价值任务）
 ```
 
 #### ⑥ 工具结果清理
@@ -320,11 +260,11 @@ Orchestrator-Worker模式：
 ```
 ---
 
-## <span id="layer-3rag检索增强生成">Layer 3：RAG（检索增强生成）</span>
+## Layer 3：RAG（检索增强生成）
 
 ### RAG质量在第一次查询之前就决定了
 
-> "The quality of a RAG system is largely determined before the first user query is processed." [citation:1]
+> "The quality of a RAG system is largely determined before the first user query is processed."
 
 ### 完整RAG管道
 
@@ -343,7 +283,7 @@ Orchestrator-Worker模式：
 | 代码文档 | 按函数/类定义 | 含上下文注释 |
 | 表格/JSON | 按记录或键值对 | 含schema描述 |
 
-> 重叠参数关键：相邻chunk 10-20%重叠，确保跨边界的查询仍能命中 [citation:1]。
+> 重叠参数关键：相邻chunk 10-20%重叠，确保跨边界的查询仍能命中。
 
 ### 嵌入模型选型
 
@@ -355,7 +295,7 @@ Orchestrator-Worker模式：
 | bge-large-zh | 中文最强之一 | 纯中文场景 |
 | Cohere Embed v3 | 多语言均衡 | 国际化产品 |
 
-> ⚠️ 索引时和查询时必须用同一个嵌入模型。混用 → 相似度分数不可靠 [citation:1]。
+> ⚠️ 索引时和查询时必须用同一个嵌入模型。混用 → 相似度分数不可靠。
 
 ### 元数据策略
 
@@ -397,7 +337,7 @@ Orchestrator-Worker模式：
 | Hallucination Rate | 编造不在上下文中的内容 | 人工抽检 |
 ---
 
-## <span id="layer-4agent--multi-agent智能体">Layer 4：Agent & Multi-Agent（智能体）</span>
+## Layer 4：Agent & Multi-Agent（智能体）
 
 ### Agent Loop：2026年的核心抽象
 
@@ -415,7 +355,7 @@ Orchestrator-Worker模式：
      重要的是系统能否在第4步检测到→执行测试→修复
 ```
 
-> Jonas Steinberger和Addy Osmani在2026年6月的开创性论文《Loop Engineering: The Architecture of Autonomous Iteration》正式宣告：**工程单元从"Response"变成了"Trajectory"** [citation:3]。
+> Jonas Steinberger和Addy Osmani在2026年6月的开创性论文《Loop Engineering: The Architecture of Autonomous Iteration》正式宣告：**工程单元从"Response"变成了"Trajectory"**。
 
 ### Agent三大模块
 
@@ -455,7 +395,7 @@ Anthropic的建议：
 | **Claude Agent SDK** | 工具安全优先 | ⭐⭐⭐ | ⭐⭐⭐⭐ | Anthropic生态 |
 | **Google ADK** | 多模态Agent | ⭐⭐⭐ | ⭐⭐⭐ | Google生态 |
 
-> 生产首选LangGraph（Klarna/Uber/LinkedIn在用），原型首选CrewAI，学术首选AutoGen [citation:20][citation:24]。
+> 生产首选LangGraph（Klarna/Uber/LinkedIn在用），原型首选CrewAI，学术首选AutoGen。
 
 ### Agentic Loop的终止条件（必须有！）
 
@@ -471,7 +411,7 @@ Anthropic的建议：
 ```
 ---
 
-## <span id="layer-5eval--observability评估与可观测性">Layer 5：Eval & Observability（评估与可观测性）</span>
+## Layer 5：Eval & Observability（评估与可观测性）
 
 ### 为什么Eval是AI开发的"测试金字塔"
 
@@ -525,7 +465,7 @@ Anthropic的建议：
 | Human-intervention Rate | 需要人介入的频率 | 介入次数/总运行 |
 | Safety-gate Pass | 安全门通过率 | 红队测试 |
 
-> Galileo 2026年2月报告：500+从业者调研，**84.9%的团队上线6个月内遇到AI事故** [citation:22]。
+> Galileo 2026年2月报告：500+从业者调研，**84.9%的团队上线6个月内遇到AI事故**。
 
 ### 评估工具对比
 
@@ -555,7 +495,7 @@ Anthropic的建议：
 ```
 ---
 
-## <span id="layer-6production-system-design生产系统设计">Layer 6：Production System Design（生产系统设计）</span>
+## Layer 6：Production System Design（生产系统设计）
 
 ### 成熟LLM服务架构（五层）
 
@@ -578,7 +518,7 @@ Anthropic的建议：
 └──────────────────────────────────────────────────┘
 ```
 
-> 核心架构模式：**Prefill-Decode分离**。Prefill是计算密集（大矩阵乘法），Decode是内存带宽密集（逐token读取权重）。分开部署→各自优化→吞吐量翻倍 [citation:2]。
+> 核心架构模式：**Prefill-Decode分离**。Prefill是计算密集（大矩阵乘法），Decode是内存带宽密集（逐token读取权重）。分开部署→各自优化→吞吐量翻倍。
 
 ### 四种部署模式
 
@@ -634,7 +574,7 @@ Level 4: 人工接管
 ```
 ---
 
-## <span id="技术选型矩阵">技术选型矩阵</span>
+## 技术选型矩阵
 
 ### 按场景选技术栈
 
@@ -658,7 +598,7 @@ Level 4: 人工接管
 | 速度 | GPT-5 mini | Gemini Flash | Llama 4 Scout | - | - |
 ---
 
-## <span id="学习路径6阶段">学习路径（6阶段）</span>
+## 学习路径（6阶段）
 
 ### 每阶段2-4周，做一个完整小项目
 
@@ -701,7 +641,7 @@ Phase 6: 生产部署（3周）
 ```
 ---
 
-## <span id="常见架构反模式">常见架构反模式</span>
+## 常见架构反模式
 
 | 反模式 | 症状 | 后果 | 正确做法 |
 |---|---|---|---|
@@ -715,35 +655,35 @@ Phase 6: 生产部署（3周）
 | **Eval是摆设** | 只跑一次就忘了 | 模型更新后悄悄退化 | CI集成+持续采样 |
 ---
 
-## <span id="faq">FAQ</span>
+## FAQ
 
 ### 1. Prompt Engineering在2026年还重要吗？不是说模型越来越强了？
 
-重要，但性质变了。2026年共识是单轮Prompt Engineering天花板已到，但Loop Engineering和Context Engineering成为新前沿。模型越强，提示词质量差距越明显——强模型能放大好提示威力，也忠实暴露烂提示缺陷。Anthropic的12种系统提示设计模式、四层模型已成为生产级Agent标配。对模型说"你是个专家"没用（实测无效果），但结构化工具定义+停止条件+错误处理能让Agent成功率从40%跳到85%。Prompt不是不重要了，是需要更工程化地对待它 [citation:21][citation:23]。
+重要，但性质变了。2026年共识是单轮Prompt Engineering天花板已到，但Loop Engineering和Context Engineering成为新前沿。模型越强，提示词质量差距越明显——强模型能放大好提示威力，也忠实暴露烂提示缺陷。Anthropic的12种系统提示设计模式、四层模型已成为生产级Agent标配。对模型说"你是个专家"没用（实测无效果），但结构化工具定义+停止条件+错误处理能让Agent成功率从40%跳到85%。Prompt不是不重要了，是需要更工程化地对待它。
 
 ### 2. RAG和Agent是什么关系？什么时候该用哪个？
 
-RAG是Agent的子集。RAG解决"让LLM知道它不知道的东西"（检索+生成），Agent解决"让LLM主动做它该做的事"（检索+推理+行动+反思）。选择标准：需求是"基于文档回答问题"→ RAG够用（简单、便宜、可预测）；需求涉及"根据情况决定调哪个API、查哪个数据库、何时问人"→ 需要Agent（复杂、贵、灵活）。2026年出现Agentic RAG——把RAG嵌入Agent循环，Agent自主决定何时检索、检索什么、怎么用结果。演进路径：Prompt→RAG→Tool-use Agent→Multi-Agent→Agentic Loop [citation:1][citation:5][citation:22]。
+RAG是Agent的子集。RAG解决"让LLM知道它不知道的东西"（检索+生成），Agent解决"让LLM主动做它该做的事"（检索+推理+行动+反思）。选择标准：需求是"基于文档回答问题"→ RAG够用（简单、便宜、可预测）；需求涉及"根据情况决定调哪个API、查哪个数据库、何时问人"→ 需要Agent（复杂、贵、灵活）。2026年出现Agentic RAG——把RAG嵌入Agent循环，Agent自主决定何时检索、检索什么、怎么用结果。演进路径：Prompt→RAG→Tool-use Agent→Multi-Agent→Agentic Loop。
 
 ### 3. LangGraph、CrewAI、AutoGen怎么选？
 
-2026年格局：① LangGraph——生产首选。状态机模型、checkpointing、time-travel调试、human-in-the-loop，Klarna/Uber/LinkedIn在用。缺点：学习曲线陡、LangChain依赖重。② CrewAI——原型最快。角色制多Agent，Python原生API干净。缺点：生产可观测性弱。③ AutoGen——研究/学术最强。多Agent辩论和验证模式成熟。缺点：企业部署支持不如LangGraph。④ OpenAI Swarm/Agents SDK——简单任务够用。选择建议：快速验证用CrewAI，生产部署用LangGraph，学术研究用AutoGen [citation:20][citation:24]。
+2026年格局：① LangGraph——生产首选。状态机模型、checkpointing、time-travel调试、human-in-the-loop，Klarna/Uber/LinkedIn在用。缺点：学习曲线陡、LangChain依赖重。② CrewAI——原型最快。角色制多Agent，Python原生API干净。缺点：生产可观测性弱。③ AutoGen——研究/学术最强。多Agent辩论和验证模式成熟。缺点：企业部署支持不如LangGraph。④ OpenAI Swarm/Agents SDK——简单任务够用。选择建议：快速验证用CrewAI，生产部署用LangGraph，学术研究用AutoGen。
 
 ### 4. AI应用的评估（Eval）怎么做才不流于形式？
 
-三层评估体系：① Span-level（步骤级）——评估Agent每一步是否正确；② Trajectory-level（轨迹级）——评估完整路径，通过错误路径得到正确答案=没通过；③ Outcome-level（结果级）——任务成功率、成本/成功任务、人类介入率。关键原则：用LLM-as-Judge规模化但要校准（法官和Agent有相同盲点）；每个Prompt修改必须跑回归测试；生产环境持续采样评估。推荐工具：LangSmith、Phoenix（Arize）、W&B Weave、Galileo。Galileo 2026报告：84.9%团队上线6个月内遇到AI事故 [citation:5][citation:22]。
+三层评估体系：① Span-level（步骤级）——评估Agent每一步是否正确；② Trajectory-level（轨迹级）——评估完整路径，通过错误路径得到正确答案=没通过；③ Outcome-level（结果级）——任务成功率、成本/成功任务、人类介入率。关键原则：用LLM-as-Judge规模化但要校准（法官和Agent有相同盲点）；每个Prompt修改必须跑回归测试；生产环境持续采样评估。推荐工具：LangSmith、Phoenix（Arize）、W&B Weave、Galileo。Galileo 2026报告：84.9%团队上线6个月内遇到AI事故。
 
 ### 5. Context Engineering是什么？和Prompt Engineering什么区别？
 
-Anthropic 2025年9月提出，核心观点：上下文是"有限的注意力预算"。Transformer的n²注意力机制意味着token越多，每个token注意力越分散。Context Engineering不是"怎么写提示词"，而是"在每个步骤给模型什么配置让它最可能做对"。六大技术：分层系统提示（稳定在前/动态在后/利于缓存）、JIT检索（按需用工具取不预加载）、Compaction（接近窗口上限时压缩）、结构化笔记（写外部存储跨重置保持状态）、子Agent架构（专人专窗返回摘要）、工具结果清理。核心理念：找到最小的、最高信号的token集 [citation:23]。
+Anthropic 2025年9月提出，核心观点：上下文是"有限的注意力预算"。Transformer的n²注意力机制意味着token越多，每个token注意力越分散。Context Engineering不是"怎么写提示词"，而是"在每个步骤给模型什么配置让它最可能做对"。六大技术：分层系统提示（稳定在前/动态在后/利于缓存）、JIT检索（按需用工具取不预加载）、Compaction（接近窗口上限时压缩）、结构化笔记（写外部存储跨重置保持状态）、子Agent架构（专人专窗返回摘要）、工具结果清理。核心理念：找到最小的、最高信号的token集。
 
 ### 6. 从零开始学AI应用开发，学习路径怎么规划？
 
-六阶段渐进：① Prompt基础（2周）——四层模式+系统提示+少样本；② API调用（2周）——OpenAI/Anthropic/DeepSeek API+流式+函数调用；③ RAG入门（3周）——切分→嵌入→检索→生成+ChromaDB/Qdrant；④ Agent框架（3周）——LangGraph/CrewAI实现多步骤Agent；⑤ 评估体系（2周）——建Eval集+LangSmith追踪；⑥ 生产部署（3周）——vLLM/K8s/监控/降级。每阶段做一个完整小项目，从"能跑"到"能上线"的差距在于评估、监控、降级、安全四件事 [citation:1][citation:2][citation:21][citation:23]。
+六阶段渐进：① Prompt基础（2周）——四层模式+系统提示+少样本；② API调用（2周）——OpenAI/Anthropic/DeepSeek API+流式+函数调用；③ RAG入门（3周）——切分→嵌入→检索→生成+ChromaDB/Qdrant；④ Agent框架（3周）——LangGraph/CrewAI实现多步骤Agent；⑤ 评估体系（2周）——建Eval集+LangSmith追踪；⑥ 生产部署（3周）——vLLM/K8s/监控/降级。每阶段做一个完整小项目，从"能跑"到"能上线"的差距在于评估、监控、降级、安全四件事。
 
 ---
 
-## <span id="写在最后">写在最后</span>
+## 写在最后
 
 ### 三个核心认知
 
@@ -769,8 +709,6 @@ Anthropic 2025年9月提出，核心观点：上下文是"有限的注意力预�
 > **AI应用开发的本质不是"让模型变聪明"，是"设计一套系统让模型在正确的时候、用正确的信息、做正确的事"——而你，是这个系统的架构师。**
 ---
 
-<div class="cta-box">
-
 ### 🗺️ 开始绘制你的AI开发知识图谱
 
 1. **现在**：在纸上画出你的六层架构（哪怕很粗糙）
@@ -778,116 +716,12 @@ Anthropic 2025年9月提出，核心观点：上下文是"有限的注意力预�
 3. **这周**：建一个50条的Eval集（哪怕手动标注）
 4. **评论区告诉我**：你目前在哪一层？遇到什么卡点？
 
-</div>
 ---
 
-<hr>
+---
 
-<p><small><strong>数据更新至：</strong>2026年7月26日。本文引用来源：Anthropic《Effective Context Engineering for AI Agents》(2025.09)、Anthropic Multi-Agent Research System架构论文、Steinberger & Osmani《Loop Engineering: The Architecture of Autonomous Iteration》(2026.06)、TechPaathshala《How to Add AI Features to Your App: 2026 Developer's Guide》、FutureAGI《AI Chatbot Development in 2026: LLM Selection, Prompting, RAG, Agentic》、Prompt Engineering Institute《System Prompts for Agents: 12 Design Patterns》(blckalpaca)、Galileo《State of Eval Engineering 2026》(2月报告)、Techsy.io《Evaluate AI Agents in Production: 3-Layer System》、Data-Gate.ch《LLM Serving at Scale: Architecture Patterns for Production》、Paxrel《Top 10 AI Agent Tools in 2026》、Presenc.ai《Multi-Agent Orchestration Frameworks 2026》。各框架和工具的能力随版本快速迭代，请以官方最新文档为准。本文为技术架构分析，不构成商业建议。</small></p>
+**数据更新至：**2026年7月26日。本文引用来源：Anthropic《Effective Context Engineering for AI Agents》(2025.09)、Anthropic Multi-Agent Research System架构论文、Steinberger & Osmani《Loop Engineering: The Architecture of Autonomous Iteration》(2026.06)、TechPaathshala《How to Add AI Features to Your App: 2026 Developer's Guide》、FutureAGI《AI Chatbot Development in 2026: LLM Selection, Prompting, RAG, Agentic》、Prompt Engineering Institute《System Prompts for Agents: 12 Design Patterns》(blckalpaca)、Galileo《State of Eval Engineering 2026》(2月报告)、Techsy.io《Evaluate AI Agents in Production: 3-Layer System》、Data-Gate.ch《LLM Serving at Scale: Architecture Patterns for Production》、Paxrel《Top 10 AI Agent Tools in 2026》、Presenc.ai《Multi-Agent Orchestration Frameworks 2026》。各框架和工具的能力随版本快速迭代，请以官方最新文档为准。本文为技术架构分析，不构成商业建议。
 
-<p><small><strong>相关阅读：</strong> <a href="/posts/python-ai-customer-service-bot">Python+AI客服机器人实战</a> · <a href="/posts/local-llm-deployment-guide-llama4-qwen3">本地部署开源大模型指南</a> · <a href="/posts/notion-ai-second-brain-guide">Notion+AI知识库</a> · <a href="/posts/ai-data-analysis-excel-to-charts">AI数据分析</a></small></p>
+**相关阅读：** [Python+AI客服机器人实战](/posts/python-ai-customer-service-bot) · [本地部署开源大模型指南](/posts/local-llm-deployment-guide-llama4-qwen3) · [Notion+AI知识库](/posts/notion-ai-second-brain-guide) · [AI数据分析](/posts/ai-data-analysis-excel-to-charts)
 
-<p><small><strong>工具官网：</strong> <a href="https://langchain.com" target="_blank" rel="noopener">LangChain/LangGraph</a> · <a href="https://github.com/joaomdmoura/crewAI" target="_blank" rel="noopener">CrewAI</a> · <a href="https://microsoft.github.io/autogen" target="_blank" rel="noopener">Microsoft AutoGen</a> · <a href="https://docs.anthropic.com" target="_blank" rel="noopener">Anthropic Claude API</a> · <a href="https://platform.openai.com" target="_blank" rel="noopener">OpenAI API</a> · <a href="https://www.langsmith.com" target="_blank" rel="noopener">LangSmith</a> · <a href="https://arize.com/phoenix" target="_blank" rel="noopener">Phoenix by Arize</a> · <a href="https://docs.vllm.ai" target="_blank" rel="noopener">vLLM</a> · <a href="https://galileo.ai" target="_blank" rel="noopener">Galileo</a></small></p>
-
-<style>
-.reading-time {
-  background: #eff6ff;
-  border-left: 4px solid #2563eb;
-  padding: 8px 16px;
-  margin: 16px 0;
-  border-radius: 4px;
-  font-size: 0.95em;
-  color: #1e3a5f;
-}
-.toc {
-  background: #fafbfc;
-  border: 1px solid #e4e6eb;
-  border-radius: 10px;
-  padding: 20px 28px;
-  margin: 24px 0 32px;
-}
-.toc h2 {
-  margin-top: 0;
-  font-size: 1.1em;
-}
-.toc a {
-  color: #1e3a5f;
-  text-decoration: none;
-  display: block;
-  padding: 3px 0;
-}
-.toc a:hover {
-  color: #2563eb;
-  text-decoration: underline;
-}
-.cta-box {
-  background: linear-gradient(135deg, #2563eb 0%, #7c3aed 50%, #db2777 100%);
-  color: white;
-  border-radius: 16px;
-  padding: 28px 32px;
-  margin: 40px 0 24px;
-  text-align: center;
-}
-.cta-box h3 {
-  color: white;
-  margin-top: 0;
-}
-.cta-box a {
-  color: #dbeafe;
-}
-table {
-  width: 100%;
-  border-collapse: collapse;
-  margin: 16px 0 24px;
-  font-size: 0.85em;
-}
-th {
-  background: #2563eb;
-  color: white;
-  padding: 10px 12px;
-  text-align: left;
-  font-weight: 600;
-}
-td {
-  padding: 9px 12px;
-  border-bottom: 1px solid #e4e6eb;
-}
-tr:nth-child(even) {
-  background: #eff6ff;
-}
-tr:hover {
-  background: #bfdbfe;
-}
-.green { color: #16a34a; font-weight: 600; }
-.red { color: #dc2626; font-weight: 600; }
-.yellow { color: #d97706; font-weight: 600; }
-blockquote {
-  border-left: 4px solid #7c3aed;
-  padding: 12px 20px;
-  margin: 16px 0;
-  background: #f5f3ff;
-  font-style: italic;
-  color: #3b0764;
-}
-code {
-  background: #f1f3f5;
-  padding: 2px 6px;
-  border-radius: 3px;
-  font-size: 0.9em;
-  font-family: 'SF Mono', 'Fira Code', monospace;
-}
-pre {
-  background: #1e293b;
-  color: #e2e8f0;
-  padding: 16px 20px;
-  border-radius: 8px;
-  overflow-x: auto;
-  font-size: 0.85em;
-  line-height: 1.6;
-}
-pre code {
-  background: none;
-  color: inherit;
-  padding: 0;
-}
-</style>
+**工具官网：** [LangChain/LangGraph](https://langchain.com) · [CrewAI](https://github.com/joaomdmoura/crewAI) · [Microsoft AutoGen](https://microsoft.github.io/autogen) · [Anthropic Claude API](https://docs.anthropic.com) · [OpenAI API](https://platform.openai.com) · [LangSmith](https://www.langsmith.com) · [Phoenix by Arize](https://arize.com/phoenix) · [vLLM](https://docs.vllm.ai) · [Galileo](https://galileo.ai)

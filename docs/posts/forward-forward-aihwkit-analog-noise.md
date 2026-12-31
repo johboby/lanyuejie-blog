@@ -79,7 +79,7 @@ BP 要求误差信号从输出层逐层反向流动，每一层都要等待后�
 
 **2. 必须存储所有中间激活**
 
-BP 的链式法则要求保存每一层的激活值用于反向计算。一个 10 层网络意味着 10 层激活的内存占用。在边缘设备上，这是沉重的负担。Hinton 在 NeurIPS 2022 的演讲中特别指出："皮质中没有证据表明存在误差导数反向传播或长期存储神经活动。"[citation:7]
+BP 的链式法则要求保存每一层的激活值用于反向计算。一个 10 层网络意味着 10 层激活的内存占用。在边缘设备上，这是沉重的负担。Hinton 在 NeurIPS 2022 的演讲中特别指出："皮质中没有证据表明存在误差导数反向传播或长期存储神经活动。"
 
 **3. 对数值精度高度敏感**
 
@@ -100,7 +100,7 @@ Hinton 的洞见是：**如果换一种训练算法，它不需要反向传播�
 
 ### 2.1 Hinton 的原始提案
 
-2022 年 12 月，Hinton 在论文 *"The Forward-Forward Algorithm: Some Preliminary Investigations"* 中提出了 FF 算法[citation:3]。核心思想极其简洁：
+2022 年 12 月，Hinton 在论文 *"The Forward-Forward Algorithm: Some Preliminary Investigations"* 中提出了 FF 算法。核心思想极其简洁：
 
 > **用两次前向传播替代一次前向 + 一次反向传播。**
 
@@ -220,7 +220,7 @@ def predict(self, x):
 | 架构 | 全连接 MLP，4 层 × 2000 神经元 |
 | MNIST 精度 | ~1.4% 错误率（与 BP 相当） |
 | CIFAR-10 精度 | ~41–46% 错误率（比 BP 差几个点） |
-| 训练速度 | 比 BP 慢 13×（收敛慢）[citation:9] |
+| 训练速度 | 比 BP 慢 13×（收敛慢） |
 | 内存占用 | 比 BP 少 25–40% |
 | 噪声鲁棒性 | 极强（见第七章） |
 
@@ -228,7 +228,7 @@ def predict(self, x):
 
 ### 3.2 Distance-Forward（DF）：度量学习重构
 
-2024–2026 年，Xu et al. 在 *Neural Networks* 上发表了一系列工作，将 FF 从"goodness 二分类"重构为"**质心度量学习**"问题[citation:63][citation:75]。
+2024–2026 年，Xu et al. 在 *Neural Networks* 上发表了一系列工作，将 FF 从"goodness 二分类"重构为"**质心度量学习**"问题。
 
 **核心思想**：不再简单区分"正/负"，而是学习每个类别的**质心（centroid）**，让正样本靠近自己类别的质心、远离其他类别的质心。
 
@@ -253,7 +253,7 @@ $$\mathcal{L}_{DF} = \frac{1}{N} \sum_{i=1}^{N} \left[ \max_{j \neq y_i} d(\math
 | CIFAR-10 | 88.2% | 73.0% | **88.2%** | 87.7% |
 | CIFAR-100 | 56.3% | 41.0% | **59.0%** | 56.2% |
 
-**内存优势**：DF 仅需 BP 的 **<40%** 内存（11 层网络）[citation:91]。
+**内存优势**：DF 仅需 BP 的 **<40%** 内存（11 层网络）。
 
 **噪声鲁棒性**（核心卖点）：
 
@@ -265,7 +265,7 @@ $$\mathcal{L}_{DF} = \frac{1}{N} \sum_{i=1}^{N} \left[ \max_{j \neq y_i} d(\math
 
 ### 3.3 Hyperspherical FF（HFF）：超球原型分类
 
-2026 年 4 月，Sarode et al. 提出 *Hyperspherical Forward-Forward*[citation:76]，解决了 FF 推理阶段的致命瓶颈。
+2026 年 4 月，Sarode et al. 提出 *Hyperspherical Forward-Forward*，解决了 FF 推理阶段的致命瓶颈。
 
 **核心创新**：将每层的局部目标从"二值 goodness"改为"**超球空间中的多类分类**"。
 
@@ -292,7 +292,7 @@ $$s_k(\mathbf{h}) = \cos(\angle(\mathbf{h}_{norm}, \mathbf{p}_k)) = \mathbf{h}_{
 
 ### 3.4 Competitive Forward（CF）：单层竞争规则
 
-2026 年 Renaudineau et al. 在 *"Forward-only learning in memristor arrays"* 中提出 CF 规则[citation:61][citation:90]，专为硬件实现设计。
+2026 年 Renaudineau et al. 在 *"Forward-only learning in memristor arrays"* 中提出 CF 规则，专为硬件实现设计。
 
 **核心思想**：不需要正负两个前向传播，只需**一次前向传播** + 神经元间的**竞争机制**。
 
@@ -318,7 +318,7 @@ def competitive_forward(layer, x, label, learning_rate=0.01):
 
 ### 3.5 Binary Stochastic FF（BSFF）：二值随机化
 
-2025 年提出的 BSFF[citation:60] 将 FF 的权重和激活都二值化：
+2025 年提出的 BSFF 将 FF 的权重和激活都二值化：
 
 - 权重：$W \in \{-1, +1\}$（由电导差分 $G^+ - G^-$ 自然实现）
 - 激活：通过随机阈值化为 0 或 1
@@ -389,7 +389,7 @@ Until 电导在目标范围内
 
 ### 4.4 Sub-1V Reset-Only：低能耗突破
 
-2024–2026 年的关键发现：**标准 HfOx/Ti 丝状 RRAM 支持亚 1V 的 RESET 操作**[citation:61][citation:80]。
+2024–2026 年的关键发现：**标准 HfOx/Ti 丝状 RRAM 支持亚 1V 的 RESET 操作**。
 
 | 编程方式 | 电压 | 每次脉冲能量 | 迭代次数 | 总能量 | 耐久性 |
 |---|---|---|---|---|---|
@@ -404,7 +404,7 @@ Until 电导在目标范围内
 
 ### 5.1 AIHWKIT 架构概览
 
-IBM Analog Hardware Acceleration Kit（AIHWKIT）是 IBM 研究院开源的 PyTorch 工具包，专门用于**模拟交叉阵列的神经网络训练和推理仿真**[citation:21][citation:27]。
+IBM Analog Hardware Acceleration Kit（AIHWKIT）是 IBM 研究院开源的 PyTorch 工具包，专门用于**模拟交叉阵列的神经网络训练和推理仿真**。
 
 ```
 ┌─────────────────────────────────────────────────────┐
@@ -442,7 +442,7 @@ IBM Analog Hardware Acceleration Kit（AIHWKIT）是 IBM 研究院开源的 PyTo
 
 ### 5.2 AIHWKIT-Lightning：可扩展的硬件感知训练
 
-2025 年发布的 AIHWKIT-Lightning[citation:87] 是 AIHWKIT 的轻量级扩展，专为**大规模硬件感知训练（HWA）**设计：
+2025 年发布的 AIHWKIT-Lightning 是 AIHWKIT 的轻量级扩展，专为**大规模硬件感知训练（HWA）**设计：
 
 - **Triton 内核**：用 OpenAI Triton 重写核心 MVM 操作，比原版快 2–5×
 - **分块计算**：大矩阵自动分块到多个虚拟 tile，减少内存峰值
@@ -457,7 +457,7 @@ pip install aihwkit-lightning
 
 ### 5.3 Tiki-Taka 算法：处理非对称更新
 
-Tiki-Taka（TT）是 IBM 为模拟硬件量身定制的训练算法[citation:45][citation:48]。
+Tiki-Taka（TT）是 IBM 为模拟硬件量身定制的训练算法。
 
 **问题**：RRAM/PCM 的 potentiation（电导增加）和 depression（电导减少）通常**不对称**——同一电压幅度在不同方向上产生的电导变化不同。
 
@@ -483,7 +483,7 @@ Tiki-Taka（TT）是 IBM 为模拟硬件量身定制的训练算法[citation:45]
 
 ### 5.4 噪声模型参数详解
 
-AIHWKIT 提供基于真实硬件测量的统计噪声模型[citation:22]：
+AIHWKIT 提供基于真实硬件测量的统计噪声模型：
 
 ```python
 from aihwkit.simulator.configs import InferenceRPUConfig
@@ -765,7 +765,7 @@ def compare_ff_vs_bp():
 
 ### 7.1 MNIST 分类：FF vs BP 噪声鲁棒性
 
-这是 FF 算法最戏剧性的结果[citation:58]。实验设置：在权重上注入高斯噪声 $\mathcal{N}(0, \sigma^2)$，对比 FF 和 BP 的精度退化。
+这是 FF 算法最戏剧性的结果。实验设置：在权重上注入高斯噪声 $\mathcal{N}(0, \sigma^2)$，对比 FF 和 BP 的精度退化。
 
 | 权重噪声 σ | BP 精度 | FF 精度 | BP 退化 | FF 退化 |
 |:---:|:---:|:---:|:---:|:---:|
@@ -785,7 +785,7 @@ def compare_ff_vs_bp():
 
 ### 7.2 CIFAR-10 / ImageNet 熊分类：大规模验证
 
-**DF 方法在 CIFAR-10 上的噪声鲁棒性**[citation:91]：
+**DF 方法在 CIFAR-10 上的噪声鲁棒性**：
 
 | 测试噪声 σ | BP | DF-O | DF-R |
 |:---:|:---:|:---:|:---:|
@@ -795,7 +795,7 @@ def compare_ff_vs_bp():
 | 0.15 | 71.2% | **84.3%** | **83.7%** |
 | 0.20 | 62.8% | **81.5%** | **80.9%** |
 
-**Renaudineau et al. 的熊分类实验**（ImageNet 分辨率，8064 个 HfOx/Ti 器件）[citation:61][citation:80]：
+**Renaudineau et al. 的熊分类实验**（ImageNet 分辨率，8064 个 HfOx/Ti 器件）：
 
 | 方法 | 测试精度 | 训练方式 | 硬件操作 |
 |---|---|---|---|
@@ -813,11 +813,11 @@ def compare_ff_vs_bp():
 | Sub-1V RESET 更新 | 1.46× | 1.46× | >10⁶ 次 |
 | Program-and-Verify | 460× | 460× | ~10⁴ 次 |
 
-**关键结论**：FF + Sub-1V RESET 更新仅比纯推理多 46% 的能量，却实现了完整的在线学习能力[citation:61]。相比之下，传统 program-and-verify 的能量是推理的 460 倍，根本无法用于持续学习。
+**关键结论**：FF + Sub-1V RESET 更新仅比纯推理多 46% 的能量，却实现了完整的在线学习能力。相比之下，传统 program-and-verify 的能量是推理的 460 倍，根本无法用于持续学习。
 
 ### 7.4 一个月稳定性验证
 
-Renaudineau et al. 在室温环境下放置训练好的 RRAM 阵列 **30 天**，定期测试分类精度[citation:61]：
+Renaudineau et al. 在室温环境下放置训练好的 RRAM 阵列 **30 天**，定期测试分类精度：
 
 ```
 Day  0:  89.5%  ████████████████████
@@ -875,7 +875,7 @@ FF 的 goodness 是一个**统计量**——它只关心"正样本的激活平�
 
 ## 九、前沿进展：Analog Foundation Models 与 LLM 适配
 
-2025 年 NeurIPS 上，IBM 团队发布了 **Analog Foundation Models（AFM）**[citation:50][citation:89]，将 FF 的硬件感知训练思想扩展到大型语言模型：
+2025 年 NeurIPS 上，IBM 团队发布了 **Analog Foundation Models（AFM）**，将 FF 的硬件感知训练思想扩展到大型语言模型：
 
 **核心方法**：
 
@@ -892,7 +892,7 @@ FF 的 goodness 是一个**统计量**——它只关心"正样本的激活平�
 
 > AFM 在模拟噪声下的精度损失与 4-bit 数字量化相当——这意味着**模拟硬件可以运行 LLM 而精度损失可控**。
 
-**额外发现**：AFM 训练出的模型在**低精度数字硬件**上也表现优异（4-bit 量化后精度损失 <1%），因为噪声感知训练使权重分布更"规整"[citation:35]。
+**额外发现**：AFM 训练出的模型在**低精度数字硬件**上也表现优异（4-bit 量化后精度损失 <1%），因为噪声感知训练使权重分布更"规整"。
 
 ---
 
@@ -960,7 +960,7 @@ FF 的 goodness 是一个**统计量**——它只关心"正样本的激活平�
 | 挑战 | 现状 | 可能的解决方向 |
 |---|---|---|
 | **大规模扩展性** | FF 在 CIFAR-100 仍比 BP 差 5-6 个百分点 | DF 层间协作、HFF 超球映射 |
-| **合成基准的误导性** | 合成数据上 FF 接近 BP，真实数据差距拉大[citation:12] | 更多真实数据集评测、ImageNet 验证 |
+| **合成基准的误导性** | 合成数据上 FF 接近 BP，真实数据差距拉大 | 更多真实数据集评测、ImageNet 验证 |
 | **推理延迟** | 原版 FF 需要 K 次前向 | HFF 单次推理已解决 |
 | **与脉冲神经网络融合** | DF-SNN 初步验证 | 事件驱动 + 模拟硬件联合设计 |
 | **标准化基准缺失** | 各论文评测协议不统一 | 类似 ImageNet 的标准 FF 基准 |

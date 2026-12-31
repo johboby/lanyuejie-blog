@@ -4,7 +4,7 @@ subtitle: "AI Regulation and Governance in 2026: Global Frameworks, Compliance, 
 author: "揽月界科技法律与政策团队"
 date: "2026-10-28"
 reading_time: "约22 分钟"
-tags: ["AI 监管", "欧盟AI法案", "中国 AI 治理", "合规", "AI 安全", "伦理", "问责", "行业标准"]
+tags: ["AI监管", "欧盟AI法案", "中国 AI 治理", "合规", "AI安全", "伦理", "问责", "行业标准"]
 categories: ["合规", "深度分析", "政策研究"]
 description: "2026 年，全球 AI 监管进入深水区。欧盟 AI 法案全面实施，中国 AI 法规持续密集出台，美国推出 AI 安全框架，多国建立 AI 监管沙盒。本文系统解析全球 AI 监管格局、合规建议、行业影响，为从业者提供实战指南。"
 ---

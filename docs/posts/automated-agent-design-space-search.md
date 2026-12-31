@@ -129,13 +129,13 @@ LLM Agent 系统通常由人类专家手动组装：选用 Chain-of-Thought 还�
 
 ### 1.2 历史的教训：手工设计终将被学习取代
 
-> "机器学习的history teaches us that hand-designed solutions are eventually replaced by learned solutions." —— Hu et al., ADAS (2024) [citation:26]
+> "机器学习的history teaches us that hand-designed solutions are eventually replaced by learned solutions." —— Hu et al., ADAS (2024)
 
 图像识别中，HOG/SIFT 手工特征被 CNN 取代；NLP 中，手工特征工程被 Transformer 取代。Agent 设计正在经历同样的范式转移：从"人类编程 Agent"到"元智能体编程 Agent"。
 
 ### 1.3 评估成本：核心瓶颈
 
-评估一个 Agent 配置的真实性能极其昂贵。在 ALFWorld 上评估一个 CoT Agent 约需 **$60**（GPT-4o API 调用）[citation:6]。若搜索空间有上千候选，单次完整搜索成本可达数万美元。这催生了**性能预测器（Performance Predictor）**——用低成本代理模型替代昂贵真实评估。
+评估一个 Agent 配置的真实性能极其昂贵。在 ALFWorld 上评估一个 CoT Agent 约需 **$60**（GPT-4o API 调用）。若搜索空间有上千候选，单次完整搜索成本可达数万美元。这催生了**性能预测器（Performance Predictor）**——用低成本代理模型替代昂贵真实评估。
 
 ---
 
@@ -143,7 +143,7 @@ LLM Agent 系统通常由人类专家手动组装：选用 Chain-of-Thought 还�
 
 ### 2.1 从 NAS 到 Agent 搜索
 
-自动 Agent 设计空间搜索直接借鉴了**神经架构搜索（NAS）** 的三要素分解 [citation:1]：
+自动 Agent 设计空间搜索直接借鉴了**神经架构搜索（NAS）** 的三要素分解：
 
 | NAS 要素 | Agent 搜索对应 |
 |---|---|
@@ -153,13 +153,13 @@ LLM Agent 系统通常由人类专家手动组装：选用 Chain-of-Thought 还�
 
 ### 2.2 数学形式化
 
-AgentSquare 将问题定义为离散优化 [citation:2][citation:3]：
+AgentSquare 将问题定义为离散优化：
 
 $$\arg\max_{P\in\mathcal{P}, R\in\mathcal{R}, T\in\mathcal{T}, M\in\mathcal{M}} \mathrm{Eval}_d(P, R, T, M)$$
 
 其中 $\mathcal{P}$（规划）、$\mathcal{R}$（推理）、$\mathcal{T}$（工具使用）、$\mathcal{M}$（记忆）是四个核心模块集合，$\mathrm{Eval}_d$ 是任务 $d$ 上的性能度量。
 
-MaAS 进一步将搜索目标从"找一个固定架构"升级为"学一个架构分布" [citation:7][citation:28]：
+MaAS 进一步将搜索目标从"找一个固定架构"升级为"学一个架构分布"：
 
 $$\min_{\pi, \mathcal{O}} \; \mathbb{E}_{(q,a)\sim D,\; G\sim Q_\phi}\big[\,-\log p(a\mid q, \pi, \mathcal{O}) \;+\; \lambda \cdot C(G; q)\,\big]$$
 
@@ -167,7 +167,7 @@ $$\min_{\pi, \mathcal{O}} \; \mathbb{E}_{(q,a)\sim D,\; G\sim Q_\phi}\big[\,-\lo
 
 ### 2.3 核心模块分类法
 
-主流框架普遍将 Agent 拆解为以下**标准化模块**，每个模块有统一输入-输出接口，支持即插即用 [citation:2][citation:3]：
+主流框架普遍将 Agent 拆解为以下**标准化模块**，每个模块有统一输入-输出接口，支持即插即用：
 
 | 模块 | 功能 | 典型实现 |
 |---|---|---|
@@ -181,15 +181,15 @@ $$\min_{\pi, \mathcal{O}} \; \mathbb{E}_{(q,a)\sim D,\; G\sim Q_\phi}\big[\,-\lo
 
 ### 3.1 核心思想
 
-2024年8月，Hu、Lu、Clune 提出 **ADAS（Automated Design of Agentic Systems）** [citation:26]，在 NeurIPS 2024 Open-World Agentic Workshop 获 Outstanding Paper。其洞察极为简洁：
+2024年8月，Hu、Lu、Clune 提出 **ADAS（Automated Design of Agentic Systems）**，在 NeurIPS 2024 Open-World Agentic Workshop 获 Outstanding Paper。其洞察极为简洁：
 
-> "Given that programming languages are Turing Complete, this approach theoretically enables the learning of **any possible agentic system**." [citation:26]
+> "Given that programming languages are Turing Complete, this approach theoretically enables the learning of **any possible agentic system**."
 
 既然 Agent 用代码定义，而编程语言是图灵完备的，那么让一个"元智能体"（Meta Agent，通常是 GPT-4 级强模型）**编写和改进其他 Agent 的代码**，就能在理论上覆盖任意 Agent 结构。
 
 ### 3.2 Meta Agent Search 算法
 
-ADAS 的搜索循环极简 [citation:26][citation:30]：
+ADAS 的搜索循环极简：
 
 ```
 初始化：空档案 Archive = {}
@@ -203,14 +203,14 @@ ADAS 的搜索循环极简 [citation:26][citation:30]：
 
 ### 3.3 实验结果
 
-在 ARC、DROP、MGSM、MMLU、GPQA 五个基准上 [citation:30]：
+在 ARC、DROP、MGSM、MMLU、GPQA 五个基准上：
 - ADAS 发现的 Agent **超越所有手工基线**（CoT、Self-Consistency、Self-Refine、LLM-Debate 等）
 - 在 MGSM 上发现的 Agent 迁移到 GSM8K（+25.9%）和 GSM-Hard（+13.2%）仍有效
 - 用 GPT-3.5 评估发现的 Agent，换用 Claude 3.5 Sonnet 后 ARC 达 ~50%
 
 ### 3.4 涌现的新结构
 
-ADAS 并非简单重组已知模块，而是**涌现全新设计模式** [citation:30]：
+ADAS 并非简单重组已知模块，而是**涌现全新设计模式**：
 - **Multi-Step Peer Review Agent**（多步同行评审）：多个专家模块协作审查与改进
 - **Divide and Conquer Agent**（分而治之）：将问题拆给不同专家再汇总
 
@@ -227,11 +227,11 @@ ADAS 并非简单重组已知模块，而是**涌现全新设计模式** [citati
 
 ### 4.1 核心洞察
 
-AFlow（ICLR 2025 Oral，前 1.8%）[citation:27][citation:31] 将 Agent 工作流**用代码表示为有向图**：节点是 LLM 调用单元，边是条件逻辑与数据流。这样，工作流优化就被**重新定义为图结构上的搜索问题**。
+AFlow（ICLR 2025 Oral，前 1.8%） 将 Agent 工作流**用代码表示为有向图**：节点是 LLM 调用单元，边是条件逻辑与数据流。这样，工作流优化就被**重新定义为图结构上的搜索问题**。
 
 ### 4.2 预定义算子（Operator）
 
-为提高搜索效率，AFlow 提供一组可复用的**算子**作为搜索基元 [citation:31]：
+为提高搜索效率，AFlow 提供一组可复用的**算子**作为搜索基元：
 
 | 算子 | 功能 |
 |---|---|
@@ -245,7 +245,7 @@ AFlow（ICLR 2025 Oral，前 1.8%）[citation:27][citation:31] 将 Agent 工作�
 
 ### 4.3 MCTS 搜索算法
 
-AFlow 使用**蒙特卡洛树搜索（MCTS）** 探索工作流空间 [citation:27][citation:36]：
+AFlow 使用**蒙特卡洛树搜索（MCTS）** 探索工作流空间：
 
 ```
 初始化：模板工作流 W₀
@@ -259,8 +259,8 @@ AFlow 使用**蒙特卡洛树搜索（MCTS）** 探索工作流空间 [citation:
 
 ### 4.4 实验结果
 
-- 在 6 个基准上**平均超越手工设计 5.7%**，**超越 ADAS 等自动方法 19.5%** [citation:27]
-- 让小模型（DeepSeek-V2.5）在 HumanEval 上**匹敌 GPT-4o**，但成本仅为其 **4.55%** [citation:27]
+- 在 6 个基准上**平均超越手工设计 5.7%**，**超越 ADAS 等自动方法 19.5%**
+- 让小模型（DeepSeek-V2.5）在 HumanEval 上**匹敌 GPT-4o**，但成本仅为其 **4.55%**
 - 消融实验：即使移除预定义算子，AFlow 也能自主发现集成式结构
 
 ### 4.5 局限
@@ -273,7 +273,7 @@ AFlow 使用**蒙特卡洛树搜索（MCTS）** 探索工作流空间 [citation:
 
 ### 5.1 核心创新
 
-清华大学团队提出的 **AgentSquare** [citation:2][citation:3] 将 NAS 中的"基于细胞的搜索"移植到 Agent 领域。其核心是**四模块标准化抽象**：
+清华大学团队提出的 **AgentSquare** 将 NAS 中的"基于细胞的搜索"移植到 Agent 领域。其核心是**四模块标准化抽象**：
 
 ```
 ┌─────────────────────────────────────────┐
@@ -287,7 +287,7 @@ AFlow 使用**蒙特卡洛树搜索（MCTS）** 探索工作流空间 [citation:
 
 ### 5.2 搜索算法：进化 + 重组交替
 
-AgentSquare 的搜索循环交替执行两种操作 [citation:2][citation:3]：
+AgentSquare 的搜索循环交替执行两种操作：
 
 - **Module Evolution（模块进化）**：LLM 程序员对某个模块做**代码级变异**，生成新变体
 - **Module Recombination（模块重组）**：LLM 提议者从已发现的模块库中**挑选组合**
@@ -296,15 +296,15 @@ AgentSquare 的搜索循环交替执行两种操作 [citation:2][citation:3]：
 
 ### 5.3 性能预测器
 
-AgentSquare 训练一个 LLM 性能预测器 $\pi_p$ [citation:47]：
+AgentSquare 训练一个 LLM 性能预测器 $\pi_p$：
 
 $$v' = \pi_p(A', d, \mathbb{P}, \mathbb{R}, \mathbb{T}, \mathbb{M}, \mathbb{E})$$
 
-其中 $A'$ 是候选 Agent，$d$ 是任务描述，$\mathbb{E}$ 是历史评估数据。该预测器与真实性能**相关系数 $\rho \approx 0.9$**，可将评估成本降低最高 **400×** [citation:3]。
+其中 $A'$ 是候选 Agent，$d$ 是任务描述，$\mathbb{E}$ 是历史评估数据。该预测器与真实性能**相关系数 $\rho \approx 0.9$**，可将评估成本降低最高 **400×**。
 
 ### 5.4 实验结果
 
-- 在 Webshop、ALFWorld、SciWorld 等 6 个基准上，**平均超越最佳手工设计 17.2%** [citation:2]
+- 在 Webshop、ALFWorld、SciWorld 等 6 个基准上，**平均超越最佳手工设计 17.2%**
 - 搜索轨迹比 ADAS 和模块级/prompt 级搜索更高效
 - 生成**可解释的设计洞察**，帮助理解哪些模块组合对哪些任务有效
 
@@ -318,7 +318,7 @@ $$v' = \pi_p(A', d, \mathbb{P}, \mathbb{R}, \mathbb{T}, \mathbb{M}, \mathbb{E})$
 
 ### 6.1 问题定位
 
-Stanford 的 **Archon**（2024年9月）[citation:40][citation:44] 聚焦**推理时技术（Inference-Time Techniques）**的自动组合：生成集成、多采样、排序、融合、批判、验证、单元测试。
+Stanford 的 **Archon**（2024年9月） 聚焦**推理时技术（Inference-Time Techniques）**的自动组合：生成集成、多采样、排序、融合、批判、验证、单元测试。
 
 ### 6.2 设计空间：三层组件分类
 
@@ -330,11 +330,11 @@ Stanford 的 **Archon**（2024年9月）[citation:40][citation:44] 聚焦**推�
 
 ### 6.3 贝叶斯优化
 
-Archon 将架构搜索定义为**超参数优化问题**，用**高斯过程代理模型 + 贝叶斯优化**探索约 **9,576 种可行配置** [citation:44]。构造规则（如"Critic 必须在 Fuser 之前"）剪枝无效配置。
+Archon 将架构搜索定义为**超参数优化问题**，用**高斯过程代理模型 + 贝叶斯优化**探索约 **9,576 种可行配置**。构造规则（如"Critic 必须在 Fuser 之前"）剪枝无效配置。
 
 ### 6.4 漏斗策略
 
-成功架构普遍遵循**"漏斗"模式** [citation:44]：
+成功架构普遍遵循**"漏斗"模式**：
 1. **宽入口**：并行生成大量候选
 2. **逐层筛选**：Critic 评估 → Ranker 排序 → Fuser 融合
 3. **窄出口**：输出单一高质量结果
@@ -342,19 +342,19 @@ Archon 将架构搜索定义为**超参数优化问题**，用**高斯过程代�
 ### 6.5 实验结果
 
 - 在 MT-Bench、Arena-Hard-Auto、AlpacaEval 2.0、MATH、CodeContests 上
-- **超越 GPT-4o 和 Claude 3.5 Sonnet 平均 14.1 个百分点**（全源模型）[citation:40]
-- 在 MATH 上训练成本仅 **$3.38**，而 AFlow 需 **$22.50** [citation:37]
+- **超越 GPT-4o 和 Claude 3.5 Sonnet 平均 14.1 个百分点**（全源模型）
+- 在 MATH 上训练成本仅 **$3.38**，而 AFlow 需 **$22.50**
 ---
 
 ## 七、MaAS：Agentic Supernet 与查询条件化
 
 ### 7.1 核心洞察
 
-ICML 2025 的 **MaAS（Multi-agent Architecture Search）** [citation:28][citation:32] 指出：现有方法搜索一个**静态、一刀切**的架构，但不同查询的复杂度差异巨大——简单问题不值得复杂流程。
+ICML 2025 的 **MaAS（Multi-agent Architecture Search）** 指出：现有方法搜索一个**静态、一刀切**的架构，但不同查询的复杂度差异巨大——简单问题不值得复杂流程。
 
 ### 7.2 Agentic Supernet
 
-MaAS 引入 NAS 中的 **Supernet（超级网络）** 概念 [citation:28]：
+MaAS 引入 NAS 中的 **Supernet（超级网络）** 概念：
 
 ```
 Layer 1: [CoT | ReAct | Debate | Self-Refine | Early-Exit]
@@ -374,12 +374,12 @@ Layer 4: [CoT | ReAct | Debate | Self-Refine | Early-Exit]
 
 | 优化目标 | 方法 | 说明 |
 |---|---|---|
-| 架构分布 $\pi$ | 蒙特卡洛策略梯度 | 学习哪些路径对哪些查询有效 |
-| 操作符内部 $\mathcal{O}$ | 文本梯度（Textual Gradients） | LLM "梯度智能体"根据反馈改写提示词 [citation:28] |
+| 架构分布 π | 蒙特卡洛策略梯度 | 学习哪些路径对哪些查询有效 |
+| 操作符内部 O | 文本梯度（Textual Gradients） | LLM "梯度智能体"根据反馈改写提示词 |
 
 ### 7.4 实验结果
 
-在 GSM8K、MATH、MultiArith、HumanEval、MBPP、GAIA 上 [citation:28][citation:32]：
+在 GSM8K、MATH、MultiArith、HumanEval、MBPP、GAIA 上：
 
 | 指标 | 结果 |
 |---|---|
@@ -393,7 +393,7 @@ Layer 4: [CoT | ReAct | Debate | Self-Refine | Early-Exit]
 
 ### 8.1 AAAI 2026 论文
 
-**AgentSwift** [citation:6][citation:8] 是 AgentSquare 的精神继承者，核心改进有三：
+**AgentSwift** 是 AgentSquare 的精神继承者，核心改进有三：
 
 1. **分层搜索空间**：联合优化工作流（Workflow）和功能组件（Memory/Tool/Planning）
 2. **轻量价值模型**：替代昂贵的 in-context LLM 预测器
@@ -401,15 +401,15 @@ Layer 4: [CoT | ReAct | Debate | Self-Refine | Early-Exit]
 
 ### 8.2 价值模型
 
-AgentSwift 训练一个**轻量 7B 模型**作为价值模型 [citation:42]：
+AgentSwift 训练一个**轻量 7B 模型**作为价值模型：
 
 $$\hat{v} = f_\theta(\mathbf{A}, d)$$
 
-其中 $\mathbf{A} = (\mathbf{W}, \mathbf{M}, \mathbf{T}, \mathbf{P})$ 是完整 Agent 配置。训练数据通过**成对覆盖数组 + 贝叶斯采样**构建，确保覆盖工作流与组件的交互组合 [citation:8]。
+其中 $\mathbf{A} = (\mathbf{W}, \mathbf{M}, \mathbf{T}, \mathbf{P})$ 是完整 Agent 配置。训练数据通过**成对覆盖数组 + 贝叶斯采样**构建，确保覆盖工作流与组件的交互组合。
 
 ### 8.3 不确定性引导扩展
 
-MCTS 扩展阶段三种操作 [citation:6][citation:8]：
+MCTS 扩展阶段三种操作：
 
 | 操作 | 说明 |
 |---|---|
@@ -421,7 +421,7 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 
 ### 8.4 实验结果
 
-在 7 个基准上**平均提升 8.34%** [citation:6]，覆盖推理、工具使用、代码生成等多领域。
+在 7 个基准上**平均提升 8.34%**，覆盖推理、工具使用、代码生成等多领域。
 
 ---
 
@@ -429,7 +429,7 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 
 ### 9.1 CVPR 2026 论文
 
-**RAAS（Robust Agentic Supernet Search）** [citation:7] 在 MaAS 基础上解决核心不稳定性：
+**RAAS（Robust Agentic Supernet Search）** 在 MaAS 基础上解决核心不稳定性：
 
 1. **任务难度纠缠**：绝对分数混淆了"查询难"与"架构差"
 2. **执行随机性**：单次运行捕获的是 transient artifact
@@ -463,7 +463,7 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 | MBPP | 84.18% | 78.71% | **+5.47** |
 | GAIA | 20.84% | 18.06% | **+2.78** |
 
-平均 +5.41，成本仅 MaAS 的 ~94%（N=5, K=5 → 25 runs/query，每查询约 $0.31）[citation:7]。
+平均 +5.41，成本仅 MaAS 的 ~94%（N=5, K=5 → 25 runs/query，每查询约 $0.31）。
 
 ---
 
@@ -471,7 +471,7 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 
 ### 10.1 核心创新
 
-**AutoMaAS** [citation:12] 在 MaAS 基础上引入**动态操作符生命周期管理**：
+**AutoMaAS** 在 MaAS 基础上引入**动态操作符生命周期管理**：
 
 1. **自动生成**：基于性能-成本分析创建新操作符
 2. **融合**：合并互补操作符
@@ -481,7 +481,7 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 
 ### 10.2 实验结果
 
-在 6 个基准上**提升 1.0–7.1%**，同时**降低推理成本 3–5%** [citation:12]，并展示优秀的跨数据集与跨 LLM 迁移性。
+在 6 个基准上**提升 1.0–7.1%**，同时**降低推理成本 3–5%**，并展示优秀的跨数据集与跨 LLM 迁移性。
 
 ---
 
@@ -500,13 +500,13 @@ MCTS 扩展阶段三种操作 [citation:6][citation:8]：
 
 | 代际 | 方法 | 成本 | 准确性 | 代表 |
 |---|---|---|---|---|
-| 第一代 | In-context LLM 预测 | 中（每次调用强模型） | 高（ρ≈0.9） | AgentSquare [citation:3] |
-| 第二代 | 轻量微调模型 | 低（7B 前向传播） | 高 | AgentSwift [citation:42] |
-| 第三代 | 学习型价值模型 + 不确定性 | 极低 | 高 + 校准 | AgentSwift [citation:6] |
+| 第一代 | In-context LLM 预测 | 中（每次调用强模型） | 高（ρ≈0.9） | AgentSquare |
+| 第二代 | 轻量微调模型 | 低（7B 前向传播） | 高 | AgentSwift |
+| 第三代 | 学习型价值模型 + 不确定性 | 极低 | 高 + 校准 | AgentSwift |
 
 ### 11.3 预测器训练数据构建
 
-AgentSwift 的数据构建策略值得注意 [citation:8]：
+AgentSwift 的数据构建策略值得注意：
 - **成对覆盖数组（Pairwise Covering Arrays）**：确保工作流与组件交互的全面覆盖
 - **平衡贝叶斯采样**：从搜索空间的高性能区和低性能区均衡采样
 - 使模型能泛化到未见过的设计组合
@@ -516,7 +516,7 @@ AgentSwift 的数据构建策略值得注意 [citation:8]：
 
 ### 12.1 范式升级
 
-2026年2月，Taparia 等人提出 **ARC（Agentic Resource & Configuration learner）** [citation:29]，将"为每个查询搜索架构"升级为"**学习一个轻量策略，直接输出配置**"：
+2026年2月，Taparia 等人提出 **ARC（Agentic Resource & Configuration learner）**，将"为每个查询搜索架构"升级为"**学习一个轻量策略，直接输出配置**"：
 
 - 输入：查询 $q$
 - 输出：完整配置（工作流 + 工具 + Token 预算 + 提示词）
@@ -543,7 +543,7 @@ AgentSwift 的数据构建策略值得注意 [citation:8]：
 
 ### 13.1 问题领域
 
-**AgentDSE**（2026年6月）[citation:11][citation:48] 将 Agent 设计空间搜索的思想移植到**计算机体系结构**领域：DNN 加速器映射、软硬件协同设计、CPU 缓存层次优化。
+**AgentDSE**（2026年6月） 将 Agent 设计空间搜索的思想移植到**计算机体系结构**领域：DNN 加速器映射、软硬件协同设计、CPU 缓存层次优化。
 
 ### 13.2 仿真器在环（Simulator-in-the-Loop）
 
@@ -562,7 +562,7 @@ AgentSwift 的数据构建策略值得注意 [citation:8]：
 
 ### 13.3 推理增强的搜索
 
-LLM 编码智能体执行**假设-测试-精修**循环 [citation:48][citation:51]：
+LLM 编码智能体执行**假设-测试-精修**循环：
 1. **Reasoning**：分析历史指标，形成关于"该调哪个维度"的假设
 2. **Action**：更新 candidate.yaml，调用仿真器
 3. **Observation**：将指标反馈写入 notes.md
@@ -577,7 +577,7 @@ LLM 编码智能体执行**假设-测试-精修**循环 [citation:48][citation:5
 
 ### 13.5 可审计轨迹
 
-与传统黑盒优化器不同，AgentDSE 生成**显式 TAO 轨迹**（Thinking-Action-Observation），让人类架构师能审查每个决策的理由 [citation:48]。
+与传统黑盒优化器不同，AgentDSE 生成**显式 TAO 轨迹**（Thinking-Action-Observation），让人类架构师能审查每个决策的理由。
 
 ---
 
@@ -585,7 +585,7 @@ LLM 编码智能体执行**假设-测试-精修**循环 [citation:48][citation:5
 
 ### 14.1 Meta FAIR 的宏大愿景
 
-2026年5月，Meta FAIR 团队发布 **AIRA（Agentic Discovery of Neural Architectures）** [citation:9][citation:49]，将 Agent 设计搜索推向**递归自我改进**的前沿：让 LLM Agent **自主设计下一代基础模型架构**。
+2026年5月，Meta FAIR 团队发布 **AIRA（Agentic Discovery of Neural Architectures）**，将 Agent 设计搜索推向**递归自我改进**的前沿：让 LLM Agent **自主设计下一代基础模型架构**。
 
 ### 14.2 双框架设计
 
@@ -614,15 +614,15 @@ Top 设计外推到 350M / 1B / 3B
 | 缩放效率（Transformer） | **快 54%** | — | 基准 |
 | 缩放效率（Hybrid） | — | **快 23–37%** | Nemotron-2 / Composer |
 
-在 Long Range Arena 上，Agent 设计的架构在文档匹配和文本分类上**距人类 SOTA 仅 2.3–2.6 个百分点** [citation:49]。
+在 Long Range Arena 上，Agent 设计的架构在文档匹配和文本分类上**距人类 SOTA 仅 2.3–2.6 个百分点**。
 
 ### 14.5 AIRA-Design：编写注意力机制
 
-20 个 Agent 被指派**从头编写新的注意力机制**处理长距离依赖。在 Autoresearch 基准上，**Greedy Opus 4.5 达到 0.968 验证 BPB**，超越已发表最优参考（0.9775）[citation:49]。
+20 个 Agent 被指派**从头编写新的注意力机制**处理长距离依赖。在 Autoresearch 基准上，**Greedy Opus 4.5 达到 0.968 验证 BPB**，超越已发表最优参考（0.9775）。
 
 ### 14.6 意义
 
-> "AI research agents can autonomously discover hybrid architectures and algorithmic optimizations that rival or surpass hand-designed baselines — a step towards **recursive self-improvement**." [citation:9]
+> "AI research agents can autonomously discover hybrid architectures and algorithmic optimizations that rival or surpass hand-designed baselines — a step towards **recursive self-improvement**."
 ---
 
 ## 十五、十种方法横评

@@ -14,20 +14,7 @@ categories:
   - 科技前沿
   - AI深度
 ---
-<p class="reading-time">⏱️ 阅读时间：约 11 分钟</p>
 
-<div class="toc">
-
-## 📑 目录
-
-- [先说结论](#先说结论)
-- [一、Gemini Transcribe 1：8小时批量转写](#一、gemini-transcribe-1-8小时批量转写)
-- [二、Gemini Transcribe Live 1：电话音质与快速抢话](#二、gemini-transcribe-live-1电话音质与快速抢话)
-- [三、关键数据对比](#三、关键数据对比)
-- [四、落地与定价](#四、落地与定价)
-- [五、为什么说转写正在变成"隐形基础设施"](#五、为什么说转写正在变成隐形基础设施)
-- [六、开发者怎么接](#六、开发者怎么接)
-</div>
 
 ## 先说结论
 
