@@ -136,6 +136,20 @@ export const TAXONOMY = {
       "模型评测与对齐"
     ]
   },
+  "publisher-at-least-once": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "工具调用与MCP"
+    ]
+  },
+  "evidence-verification-basis": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐"
+    ]
+  },
   "labs-10-projects-research-story": {
     "domain": "智能体与工程",
     "topics": [
