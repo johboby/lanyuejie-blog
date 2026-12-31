@@ -31,6 +31,13 @@ export const TAXONOMY = {
       "学习方法与心理"
     ]
   },
+  "ai-content-credibility-checklist-2026": {
+    "domain": "人文社会与成长",
+    "topics": [
+      "效率工具与知识管理",
+      "学习方法与心理"
+    ]
+  },
   "labs-10-projects-research-story": {
     "domain": "智能体与工程",
     "topics": [
