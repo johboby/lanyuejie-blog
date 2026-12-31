@@ -122,6 +122,20 @@ export const TAXONOMY = {
       "模型评测与对齐"
     ]
   },
+  "a-rsi-deliverables-version-discipline": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐"
+    ]
+  },
+  "compliance-layer-shadow-strategy": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐"
+    ]
+  },
   "labs-10-projects-research-story": {
     "domain": "智能体与工程",
     "topics": [
