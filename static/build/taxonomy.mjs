@@ -66,6 +66,20 @@ export const TAXONOMY = {
       "模型架构与训练"
     ]
   },
+  "decision-ledger-agent-governance": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐"
+    ]
+  },
+  "anime-avatar-deterministic-generation": {
+    "domain": "多模态与创作",
+    "topics": [
+      "AI视频与图像",
+      "模型架构与训练"
+    ]
+  },
   "labs-10-projects-research-story": {
     "domain": "智能体与工程",
     "topics": [
