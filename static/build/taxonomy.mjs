@@ -80,6 +80,20 @@ export const TAXONOMY = {
       "模型架构与训练"
     ]
   },
+  "hybrid-ai-v05-layered-architecture": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "模型评测与对齐"
+    ]
+  },
+  "handoff-lossless-handoff": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "工具调用与MCP"
+    ]
+  },
   "labs-10-projects-research-story": {
     "domain": "智能体与工程",
     "topics": [
