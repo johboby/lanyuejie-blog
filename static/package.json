@@ -1,6 +1,6 @@
 {
   "name": "blog-static",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "private": true,
   "type": "module",
   "scripts": {
@@ -8,3 +8,4 @@
     "clean": "node -e \"require('fs').rmSync('static/dist',{recursive:true,force:true})\""
   }
 }
+
