@@ -435,6 +435,9 @@ The AI-in-livestock market was **$2.7 billion in 2025**, growing at **27.9% CAGR
 | Cainthus | Image-based ration optimization | Enterprise |
 | NUtrack | Group-housed pig tracking | Research → commercial |
 | Lely Astronaut | Robotic milking + AI yield | Integrated system |
+
+这些平台的共同价值，不是「把猪养得更好看」，而是**把风险挡在赔付之前**——疾病、疫病、死淘这些最终会变成损失的事件，越早识别，越能在酿成损失之前处置。我们在生猪智慧养殖平台的研究中，把「风险前置处理」做成了从行为识别到预警处置的完整闭环——[让风险在赔付之前就被处理](https://cycu.top/labs/09-bajie-pig-platform/)。
+
 ---
 
 ## 10. Digital Twins & Simulation
