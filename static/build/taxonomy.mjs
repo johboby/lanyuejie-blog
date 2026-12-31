@@ -108,6 +108,20 @@ export const TAXONOMY = {
       "AI监管与合规"
     ]
   },
+  "cognitive-retention-anti-dependence": {
+    "domain": "多模态与创作",
+    "topics": [
+      "AI视频与图像",
+      "AI安全与对齐"
+    ]
+  },
+  "delta-v-diag-preregistration": {
+    "domain": "模型与算法",
+    "topics": [
+      "模型架构与训练",
+      "模型评测与对齐"
+    ]
+  },
   "labs-10-projects-research-story": {
     "domain": "智能体与工程",
     "topics": [
