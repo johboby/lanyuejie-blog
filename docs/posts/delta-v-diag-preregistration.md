@@ -29,6 +29,9 @@ categories:
 
 ## 一个罕见的故事：功能刚设计出来，就被自己否决了
 
+![delta-v-diag-preregistration 流程示意](/images/chart-delta-v-diag-preregistration.svg)
+
+
 贝叶斯优化（BO）里有一个很实际的问题：**能不能提前知道「这条路会不会找到好结果」？**
 
 你跑了一条优化轨迹，前几步的观测值涨涨跌跌。能不能根据**轨迹的形状**，提前预警「这条轨迹的最终 gain（收益）是正还是负」？如果能，就能早点止损、换一条路。
@@ -139,3 +142,7 @@ delta-v-diag 回答了这个问题，但更值得记住的是它**怎么回答**
 **它证明的不只是「ΔV(t) 能预警」，更是「一个研究工具可以对自己诚实」。** 在一个「结论怎么好看怎么来」的时代，敢于说「我设计的这个功能，按规则它不成立」——这本身就是最稀缺的研究品质。
 
 *（本文技术细节基于 [delta-v-diag-mvp 仓库](https://github.com/johboby/delta-v-diag-mvp) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[哪些「更优选择」，其实无法被预判](https://cycu.top/labs/06-bayesian-optimization/) ｜ [全部项目索引](https://cycu.top/labs/)*

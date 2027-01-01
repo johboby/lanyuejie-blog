@@ -29,6 +29,9 @@ categories:
 
 ## 合规层最大的诱惑：把它包装成「合规产品」
 
+![compliance-layer-shadow-strategy 流程示意](/images/chart-compliance-layer-shadow-strategy.svg)
+
+
 给 AI 加一个「合规层」，是 2026 年很热门的事。
 
 但这里面有一个常见的诱惑：**把合规层包装成一个「合规产品」**——宣称「符合 XX 标准」「可送检」「通过认证」。仿佛只要挂上「合规」两个字，产品就天然可信。
@@ -131,3 +134,7 @@ compliance-layer 的答案很朴素：**做能力，不做认证；默认 shadow
 **它证明了合规工具最难得的品质，不是能力，是分寸。** 在一个「挂个合规标签就能卖」的年代，敢于说「我还没资格说合规」的工具，反而更值得信。
 
 *（本文技术细节基于 [compliance-layer-mvp 仓库](https://github.com/johboby/compliance-layer-mvp) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[安全保证的账，一分不多一分不少](https://cycu.top/labs/05-perception-programming/) ｜ [全部项目索引](https://cycu.top/labs/)*

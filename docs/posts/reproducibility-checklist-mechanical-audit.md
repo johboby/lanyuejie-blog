@@ -26,6 +26,9 @@ categories:
 
 ## 「再核一遍」到底核什么
 
+![reproducibility-checklist-mechanical-audit 流程示意](/images/chart-reproducibility-checklist-mechanical-audit.svg)
+
+
 一份研究报告或论文交付前，几乎一定有人说一句「再核一遍」。
 
 问题在于，这句话没有定义。核什么？核到什么程度算核过？不同的人核出不同的东西：有人核数字，有人核格式，有人核文献，有人核图表。最后往往变成「我觉得差不多了」。
@@ -108,3 +111,7 @@ categories:
 科研和工程里，最贵的错误往往不是「做错了」，而是「没人发现它错了」。
 
 一个只做机械核查的清单，听起来不聪明。但正因为它不聪明——不判断创新、不给意见、不替代评审——它才可靠。**它只回答一个问题：这些该一致的东西，一致了吗？**
+
+---
+
+*本文对应的 Labs 项目：[安全保证的账，一分不多一分不少](https://cycu.top/labs/05-perception-programming/) ｜ [全部项目索引](https://cycu.top/labs/)*

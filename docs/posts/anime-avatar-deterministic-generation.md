@@ -28,6 +28,9 @@ categories:
 
 ## 先看两个大模型的「代价」
 
+![anime-avatar-deterministic-generation 流程示意](/images/chart-anime-avatar-deterministic-generation.svg)
+
+
 用文生图大模型生成动漫角色，很流行。但它有两个经常被忽略的代价：
 
 1. **不可复现**：同一个提示词，生成两次，结果是两张不同的图。这不是 bug，是生成模型的本质——采样有随机性。但当你要做「角色设定集」或「一套形象资产」时，不可复现是致命的：第 5 个角色和第 1 个角色根本对不上风格。
@@ -136,3 +139,7 @@ anime-avatar 的答案是：**换一条路，让生成变成确定性的。** �
 它不承诺「画得比大模型好」，只承诺一件事：**你要一个角色，它能给你一个确切的、可改的、能复现的角色。** 在「生产级资产」这个场景里，确定性可能比创造力更值钱。
 
 *（本文技术细节基于 [anime-avatar-studio 仓库](https://github.com/johboby/anime-avatar-studio) 公开 README，含在线原型与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[图层即代码：一份语义图的可审计编译](https://cycu.top/labs/10-lac/) ｜ [全部项目索引](https://cycu.top/labs/)*

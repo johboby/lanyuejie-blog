@@ -28,6 +28,9 @@ categories:
 
 ## 先说清楚：混合 AI 不难「拼」，难「立规矩」
 
+![hybrid-ai-v05-layered-architecture 流程示意](/images/chart-hybrid-ai-v05-layered-architecture.svg)
+
+
 把多个模型、工具、Agent 拼成一个系统，今天的技术门槛很低——各调各的 API，串起来就行。
 
 但真正难的，是另一件事：**让这个系统「有约束、有验证、有治理」。**
@@ -168,3 +171,7 @@ hybrid-ai-v05 的答案很朴素：**把规矩拆成 L1-L7 七层，把验收拆
 在一个「拼系统」越来越容易的时代，「立规矩」可能是比「堆能力」更稀缺的能力。
 
 *（本文技术细节基于 [hybrid-ai-v05 仓库](https://github.com/johboby/hybrid-ai-v05) 公开 README，含详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[让不同模型协同，先立规矩再谈性能](https://cycu.top/labs/04-hybrid-ai-arch/) ｜ [全部项目索引](https://cycu.top/labs/)*

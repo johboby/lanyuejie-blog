@@ -27,6 +27,9 @@ categories:
 
 ## AI 内容里最危险的不是「说错」，是「把没测的写成结论」
 
+![evidence-verification-basis 流程示意](/images/chart-evidence-verification-basis.svg)
+
+
 AI 生成的内容里，最危险的错误是什么？
 
 不是「说错一个事实」——那是可发现的。真正危险的是：**把一个「没测过的东西」写成「结论」。**
@@ -128,3 +131,7 @@ evidence-verification 的答案很朴素：**逐条拆数字、比对口径、�
 **它证明了：核查一个数字，比相信一个数字更接近真相。** 在一个 AI 能随口说出「提升 30%」的年代，能拆开这个数字、看清它的口径和证据——这本身就是一种稀缺的审慎。
 
 *（本文技术细节基于 [evidence-verification-mvp 仓库](https://github.com/johboby/evidence-verification-mvp) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[让 AI 学会说「我不知道」](https://cycu.top/labs/01-high-dim-reliability/) ｜ [全部项目索引](https://cycu.top/labs/)*

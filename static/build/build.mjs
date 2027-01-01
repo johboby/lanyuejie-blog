@@ -530,7 +530,7 @@ function domainIcon(domain) {
 function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
   const {
     path = 'index.html',
-    image = 'images/pic01.jpg',
+    image = 'images/og-default.png',
     type = 'website',
     keywords = 'AI, 人工智能, 研究, 科技, 经济, 博客',
     published = '',
@@ -926,15 +926,17 @@ function buildPost(p, posts) {
     publisher: { '@type': 'Organization', name: SITE.company, alternateName: SITE.companyShort },
     datePublished: p.date || '',
     dateModified: p.date || '',
-    image: `${SITE.url}images/pic01.jpg`,
+    image: `${SITE.url}${p.firstImage && !/\.svg$/i.test(p.firstImage) ? p.firstImage : 'images/og-default.png'}`,
     mainEntityOfPage: `${SITE.url}posts/${p.slug}.html`,
     keywords: p.tags.join(', '),
     articleSection: p.tags.join(', '),
     inLanguage: 'zh-CN',
   })
+  // Social crawlers do not render SVG, so only raster first images are used for og:image
+  const ogImagePath = p.firstImage && !/\.svg$/i.test(p.firstImage) ? p.firstImage : 'images/og-default.png'
   let html = headOpen(p.title + ' — ' + SITE.nameZh, p.excerpt, P, true, [blogPosting, breadcrumbJsonLd(p)], {
     path: `posts/${p.slug}.html`,
-    image: 'images/pic01.jpg',
+    image: ogImagePath,
     type: 'article',
     keywords: [...p.tags, SITE.nameZh, SITE.companyShort, 'AI'].join(', '),
     published: p.date || '',
@@ -1441,6 +1443,20 @@ function main() {
       ? clipDesc(cleanMetaText(data.description)) : ''
     const excerpt = data.excerpt || descVal || stripMd(body).slice(0, 120) + '…'
     const readingTime = calcReading(body)
+    // First image referenced in the body, used as the social share / structured-data image.
+    // Charts are inlined SVGs, so pair them with a rasterized PNG when one exists: social
+    // crawlers and most structured-data consumers do not render SVG.
+    const firstImage = (() => {
+      const m = body.match(/!\[[^\]]*\]\(([^)\s]+)/)
+      if (!m) return ''
+      const src = m[1].replace(/^(\.\.\/|\.\/|\/)+/, '')
+      const name = src.replace(/^images\//, '')
+      if (/^chart-[^.]+\.svg$/.test(name)) {
+        const png = 'images/' + name.replace(/\.svg$/, '.png')
+        return existsSync(join(DOCS, 'public', png)) ? png : ''
+      }
+      return src
+    })()
     return {
       slug,
       title,
@@ -1450,6 +1466,7 @@ function main() {
       tags,
       excerpt,
       readingTime,
+      firstImage,
       body,
     }
   }).filter(p => p.slug !== 'index')

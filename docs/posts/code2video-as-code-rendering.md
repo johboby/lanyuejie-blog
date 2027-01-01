@@ -27,6 +27,9 @@ categories:
 
 ## 先说结论：做视频最大的问题，是「导出什么是什么」
 
+![code2video-as-code-rendering 流程示意](/images/chart-code2video-as-code-rendering.svg)
+
+
 传统做视频，最让人头疼的往往不是创意，而是**不可控**：
 
 - 今天导出一版，明天同样的操作导出来可能不一样；
@@ -120,3 +123,7 @@ code2video 的答案很朴素：**让视频可以被重算，而不是被碰运�
 它不承诺视频更好看，只承诺一件事：**同一份源码，永远导出同一份结果，且这份结果经得起逐帧检验。** 在一个视频越来越多地自动生成的时代，这可能比「更炫」更重要。
 
 *（本文技术细节基于 [code2video 仓库](https://github.com/johboby/code2video) 的公开 README，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[图层即代码：一份语义图的可审计编译](https://cycu.top/labs/10-lac/) ｜ [全部项目索引](https://cycu.top/labs/)*

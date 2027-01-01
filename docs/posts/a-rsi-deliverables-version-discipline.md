@@ -29,6 +29,9 @@ categories:
 
 ## 研究报告最难的部分：不是内容，是「以哪个版本为准」
 
+![a-rsi-deliverables-version-discipline 流程示意](/images/chart-a-rsi-deliverables-version-discipline.svg)
+
+
 一份研究报告，最容易出问题的往往不是内容，而是**版本**。
 
 研究做了半年，改了七八版。最后对外发的时候，问题来了：**哪一版是结论，哪一版是草稿？** 如果第 3 版的结论和第 7 版不同，而引用者引用了第 3 版，整个研究就出现了「多个口径并行」的混乱。
@@ -121,3 +124,7 @@ a-rsi-deliverables 的答案很朴素：**把「唯一对外口径」写成显�
 在一个 AI 能批量生成报告的年代，「可回溯」可能比「有洞见」更决定一份研究报告的价值。
 
 *（本文技术细节基于 [a-rsi-deliverables 仓库](https://github.com/johboby/a-rsi-deliverables) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[安全保证的账，一分不多一分不少](https://cycu.top/labs/05-perception-programming/) ｜ [全部项目索引](https://cycu.top/labs/)*

@@ -27,6 +27,9 @@ categories:
 
 ## 一个反直觉的定位：卖「你还记得什么」，不卖「当下答对」
 
+![cognitive-retention-anti-dependence 流程示意](/images/chart-cognitive-retention-anti-dependence.svg)
+
+
 大多数学习产品，卖的是**「当下答对」**。你做了题，页面显示「答对了」「掌握了」，学习闭环就完成了。
 
 但一个原型（[cognitive-retention-mvp](https://github.com/johboby/cognitive-retention-mvp)）卖的，是完全另一件事：
@@ -152,3 +155,7 @@ cognitive-retention 卖的不是「当下答对」，是「撤回后你还记得
 **这个产品最难的地方，不是机制设计，是它选择了一个「难卖但诚实」的指标。** 在一个「今天学今天有效」成为标配的时代，敢卖「两周后见分晓、而且可能不成立」的产品，本身就稀缺。
 
 *（本文技术细节基于 [cognitive-retention-mvp 仓库](https://github.com/johboby/cognitive-retention-mvp) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[区分「想得更久」和「学会适应」](https://cycu.top/labs/02-meta-learning/) ｜ [全部项目索引](https://cycu.top/labs/)*

@@ -27,6 +27,9 @@ categories:
 
 ## 一个常见的盲区：只算「一次调用」，不算「一条链路」
 
+![llm-unit-economics-cost 流程示意](/images/chart-llm-unit-economics-cost.svg)
+
+
 做 AI 产品的人，大多能报出「我们这个模型一次调用多少钱」。但被问「整条链路赚不赚」，很多人就卡住了。
 
 因为推理成本，**从来不是「一次调用」那么简单**。一条真实链路往往有多个步骤——理解、检索、推理、生成、校验——每一步都消耗 token，而且消耗的**输入/输出结构不同**，价格也不同。只盯着「一次调用」的单价，就像只数一个零件的钱，却不知道整台机器的成本。
@@ -129,3 +132,7 @@ llm-unit-economics 的答案很朴素：**把成本拆成四个变量、按请�
 在一个 AI 推理成本越来越高的年代，「能不能算清链路成本」可能比「模型选得好不好」更决定一个 AI 应用的生死。
 
 *（本文技术细节基于 [llm-unit-economics-mvp 仓库](https://github.com/johboby/llm-unit-economics-mvp) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[把每一块地、每一张保单对上号](https://cycu.top/labs/07-smart-agri-insurance/) ｜ [全部项目索引](https://cycu.top/labs/)*

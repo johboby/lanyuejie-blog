@@ -28,6 +28,9 @@ categories:
 
 ## 费率厘定难在哪：不是算数，是「选口径」
 
+![glm-rate-pricing-actuarial 流程示意](/images/chart-glm-rate-pricing-actuarial.svg)
+
+
 给车险、家财险定价，外行以为就是「统计一下平均赔付」。但真正做精算的人知道，**难点不在算，在「口径」。**
 
 - 赔案**频率**用泊松（Poisson）还是别的分布？
@@ -138,3 +141,7 @@ glm-rate-pricing 的答案很朴素：**把口径当成研究对象，而不是�
 它不承诺「模型最准」，只承诺一件事：**每个费率数字，都说得清「用的什么口径、为什么这个口径、边界在哪」。** 在一个「AI 定价」越来越热、但也越来越需要被追问的年代，「口径透明」可能比「精度更高」更值钱。
 
 *（本文技术细节基于 [glm-rate-pricing-research 仓库](https://github.com/johboby/glm-rate-pricing-research) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[把每一块地、每一张保单对上号](https://cycu.top/labs/07-smart-agri-insurance/) ｜ [全部项目索引](https://cycu.top/labs/)*

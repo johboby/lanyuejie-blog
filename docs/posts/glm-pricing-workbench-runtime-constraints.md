@@ -26,6 +26,9 @@ categories:
 
 ## 规范写完了，为什么还是会出错
 
+![glm-pricing-workbench-runtime-constraints 流程示意](/images/chart-glm-pricing-workbench-runtime-constraints.svg)
+
+
 做非寿险费率厘定，精算师手上不缺方法论：Poisson 算频率、Gamma 算强度、Tweedie 算纯保费，公式都在教科书里。真正让人翻车的是「口径」——这个变量算先验还是后验、offset 挂不挂 exposure、权重给不给 claim_count、基准水平选哪个。
 
 这些选择，研究报告里写得清清楚楚。但一到实际拟合，人是要赶进度的：今天换个基准水平方便看系数，明天把 exposure 既做 offset 又做权重，后天把后验字段顺手勾进了协变量。规范还在文档里躺着，错误已经进了模型。
@@ -128,3 +131,7 @@ CLI 会打印与原快照的系数最大差——**应该小于 1e-6**。这个�
 ## 最后
 
 费率厘定这件事，算法是公开的，数据是团队的，真正拉开差距的是「口径有没有守住」。这个工作台把守住口径的责任，从人脑分了一部分给代码。这个方向未必宏大，但它实在。
+
+---
+
+*本文对应的 Labs 项目：[把每一块地、每一张保单对上号](https://cycu.top/labs/07-smart-agri-insurance/) ｜ [全部项目索引](https://cycu.top/labs/)*

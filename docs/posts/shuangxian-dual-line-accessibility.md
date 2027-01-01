@@ -28,6 +28,9 @@ categories:
 
 ## 无障碍产品最常见的误区：设计一条路线，然后宣称它好
 
+![shuangxian-dual-line-accessibility 流程示意](/images/chart-shuangxian-dual-line-accessibility.svg)
+
+
 做无障碍产品，最常见的做法是：**设计一条路线，做一个原型，然后宣称「这个方案很好」。**
 
 这个做法有一个隐蔽的问题：**你只有一条路线，就没法和「另一条路线」比。** 你说「这条路线好用」，但好在哪里？是「真的更好」，还是「你只做了这一条」？
@@ -114,3 +117,7 @@ shuangxian 的答案很朴素：**同一个场景，两条路线并行，都摆�
 **它证明了：无障碍产品最难得的，不是「找到一条好路线」，是「愿意把两条都做出来让人比」。** 在一个「我设计了，所以它好」成为常态的领域，敢于说「我做了两条，你来判断」的，反而更接近真实。
 
 *（本文技术细节基于 [shuangxian-web-prototype 仓库](https://github.com/johboby/shuangxian-web-prototype) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[区分「想得更久」和「学会适应」](https://cycu.top/labs/02-meta-learning/) ｜ [全部项目索引](https://cycu.top/labs/)*

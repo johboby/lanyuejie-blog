@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 720 320" role="img" aria-label="费率厘定的三层递进">
+  <defs>
+    <style>
+      .t-title{fill:var(--text-heading,#3d4449);font-family:Georgia,serif;font-size:17px;font-weight:600}
+      .t-label{fill:var(--text,#47465c);font-family:system-ui,sans-serif;font-size:13px}
+      .t-num{fill:var(--bg,#ffffff);font-family:system-ui,sans-serif;font-size:12px;font-weight:700}
+      .t-note{fill:var(--text-muted,#9a9490);font-family:system-ui,sans-serif;font-size:11px}
+      .box{fill:var(--surface,#f7f4f0);stroke:var(--table-border,#d8d3cc);stroke-width:1.2}
+      .num{fill:var(--accent,#b8452e)}
+      .arrow{fill:none;stroke:var(--accent,#b8452e);stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+    </style>
+  </defs>
+  <text class="t-title" x="360" y="38" text-anchor="middle">费率厘定的三层递进</text>
+  <rect class="box" x="40.0" y="112" width="176.0" height="104" rx="10" />
+  <circle class="num" cx="128.0" cy="94" r="12" />
+  <text class="t-num" x="128.0" y="98" text-anchor="middle">1</text>
+  <text class="t-label" x="128.0" y="168" text-anchor="middle">频率</text>
+  <path class="arrow" d="M 232.0 164 L 252.0 164 M 246.0 158 L 252.0 164 L 246.0 170" />
+  <rect class="box" x="272.0" y="112" width="176.0" height="104" rx="10" />
+  <circle class="num" cx="360.0" cy="94" r="12" />
+  <text class="t-num" x="360.0" y="98" text-anchor="middle">2</text>
+  <text class="t-label" x="360.0" y="168" text-anchor="middle">强度</text>
+  <path class="arrow" d="M 464.0 164 L 484.0 164 M 478.0 158 L 484.0 164 L 478.0 170" />
+  <rect class="box" x="504.0" y="112" width="176.0" height="104" rx="10" />
+  <circle class="num" cx="592.0" cy="94" r="12" />
+  <text class="t-num" x="592.0" y="98" text-anchor="middle">3</text>
+  <text class="t-label" x="592.0" y="168" text-anchor="middle">纯保费</text>
+  <text class="t-note" x="360" y="292" text-anchor="middle">Poisson 频率 → Gamma 强度 → Tweedie 纯保费，口径逐层收紧</text>
+</svg>

@@ -28,6 +28,9 @@ categories:
 
 ## 发布器最容易踩的坑：发重了，或漏发了
 
+![publisher-at-least-once 流程示意](/images/chart-publisher-at-least-once.svg)
+
+
 多平台内容发布，是一个看似简单、实则很多坑的任务。
 
 你把一篇文章发到知乎、B站、公众号。最怕两件事：**发重了**（同一个内容发了两遍，尴尬）或**漏发了**（某个平台没发上去，没人知道）。
@@ -136,3 +139,7 @@ publisher-skeleton 的答案很朴素：**承认至少一次，用账本和回�
 **它证明了发布工具最稀缺的品质，不是「自动」，是「诚实」。** 在一个「全自动发布」「一键多发」成为卖点的年代，敢于说「我做不到恰好一次，但我能让它无害」的工具，反而更值得信。
 
 *（本文技术细节基于 [publisher-skeleton 仓库](https://github.com/johboby/publisher-skeleton) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[让 AI 学会说「我不知道」](https://cycu.top/labs/01-high-dim-reliability/) ｜ [全部项目索引](https://cycu.top/labs/)*

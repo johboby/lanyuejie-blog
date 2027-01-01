@@ -27,6 +27,9 @@ categories:
 
 ## 一个真实的争议：客户要求按旧额度执行
 
+![decision-ledger-agent-governance 流程示意](/images/chart-decision-ledger-agent-governance.svg)
+
+
 有一类企业争议，是 RAG 系统无论如何都答不了的。
 
 客户申请退款 5000 元。按**当前**规则，退款上限是 3000，超了，该拒。但客户说：我申请的时候，额度还是 5000。
@@ -156,3 +159,7 @@ RAG 的答案是「检索到文本」，decision-ledger 的答案是：**找到�
 这套机制不承诺 Agent 更聪明，只承诺一件事：**当 Agent 的建议变成企业的决策时，这个决策有人批准、有据可查、可被回放。** 在一个 Agent 越来越深地介入企业流程的时代，「有人负责」可能比「有据可查」更根本。
 
 *（本文技术细节基于 [decision-ledger-mvp 仓库](https://github.com/johboby/decision-ledger-mvp) 公开 README，含在线原型与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[让不同模型协同，先立规矩再谈性能](https://cycu.top/labs/04-hybrid-ai-arch/) ｜ [全部项目索引](https://cycu.top/labs/)*

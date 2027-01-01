@@ -26,6 +26,9 @@ categories:
 
 ## 先说结论：引文造假，是研究里最难被发现的错误之一
 
+![evidence-guard-citation-verification 流程示意](/images/chart-evidence-guard-citation-verification.svg)
+
+
 研究里有一类问题，比数据造假更难被发现：**引文是编的。**
 
 数据造假至少还有异常分布可以怀疑，但一条编造的引文——一个并不存在的「张三 2023 年发现……」——在文本里看起来和真实引文几乎一样。读者不会去查，审稿人通常也不查。
@@ -118,3 +121,7 @@ evidence-guard 项目的答案很朴素：**与其含糊地说「我们核验了
 它不承诺杜绝所有引文问题，只承诺一件事：**对已知的造假模式，它有一个可检验的、不注水的拦截标准。** 在一个 AI 让引文变得廉价的时代，这种「敢定义失败」的机制，可能是比「多查几条」更值钱的设计。
 
 *（本文技术细节基于 [evidence-guard-mvp 仓库](https://github.com/johboby/evidence-guard-mvp) 的公开 README，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[让 AI 学会说「我不知道」](https://cycu.top/labs/01-high-dim-reliability/) ｜ [全部项目索引](https://cycu.top/labs/)*

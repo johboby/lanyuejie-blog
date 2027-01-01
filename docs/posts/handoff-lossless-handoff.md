@@ -27,6 +27,9 @@ categories:
 
 ## 一个被忽略的指标：自动化率，可能是陷阱
 
+![handoff-lossless-handoff 流程示意](/images/chart-handoff-lossless-handoff.svg)
+
+
 客服 AI 的行业叙事，通常围绕一个数字：**自动化率**——多少比例的会话被 AI 解决了。
 
 这个数字看起来很性感。但它藏着一个问题：**自动化率越高，越容易把「AI 应付不了的异常」硬压下来。**
@@ -141,3 +144,7 @@ handoff-mvp 的答案很朴素：**与其追求「AI 替代多少」，不如追
 它不承诺 AI 更聪明，只承诺一件事：**当 AI 搞不定时，人能毫无损失地接手。** 在一个客服 AI 越来越普遍的年代，「如何体面地交出去」可能比「如何多解决一个」更接近服务的本质。
 
 *（本文技术细节基于 [handoff-mvp 仓库](https://github.com/johboby/handoff-mvp) 公开 README，含详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[让不同模型协同，先立规矩再谈性能](https://cycu.top/labs/04-hybrid-ai-arch/) ｜ [全部项目索引](https://cycu.top/labs/)*

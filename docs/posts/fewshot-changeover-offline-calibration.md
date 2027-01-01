@@ -28,6 +28,9 @@ categories:
 
 ## 换型，是中小工厂视觉质检的头号难题
 
+![fewshot-changeover-offline-calibration 流程示意](/images/chart-fewshot-changeover-offline-calibration.svg)
+
+
 行业大模型和视觉质检平台，服务的是「大客户、大样本、稳定工况」。
 
 但大量中小加工厂，面对的是另一种现实：**单一工序、单一品类，一个月换型 1-3 次。**
@@ -135,3 +138,7 @@ fewshot-changeover 的答案很朴素：**≤40 个样本完成离线标定，�
 **它证明了：在中小工厂的换型场景里，「模型 + 人的权责分工」可能比「模型全自动」更务实。** 误报和漏检的代价，最终要由懂工艺的人来权衡——这一点，比任何算法都重要。
 
 *（本文技术细节基于 [fewshot-changeover-mvp 仓库](https://github.com/johboby/fewshot-changeover-mvp) 公开 README 与详细文档，可点击追溯。）*
+
+---
+
+*本文对应的 Labs 项目：[看见之后，得有人管](https://cycu.top/labs/08-space-air-ground-sensing/) ｜ [全部项目索引](https://cycu.top/labs/)*

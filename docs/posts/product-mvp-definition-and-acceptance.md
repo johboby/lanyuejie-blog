@@ -25,6 +25,9 @@ categories:
 
 ## 一句「做到什么程度算完成」
 
+![product-mvp-definition-and-acceptance 流程示意](/images/chart-product-mvp-definition-and-acceptance.svg)
+
+
 做过 MVP 的人都遇到过这个问题：项目开始时说「先做个 MVP」，做了一阵子，有人问「现在算完成了吗？」
 
 没有人能给出确定答案。有人说功能齐了就算，有人说能演示就算，有人说要能上线才算。于是交付变成拉锯：做的人觉得差不多了，验收的人觉得还差一点，谁都说服不了谁。
@@ -90,3 +93,7 @@ README 里还提到一个容易被忽略的东西：**顶层 README 参考模板
 但它回答的是一个最基础的问题：**我们怎么知道，一件事做完了？**
 
 这个问题不解决，后面所有的工具和努力，都可能落在一个没人能验收的终点上。
+
+---
+
+*本文对应的 Labs 项目：[让不同模型协同，先立规矩再谈性能](https://cycu.top/labs/04-hybrid-ai-arch/) ｜ [全部项目索引](https://cycu.top/labs/)*
