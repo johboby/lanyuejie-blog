@@ -1721,5 +1721,19 @@ export const TAXONOMY = {
       "AI安全与对抗",
       "模型评测与对齐"
     ]
+  },
+  "fewshot-changeover-offline-calibration": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "产业分析与市场"
+    ]
+  },
+  "shuangxian-dual-line-accessibility": {
+    "domain": "多模态与创作",
+    "topics": [
+      "AI视频与图像",
+      "AI安全与对齐"
+    ]
   }
 }
