@@ -1749,5 +1749,19 @@ export const TAXONOMY = {
       "产业分析与市场",
       "农业与能源"
     ]
+  },
+  "reproducibility-checklist-mechanical-audit": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐"
+    ]
+  },
+  "product-mvp-definition-and-acceptance": {
+    "domain": "人文社会与成长",
+    "topics": [
+      "效率工具与知识管理",
+      "学习方法与心理"
+    ]
   }
 }
