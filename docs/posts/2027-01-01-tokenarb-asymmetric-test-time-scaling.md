@@ -68,8 +68,8 @@ categories:
 | --- | --- | --- |
 | Aider 上每任务便宜 | 52–65% | 34–47% |
 | Terminal-Bench 上每任务便宜 | 58–61% | 50–55% |
-| 完成的任务数（相对前沿单模型） | 85.1–99.5% | 85.1–99.5% |
-| 每美元解决任务数 | 1.4–2.9× | 1.4–2.9× |
+| 完成的任务数（相对前沿单模型） | 85.1–99.5%（两个前沿模型合计） | 同左 |
+| 每美元解决任务数 | 1.4–2.9×（两个前沿模型合计） | 同左 |
 | 每任务延迟 | 降 17–58%（加速 1.2–2.4×） | 降 17–58%（加速 1.2–2.4×） |
 
 延迟下降这件事值得单独说一句：因为前沿模型只写开头，解码量小了，交接出去的部分由小模型并行跑，所以端到端反而更快。这和「省钱的方案总是更慢」的直觉相反。
@@ -108,3 +108,5 @@ categories:
 ---
 
 **数据来源**：Park, Cho, Baek, Kim, Kim, Kim, Ahn, Bong, Lee, Kim. *Token Arbitrage: Asymmetric Test-Time Scaling for an Efficient Agentic Serving System.* arXiv:2612.48596（2026-12-30 提交）。文中所有成本、完成率、延迟、无效回复比例均取自论文正文与附录表格。
+
+**延伸阅读**：[FreeInference 2026](/posts/2027-01-01-freeinference-serving-agents-with-agents) · [MARS 2026](/posts/2027-01-01-mars-serving-configuration-search) · [Agent Arena 2026](/posts/2027-01-01-agent-arena-rct-agent-evaluation)

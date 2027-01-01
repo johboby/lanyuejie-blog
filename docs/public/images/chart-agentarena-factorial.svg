@@ -1,0 +1,55 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">因子回归：把 model 和 harness 拆开</text>
+  <text class="t t-sub" x="20" y="54">同一模型换 harness、同一 harness 换模型，效应可以单独估计</text>
+
+  <rect class="box" x="20" y="76" width="130" height="54" rx="8" />
+  <text class="t t-axis" x="85" y="100" text-anchor="middle" font-weight="600">model</text>
+  <text class="t t-sub" x="85" y="118" text-anchor="middle">底层模型</text>
+
+  <text class="t t-axis" x="170" y="108">×</text>
+
+  <rect class="box" x="200" y="76" width="130" height="54" rx="8" />
+  <text class="t t-axis" x="265" y="100" text-anchor="middle" font-weight="600">harness</text>
+  <text class="t t-sub" x="265" y="118" text-anchor="middle">提示 / 工具 / 重试</text>
+
+  <line x1="330" y1="103" x2="380" y2="103" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#fa)" />
+  <defs>
+    <marker id="fa" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent, #4c48e5)" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="380" y="76" width="150" height="54" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="455" y="100" text-anchor="middle" font-weight="600">主效应</text>
+  <text class="t t-sub" x="455" y="118" text-anchor="middle">model / harness</text>
+
+  <line x1="530" y1="103" x2="580" y2="103" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#fa)" />
+
+  <rect class="box" x="580" y="76" width="120" height="54" rx="8" />
+  <text class="t t-axis" x="640" y="100" text-anchor="middle" font-weight="600">交互项</text>
+  <text class="t t-sub" x="640" y="118" text-anchor="middle">谁对谁有效</text>
+
+  <text class="t t-panel" x="20" y="176">三条发现（与「进步」无关，与「市场」有关）</text>
+  <text class="t t-axis" x="20" y="208">前沿性能被商品化</text>
+  <rect x="200" y="196" width="200" height="16" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <text class="t t-val" x="410" y="209" fill="var(--accent, #4c48e5)">模型发布后 2–6 个月</text>
+
+  <text class="t t-axis" x="20" y="240">开源权重：中国 vs 美国</text>
+  <text class="t t-val" x="200" y="240" fill="var(--accent, #4c48e5)">领先 4 个月以上</text>
+  <text class="t t-axis" x="20" y="266">闭源权重：中国 vs 美国</text>
+  <text class="t t-val" x="200" y="266" fill="var(--text, #47465c)">落后 2–5 个月</text>
+
+  <text class="t t-sub" x="20" y="300">公开：复现排行榜的 Python 包 + 10,000 条 agentic trace 数据集。</text>
+</svg>

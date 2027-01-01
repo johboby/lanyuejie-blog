@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="340" fill="transparent" />
+  <text class="t t-title" x="20" y="34">AuditMatML：两段式实验设计</text>
+  <text class="t t-sub" x="20" y="54">先导筛选定窗口，目标池随机审计做保形校准</text>
+
+  <rect class="box" x="20" y="76" width="200" height="70" rx="8" />
+  <text class="t t-axis" x="120" y="100" text-anchor="middle" font-weight="600">先导子集</text>
+  <text class="t t-sub" x="120" y="120" text-anchor="middle">自适应窗口选择</text>
+  <text class="t t-sub" x="120" y="138" text-anchor="middle">之后永久移除</text>
+
+  <line x1="220" y1="111" x2="270" y2="111" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#am)" />
+  <defs>
+    <marker id="am" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent, #4c48e5)" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="270" y="76" width="200" height="70" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="370" y="100" text-anchor="middle" font-weight="600">目标池</text>
+  <text class="t t-sub" x="370" y="120" text-anchor="middle">随机抽样审计</text>
+  <text class="t t-sub" x="370" y="138" text-anchor="middle">已知包含概率</text>
+
+  <line x1="470" y1="111" x2="520" y2="111" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#am)" />
+
+  <rect class="box" x="520" y="76" width="180" height="70" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="610" y="100" text-anchor="middle" font-weight="600">保形校准</text>
+  <text class="t t-sub" x="610" y="120" text-anchor="middle">FDR 控制</text>
+  <text class="t t-sub" x="610" y="138" text-anchor="middle">certified 短名单</text>
+
+  <text class="t t-panel" x="20" y="190">三个领域闭包</text>
+  <text class="t t-axis" x="20" y="218">竞争相移动凸包</text>
+  <text class="t t-sub" x="180" y="218">子系统完备闭包，审计标签与最终凸包精确一致</text>
+  <text class="t t-axis" x="20" y="244">跨库能量参考不一致</text>
+  <text class="t t-sub" x="180" y="244">零标签元素能量对齐，不消耗目标标签</text>
+  <text class="t t-axis" x="20" y="270">代理在 OOD 池上排序差</text>
+  <text class="t t-sub" x="180" y="270">先导后诊断，仅在会停滞时升级中间层理论</text>
+
+  <text class="t t-sub" x="20" y="312">静态凸包下最终 FDR 46.4%，子系统完备闭包降到 9.5%。</text>
+</svg>

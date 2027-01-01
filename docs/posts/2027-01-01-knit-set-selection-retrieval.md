@@ -180,3 +180,5 @@ MuSiQue 上的明细（Chain@5，n=1,000）：
 ---
 
 **数据来源**：*KNIT: Selecting the Top-k as a Set with Entity Links.* arXiv:2612.30020（2026-12 提交）。文中所有 Chain@5、EM、消融、成本数据均取自论文正文与附录表格。
+
+**延伸阅读**：[LifeArcBench 2026](/posts/2027-01-01-lifearcbench-personal-agent) · [Agent Arena 2026](/posts/2027-01-01-agent-arena-rct-agent-evaluation) · [AuditMatML 2026](/posts/2027-01-01-auditmatml-materials-discovery-fdr)

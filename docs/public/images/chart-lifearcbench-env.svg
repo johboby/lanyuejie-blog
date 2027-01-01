@@ -1,0 +1,43 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="340" fill="transparent" />
+  <text class="t t-title" x="20" y="34">LifeArcBench：跨月的生活代办</text>
+  <text class="t t-sub" x="20" y="54">10 个虚构用户 / 8 座城市 / 600 个连续 episode / 825 天</text>
+
+  <rect class="box" x="20" y="76" width="200" height="76" rx="8" />
+  <text class="t t-axis" x="120" y="100" text-anchor="middle" font-weight="600">交易账本</text>
+  <text class="t t-sub" x="120" y="120" text-anchor="middle">动作真的写进去</text>
+  <text class="t t-sub" x="120" y="138" text-anchor="middle">「有没有下单」可验证</text>
+
+  <rect class="box" x="240" y="76" width="200" height="76" rx="8" />
+  <text class="t t-axis" x="340" y="100" text-anchor="middle" font-weight="600">7 个只读连接器</text>
+  <text class="t t-sub" x="340" y="120" text-anchor="middle">读历史记录</text>
+  <text class="t t-sub" x="340" y="138" text-anchor="middle">不直接改状态</text>
+
+  <rect class="box" x="460" y="76" width="240" height="76" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="580" y="100" text-anchor="middle" font-weight="600">家庭长期记忆</text>
+  <text class="t t-sub" x="580" y="120" text-anchor="middle">跨 episode 累积</text>
+  <text class="t t-val" x="580" y="140" text-anchor="middle" fill="var(--accent, #4c48e5)">9.2K → 166.8K token</text>
+
+  <text class="t t-panel" x="20" y="196">两段式评分</text>
+  <rect class="box" x="20" y="208" width="330" height="56" rx="8" />
+  <text class="t t-axis" x="40" y="232" font-weight="600">① 确定性代码检查</text>
+  <text class="t t-sub" x="40" y="252">账本、金额、权限——硬约束</text>
+
+  <rect class="box" x="370" y="208" width="330" height="56" rx="8" />
+  <text class="t t-axis" x="390" y="232" font-weight="600">② 4B 裁判模型</text>
+  <text class="t t-sub" x="390" y="252">准确率 86.33%，κ=0.647；零超时</text>
+
+  <text class="t t-sub" x="20" y="300">12 个模型、7,200 条轨迹，最好成绩 78.00%（Gemini-4-Neon）。</text>
+  <text class="t t-sub" x="20" y="322">数据：arXiv 2612.26010（2026-12-16 提交）。</text>
+</svg>

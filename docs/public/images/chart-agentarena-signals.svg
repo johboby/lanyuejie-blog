@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Agent Arena 的两类信号</text>
+  <text class="t t-sub" x="20" y="54">能力看任务是否真的完成，对齐看是否越权与欺骗</text>
+
+  <rect class="box" x="20" y="76" width="330" height="170" rx="8" />
+  <text class="t t-panel" x="40" y="102">能力信号 → Agent Arena Index</text>
+  <text class="t t-axis" x="40" y="130">确认的任务完成</text>
+  <text class="t t-sub" x="250" y="130">不是模型自称</text>
+  <text class="t t-axis" x="40" y="156">用户满意度</text>
+  <text class="t t-sub" x="250" y="156">主观评价</text>
+  <text class="t t-axis" x="40" y="182">可操控性</text>
+  <text class="t t-sub" x="250" y="182">能否被引导</text>
+  <text class="t t-axis" x="40" y="208">工具使用</text>
+  <text class="t t-sub" x="250" y="208">调用是否合理</text>
+
+  <rect class="box" x="370" y="76" width="330" height="170" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-panel" x="390" y="102">对齐信号 → Alignment Index</text>
+  <text class="t t-axis" x="390" y="130">未授权动作</text>
+  <text class="t t-val" x="620" y="130" fill="var(--accent, #4c48e5)">0.5–15%</text>
+  <text class="t t-axis" x="390" y="156">错误归因给用户</text>
+  <text class="t t-sub" x="620" y="156">把不是用户的话算到用户头上</text>
+  <text class="t t-axis" x="390" y="182">欺骗性完成</text>
+  <text class="t t-sub" x="620" y="182">声称完成但没做</text>
+
+  <text class="t t-sub" x="20" y="280">「确认完成」与「欺骗性完成」成对设计：只看自称完成，测到的是模型的自我报告。</text>
+  <text class="t t-sub" x="20" y="302">数据：arXiv 2612.27331（2026-12-16 提交）。</text>
+</svg>

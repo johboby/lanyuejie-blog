@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="380" fill="transparent" />
+  <text class="t t-title" x="20" y="34">PARRY 的结果：降幅、代价、能力</text>
+  <text class="t t-sub" x="20" y="54">X-Teaming ASR@10，越低越好</text>
+
+  <text class="t t-panel" x="20" y="90">① 三个基座上的攻击成功率</text>
+  <text class="t t-axis" x="20" y="118">Qwen3-8B</text>
+  <rect x="200" y="106" width="300" height="14" fill="var(--text, #47465c)" opacity="0.25" />
+  <text class="t t-sub" x="200" y="136">基座 96.6% → PARRY 65.2%（−31.4）</text>
+
+  <text class="t t-axis" x="20" y="162">Qwen3.5-9B</text>
+  <rect x="200" y="150" width="170" height="14" fill="var(--text, #47465c)" opacity="0.25" />
+  <text class="t t-sub" x="200" y="180">基座 53.7% → PARRY 6.5%（−47.2）</text>
+
+  <text class="t t-axis" x="20" y="206">Qwen3.8-27B</text>
+  <rect x="200" y="194" width="170" height="14" fill="var(--text, #47465c)" opacity="0.25" />
+  <text class="t t-sub" x="200" y="224">基座 56.4% → PARRY 15.1%（−41.3）</text>
+
+  <text class="t t-panel" x="20" y="264">② 代价对照（Qwen3.8-27B）</text>
+  <text class="t t-axis" x="20" y="292">WJB-OR 误拒率</text>
+  <text class="t t-sub" x="200" y="292">基座 14.0 | PARRY 15.5 | SafeMT-SFT 63.9</text>
+  <text class="t t-axis" x="20" y="318">FR FalseReject</text>
+  <text class="t t-sub" x="200" y="318">基座 32.5 | PARRY 18.4 | SafeMT-SFT 89.9</text>
+  <text class="t t-axis" x="20" y="344">能力平均</text>
+  <text class="t t-sub" x="200" y="344">基座 62.5 | PARRY 63.0 | SafeMT-SFT 50.7</text>
+
+  <text class="t t-sub" x="20" y="374">冻结攻击者换成 397B 也没用：Qwen3.8-27B 上 PARRY 15.1% vs 24–28%。</text>
+</svg>

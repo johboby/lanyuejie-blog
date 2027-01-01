@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="transparent" />
+  <text class="t t-title" x="20" y="34">四档对照：瓶颈在「不知道去查」</text>
+  <text class="t t-sub" x="20" y="54">60 个无提示长程 episode，480 条新轨迹</text>
+
+  <text class="t t-axis" x="20" y="96">Keyword 默认检索</text>
+  <text class="t t-val" x="200" y="96" fill="var(--text, #47465c)">18.33% / 13.33%</text>
+  <rect x="360" y="84" width="60" height="14" fill="var(--text, #47465c)" opacity="0.3" />
+
+  <text class="t t-axis" x="20" y="126">Hybrid BM25+dense</text>
+  <text class="t t-val" x="200" y="126" fill="var(--text, #47465c)">30.00% / 28.33%</text>
+  <rect x="360" y="114" width="90" height="14" fill="var(--text, #47465c)" opacity="0.45" />
+
+  <text class="t t-axis" x="20" y="156">Full 全部历史进上下文</text>
+  <text class="t t-val" x="200" y="156" fill="var(--accent, #4c48e5)">75.00% / 56.67%</text>
+  <rect x="360" y="144" width="200" height="14" fill="var(--accent, #4c48e5)" opacity="0.85" />
+
+  <text class="t t-axis" x="20" y="186">Records 只给 1–2 条原始记录</text>
+  <text class="t t-val" x="200" y="186" fill="var(--accent, #4c48e5)">65.00% / 61.67%</text>
+  <rect x="360" y="174" width="220" height="14" fill="var(--accent, #4c48e5)" opacity="0.85" />
+
+  <text class="t t-panel" x="20" y="230">失败原因分布（2,437 条失败轨迹）</text>
+  <text class="t t-axis" x="20" y="256">业务条件遗漏</text>
+  <rect x="200" y="244" width="200" height="14" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <text class="t t-val" x="410" y="257" fill="var(--accent, #4c48e5)">48.6%</text>
+  <text class="t t-axis" x="20" y="280">长程记忆丢失</text>
+  <rect x="200" y="268" width="86" height="14" fill="var(--accent, #4c48e5)" opacity="0.6" />
+  <text class="t t-val" x="296" y="281" fill="var(--accent, #4c48e5)">20.2%</text>
+  <text class="t t-axis" x="20" y="304">主动时机错误</text>
+  <rect x="200" y="292" width="56" height="14" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-val" x="266" y="305" fill="var(--accent, #4c48e5)">13.3%</text>
+
+  <text class="t t-sub" x="20" y="336">33.3–63.3% 的轨迹只搜索表面话题，没有跨领域查询；查到线索后通过率回到 23.1–85.7%。</text>
+</svg>

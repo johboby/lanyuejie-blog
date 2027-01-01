@@ -144,3 +144,5 @@ Protocol-Tuned 的规程是在 BF16 下探测实例的，在 BF16 下 g7e 的成
 ---
 
 **数据来源**：Kumaraswamy, Saboo, Mansoori, Bojja, Gowda, Aggarwal, Khan, Chauhan, Zinovjev, Liu, Cui, Tiwary, Skripka, Venkataraman, Karkala, Muttineni, Govil, Hovanessian, Norsworthy, Vengadesan, Nikolakopoulos, Bansal, Shanbhag, Dubey, Huang, Maldonado, Tauro, Hussain, Zhang, Basci, Rosen. *Surrogate-Guided Measured Search for Cost-Efficient LLM Serving Configurations.* arXiv:2612.40066（2026-12-23 提交，AAAI 2027 DAI Workshop 接收）。文中所有成本、候选规模、相关系数、生产数据均取自论文正文与附录表格。
+
+**延伸阅读**：[TokenArb 2026](/posts/2027-01-01-tokenarb-asymmetric-test-time-scaling) · [FreeInference 2026](/posts/2027-01-01-freeinference-serving-agents-with-agents) · [Agent Arena 2026](/posts/2027-01-01-agent-arena-rct-agent-evaluation)

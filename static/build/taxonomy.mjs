@@ -1826,5 +1826,33 @@ export const TAXONOMY = {
       "RAG与检索增强",
       "模型评测与对齐"
     ]
+  },
+  "2027-01-01-agent-arena-rct-agent-evaluation": {
+    "domain": "智能体与工程",
+    "topics": [
+      "模型评测与对齐",
+      "产业分析与市场"
+    ]
+  },
+  "2027-01-01-lifearcbench-personal-agent": {
+    "domain": "智能体与工程",
+    "topics": [
+      "模型评测与对齐",
+      "智能体框架与编排"
+    ]
+  },
+  "2027-01-01-parry-multi-turn-safety-selfplay": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐"
+    ]
+  },
+  "2027-01-01-auditmatml-materials-discovery-fdr": {
+    "domain": "AI for Science",
+    "topics": [
+      "AI制药与材料",
+      "模型评测与对齐"
+    ]
   }
 }

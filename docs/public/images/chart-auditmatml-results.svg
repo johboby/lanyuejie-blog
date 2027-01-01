@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="340" fill="transparent" />
+  <text class="t t-title" x="20" y="34">AuditMatML 的结果</text>
+  <text class="t t-sub" x="20" y="54">1.27M 候选、92 个验证/测试池、10 个对照方法</text>
+
+  <text class="t t-panel" x="20" y="92">① certified recall（相对经验 oracle 筛选）</text>
+  <rect x="20" y="106" width="660" height="22" fill="var(--accent, #4c48e5)" opacity="0.25" />
+  <text class="t t-val" x="20" y="122" fill="var(--accent, #4c48e5)">97.7–100%</text>
+
+  <text class="t t-panel" x="20" y="170">② 误差控制：31 个核心池、所有预算档</text>
+  <text class="t t-axis" x="20" y="198">基于设计的保形方法</text>
+  <text class="t t-val" x="260" y="198" fill="var(--accent, #4c48e5)">0 个触发超 FDR 标记</text>
+  <text class="t t-axis" x="20" y="224">借用校准 / 经验贝叶斯 / 插件切片 / 主动采样</text>
+  <text class="t t-val" x="460" y="224" fill="var(--text, #47465c)">反复违反</text>
+
+  <text class="t t-panel" x="20" y="266">③ GNoME 真实战役（484 个晶体，50 次查询）</text>
+  <text class="t t-axis" x="20" y="294">AuditMatML 确认</text>
+  <rect x="200" y="282" width="335" height="14" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <text class="t t-val" x="545" y="295" fill="var(--accent, #4c48e5)">335 个</text>
+  <text class="t t-axis" x="20" y="320">历史先验筛选</text>
+  <rect x="200" y="308" width="21" height="14" fill="var(--text, #47465c)" opacity="0.4" />
+  <text class="t t-val" x="231" y="321" fill="var(--text, #47465c)">21 个</text>
+
+  <text class="t t-sub" x="20" y="340">审计只占总「审计+验证」计算量的 17%。数据：arXiv 2612.20220。</text>
+</svg>

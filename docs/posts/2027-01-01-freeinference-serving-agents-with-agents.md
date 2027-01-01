@@ -151,3 +151,5 @@ C7 则说明卸载的收益不在平均值上。6.1% 的请求被卸出去，换
 ---
 
 **数据来源**：Tian, Nixon, van de Groenendaal, Liu, Yang. *FreeInference: Serving Agents, with Agents, for Free.* arXiv:2612.43282（2026-12-27 提交）。文中所有规模、PR 统计、bug 分布、运维数字均取自论文正文与附录表格。
+
+**延伸阅读**：[MARS 2026](/posts/2027-01-01-mars-serving-configuration-search) · [TokenArb 2026](/posts/2027-01-01-tokenarb-asymmetric-test-time-scaling) · [LifeArcBench 2026](/posts/2027-01-01-lifearcbench-personal-agent)
