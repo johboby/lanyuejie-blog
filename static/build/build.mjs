@@ -612,6 +612,7 @@ function headerOpen(prefix) {
 			<ul class="icons" aria-label="主导航">
 				${nav(`${prefix}index.html`, 'home', '首页')}
 				${nav(`${prefix}categories.html`, 'grid', '分类')}
+				${nav(`${prefix}labs.html`, 'flask', 'Labs')}
 				${nav(`${prefix}about.html`, 'info', '关于')}
 				${nav(`${prefix}archive.html`, 'archive', '归档')}
 				${nav(`${prefix}search.html`, 'search', '搜索')}
@@ -629,6 +630,7 @@ function footerClose(prefix) {
 			<ul class="icons" aria-label="页脚导航">
 				${nav(`${prefix}index.html`, 'home', '首页')}
 				${nav(`${prefix}categories.html`, 'grid', '分类')}
+				${nav(`${prefix}labs.html`, 'flask', 'Labs')}
 				${nav(`${prefix}about.html`, 'info', '关于')}
 				${nav(`${prefix}archive.html`, 'archive', '归档')}
 				${nav(`${prefix}search.html`, 'search', '搜索')}
@@ -666,6 +668,7 @@ function buildHome(posts) {
   const latest = posts.slice(0, SITE.perPage)
   const rest = posts.slice(SITE.perPage)
   const P = './'
+  const totalLabsArticles = posts.filter(p => LAB_ARTICLE_MAP[p.slug]).length
   const counts = {}
   for (const p of posts) counts[p.domain] = (counts[p.domain] || 0) + 1
   const tagCount = new Set(posts.flatMap(p => p.tags || [])).size
@@ -752,6 +755,7 @@ function buildHome(posts) {
 			].map(([slug, t, d]) => `<article class="mini-post"><header><h3><a href="https://cycu.top/labs/${slug}/" target="_blank" rel="noopener">${t}</a></h3></header><p>${d}</p></article>`).join('\n')}
 			</div>
 			<ul class="actions">
+				<li><a href="${P}labs.html" class="button">浏览 Labs 专题合集（${totalLabsArticles} 篇）→</a></li>
 				<li><a href="https://cycu.top/labs/" class="button alt" target="_blank" rel="noopener">访问全部项目落地页 →</a></li>
 			</ul>
 			</div>
@@ -1277,6 +1281,93 @@ ${list.map(p => `\t\t\t\t\t<li><a href="${P}posts/${p.slug}.html">${escHtml(p.ti
   return html
 }
 
+// Labs 专题合集页：10 个研究项目 + 对应深度文章，指向 cycu.top/labs/
+const LABS_PROJECTS = [
+  { id: '01-high-dim-reliability', title: '让 AI 学会说「我不知道」', desc: '高维可靠性：把「不确定」变成可度量、可回退的显式信号' },
+  { id: '02-meta-learning', title: '区分「想得更久」和「学会适应」', desc: '元学习：把「想得更久」和「学会适应」拆成两条不同的能力线' },
+  { id: '03-agent-long-horizon', title: '长任务，为什么越走越难', desc: '长时程执行：为什么长任务越往后越容易走偏' },
+  { id: '04-hybrid-ai-arch', title: '让不同模型协同，先立规矩再谈性能', desc: '混合 AI 架构：多模型协同的分层与约束，先立规矩再谈性能' },
+  { id: '05-perception-programming', title: '安全保证的账，一分不多一分不少', desc: '感知编程：安全保证的边界与证书，不多给一分、不少算一分' },
+  { id: '06-bayesian-optimization', title: '哪些「更优选择」，其实无法被预判', desc: '贝叶斯优化：预注册纪律下，哪些更优选择其实不可预判' },
+  { id: '07-smart-agri-insurance', title: '把每一块地、每一张保单对上号', desc: '智慧农业保险：地块与保单的对应关系，把风险算清楚' },
+  { id: '08-space-air-ground-sensing', title: '看见之后，得有人管', desc: '空天地感知：看见之后，谁来管、怎么管' },
+  { id: '09-bajie-pig-platform', title: '让风险在赔付之前就被处理', desc: '八戒猪平台：让风险在赔付之前就被处理掉' },
+  { id: '10-lac', title: '图层即代码：一份语义图的可审计编译', desc: 'LAC（Layers as Code）：一份语义图的可审计编译与运行' },
+]
+
+// 文章 slug -> Labs 项目 id（与文章页脚引流链接保持一致）
+const LAB_ARTICLE_MAP = {
+  'evidence-guard-citation-verification': '01-high-dim-reliability',
+  'evidence-verification-basis': '01-high-dim-reliability',
+  'publisher-at-least-once': '01-high-dim-reliability',
+  'cognitive-retention-anti-dependence': '02-meta-learning',
+  'shuangxian-dual-line-accessibility': '02-meta-learning',
+  'decision-ledger-agent-governance': '04-hybrid-ai-arch',
+  'hybrid-ai-v05-layered-architecture': '04-hybrid-ai-arch',
+  'handoff-lossless-handoff': '04-hybrid-ai-arch',
+  'product-mvp-definition-and-acceptance': '04-hybrid-ai-arch',
+  'a-rsi-deliverables-version-discipline': '05-perception-programming',
+  'compliance-layer-shadow-strategy': '05-perception-programming',
+  'reproducibility-checklist-mechanical-audit': '05-perception-programming',
+  'delta-v-diag-preregistration': '06-bayesian-optimization',
+  'glm-rate-pricing-actuarial': '07-smart-agri-insurance',
+  'llm-unit-economics-cost': '07-smart-agri-insurance',
+  'glm-pricing-workbench-runtime-constraints': '07-smart-agri-insurance',
+  'roi-takt-simulator-accounting-per-station': '07-smart-agri-insurance',
+  'fewshot-changeover-offline-calibration': '08-space-air-ground-sensing',
+  'code2video-as-code-rendering': '10-lac',
+  'anime-avatar-deterministic-generation': '10-lac',
+  'lac-reference-anti-false-green': '10-lac',
+}
+
+function buildLabs(posts) {
+  const P = './'
+  const bySlug = new Map(posts.map(p => [p.slug, p]))
+  const labs = LABS_PROJECTS.map(lab => {
+    const list = Object.keys(LAB_ARTICLE_MAP)
+      .filter(s => LAB_ARTICLE_MAP[s] === lab.id && bySlug.has(s))
+      .map(s => bySlug.get(s))
+      .sort((a, b) => (b.date || '').localeCompare(a.date || ''))
+    return { ...lab, list }
+  })
+  const totalArticles = labs.reduce((n, l) => n + l.list.length, 0)
+
+  let html = headOpen('Labs 研究项目 — ' + SITE.nameZh, `Labs 研究项目专题合集：${labs.length} 个研究项目、${totalArticles} 篇深度文章，涵盖可靠性、元学习、混合 AI、感知编程、农业保险与图层即代码等方向。`, P, true, null, {
+    path: 'labs.html',
+    image: 'images/og-default.png',
+    keywords: `${SITE.nameZh}, Labs, 研究项目, 可靠性, 元学习, 混合AI, 感知编程, 农业保险, LAC`,
+  })
+  html += headerOpen(P)
+  html += `
+		<!-- Banner -->
+		<section id="banner">
+			<div class="inner">
+				<header class="major">
+					<h1>Labs 研究项目</h1>
+					<p>${labs.length} 个项目 · ${totalArticles} 篇深度文章</p>
+				</header>
+			</div>
+		</section>
+
+		<section>
+			<div class="inner">
+				<nav class="cat-quick" aria-label="项目快速跳转"><ul>
+${labs.map(l => `<li><a href="#${l.id}">${escHtml(l.title)} <small>${l.list.length}</small></a></li>`).join('\n')}
+				</ul></nav>
+` + labs.map(lab => `
+				<div class="cat-domain" id="${lab.id}">
+					<h2 class="cat-domain-label">${escHtml(lab.title)} <small>${lab.list.length} 篇</small></h2>
+					<p class="cat-domain-desc">${escHtml(lab.desc)} · <a href="https://cycu.top/labs/${lab.id}/" target="_blank" rel="noopener">项目详情 →</a></p>
+${lab.list.length ? `					<ul class="cat-topic">
+${lab.list.map(p => `\t\t\t\t\t\t<li><a href="${P}posts/${p.slug}.html">${escHtml(p.title)}</a> <small>${escHtml((p.date || '').slice(0, 10))}</small></li>`).join('\n')}
+					</ul>` : `					<p class="cat-domain-desc">该项目暂无对应文章，<a href="https://cycu.top/labs/${lab.id}/" target="_blank" rel="noopener">直接查看项目 →</a></p>`}
+				</div>`).join('\n') + `
+			</div>
+		</section>
+` + footerClose(P)
+  return html
+}
+
 // RSS 2.0 订阅源：最新 20 篇（posts 已按日期降序），供 RSS 阅读器/聚合器订阅
 function buildFeed(posts) {
   const rfc822 = (d) => {
@@ -1325,6 +1416,7 @@ function buildSitemap(posts) {
     { loc: 'categories.html', lastmod: t, changefreq: 'weekly', priority: '0.8' },
     { loc: 'search.html', lastmod: t, changefreq: 'monthly', priority: '0.3' },
     { loc: 'archive.html', lastmod: t, changefreq: 'weekly', priority: '0.7' },
+    { loc: 'labs.html', lastmod: t, changefreq: 'weekly', priority: '0.8' },
     ...posts.map(p => ({ loc: `posts/${p.slug}.html`, lastmod: p.date || t, changefreq: 'weekly', priority: '0.8', image: p.firstImage || '' })),
   ]
   const xmlLoc = loc => (SITE.url + loc).replace(/ /g, '%20').replace(/&/g, '&amp;')
@@ -1533,6 +1625,7 @@ function main() {
   writeFileSync(join(OUT, 'search-index.json'), JSON.stringify(posts.map(p => ({ s: p.slug, t: p.title, e: p.excerpt, g: p.tags, d: (p.date || '').slice(0, 10), c: p.domain, o: p.topics, x: (p.html || '').replace(/<[^>]+>/g, ' ').replace(/\s+/g, ' ').slice(0, 200) }))))
   writeFileSync(join(OUT, 'categories.html'), buildCategories(posts))
   writeFileSync(join(OUT, 'archive.html'), buildArchive(posts))
+  writeFileSync(join(OUT, 'labs.html'), buildLabs(posts))
   writeFileSync(join(OUT, 'feed.xml'), buildFeed(posts))
   writeFileSync(join(OUT, 'sitemap.xml'), buildSitemap(posts))
   // 404 页面：GitHub Pages 静态站对未知路径直接返回 dist/404.html
