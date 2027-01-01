@@ -644,11 +644,32 @@ function footerClose(prefix) {
 `
 }
 
+// Score-based related posts: same topic > same tag > same domain, newest first
+function pickRelated(p, posts) {
+  const scored = []
+  for (const x of posts) {
+    if (x.slug === p.slug) continue
+    let score = 0
+    for (const t of p.topics || []) {
+      if ((x.topics || []).includes(t)) score += 4
+    }
+    for (const t of p.tags) {
+      if (x.tags.includes(t)) score += 2
+    }
+    if (x.domain === p.domain) score += 1
+    if (score > 0) scored.push({ x, score })
+  }
+  scored.sort((a, b) => b.score - a.score || b.x.date.localeCompare(a.x.date))
+  return scored.slice(0, 3).map(s => s.x)
+}
+
 function postCard(p, prefix, imgIdx) {
   const n = (imgIdx % 11) + 1
-  const img = prefix + `images/pic${String(n).padStart(2, '0')}.jpg`
   const link = prefix + `posts/${p.slug}.html`
-  const dims = IMG_SIZES['pic' + n] || '416x256'
+  // Prefer the post's own first image; fall back to the rotating editorial stock photos
+  const ownImg = p.firstImage && !/\.svg$/i.test(p.firstImage) ? prefix + p.firstImage : ''
+  const img = ownImg || (prefix + `images/pic${String(n).padStart(2, '0')}.jpg`)
+  const dims = ownImg ? '416x256' : (IMG_SIZES['pic' + n] || '416x256')
   const [w, h] = dims.split('x')
   return `
 						<article>
@@ -910,7 +931,7 @@ function buildPost(p, posts) {
   const idx = posts.findIndex(x => x.slug === p.slug)
   const newer = idx > 0 ? posts[idx - 1] : null
   const older = idx >= 0 && idx < posts.length - 1 ? posts[idx + 1] : null
-  const related = posts.filter(x => x.slug !== p.slug && x.tags.some(t => p.tags.includes(t))).slice(0, 3)
+  const related = pickRelated(p, posts)
   const tocHtml = p.toc && p.toc.length ? `<nav id="post-toc" class="side-block post-toc"><h4><span class="icon">${svgIcon('list')}</span> 本文目录</h4><button type="button" class="toc-toggle" aria-expanded="true" aria-controls="toc-list" title="收起/展开目录"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M6 9l6 6 6-6"/></svg><span class="toc-toggle-label">收起目录</span></button><ul id="toc-list">${p.toc.map(h => `<li><a href="#${escHtml(h.id)}">${escHtml(h.text)}</a></li>`).join('')}</ul></nav>` : ''
   const catCount = {}
   for (const x of posts) catCount[x.domain] = (catCount[x.domain] || 0) + 1
