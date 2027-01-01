@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="340" fill="transparent" />
+  <text class="t t-title" x="20" y="34">KNIT：把 top-k 当成一个集合来选</text>
+  <text class="t t-sub" x="20" y="54">免训练；配置在 MuSiQue 上定死：γ=2.5、β=0.5、λ=0.2、N=30、k=5</text>
+
+  <rect class="box" x="20" y="76" width="150" height="62" rx="8" />
+  <text class="t t-axis" x="95" y="102" text-anchor="middle" font-weight="600">候选池 top-30</text>
+  <text class="t t-sub" x="95" y="120" text-anchor="middle">带流水线分数</text>
+
+  <line x1="170" y1="107" x2="220" y2="107" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#k1)" />
+  <defs>
+    <marker id="k1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent, #4c48e5)" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="220" y="76" width="160" height="62" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="300" y="102" text-anchor="middle" font-weight="600">图阶段</text>
+  <text class="t t-sub" x="300" y="120" text-anchor="middle">实体链接 + 覆盖，选 2k 条</text>
+
+  <line x1="380" y1="107" x2="430" y2="107" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#k1)" />
+
+  <rect class="box" x="430" y="76" width="160" height="62" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="510" y="102" text-anchor="middle" font-weight="600">阅读阶段</text>
+  <text class="t t-sub" x="510" y="120" text-anchor="middle">一次 LLM 调用留 k 条</text>
+
+  <line x1="590" y1="107" x2="640" y2="107" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#k1)" />
+
+  <rect class="box" x="640" y="76" width="60" height="62" rx="8" />
+  <text class="t t-axis" x="670" y="102" text-anchor="middle" font-weight="600">Reader</text>
+  <text class="t t-sub" x="670" y="120" text-anchor="middle">top-5</text>
+
+  <text class="t t-panel" x="20" y="180">三个打分项</text>
+  <text class="t t-axis" x="20" y="208">rel′</text>
+  <text class="t t-sub" x="120" y="208">流水线自己的分数，池内归一化 + 标题词全中的小奖励 λ</text>
+  <text class="t t-axis" x="20" y="236">STRUCT</text>
+  <text class="t t-sub" x="120" y="236">集合最大生成树权重，边权是最稀有桥实体的 IDF</text>
+  <text class="t t-axis" x="20" y="264">COV</text>
+  <text class="t t-sub" x="120" y="264">问题词的 IDF，只计被至少一段覆盖的词</text>
+
+  <text class="t t-sub" x="20" y="306">成本：图阶段不调模型（单 CPU 几十毫秒），阅读阶段约 1,800 prompt token、约 4 秒。</text>
+  <text class="t t-sub" x="20" y="328">数据：arXiv 2612.30020。</text>
+</svg>

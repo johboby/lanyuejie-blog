@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="transparent" />
+  <text class="t t-title" x="20" y="34">KNIT 的增益从哪来：消融实验</text>
+  <text class="t t-sub" x="20" y="54">MuSiQue 上，把图阶段平均增益 6.92 分拆开看</text>
+
+  <text class="t t-panel" x="20" y="90">① 把实体链接换成段落余弦相似度</text>
+  <rect x="20" y="104" width="360" height="18" fill="var(--accent, #4c48e5)" opacity="0.25" />
+  <text class="t t-sub" x="20" y="118">丢掉 6.22 / 6.92 分</text>
+
+  <text class="t t-panel" x="20" y="160">② 换成多样性选择（MMR / DPP / facility location）</text>
+  <rect x="20" y="174" width="70" height="18" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-val" x="100" y="188" fill="var(--accent, #4c48e5)">最多 +1.32</text>
+
+  <text class="t t-panel" x="20" y="230">③ 删除单项规则</text>
+  <text class="t t-axis" x="20" y="256">覆盖项</text>
+  <text class="t t-val" x="140" y="256" fill="var(--text, #47465c)">每个语料都显著下降</text>
+  <text class="t t-axis" x="20" y="282">连接项</text>
+  <text class="t t-val" x="140" y="282" fill="var(--text, #47465c)">除 news 外每个语料都显著下降</text>
+  <text class="t t-axis" x="20" y="308">别名扩展</text>
+  <text class="t t-val" x="140" y="308" fill="var(--text, #47465c)">三个语料显著下降，最多 3.5 分</text>
+
+  <text class="t t-sub" x="20" y="342">另外：删掉较早的 hop，9.58% 的题里后面的 hop 也会掉出（对照只有 0.43%）。</text>
+</svg>

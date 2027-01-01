@@ -1,0 +1,59 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="transparent" />
+  <text class="t t-title" x="20" y="34">FreeInference 的请求路径</text>
+  <text class="t t-sub" x="20" y="54">本地 GPU 是主容量，外部供应商是弹性容量</text>
+
+  <rect class="box" x="20" y="76" width="120" height="60" rx="8" />
+  <text class="t t-axis" x="80" y="102" text-anchor="middle" font-weight="600">API 网关</text>
+  <text class="t t-sub" x="80" y="120" text-anchor="middle">HybridInference</text>
+
+  <line x1="140" y1="106" x2="190" y2="106" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#a1)" />
+  <defs>
+    <marker id="a1" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent, #4c48e5)" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="190" y="76" width="130" height="60" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="255" y="102" text-anchor="middle" font-weight="600">Nimbus</text>
+  <text class="t t-sub" x="255" y="120" text-anchor="middle">何时卸载什么</text>
+
+  <line x1="320" y1="106" x2="370" y2="106" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#a1)" />
+
+  <rect class="box" x="370" y="76" width="130" height="60" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="435" y="102" text-anchor="middle" font-weight="600">RouteWise</text>
+  <text class="t t-sub" x="435" y="120" text-anchor="middle">选外部供应商</text>
+
+  <line x1="500" y1="106" x2="550" y2="106" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#a1)" />
+
+  <rect class="box" x="550" y="76" width="150" height="60" rx="8" />
+  <text class="t t-axis" x="625" y="102" text-anchor="middle" font-weight="600">外部供应商</text>
+  <text class="t t-sub" x="625" y="120" text-anchor="middle">27 个模型 / 11 家</text>
+
+  <text class="t t-panel" x="20" y="180">三块容量</text>
+  <rect class="box" x="20" y="196" width="200" height="70" rx="8" />
+  <text class="t t-axis" x="36" y="222" font-weight="600">本地 GPU</text>
+  <text class="t t-sub" x="36" y="242">主容量，承担约 90% token</text>
+
+  <rect class="box" x="240" y="196" width="200" height="70" rx="8" />
+  <text class="t t-axis" x="256" y="222" font-weight="600">外部弹性容量</text>
+  <text class="t t-sub" x="256" y="242">吸收峰值突发</text>
+
+  <rect class="box" x="460" y="196" width="240" height="70" rx="8" />
+  <text class="t t-axis" x="476" y="222" font-weight="600">Batch 端点</text>
+  <text class="t t-sub" x="476" y="242">吃研究测试台与 HPC 集群空闲算力</text>
+
+  <text class="t t-sub" x="20" y="310">规模：1900 万请求 / 约 2 万亿 token / 6579 个账号 / 110 个国家地区</text>
+  <text class="t t-sub" x="20" y="332">团队：3 个兼职维护者。数据：arXiv 2612.43282（2026-12-27 提交）。</text>
+</svg>

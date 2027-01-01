@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="380" fill="transparent" />
+  <text class="t t-title" x="20" y="34">MARS：5 个模型 × 2 种精度的端到端结果</text>
+  <text class="t t-sub" x="20" y="54">ShareGPT，P99 TTFT ≤ 2,000 ms；vs Protocol-Tuned 高于 1 表示 MARS 更便宜</text>
+
+  <text class="t t-panel" x="20" y="90">① vs Protocol-Tuned 的成本比</text>
+
+  <text class="t t-axis" x="20" y="120">Gemma 4 31B · BF16</text>
+  <rect x="200" y="106" width="260" height="16" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <text class="t t-val" x="468" y="119" fill="var(--accent, #4c48e5)">2.23×</text>
+
+  <text class="t t-axis" x="20" y="148">Qwen3 4B · FP8</text>
+  <rect x="200" y="134" width="150" height="16" fill="var(--accent, #4c48e5)" opacity="0.7" />
+  <text class="t t-val" x="358" y="147" fill="var(--accent, #4c48e5)">1.30×</text>
+
+  <text class="t t-axis" x="20" y="176">Mistral Small 24B · FP8</text>
+  <rect x="200" y="162" width="140" height="16" fill="var(--accent, #4c48e5)" opacity="0.6" />
+  <text class="t t-val" x="348" y="175" fill="var(--accent, #4c48e5)">1.24×</text>
+
+  <text class="t t-axis" x="20" y="204">Qwen3.5 9B · FP8</text>
+  <rect x="200" y="190" width="130" height="16" fill="var(--accent, #4c48e5)" opacity="0.55" />
+  <text class="t t-val" x="338" y="203" fill="var(--accent, #4c48e5)">1.14×</text>
+
+  <text class="t t-axis" x="20" y="232">Qwen3.5 9B · BF16</text>
+  <rect x="200" y="218" width="120" height="16" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-val" x="328" y="231" fill="var(--accent, #4c48e5)">1.08×</text>
+
+  <text class="t t-sub" x="20" y="262">其余 5 组为平手（同一栈），其中 Mistral Small BF16 是 p5 上 TP2 让吞吐翻倍。</text>
+
+  <text class="t t-panel" x="20" y="300">② 代理模型排序质量（Spearman ρ）</text>
+  <text class="t t-axis" x="20" y="330">第 0 轮（纯 roofline）</text>
+  <text class="t t-val" x="260" y="330" fill="var(--text, #47465c)">0.14–0.84（中位 0.57）</text>
+  <text class="t t-axis" x="20" y="356">第 1 轮（校正后）</text>
+  <text class="t t-val" x="260" y="356" fill="var(--accent, #4c48e5)">0.33–0.89（中位 0.70）</text>
+</svg>

@@ -1,0 +1,61 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="360" viewBox="0 0 720 360">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="360" fill="transparent" />
+  <text class="t t-title" x="20" y="34">TokenArb：一个回合里，谁写哪一段</text>
+  <text class="t t-sub" x="20" y="54">前沿模型开写，熵超过阈值 θ=0.05 时交接；小模型并行试 k=3 次，第一个有效回复直接提交</text>
+
+  <rect class="box" x="20" y="76" width="150" height="62" rx="8" />
+  <text class="t t-axis" x="95" y="102" text-anchor="middle" font-weight="600">前沿模型</text>
+  <text class="t t-sub" x="95" y="120" text-anchor="middle">GLM-5.3 / DeepSeek-V4-Pro</text>
+
+  <line x1="170" y1="107" x2="220" y2="107" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#arrow)" />
+  <defs>
+    <marker id="arrow" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent, #4c48e5)" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="220" y="76" width="130" height="62" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="285" y="102" text-anchor="middle" font-weight="600">熵触发交接</text>
+  <text class="t t-sub" x="285" y="120" text-anchor="middle">θ = 0.05</text>
+
+  <line x1="350" y1="107" x2="400" y2="107" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect class="box" x="400" y="76" width="150" height="62" rx="8" />
+  <text class="t t-axis" x="475" y="102" text-anchor="middle" font-weight="600">小模型 × k=3</text>
+  <text class="t t-sub" x="475" y="120" text-anchor="middle">Gemma 4 31B / Qwen3.8-27B</text>
+
+  <line x1="550" y1="107" x2="600" y2="107" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#arrow)" />
+
+  <rect class="box" x="600" y="76" width="100" height="62" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="650" y="102" text-anchor="middle" font-weight="600">提交</text>
+  <text class="t t-sub" x="650" y="120" text-anchor="middle">无裁判</text>
+
+  <text class="t t-panel" x="20" y="180">为什么是「前沿少写、小模型多写」</text>
+
+  <text class="t t-axis" x="20" y="208">前沿模型输出被移除</text>
+  <rect x="200" y="196" width="250" height="16" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <text class="t t-val" x="460" y="209" fill="var(--accent, #4c48e5)">39–69%</text>
+
+  <text class="t t-axis" x="20" y="236">小模型 token 成本倍数</text>
+  <rect x="200" y="224" width="72" height="16" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="282" y="237" fill="var(--accent, #4c48e5)">0.03–0.10×</text>
+
+  <text class="t t-axis" x="20" y="264">每任务成本下降</text>
+  <rect x="200" y="252" width="270" height="16" fill="var(--accent, #4c48e5)" opacity="0.7" />
+  <text class="t t-val" x="480" y="265" fill="var(--accent, #4c48e5)">34–65%</text>
+
+  <text class="t t-sub" x="20" y="300">交接用文本接口，20k token 的 prompt 只需 77.5 KB；不需要共享 KV cache，也不要求同一模型家族。</text>
+  <text class="t t-sub" x="20" y="320">数据：arXiv 2612.48596（2026-12-30 提交）。</text>
+</svg>

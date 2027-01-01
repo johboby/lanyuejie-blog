@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="380" viewBox="0 0 720 380">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="380" fill="transparent" />
+  <text class="t t-title" x="20" y="34">FreeInference：1633 个 PR 的账</text>
+  <text class="t t-sub" x="20" y="54">2026 年 3–12 月，76% 由 agent 共同撰写，88% 由 AI 评审</text>
+
+  <text class="t t-panel" x="20" y="90">① 修复率随 PR 大小上升</text>
+  <text class="t t-axis" x="20" y="120">&lt; 50 行</text>
+  <rect x="190" y="108" width="60" height="16" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-val" x="260" y="121" fill="var(--accent, #4c48e5)">8.5%</text>
+  <text class="t t-axis" x="20" y="148">≥ 3000 行</text>
+  <rect x="190" y="136" width="300" height="16" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <text class="t t-val" x="500" y="149" fill="var(--accent, #4c48e5)">44.1%</text>
+
+  <text class="t t-panel" x="20" y="196">② bug 根因（前三项占 43%）</text>
+  <text class="t t-axis" x="20" y="224">外部假设错误</text>
+  <rect x="190" y="212" width="160" height="14" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <text class="t t-val" x="358" y="225" fill="var(--accent, #4c48e5)">16%</text>
+  <text class="t t-axis" x="20" y="250">改动不完整</text>
+  <rect x="190" y="238" width="150" height="14" fill="var(--accent, #4c48e5)" opacity="0.7" />
+  <text class="t t-val" x="348" y="251" fill="var(--accent, #4c48e5)">15%</text>
+  <text class="t t-axis" x="20" y="276">未处理边界</text>
+  <rect x="190" y="264" width="120" height="14" fill="var(--accent, #4c48e5)" opacity="0.55" />
+  <text class="t t-val" x="318" y="277" fill="var(--accent, #4c48e5)">12%</text>
+
+  <text class="t t-panel" x="400" y="196">③ bug 是谁发现的</text>
+  <text class="t t-axis" x="400" y="224">代码审计</text>
+  <text class="t t-val" x="560" y="224" fill="var(--accent, #4c48e5)">16%</text>
+  <text class="t t-axis" x="400" y="250">代码评审</text>
+  <text class="t t-val" x="560" y="250" fill="var(--accent, #4c48e5)">13%</text>
+  <text class="t t-axis" x="400" y="276">未知</text>
+  <text class="t t-val" x="560" y="276" fill="var(--text, #47465c)">28%</text>
+
+  <text class="t t-sub" x="20" y="330">19.5% 的 PR 后来被修复、回滚或移除；42% 的 bug 测试没覆盖，18% 只在真实流量下暴露。</text>
+  <text class="t t-sub" x="20" y="352">数据：arXiv 2612.43282（2026-12-27 提交）。</text>
+</svg>

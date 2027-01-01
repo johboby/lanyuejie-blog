@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="420" fill="transparent" />
+  <text class="t t-title" x="20" y="34">KNIT：五条流水线在 MuSiQue 上的 Chain@5</text>
+  <text class="t t-sub" x="20" y="54">Top-5 vs KNIT，n=1,000；一套配置用到全部组合</text>
+
+  <text class="t t-axis" x="20" y="96">BM25</text>
+  <text class="t t-sub" x="200" y="96">10.3 → 19.9</text>
+  <rect x="340" y="84" width="150" height="14" fill="var(--accent, #4c48e5)" opacity="0.6" />
+  <text class="t t-val" x="498" y="97" fill="var(--accent, #4c48e5)">+9.6</text>
+
+  <text class="t t-axis" x="20" y="126">Hybrid</text>
+  <text class="t t-sub" x="200" y="126">20.7 → 36.1</text>
+  <rect x="340" y="114" width="240" height="14" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <text class="t t-val" x="588" y="127" fill="var(--accent, #4c48e5)">+15.4</text>
+
+  <text class="t t-axis" x="20" y="156">MonoT5</text>
+  <text class="t t-sub" x="200" y="156">24.9 → 40.0</text>
+  <rect x="340" y="144" width="236" height="14" fill="var(--accent, #4c48e5)" opacity="0.8" />
+  <text class="t t-val" x="584" y="157" fill="var(--accent, #4c48e5)">+15.1</text>
+
+  <text class="t t-axis" x="20" y="186">Dense</text>
+  <text class="t t-sub" x="200" y="186">38.2 → 46.9</text>
+  <rect x="340" y="174" width="136" height="14" fill="var(--accent, #4c48e5)" opacity="0.6" />
+  <text class="t t-val" x="484" y="187" fill="var(--accent, #4c48e5)">+8.7</text>
+
+  <text class="t t-axis" x="20" y="216">PropRAG</text>
+  <text class="t t-sub" x="200" y="216">53.9 → 58.1</text>
+  <rect x="340" y="204" width="66" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="414" y="217" fill="var(--accent, #4c48e5)">+4.2</text>
+
+  <text class="t t-panel" x="20" y="264">五个语料库的平均增益</text>
+  <text class="t t-axis" x="20" y="292">MuSiQue</text>
+  <rect x="200" y="280" width="106" height="14" fill="var(--accent, #4c48e5)" opacity="0.7" />
+  <text class="t t-val" x="316" y="293" fill="var(--accent, #4c48e5)">+10.60</text>
+
+  <text class="t t-axis" x="20" y="320">2WikiMultihopQA</text>
+  <rect x="200" y="308" width="118" height="14" fill="var(--accent, #4c48e5)" opacity="0.7" />
+  <text class="t t-val" x="328" y="321" fill="var(--accent, #4c48e5)">+11.88</text>
+
+  <text class="t t-axis" x="20" y="348">HotpotQA</text>
+  <rect x="200" y="336" width="137" height="14" fill="var(--accent, #4c48e5)" opacity="0.7" />
+  <text class="t t-val" x="347" y="349" fill="var(--accent, #4c48e5)">+13.68</text>
+
+  <text class="t t-axis" x="20" y="376">MultiHop-RAG</text>
+  <rect x="200" y="364" width="56" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="266" y="377" fill="var(--accent, #4c48e5)">+5.60</text>
+
+  <text class="t t-axis" x="20" y="404">QASC</text>
+  <rect x="200" y="392" width="41" height="14" fill="var(--accent, #4c48e5)" opacity="0.4" />
+  <text class="t t-val" x="251" y="405" fill="var(--accent, #4c48e5)">+4.13</text>
+
+  <text class="t t-sub" x="440" y="392">25 个组合全部提升，23 个显著；</text>
+  <text class="t t-sub" x="440" y="410">两个例外是 Dense/PropRAG 在 QASC。</text>
+</svg>

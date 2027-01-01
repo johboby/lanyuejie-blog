@@ -1798,5 +1798,33 @@ export const TAXONOMY = {
       "AI视频与图像",
       "模型架构与训练"
     ]
+  },
+  "2027-01-01-tokenarb-asymmetric-test-time-scaling": {
+    "domain": "智能体与工程",
+    "topics": [
+      "推理优化与端侧部署",
+      "智能体框架与编排"
+    ]
+  },
+  "2027-01-01-freeinference-serving-agents-with-agents": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与推理优化",
+      "推理优化与端侧部署"
+    ]
+  },
+  "2027-01-01-mars-serving-configuration-search": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与推理优化",
+      "产业分析与市场"
+    ]
+  },
+  "2027-01-01-knit-set-selection-retrieval": {
+    "domain": "智能体与工程",
+    "topics": [
+      "RAG与检索增强",
+      "模型评测与对齐"
+    ]
   }
 }

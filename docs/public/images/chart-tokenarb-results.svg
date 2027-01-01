@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="420" viewBox="0 0 720 420">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="420" fill="transparent" />
+  <text class="t t-title" x="20" y="34">TokenArb：四组结果</text>
+  <text class="t t-sub" x="20" y="54">Aider Polyglot 225 题 + Terminal-Bench 2.1 87 题，avg@3</text>
+
+  <text class="t t-panel" x="20" y="90">① 每任务便宜</text>
+  <text class="t t-axis" x="20" y="116">GLM-5.3 · Aider</text>
+  <rect x="190" y="104" width="260" height="14" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <text class="t t-val" x="460" y="117" fill="var(--accent, #4c48e5)">52–65%</text>
+  <text class="t t-axis" x="20" y="140">DeepSeek-V4-Pro · Aider</text>
+  <rect x="190" y="128" width="176" height="14" fill="var(--accent, #4c48e5)" opacity="0.7" />
+  <text class="t t-val" x="376" y="141" fill="var(--accent, #4c48e5)">34–47%</text>
+
+  <text class="t t-panel" x="400" y="90">② 完成率与每美元任务</text>
+  <text class="t t-axis" x="400" y="116">完成率 85.1–99.5%</text>
+  <rect x="400" y="124" width="120" height="14" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <text class="t t-val" x="528" y="137" fill="var(--accent, #4c48e5)">1.4–2.9×</text>
+  <text class="t t-sub" x="400" y="160">每美元解决任务数</text>
+
+  <text class="t t-panel" x="20" y="210">③ 对冲式卸载：无效回复比例</text>
+  <text class="t t-axis" x="20" y="240">Aider</text>
+  <rect x="190" y="228" width="120" height="14" fill="var(--text, #47465c)" opacity="0.35" />
+  <text class="t t-val" x="190" y="260" fill="var(--text, #47465c)">3.6% → 1.3%</text>
+  <text class="t t-axis" x="330" y="240">Terminal-Bench</text>
+  <rect x="470" y="228" width="120" height="14" fill="var(--text, #47465c)" opacity="0.35" />
+  <text class="t t-val" x="470" y="260" fill="var(--text, #47465c)">5.5% → 2.1%</text>
+
+  <text class="t t-panel" x="20" y="300">④ 与路由器对比（同成本下）</text>
+  <text class="t t-axis" x="20" y="330">路由器 Aider</text>
+  <text class="t t-val" x="230" y="330" fill="var(--text, #47465c)">69.2–71.7%</text>
+  <text class="t t-axis" x="400" y="330">TokenArb</text>
+  <text class="t t-val" x="530" y="330" fill="var(--accent, #4c48e5)">99.5%</text>
+  <text class="t t-sub" x="20" y="360">达到同分，路由器需要 2.8–2.9 倍（Aider）/ 1.4–2.1 倍（TB）成本</text>
+  <text class="t t-sub" x="20" y="380">数据：arXiv 2612.48596，取论文正文与附录表格。</text>
+</svg>
