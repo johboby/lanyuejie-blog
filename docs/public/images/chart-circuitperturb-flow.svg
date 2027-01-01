@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="340" fill="transparent" />
+  <text class="t t-title" x="20" y="34">CircuitPERTURB 的做法</text>
+  <text class="t t-sub" x="20" y="54">从「在一个 prompt 集上量」到「在日志允许的流量配比上认证」</text>
+
+  <rect class="box" x="20" y="76" width="200" height="70" rx="8" />
+  <text class="t t-axis" x="120" y="100" text-anchor="middle" font-weight="600">结论</text>
+  <text class="t t-sub" x="120" y="120" text-anchor="middle">「头 9.9 比 10.0 重要」</text>
+  <text class="t t-sub" x="120" y="138" text-anchor="middle">在某个 prompt 集上测得</text>
+
+  <line x1="220" y1="111" x2="270" y2="111" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#cpf)" />
+  <defs>
+    <marker id="cpf" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0,0 L6,3 L0,6 Z" fill="var(--accent, #4c48e5)" />
+    </marker>
+  </defs>
+
+  <rect class="box" x="270" y="76" width="210" height="70" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="375" y="100" text-anchor="middle" font-weight="600">微扰理论预测</text>
+  <text class="t t-sub" x="375" y="120" text-anchor="middle">三种变化如何移动结论</text>
+  <text class="t t-sub" x="375" y="138" text-anchor="middle">流量变化是一阶精确的</text>
+
+  <line x1="480" y1="111" x2="530" y2="111" stroke="var(--accent, #4c48e5)" stroke-width="2" marker-end="url(#cpf)" />
+
+  <rect class="box" x="530" y="76" width="170" height="70" rx="8" />
+  <text class="t t-axis" x="615" y="100" text-anchor="middle" font-weight="600">三态输出</text>
+  <text class="t t-sub" x="615" y="120" text-anchor="middle">认证 / 弃权 / 拒绝</text>
+  <text class="t t-sub" x="615" y="138" text-anchor="middle">弃权时点名该记什么日志</text>
+
+  <text class="t t-panel" x="20" y="188">为什么一阶微扰是精确的</text>
+  <text class="t t-sub" x="20" y="214">重要性分数是按请求类型加权的平均，权重就是各类型出现的频率——所以流量配比变化对它是线性可计算的。</text>
+
+  <rect class="box" x="20" y="234" width="660" height="46" rx="8" />
+  <text class="t t-axis" x="40" y="262">输出的是「最小差」与「最大差」，而不是一个点估计</text>
+
+  <text class="t t-sub" x="20" y="308">7B 规模上中位误差 0.2–3%。数据：arXiv 2612.20402（2026-12-13 提交）。</text>
+</svg>

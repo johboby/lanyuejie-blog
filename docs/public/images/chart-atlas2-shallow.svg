@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="320" viewBox="0 0 720 320">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="320" fill="transparent" />
+  <text class="t t-title" x="20" y="34">ATLAS 2.0：AI 在职场「覆盖广但浅」</text>
+  <text class="t t-sub" x="20" y="54">2083 项 O*NET 工作活动中的用量分布</text>
+
+  <text class="t t-panel" x="20" y="92">① 250 项活动贡献了多少用量</text>
+  <text class="t t-axis" x="20" y="120">250 项</text>
+  <rect x="140" y="108" width="438" height="16" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <text class="t t-val" x="588" y="121" fill="var(--accent, #4c48e5)">73%</text>
+
+  <text class="t t-panel" x="20" y="160">② 这 250 项出现在哪些职业</text>
+  <text class="t t-axis" x="20" y="188">出现在 78% 的职业</text>
+  <rect x="220" y="176" width="360" height="16" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-sub" x="588" y="189">广</text>
+  <text class="t t-axis" x="20" y="216">只在 11% 的工作中覆盖一半以上活动</text>
+  <rect x="220" y="204" width="51" height="16" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <text class="t t-sub" x="282" y="217">浅</text>
+
+  <text class="t t-sub" x="20" y="256">「广」和「浅」同时成立：高频活动种类少，能覆盖一份工作一半以上活动的职业也少。</text>
+  <text class="t t-sub" x="20" y="280">6000 万次交互，151 个国家。数据：arXiv 2612.24667（2026-12-15 提交）。</text>
+</svg>

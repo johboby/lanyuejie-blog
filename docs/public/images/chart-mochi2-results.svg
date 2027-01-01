@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="340" viewBox="0 0 720 340">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="340" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Mochi 2 的结果</text>
+  <text class="t t-sub" x="20" y="54">世界模型排名、零样本控制、长程模拟精度</text>
+
+  <text class="t t-panel" x="20" y="92">① WorldJudge（九款前沿视频模型，盲测）</text>
+  <text class="t t-val" x="20" y="116" fill="var(--accent, #4c48e5)">第 1 名</text>
+
+  <text class="t t-panel" x="20" y="158">② MolmoSpaces 零样本成功率</text>
+  <text class="t t-axis" x="20" y="186">Mochi 2</text>
+  <rect x="160" y="174" width="300" height="16" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <text class="t t-val" x="470" y="187" fill="var(--accent, #4c48e5)">59.6%</text>
+  <text class="t t-sub" x="20" y="210">比次优学习策略高 10 分，比最好的世界-动作模型高 20.6 分</text>
+
+  <text class="t t-panel" x="20" y="252">③ 两分钟自强制模拟末端误差</text>
+  <text class="t t-axis" x="20" y="280">动作条件化</text>
+  <rect x="160" y="268" width="20" height="16" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <text class="t t-val" x="190" y="281" fill="var(--accent, #4c48e5)">1.2 cm</text>
+  <text class="t t-axis" x="20" y="306">无动作条件</text>
+  <rect x="160" y="294" width="340" height="16" fill="var(--text, #47465c)" opacity="0.35" />
+  <text class="t t-val" x="510" y="307" fill="var(--text, #47465c)">22.7 cm</text>
+
+  <text class="t t-sub" x="20" y="334">物理机器人：双机械臂 YAM 56 项 + Unitree G1 21 项，零样本执行。</text>
+</svg>

@@ -1854,5 +1854,33 @@ export const TAXONOMY = {
       "AI制药与材料",
       "模型评测与对齐"
     ]
+  },
+  "2027-01-01-mochi2-next-frame-world-model": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "具身智能与机器人",
+      "AI视频与图像"
+    ]
+  },
+  "2027-01-01-circuitperturb-circuit-certification": {
+    "domain": "模型与算法",
+    "topics": [
+      "模型评测与对齐",
+      "AI安全与对齐"
+    ]
+  },
+  "2027-01-01-atlas2-ai-diffusion-broad-shallow": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "产业分析与市场",
+      "效率工具与知识管理"
+    ]
+  },
+  "2027-01-01-bend2-dna-design-benchmark": {
+    "domain": "AI for Science",
+    "topics": [
+      "AI制药与材料",
+      "模型评测与对齐"
+    ]
   }
 }
