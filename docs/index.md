@@ -89,6 +89,26 @@ layout: page
       </div>
     </div>
   </section>
+
+  <!-- 项目落地页 -->
+  <section class="section projects-section reveal reveal-delay-3" data-part="projects" aria-label="项目落地页">
+    <div class="section-inner">
+      <h2 class="section-title">项目落地页</h2>
+      <p style="font-size:.95rem;opacity:.75;margin-bottom:18px">完整技术报告与产品方案已发布在 <a href="https://cycu.top/labs/" target="_blank" rel="noopener">cycu.top/labs</a>：</p>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px">
+        <a href="https://cycu.top/labs/01-high-dim-reliability/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">让 AI 学会说「我不知道」· 高维空间与可靠性</a>
+        <a href="https://cycu.top/labs/02-meta-learning/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">区分「想得更久」和「学会适应」· 元学习</a>
+        <a href="https://cycu.top/labs/03-agent-long-horizon/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">长任务，为什么越走越难 · 智能体长时程可靠性</a>
+        <a href="https://cycu.top/labs/04-hybrid-ai-arch/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">让不同模型协同，先立规矩再谈性能 · 混合AI架构</a>
+        <a href="https://cycu.top/labs/05-perception-programming/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">安全保证的账，一分不多一分不少 · 感知编程</a>
+        <a href="https://cycu.top/labs/06-bayesian-optimization/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">哪些「更优选择」，其实无法被预判 · 贝叶斯优化</a>
+        <a href="https://cycu.top/labs/07-smart-agri-insurance/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">把每一块地、每一张保单对上号 · 智慧农险平台</a>
+        <a href="https://cycu.top/labs/08-space-air-ground-sensing/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">看见之后，得有人管 · 空天地智能感知平台</a>
+        <a href="https://cycu.top/labs/09-bajie-pig-platform/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">让风险在赔付之前就被处理 · 八戒安心生猪平台</a>
+        <a href="https://cycu.top/labs/10-lac/" target="_blank" rel="noopener" style="padding:12px 16px;border:1px solid rgba(128,128,128,.25);border-radius:8px;font-size:.9rem">图层即代码 · LAC 可运行参考实现</a>
+      </div>
+    </div>
+  </section>
 </main>
 
 <script>

@@ -730,6 +730,33 @@ function buildHome(posts) {
 			</div>
 		</section>
 
+		<!-- Section: 项目落地页 -->
+		<section class="reveal">
+			<div class="inner">
+			<header class="major">
+				<h2>项目落地页</h2>
+			</header>
+			<p>完整技术研究报告与产品方案已发布在 <a href="https://cycu.top/labs/" target="_blank" rel="noopener">cycu.top/labs</a>：</p>
+			<div class="posts">
+			${[
+				['01-high-dim-reliability', '让 AI 学会说「我不知道」', '高维空间与可靠性：5条否证、4档证据、3条写死的限定'],
+				['02-meta-learning', '区分「想得更久」和「学会适应」', '元学习与适应协议：分布漂移下的快速适应'],
+				['03-agent-long-horizon', '长任务，为什么越走越难', '智能体长时程可靠性与工程对策'],
+				['04-hybrid-ai-arch', '让不同模型协同，先立规矩再谈性能', '混合 AI 架构：路由、仲裁与降级策略'],
+				['05-perception-programming', '安全保证的账，一分不多一分不少', '感知编程：把安全边界写成可验证的约束'],
+				['06-bayesian-optimization', '哪些「更优选择」，其实无法被预判', '贝叶斯优化：探索-利用权衡的边界'],
+				['07-smart-agri-insurance', '把每一块地、每一张保单对上号', '智慧农险数字化平台：承保、核验与理赔'],
+				['08-space-air-ground-sensing', '看见之后，得有人管', '空天地智能感知平台：协同感知与事件闭环'],
+				['09-bajie-pig-platform', '让风险在赔付之前就被处理', '八戒安心生猪平台：养殖数字化与保险风控'],
+				['10-lac', '图层即代码', 'LAC — Layers as Code 可运行参考实现'],
+			].map(([slug, t, d]) => `<article class="mini-post"><header><h3><a href="https://cycu.top/labs/${slug}/" target="_blank" rel="noopener">${t}</a></h3></header><p>${d}</p></article>`).join('\n')}
+			</div>
+			<ul class="actions">
+				<li><a href="https://cycu.top/labs/" class="button alt" target="_blank" rel="noopener">访问全部项目落地页 →</a></li>
+			</ul>
+			</div>
+		</section>
+
 		<!-- Section: 站内搜索 -->
 		<section class="alt reveal">
 			<div class="inner">
@@ -1037,6 +1064,20 @@ function buildAbout(posts) {
 			<h3>联系方式</h3>
 			<p>邮箱：<a href="mailto:${SITE.email}">${SITE.email}</a></p>
 			<p>微信公众号：${escHtml(SITE.wechat)}</p>
+			<h3>项目落地页</h3>
+			<p>技术研究报告与产品方案落地页（<a href="https://cycu.top/labs/" target="_blank" rel="noopener">cycu.top/labs</a>）：</p>
+			<ul>
+				<li><a href="https://cycu.top/labs/01-high-dim-reliability/" target="_blank" rel="noopener">让 AI 学会说「我不知道」· 高维空间与可靠性</a></li>
+				<li><a href="https://cycu.top/labs/02-meta-learning/" target="_blank" rel="noopener">区分「想得更久」和「学会适应」· 元学习与适应协议</a></li>
+				<li><a href="https://cycu.top/labs/03-agent-long-horizon/" target="_blank" rel="noopener">长任务，为什么越走越难 · 智能体长时程可靠性</a></li>
+				<li><a href="https://cycu.top/labs/04-hybrid-ai-arch/" target="_blank" rel="noopener">让不同模型协同，先立规矩再谈性能 · 混合 AI 架构</a></li>
+				<li><a href="https://cycu.top/labs/05-perception-programming/" target="_blank" rel="noopener">安全保证的账，一分不多一分不少 · 感知编程</a></li>
+				<li><a href="https://cycu.top/labs/06-bayesian-optimization/" target="_blank" rel="noopener">哪些「更优选择」，其实无法被预判 · 贝叶斯优化</a></li>
+				<li><a href="https://cycu.top/labs/07-smart-agri-insurance/" target="_blank" rel="noopener">把每一块地、每一张保单对上号 · 智慧农险数字化平台</a></li>
+				<li><a href="https://cycu.top/labs/08-space-air-ground-sensing/" target="_blank" rel="noopener">看见之后，得有人管 · 空天地智能感知平台</a></li>
+				<li><a href="https://cycu.top/labs/09-bajie-pig-platform/" target="_blank" rel="noopener">让风险在赔付之前就被处理 · 八戒安心生猪平台</a></li>
+				<li><a href="https://cycu.top/labs/10-lac/" target="_blank" rel="noopener">图层即代码 · LAC 可运行参考实现</a></li>
+			</ul>
 			<ul class="actions">
 					<li><a href="${P}index.html" class="button">浏览文章</a></li>
 					<li><a href="${P}archive.html" class="button alt">查看归档</a></li>
