@@ -663,17 +663,30 @@ function pickRelated(p, posts) {
   return scored.slice(0, 3).map(s => s.x)
 }
 
+// Read intrinsic PNG dimensions so cards declare the real aspect ratio (avoids CLS)
+function pngSize(rel) {
+  const f = join(DOCS, 'public', rel)
+  try {
+    const b = readFileSync(f)
+    if (b.length < 24) return ['416', '256']
+    const w = b.readUInt32BE(16), h = b.readUInt32BE(20)
+    return w && h ? [String(w), String(h)] : ['416', '256']
+  } catch {
+    return ['416', '256']
+  }
+}
+
 function postCard(p, prefix, imgIdx) {
   const n = (imgIdx % 11) + 1
   const link = prefix + `posts/${p.slug}.html`
   // Prefer the post's own first image; fall back to the rotating editorial stock photos
   const ownImg = p.firstImage && !/\.svg$/i.test(p.firstImage) ? prefix + p.firstImage : ''
   const img = ownImg || (prefix + `images/pic${String(n).padStart(2, '0')}.jpg`)
-  const dims = ownImg ? '416x256' : (IMG_SIZES['pic' + n] || '416x256')
-  const [w, h] = dims.split('x')
+  const [w, h] = ownImg ? pngSize(p.firstImage) : (IMG_SIZES['pic' + n] || '416x256').split('x')
+
   return `
 						<article>
-							<a href="${link}" class="image"><img src="${img}" alt="${escHtml(p.title)}" width="${w}" height="${h}" loading="lazy" decoding="async" /></a>
+							<a href="${link}" class="image"><img src="${img}" alt="${escHtml(p.title)}" width="${w}" height="${h}" loading="lazy" decoding="async" sizes="(max-width: 736px) 100vw, 416px" /></a>
 							<h3><a href="${link}">${escHtml(p.title)}</a></h3>
 							<p class="card-meta"><a href="${prefix}categories.html#${catAnchor(p.domain)}" class="card-domain">${escHtml(p.domain)}</a>${p.date ? `<time datetime="${escHtml(p.date)}">${escHtml(p.date)}</time>` : ''}</p>
 							<p>${escHtml(p.excerpt)}</p>
@@ -955,6 +968,8 @@ function buildPost(p, posts) {
     mainEntityOfPage: `${SITE.url}posts/${p.slug}.html`,
     keywords: p.tags.join(', '),
     articleSection: p.tags.join(', '),
+    wordCount: p.wordCount || 0,
+    timeRequired: `PT${Math.max(1, parseInt(p.readingTime, 10) || 1)}M`,
     inLanguage: 'zh-CN',
   })
   // Social crawlers do not render SVG, so only raster first images are used for og:image
@@ -1596,7 +1611,16 @@ function main() {
     p.topics = t ? t.topics : ['综合']
   }
 
-  for (const p of posts) { const r = mdToHtml(p.body, '../'); p.html = r.html; p.toc = r.toc || [] }
+  for (const p of posts) {
+    const r = mdToHtml(p.body, '../')
+    p.html = r.html
+    p.toc = r.toc || []
+    // CJK-aware word count: each CJK char counts as one, Latin runs as one
+    const plain = (p.body || '').replace(/!\[[^\]]*\]\([^)]*\)/g, ' ').replace(/\[[^\]]*\]\([^)]*\)/g, '$1').replace(/[#>*_`|\-]/g, ' ')
+    const cjk = (plain.match(/[\u4e00-\u9fff]/g) || []).length
+    const latin = (plain.match(/[A-Za-z0-9][A-Za-z0-9'\-]*/g) || []).length
+    p.wordCount = cjk + latin
+  }
 
   rmSync(OUT, { recursive: true, force: true })
   mkdirSync(join(OUT, 'posts'), { recursive: true })
