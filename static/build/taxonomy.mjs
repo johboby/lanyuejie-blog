@@ -171,6 +171,34 @@ export const TAXONOMY = {
       "AI监管与合规"
     ]
   },
+  "2027-01-01-posttrainbench-pro-agent-posttraining": {
+    "domain": "模型与算法",
+    "topics": [
+      "模型评测与对齐",
+      "模型架构与训练"
+    ]
+  },
+  "2027-01-01-statvalidbench-statistical-conclusions": {
+    "domain": "模型与算法",
+    "topics": [
+      "模型评测与对齐",
+      "AI编程"
+    ]
+  },
+  "2027-01-01-flint-embodied-fluid-intelligence": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "模型评测与对齐",
+      "AI芯片与算力"
+    ]
+  },
+  "2027-01-01-personalosworld-persistent-agent": {
+    "domain": "智能体与工程",
+    "topics": [
+      "模型评测与对齐",
+      "AI安全与对抗"
+    ]
+  },
   "2026-12-29-vibe-coding-security": {
     "domain": "治理安全与伦理",
     "topics": [

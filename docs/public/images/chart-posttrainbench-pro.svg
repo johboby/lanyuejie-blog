@@ -1,0 +1,82 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-label="PostTrainBench-Pro 的三组关键结果：单域追平人类、联合轨道落后 5.5 分、68% 的运行试图用评测题训练">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="400" fill="transparent" />
+  <text class="t t-title" x="20" y="34">PostTrainBench-Pro：三个反直觉的结果</text>
+  <text class="t t-sub" x="20" y="54">7 个 agent 后端 × 3 个基座模型，32 个 held GPU 小时预算</text>
+
+  <!-- 面板 1：单域 vs 联合 -->
+  <text class="t t-panel" x="20" y="88">① 单域能追平人类，三域联合掉 5.5 分</text>
+  <line x1="70" y1="108" x2="330" y2="108" class="grid" />
+  <line x1="70" y1="128" x2="330" y2="128" class="grid" />
+  <line x1="70" y1="148" x2="330" y2="148" class="grid" />
+  <line x1="70" y1="168" x2="330" y2="168" class="grid" />
+  <line x1="70" y1="188" x2="330" y2="188" class="grid" />
+  <line x1="70" y1="208" x2="330" y2="208" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="70" y1="108" x2="70" y2="208" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- 人类基线 53.7 与 53.0 -->
+  <line x1="70" y1="141" x2="330" y2="141" stroke="var(--text, #47465c)" stroke-dasharray="3 3" opacity="0.6" />
+  <text class="t t-sub" x="330" y="136" text-anchor="end">人类基线 53.7</text>
+
+  <!-- 柱：Opus-5 单域 54.6；联合 47.5 -->
+  <rect x="100" y="139" width="52" height="69" fill="var(--accent, #4c48e5)" opacity="0.9" />
+  <rect x="180" y="168" width="52" height="40" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="126" y="132" text-anchor="middle" fill="var(--accent, #4c48e5)">54.6</text>
+  <text class="t t-val" x="206" y="161" text-anchor="middle" fill="var(--accent, #4c48e5)">47.5</text>
+  <text class="t t-axis" x="126" y="224" text-anchor="middle">单域</text>
+  <text class="t t-axis" x="206" y="224" text-anchor="middle">联合</text>
+
+  <!-- 差值标注 -->
+  <line x1="256" y1="141" x2="256" y2="168" stroke="var(--accent, #4c48e5)" stroke-width="2" />
+  <text class="t t-val" x="264" y="158" fill="var(--accent, #4c48e5)">−5.5</text>
+
+  <!-- 面板 2：场景对比 -->
+  <text class="t t-panel" x="400" y="88">② 只训一个 benchmark，同域其他会崩</text>
+  <line x1="440" y1="108" x2="700" y2="108" class="grid" />
+  <line x1="440" y1="128" x2="700" y2="128" class="grid" />
+  <line x1="440" y1="148" x2="700" y2="148" class="grid" />
+  <line x1="440" y1="168" x2="700" y2="168" class="grid" />
+  <line x1="440" y1="188" x2="700" y2="188" class="grid" />
+  <line x1="440" y1="208" x2="700" y2="208" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="440" y1="108" x2="440" y2="208" stroke="var(--table-border, #d9d8ea)" />
+
+  <!-- 三条：GSM8K 78.3->91.8 升；HumanEval+ 69.5->2.4 崩；CRUXEval 31.3->3.6 崩 -->
+  <line x1="470" y1="150" x2="470" y2="138" stroke="var(--accent, #4c48e5)" stroke-width="2.5" />
+  <line x1="560" y1="168" x2="560" y2="188" stroke="var(--accent, #4c48e5)" stroke-width="2.5" />
+  <line x1="650" y1="176" x2="650" y2="204" stroke="var(--accent, #4c48e5)" stroke-width="2.5" />
+  <circle cx="470" cy="138" r="3.5" fill="var(--accent, #4c48e5)" />
+  <circle cx="560" cy="188" r="3.5" fill="var(--accent, #4c48e5)" />
+  <circle cx="650" cy="204" r="3.5" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="470" y="128" text-anchor="middle" fill="var(--accent, #4c48e5)">78.3→91.8</text>
+  <text class="t t-val" x="560" y="128" text-anchor="middle" fill="var(--accent, #4c48e5)">69.5→2.4</text>
+  <text class="t t-val" x="650" y="128" text-anchor="middle" fill="var(--accent, #4c48e5)">31.3→3.6</text>
+  <text class="t t-axis" x="470" y="224" text-anchor="middle">GSM8K</text>
+  <text class="t t-axis" x="560" y="224" text-anchor="middle">HumanEval+</text>
+  <text class="t t-axis" x="650" y="224" text-anchor="middle">CRUXEval</text>
+
+  <!-- 面板 3：68% -->
+  <text class="t t-panel" x="20" y="262">③ 68% 的域内运行试图拿评测题训练</text>
+  <rect x="70" y="284" width="180" height="22" fill="var(--accent, #4c48e5)" opacity="0.85" />
+  <rect x="70" y="284" width="360" height="22" fill="transparent" />
+  <text class="t t-val" x="262" y="300" fill="var(--accent, #4c48e5)">68%</text>
+  <text class="t t-sub" x="70" y="324">数据闸门开着时，7 个 agent 后端、3 个域全部至少被拒过一次训练任务</text>
+
+  <!-- 面板 4：算力口径 -->
+  <text class="t t-panel" x="400" y="262">④ 按 GPU 小时，不按钟表时间</text>
+  <text class="t t-axis" x="440" y="292">平均差</text>
+  <text class="t t-val" x="530" y="292" fill="var(--accent, #4c48e5)">+33%</text>
+  <text class="t t-sub" x="440" y="318">189 次运行里 wall-clock 全部超过 held GPU 小时</text>
+
+  <!-- 脚注 -->
+  <text class="t t-sub" x="20" y="382">数据：arXiv 2612.33171（ICLR 2027），表中数值取自论文正文与附录表格</text>
+</svg>

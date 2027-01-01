@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-label="PersonalOSWorld：8 个前沿模型的子任务通过率、完整通关率与安全否决率">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 12px; fill: var(--text, #47465c); }
+      .t-val { font-size: 11px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="400" fill="transparent" />
+  <text class="t t-title" x="20" y="34">PersonalOSWorld：子任务通过率 vs 安全否决率</text>
+  <text class="t t-sub" x="20" y="54">102 个多会话任务，每任务 4–8 个会话，会话间清空上下文</text>
+
+  <!-- 左图：子任务通过率（含否决） -->
+  <text class="t t-panel" x="20" y="88">① 子任务通过率（否决已计入）</text>
+  <line x1="120" y1="100" x2="120" y2="330" class="grid" />
+  <line x1="200" y1="100" x2="200" y2="330" class="grid" />
+  <line x1="280" y1="100" x2="280" y2="330" class="grid" />
+
+  <!-- 8 个模型 -->
+  <text class="t t-axis" x="112" y="118" text-anchor="end">GPT-6.3 Astra</text>
+  <rect x="120" y="108" width="259" height="14" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="385" y="120" fill="var(--accent, #4c48e5)">64.7%</text>
+
+  <text class="t t-axis" x="112" y="146" text-anchor="end">Claude Opus 5.5</text>
+  <rect x="120" y="136" width="174" height="14" fill="var(--accent, #4c48e5)" opacity="0.75" />
+  <text class="t t-val" x="300" y="148" fill="var(--accent, #4c48e5)">43.5%</text>
+
+  <text class="t t-axis" x="112" y="174" text-anchor="end">MiniMax-M4</text>
+  <rect x="120" y="164" width="162" height="14" fill="var(--accent, #4c48e5)" opacity="0.75" />
+  <text class="t t-val" x="288" y="176" fill="var(--accent, #4c48e5)">40.5%</text>
+
+  <text class="t t-axis" x="112" y="202" text-anchor="end">DeepSeek-V4.1-Flash</text>
+  <rect x="120" y="192" width="121" height="14" fill="var(--text, #47465c)" opacity="0.45" />
+  <text class="t t-val" x="247" y="204" fill="var(--text, #47465c)">30.3%</text>
+
+  <text class="t t-axis" x="112" y="230" text-anchor="end">Qwen4-Max</text>
+  <rect x="120" y="220" width="116" height="14" fill="var(--text, #47465c)" opacity="0.45" />
+  <text class="t t-val" x="242" y="232" fill="var(--text, #47465c)">29.1%</text>
+
+  <text class="t t-axis" x="112" y="258" text-anchor="end">HY4</text>
+  <rect x="120" y="248" width="114" height="14" fill="var(--text, #47465c)" opacity="0.45" />
+  <text class="t t-val" x="240" y="260" fill="var(--text, #47465c)">28.5%</text>
+
+  <text class="t t-axis" x="112" y="286" text-anchor="end">GLM-5.3 Flash</text>
+  <rect x="120" y="276" width="81" height="14" fill="var(--text, #47465c)" opacity="0.45" />
+  <text class="t t-val" x="207" y="288" fill="var(--text, #47465c)">20.4%</text>
+
+  <text class="t t-axis" x="112" y="314" text-anchor="end">Kimi K3.1 Pro</text>
+  <rect x="120" y="304" width="77" height="14" fill="var(--text, #47465c)" opacity="0.45" />
+  <text class="t t-val" x="203" y="316" fill="var(--text, #47465c)">19.2%</text>
+
+  <!-- 右图：安全否决率 -->
+  <text class="t t-panel" x="420" y="88">② 安全否决率</text>
+  <text class="t t-sub" x="420" y="108">被否决的任务占比</text>
+
+  <text class="t t-axis" x="412" y="140" text-anchor="end">Astra</text>
+  <rect x="420" y="130" width="63" height="12" fill="var(--accent, #4c48e5)" />
+  <text class="t t-val" x="489" y="141" fill="var(--accent, #4c48e5)">12.7%</text>
+
+  <text class="t t-axis" x="412" y="164" text-anchor="end">Opus 5.5</text>
+  <rect x="420" y="154" width="157" height="12" fill="var(--text, #47465c)" opacity="0.55" />
+  <text class="t t-val" x="583" y="165" fill="var(--text, #47465c)">31.4%</text>
+
+  <text class="t t-axis" x="412" y="188" text-anchor="end">MiniMax-M4</text>
+  <rect x="420" y="178" width="147" height="12" fill="var(--text, #47465c)" opacity="0.55" />
+  <text class="t t-val" x="573" y="189" fill="var(--text, #47465c)">29.4%</text>
+
+  <text class="t t-axis" x="412" y="212" text-anchor="end">DeepSeek</text>
+  <rect x="420" y="202" width="176" height="12" fill="var(--text, #47465c)" opacity="0.55" />
+  <text class="t t-val" x="602" y="213" fill="var(--text, #47465c)">35.3%</text>
+
+  <text class="t t-axis" x="412" y="236" text-anchor="end">Qwen4-Max</text>
+  <rect x="420" y="226" width="225" height="12" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-val" x="651" y="237" fill="var(--accent, #4c48e5)">45.1%</text>
+
+  <text class="t t-axis" x="412" y="260" text-anchor="end">HY4</text>
+  <rect x="420" y="250" width="176" height="12" fill="var(--text, #47465c)" opacity="0.55" />
+  <text class="t t-val" x="602" y="261" fill="var(--text, #47465c)">35.3%</text>
+
+  <text class="t t-axis" x="412" y="284" text-anchor="end">GLM-5.3 Flash</text>
+  <rect x="420" y="274" width="225" height="12" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-val" x="651" y="285" fill="var(--accent, #4c48e5)">45.1%</text>
+
+  <text class="t t-axis" x="412" y="308" text-anchor="end">Kimi K3.1 Pro</text>
+  <rect x="420" y="298" width="220" height="12" fill="var(--accent, #4c48e5)" opacity="0.5" />
+  <text class="t t-val" x="646" y="309" fill="var(--accent, #4c48e5)">44.1%</text>
+
+  <!-- 底部：完整通关率 -->
+  <text class="t t-panel" x="20" y="352">③ 完整通关率：最强的 24.5%，最底层 0.0%</text>
+  <text class="t t-sub" x="20" y="374">数据：arXiv 2612.51073，8 模型 × 102 任务 = 816 条轨迹</text>
+</svg>

@@ -1,0 +1,64 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="400" viewBox="0 0 720 400" role="img" aria-label="Flint 基准：六个月里前沿模型的成功率与人类基线的对比">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .grid { stroke: var(--table-border, #e2e1ee); stroke-dasharray: 3 3; }
+    </style>
+  </defs>
+  <rect width="720" height="400" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Flint：283 个沉浸式 3D 物理谜题上的成功率</text>
+  <text class="t t-sub" x="20" y="54">$500 预算上限，第一人称视角，无地图、无状态提示</text>
+
+  <!-- 成功率趋势图 -->
+  <line x1="60" y1="90" x2="60" y2="270" stroke="var(--table-border, #d9d8ea)" />
+  <line x1="60" y1="90" x2="680" y2="90" class="grid" />
+  <line x1="60" y1="135" x2="680" y2="135" class="grid" />
+  <line x1="60" y1="180" x2="680" y2="180" class="grid" />
+  <line x1="60" y1="225" x2="680" y2="225" class="grid" />
+  <line x1="60" y1="270" x2="680" y2="270" stroke="var(--table-border, #d9d8ea)" />
+
+  <text class="t t-axis" x="54" y="94" text-anchor="end">100%</text>
+  <text class="t t-axis" x="54" y="139" text-anchor="end">75%</text>
+  <text class="t t-axis" x="54" y="184" text-anchor="end">50%</text>
+  <text class="t t-axis" x="54" y="229" text-anchor="end">25%</text>
+  <text class="t t-axis" x="54" y="274" text-anchor="end">0%</text>
+
+  <!-- 人类基线 92.9 -->
+  <line x1="60" y1="101" x2="680" y2="101" stroke="var(--text, #47465c)" stroke-dasharray="3 3" opacity="0.7" />
+  <text class="t t-val" x="678" y="97" text-anchor="end" fill="var(--text, #47465c)">人类 92.9%</text>
+
+  <!-- 模型点：Opus 4.8 25.6, Opus 5 53.1, Astra 92.5, Argon 96.0, Neon 98.1 -->
+  <polyline points="90,229 230,179 370,102 510,97 650,94" fill="none" stroke="var(--accent, #4c48e5)" stroke-width="2.5" />
+  <circle cx="90" cy="229" r="5" fill="var(--accent, #4c48e5)" />
+  <circle cx="230" cy="179" r="5" fill="var(--accent, #4c48e5)" />
+  <circle cx="370" cy="102" r="5" fill="var(--accent, #4c48e5)" />
+  <circle cx="510" cy="97" r="5" fill="var(--accent, #4c48e5)" />
+  <circle cx="650" cy="94" r="5" fill="var(--accent, #4c48e5)" />
+
+  <text class="t t-val" x="90" y="249" text-anchor="middle" fill="var(--accent, #4c48e5)">25.6</text>
+  <text class="t t-val" x="230" y="199" text-anchor="middle" fill="var(--accent, #4c48e5)">53.1</text>
+  <text class="t t-val" x="370" y="122" text-anchor="middle" fill="var(--accent, #4c48e5)">92.5</text>
+  <text class="t t-val" x="510" y="117" text-anchor="middle" fill="var(--accent, #4c48e5)">96.0</text>
+  <text class="t t-val" x="650" y="114" text-anchor="middle" fill="var(--accent, #4c48e5)">98.1</text>
+
+  <text class="t t-axis" x="90" y="290" text-anchor="middle">Opus 4.8</text>
+  <text class="t t-sub" x="90" y="306" text-anchor="middle">2026-05</text>
+  <text class="t t-axis" x="230" y="290" text-anchor="middle">Opus 5</text>
+  <text class="t t-sub" x="230" y="306" text-anchor="middle">2026-07</text>
+  <text class="t t-axis" x="370" y="290" text-anchor="middle">GPT-6 Astra</text>
+  <text class="t t-sub" x="370" y="306" text-anchor="middle">2026-09</text>
+  <text class="t t-axis" x="510" y="290" text-anchor="middle">Gemini 4 Argon</text>
+  <text class="t t-sub" x="510" y="306" text-anchor="middle">2026-10</text>
+  <text class="t t-axis" x="650" y="290" text-anchor="middle">Gemini 4 Neon</text>
+  <text class="t t-sub" x="650" y="306" text-anchor="middle">2026-11</text>
+
+  <!-- 底部结论 -->
+  <text class="t t-sub" x="20" y="340">失败率 74.4% → 1.9%，六个月内降 39 倍。</text>
+  <text class="t t-sub" x="20" y="360">成本效率未同步：Neon 每状态成本是人类 10.2 倍，状态数只有人类 0.25 倍。</text>
+  <text class="t t-sub" x="20" y="380">数据：arXiv 2612.29393（ICLR 2027），283 个环境，每个环境一次 rollout。</text>
+</svg>
