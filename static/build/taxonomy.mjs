@@ -1763,5 +1763,12 @@ export const TAXONOMY = {
       "效率工具与知识管理",
       "学习方法与心理"
     ]
+  },
+  "lac-reference-anti-false-green": {
+    "domain": "多模态与创作",
+    "topics": [
+      "AI视频与图像",
+      "模型架构与训练"
+    ]
   }
 }
