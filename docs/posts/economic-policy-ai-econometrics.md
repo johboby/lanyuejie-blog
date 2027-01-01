@@ -564,4 +564,3 @@ $$ R_{ex, i, t} = \alpha_i + \beta_{1,i} I_{High\_EPU, t} + \beta_{2,i} I_{Fast\
 - **官网：** [https://www.cycu.top](https://www.cycu.top/)
 - **邮箱：** [deeporigin@163.com](mailto:deeporigin@163.com)
 
-![img](/images/photo-placeholder.svg)

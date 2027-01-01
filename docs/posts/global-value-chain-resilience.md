@@ -709,6 +709,4 @@ ESG标准与供应链韧性的融合日益紧密。随着欧盟《数字产品�
 - **邮箱：** [mlned@163.com](mailto:mlned@163.com)
   
 
-![img](/images/photo-placeholder.svg)
-
 _文章中的评论仅代表个人观点，不作为研究结论或投资依据_

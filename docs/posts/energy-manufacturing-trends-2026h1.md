@@ -2013,6 +2013,4 @@ PCS、SVG、柔直控制等电力电子设备都离不开功率器件与控制�
 ## 关于我们
 - **邮箱：** [mlned@163.com](mailto:mlned@163.com)
 
-![img](/images/photo-placeholder.svg)
-
 *文章中的评论仅代表个人观点，不作为研究结论或投资依据*

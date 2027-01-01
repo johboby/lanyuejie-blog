@@ -948,6 +948,4 @@ Meta采取了不同策略。他们的Threads平台要求所有AI生成内容必�
 - **邮箱：** [mlned@163.com](mailto:mlned@163.com)
     
 
-![img](/images/photo-placeholder.svg)
-
 _文章中的评论仅代表个人观点，不作为研究结论或投资依据_

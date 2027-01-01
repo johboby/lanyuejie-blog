@@ -1325,16 +1325,16 @@ function buildSitemap(posts) {
     { loc: 'categories.html', lastmod: t, changefreq: 'weekly', priority: '0.8' },
     { loc: 'search.html', lastmod: t, changefreq: 'monthly', priority: '0.3' },
     { loc: 'archive.html', lastmod: t, changefreq: 'weekly', priority: '0.7' },
-    ...posts.map(p => ({ loc: `posts/${p.slug}.html`, lastmod: p.date || t, changefreq: 'weekly', priority: '0.8' })),
+    ...posts.map(p => ({ loc: `posts/${p.slug}.html`, lastmod: p.date || t, changefreq: 'weekly', priority: '0.8', image: p.firstImage || '' })),
   ]
   const xmlLoc = loc => (SITE.url + loc).replace(/ /g, '%20').replace(/&/g, '&amp;')
   return `<?xml version="1.0" encoding="UTF-8"?>
-<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:image="http://www.google.com/schemas/sitemap-image/1.1">
 ${urls.map(u => `  <url>
     <loc>${xmlLoc(u.loc)}</loc>
     <lastmod>${u.lastmod}</lastmod>
     <changefreq>${u.changefreq}</changefreq>
-    <priority>${u.priority}</priority>
+    <priority>${u.priority}</priority>${u.image ? `\n    <image:image><image:loc>${xmlLoc(u.image)}</image:loc></image:image>` : ''}
   </url>`).join('\n')}
 </urlset>`
 }
@@ -1367,6 +1367,10 @@ function buildLlms(posts) {
 - 生猪养殖风险监测：https://szxt.cycu.top
 - 牦牛监测和智能保险：https://agri.cycu.top
 - 农业标准化基础数据库：https://risk.cycu.top
+
+## Labs 研究项目
+
+- [Labs 项目索引](https://cycu.top/labs/) — 10 个研究项目的统一入口
 
 ## 全部研究文章（${posts.length} 篇，按领域分组）
 

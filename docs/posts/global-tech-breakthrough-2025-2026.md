@@ -605,6 +605,4 @@ HistText不仅仅是一套算法，更像是一个集成化的数字人文实验
 ## 关于我们
 - **邮箱：** [deeporigin@163.com](mailto:deeporigin@163.com)
 
-![img](/images/photo-placeholder.svg)
-
 _文章中的评论仅代表个人观点，不作为研究结论或投资依据_

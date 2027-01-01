@@ -1120,4 +1120,3 @@ https://www.nature.com/articles/s41560-026-01989-9
 ## 关于我们
 - **邮箱：** [mlned@163.com](mailto:mlned@163.com)
 
-![img](/images/photo-placeholder.svg)
