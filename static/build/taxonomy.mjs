@@ -1735,5 +1735,19 @@ export const TAXONOMY = {
       "AI视频与图像",
       "AI安全与对齐"
     ]
+  },
+  "glm-pricing-workbench-runtime-constraints": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "产业分析与市场",
+      "AI监管与合规"
+    ]
+  },
+  "roi-takt-simulator-accounting-per-station": {
+    "domain": "产业经济与市场",
+    "topics": [
+      "产业分析与市场",
+      "农业与能源"
+    ]
   }
 }
