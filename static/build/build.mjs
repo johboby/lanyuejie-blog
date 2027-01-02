@@ -1589,6 +1589,9 @@ function main() {
         const png = 'images/' + name.replace(/\.svg$/, '.png')
         return existsSync(join(DOCS, 'public', png)) ? png : ''
       }
+      // Skip files excluded from the deploy (missing, or 1x1 placeholders filtered out by
+      // isTinyImage) so og:image never points at a URL that 404s in production.
+      if (!existsSync(join(DOCS, 'public', src)) || isTinyImage(src)) return ''
       return src
     })()
     return {
