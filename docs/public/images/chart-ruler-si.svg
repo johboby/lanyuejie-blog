@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Ruler-SI：按噪声分配评估预算</text>
+  <text class="t t-sub" x="20" y="54">按观察到的分数差异与评估噪声，决定一个候选值不值得继续测</text>
+
+  <rect class="box" x="20" y="76" width="180" height="46" rx="6" />
+  <text class="t t-note" x="34" y="96">候选进来</text>
+  <text class="t t-note" x="34" y="112">分数差异 + 噪声</text>
+
+  <rect class="box2" x="240" y="76" width="160" height="46" rx="6" />
+  <text class="t t-note" x="254" y="96">早拒</text>
+  <text class="t t-note" x="254" y="112">没希望的先扔掉</text>
+
+  <rect class="box" x="440" y="76" width="180" height="46" rx="6" />
+  <text class="t t-note" x="454" y="96">学出来的门控</text>
+  <text class="t t-note" x="454" y="112">再测不改结论就停</text>
+
+  <path class="arrow" d="M200 99 L240 99" />
+  <path class="arrow" d="M400 99 L440 99" />
+
+  <text class="t t-panel" x="20" y="164">结果（4 优化器 × 4 基准 × 2 骨干）</text>
+  <text class="t t-axis" x="20" y="190">评估 token</text>
+  <text class="t t-val" x="260" y="190">-35%</text>
+  <text class="t t-axis" x="20" y="216">测试集收益</text>
+  <text class="t t-val" x="260" y="216">与原生验证相当</text>
+  <text class="t t-axis" x="20" y="242">同预算 vs 固定预算评估</text>
+  <text class="t t-val" x="260" y="242">+21 个百分点</text>
+  <text class="t t-axis" x="20" y="268">同预算 vs 先前统计检验</text>
+  <text class="t t-val" x="260" y="268">+31 个百分点以上</text>
+</svg>

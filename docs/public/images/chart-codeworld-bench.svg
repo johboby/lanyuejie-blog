@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">CodeWorld-Bench：计划与成片分开打分</text>
+  <text class="t t-sub" x="20" y="54">六个任务族，12 个编码智能体配置，10 个视频生成器</text>
+
+  <rect class="box" x="20" y="78" width="140" height="46" rx="6" />
+  <text class="t t-note" x="34" y="98">请求</text>
+  <text class="t t-note" x="34" y="114">目标镜头</text>
+
+  <rect class="box2" x="190" y="78" width="170" height="46" rx="6" />
+  <text class="t t-note" x="204" y="98">编码智能体</text>
+  <text class="t t-note" x="204" y="114">写场景程序</text>
+
+  <rect class="box" x="390" y="78" width="150" height="46" rx="6" />
+  <text class="t t-note" x="404" y="98">渲染引导</text>
+  <text class="t t-note" x="404" y="114">计划层：回放</text>
+
+  <rect class="box2" x="570" y="78" width="130" height="46" rx="6" />
+  <text class="t t-note" x="584" y="98">成片层</text>
+  <text class="t t-note" x="584" y="114">任务分 + 保真度</text>
+
+  <path class="arrow" d="M160 101 L190 101" />
+  <path class="arrow" d="M360 101 L390 101" />
+  <path class="arrow" d="M540 101 L570 101" />
+
+  <text class="t t-panel" x="20" y="164">自建引导 vs 参考引导</text>
+  <text class="t t-axis" x="20" y="190">未贴图智能体自建引导</text>
+  <text class="t t-val" x="260" y="190">平均任务分 +25.17 / 100</text>
+  <text class="t t-axis" x="20" y="216">参考引导</text>
+  <text class="t t-val" x="260" y="216">约为其三分之二</text>
+
+  <text class="t t-panel" x="20" y="256">生成器会照抄计划里的错</text>
+  <text class="t t-axis" x="20" y="282">被编辑引导</text>
+  <text class="t t-val" x="260" y="282">31 / 40 检出违规</text>
+  <text class="t t-axis" x="20" y="308">对照</text>
+  <text class="t t-val" x="260" y="308">0 / 40</text>
+</svg>

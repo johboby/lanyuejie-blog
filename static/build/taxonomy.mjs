@@ -17,6 +17,30 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2027-01-02-codeworld-bench-code-to-video": {
+    "domain": "多模态与创作",
+    "topics": [
+      "视频生成与编辑",
+      "智能体框架与编排",
+      "模型评测与对齐"
+    ]
+  },
+  "2027-01-02-ruler-si-adaptive-validation": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "模型评测与对齐",
+      "推理优化与端侧部署"
+    ]
+  },
+  "2027-01-02-embodigrade-generalization": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "机器人学习与操作",
+      "模型评测与对齐",
+      "多模态与视觉"
+    ]
+  },
   "2027-01-02-llada3-live-full-duplex": {
     "domain": "多模态与创作",
     "topics": [

@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">EmbodiGrade：十个维度、三条轨道</text>
+  <text class="t t-sub" x="20" y="54">568 个实验室任务 + 50 个真实工作场景任务，95 个提供演示</text>
+
+  <rect class="box" x="20" y="74" width="210" height="46" rx="6" />
+  <text class="t t-note" x="34" y="94">EmbodiGrade-Lab</text>
+  <text class="t t-note" x="34" y="110">568 个实验室任务</text>
+
+  <rect class="box2" x="260" y="74" width="210" height="46" rx="6" />
+  <text class="t t-note" x="274" y="94">EmbodiGrade-Real</text>
+  <text class="t t-note" x="274" y="110">50 个真实工作场景任务</text>
+
+  <rect class="box" x="500" y="74" width="200" height="46" rx="6" />
+  <text class="t t-note" x="514" y="94">覆盖</text>
+  <text class="t t-note" x="514" y="110">45 个动作 · 416 个物体</text>
+
+  <text class="t t-panel" x="20" y="160">三条评测轨道</text>
+  <text class="t t-axis" x="20" y="186">少样本</text>
+  <text class="t t-note" x="200" y="186">每任务 10 条人类演示，做微调</text>
+  <text class="t t-axis" x="20" y="212">零样本</text>
+  <text class="t t-note" x="200" y="212">不给演示</text>
+  <text class="t t-axis" x="20" y="238">ICL</text>
+  <text class="t t-note" x="200" y="238">测试时看 1 条演示，不更新参数</text>
+
+  <text class="t t-panel" x="20" y="276">21 个模型的泛化表现</text>
+  <text class="t t-val" x="260" y="276">最难：新物体位置 · 新动作</text>
+  <text class="t t-note" x="20" y="302">相对好：背景 · 相机 · 本体扰动</text>
+</svg>
