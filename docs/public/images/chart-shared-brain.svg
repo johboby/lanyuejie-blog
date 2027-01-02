@@ -1,0 +1,39 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">共享预测大脑：协调与动作生成被拆成两层</text>
+  <text class="t t-sub" x="20" y="54">Look Ahead Together, Act Locally · arXiv 2612.45387</text>
+
+  <text class="t t-panel" x="20" y="92">① 大脑：一起往前看（冻结）</text>
+  <text class="t t-axis" x="20" y="120">输入</text>
+  <rect x="120" y="108" width="150" height="16" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-note" x="280" y="120">所有机器人观测 + 语言指令</text>
+  <text class="t t-axis" x="20" y="148">输出</text>
+  <rect x="120" y="136" width="230" height="16" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-note" x="360" y="148">未来多视角 3D 特征的共享预测</text>
+
+  <text class="t t-panel" x="20" y="192">② 专家：各自动手（独立适配）</text>
+  <text class="t t-axis" x="20" y="220">专家 A</text>
+  <rect x="120" y="208" width="90" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-note" x="220" y="220">从预测里取自己的引导</text>
+  <text class="t t-axis" x="20" y="248">专家 B</text>
+  <rect x="120" y="236" width="90" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-note" x="220" y="248">无需重训大脑或其他控制器</text>
+
+  <text class="t t-panel" x="20" y="288">③ 平均成功率</text>
+  <text class="t t-axis" x="20" y="312">RoboFactory</text>
+  <text class="t t-val" x="150" y="312">86.8%</text>
+  <text class="t t-axis" x="240" y="312">RoboTwin 2.0 双手任务</text>
+  <text class="t t-val" x="440" y="312">73.5%</text>
+  <text class="t t-note" x="520" y="312">对比基线详见正文</text>
+</svg>

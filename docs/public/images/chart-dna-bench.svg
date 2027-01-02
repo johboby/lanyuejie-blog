@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Codar-DNA-Bench：六个模型与专用算法的分差</text>
+  <text class="t t-sub" x="20" y="54">555 道受控题目，满分 100；固定解码器</text>
+
+  <text class="t t-panel" x="20" y="90">① 总分（满分 100）</text>
+
+  <text class="t t-axis" x="20" y="120">任务专用算法</text>
+  <rect x="190" y="108" width="330" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="530" y="120">82.52</text>
+
+  <text class="t t-axis" x="20" y="148">6 个模型最高</text>
+  <rect x="190" y="136" width="170" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-val" x="370" y="148">42.42</text>
+
+  <text class="t t-axis" x="20" y="176">6 个模型最低</text>
+  <rect x="190" y="164" width="38" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-val" x="238" y="176">9.41</text>
+
+  <text class="t t-panel" x="20" y="216">② 拷贝间核苷酸差异的平均召回（Evo 2 两个模型）</text>
+  <text class="t t-axis" x="20" y="244">模型一</text>
+  <rect x="190" y="232" width="129" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="330" y="244">0.129</text>
+  <text class="t t-axis" x="20" y="272">模型二</text>
+  <rect x="190" y="260" width="102" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="302" y="272">0.102</text>
+
+  <text class="t t-panel" x="20" y="306">③ 100 个窗口里把拷贝边界全找对的个数</text>
+  <text class="t t-val" x="440" y="306">比对算法 81 / 模型 0</text>
+</svg>

@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .t-step { font-size: 12px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Uspace：一次因果前向，深度与答案同源</text>
+  <text class="t t-sub" x="20" y="54">同一个 MLLM 既是在线 3D 重建器，也负责回答问题与决定时机</text>
+
+  <rect class="box" x="20" y="80" width="120" height="44" rx="6" />
+  <text class="t t-step" x="38" y="107">视频帧到达</text>
+
+  <rect class="box2" x="160" y="80" width="150" height="44" rx="6" />
+  <text class="t t-step" x="170" y="98">StreamLink</text>
+  <text class="t t-note" x="170" y="114">视觉编码器内建时间建模</text>
+
+  <rect class="box" x="330" y="80" width="170" height="44" rx="6" />
+  <text class="t t-step" x="350" y="98">MLLM 隐藏状态</text>
+  <text class="t t-note" x="350" y="114">几何与语言共用一组</text>
+
+  <rect class="box2" x="520" y="62" width="180" height="36" rx="6" />
+  <text class="t t-step" x="532" y="85">预测头：稠密深度 + 位姿</text>
+
+  <rect class="box2" x="520" y="112" width="180" height="36" rx="6" />
+  <text class="t t-step" x="532" y="135">回答 + 决定何时答</text>
+
+  <path class="arrow" d="M140 102 L160 102" />
+  <path class="arrow" d="M310 102 L330 102" />
+  <path class="arrow" d="M500 92 L520 80" />
+  <path class="arrow" d="M500 112 L520 130" />
+
+  <text class="t t-panel" x="20" y="190">结果（Uspace-4B，单 GPU）</text>
+  <text class="t t-axis" x="20" y="214">Co3Dv2 位姿</text>
+  <text class="t t-val" x="200" y="214">追平 CUT3R</text>
+  <text class="t t-axis" x="20" y="238">KITTI 视频深度</text>
+  <text class="t t-val" x="200" y="238">超过 CUT3R</text>
+  <text class="t t-axis" x="20" y="262">VSI-Bench</text>
+  <text class="t t-val" x="200" y="262">74.2</text>
+  <text class="t t-axis" x="20" y="286">回答时机准确率</text>
+  <text class="t t-val" x="200" y="286">96.1%</text>
+  <text class="t t-axis" x="20" y="310">每帧处理</text>
+  <text class="t t-val" x="200" y="310">约 33 ms</text>
+</svg>

@@ -17,6 +17,30 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2027-01-02-look-ahead-together-act-locally": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "机器人学习与操作",
+      "世界模型",
+      "多模态与视觉"
+    ]
+  },
+  "2027-01-02-codar-dna-bench-copy-localization": {
+    "domain": "AI for Science",
+    "topics": [
+      "生物医药与基因组",
+      "模型评测与对齐",
+      "大模型与前沿模型"
+    ]
+  },
+  "2027-01-02-uspace-native-mllm-streaming-3d": {
+    "domain": "多模态与创作",
+    "topics": [
+      "多模态与视觉",
+      "3D生成与重建",
+      "推理优化与端侧部署"
+    ]
+  },
   "2027-01-02-filemem-personal-file-memory": {
     "domain": "智能体与工程",
     "topics": [
