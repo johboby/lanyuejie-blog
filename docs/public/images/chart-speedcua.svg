@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">SpeedCUA：4B 执行 + 27B 监督的双层结构</text>
+  <text class="t t-sub" x="20" y="54">协作自博弈 RL：每轮先冻结执行器、更新监督器，再冻结监督器、更新执行器</text>
+
+  <rect class="box" x="20" y="76" width="210" height="70" rx="8" />
+  <text class="t t-axis" x="125" y="104" text-anchor="middle" font-weight="600">4B 执行器</text>
+  <text class="t t-sub" x="125" y="126" text-anchor="middle">GUI 与代码动作</text>
+
+  <rect class="box" x="255" y="76" width="210" height="70" rx="8" />
+  <text class="t t-axis" x="360" y="104" text-anchor="middle" font-weight="600">27B 监督器</text>
+  <text class="t t-sub" x="360" y="126" text-anchor="middle">计划 / 纠偏 / 收尾验收</text>
+
+  <rect class="box" x="490" y="76" width="210" height="70" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="595" y="104" text-anchor="middle" font-weight="600">共享奖励</text>
+  <text class="t t-sub" x="595" y="126" text-anchor="middle">成功 + 步数更少的奖励</text>
+
+  <path d="M230 110 H255 M465 110 H490" stroke="var(--text, #47465c)" stroke-width="1.5" />
+
+  <text class="t t-panel" x="20" y="186">分工</text>
+  <text class="t t-axis" x="20" y="214">执行器负责把动作落地</text>
+  <text class="t t-axis" x="20" y="240">监督器负责给计划和纠偏，必要时接管难题</text>
+  <text class="t t-axis" x="20" y="266">两者不靠阻塞式编排串联</text>
+
+  <text class="t t-panel" x="380" y="186">评测协议</text>
+  <text class="t t-axis" x="380" y="214">cua-speedrun：任务分数 + 完成速度</text>
+  <text class="t t-axis" x="380" y="240">OSWorld-Verified / OSWorld 2.0</text>
+  <text class="t t-axis" x="380" y="266">Realtime-Bench：交互式网页与游戏</text>
+
+  <text class="t t-sub" x="20" y="306">数据：arXiv 2612.41976（2026-12-25 提交）。</text>
+</svg>

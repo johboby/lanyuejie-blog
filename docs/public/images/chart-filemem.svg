@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">FileMem 的三个数字：召回、准确率、幻觉</text>
+  <text class="t t-sub" x="20" y="54">HippoCamp 基准，Qwen3.8-27B 骨干</text>
+
+  <text class="t t-panel" x="20" y="92">① File F1（文件级召回）</text>
+  <text class="t t-axis" x="20" y="122">FileMem</text>
+  <rect x="230" y="110" width="320" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="560" y="122">65.6</text>
+
+  <text class="t t-axis" x="20" y="150">ChatGPT Desktop (GPT-5.2)</text>
+  <rect x="230" y="138" width="172" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-val" x="412" y="150">35.3</text>
+
+  <text class="t t-panel" x="20" y="188">② 答案准确率</text>
+  <text class="t t-axis" x="20" y="218">FileMem</text>
+  <rect x="230" y="206" width="306" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="546" y="218">61.4%</text>
+  <text class="t t-axis" x="20" y="246">ChatGPT Desktop</text>
+  <rect x="230" y="234" width="314" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-val" x="554" y="246">62.8%</text>
+
+  <text class="t t-panel" x="20" y="284">③ 不支持声明的比例</text>
+  <text class="t t-axis" x="20" y="308">记忆基线 11.7% → FileMem 4.9%</text>
+  <text class="t t-val" x="470" y="308">减少 6.8 个百分点</text>
+</svg>

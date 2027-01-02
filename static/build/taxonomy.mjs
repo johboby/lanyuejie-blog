@@ -17,6 +17,30 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2027-01-02-filemem-personal-file-memory": {
+    "domain": "智能体与工程",
+    "topics": [
+      "检索增强与记忆",
+      "多模态与视觉",
+      "智能体框架与编排"
+    ]
+  },
+  "2027-01-02-speedcua-asymmetric-self-play": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "多模态与视觉",
+      "强化学习"
+    ]
+  },
+  "2027-01-02-numericbridge-gpu-npu-numerics": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与推理优化",
+      "推理优化与端侧部署",
+      "智能体框架与编排"
+    ]
+  },
   "2027-01-02-when-agents-edit-weights": {
     "domain": "智能体与工程",
     "topics": [

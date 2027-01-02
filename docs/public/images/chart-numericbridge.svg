@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">NumericBridge：一个 agent 跑完「诊断→修复」全流程</text>
+  <text class="t t-sub" x="20" y="54">GPU 与 NPU 之间迁移模型时，预测和参数更新都会变</text>
+
+  <text class="t t-panel" x="20" y="92">六步闭环</text>
+  <text class="t t-axis" x="20" y="122">① 自然语言请求 → ② 自动适配两套环境</text>
+  <text class="t t-axis" x="20" y="148">③ 跑实验 → ④ 定位原因</text>
+  <text class="t t-axis" x="20" y="174">⑤ 实施并验证修复 → ⑥ 起草上游 PR</text>
+
+  <text class="t t-panel" x="380" y="92">社区积累（截至 2026-12）</text>
+  <text class="t t-axis" x="380" y="122">1,109 个案例</text>
+  <text class="t t-axis" x="380" y="148">677 个 issue</text>
+  <text class="t t-axis" x="380" y="174">279 个已验证修复</text>
+  <text class="t t-axis" x="380" y="200">45 个 PR/MR → 21 个上游项目</text>
+  <text class="t t-axis" x="380" y="226">3 个已合并</text>
+
+  <text class="t t-panel" x="20" y="240">覆盖的训练阶段</text>
+  <text class="t t-axis" x="20" y="268">推理 · 监督微调（SFT）· 强化学习（RL）</text>
+
+  <text class="t t-sub" x="20" y="306">数据：arXiv 2612.41334（2026-12-24 提交）。</text>
+</svg>
