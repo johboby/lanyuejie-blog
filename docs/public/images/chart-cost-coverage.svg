@@ -1,0 +1,40 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Cost or Coverage：两个决策缠在一起</text>
+  <text class="t t-sub" x="20" y="54">编排器要同时推断「哪些信息源有证据」并选一组低成本代理覆盖它们</text>
+
+  <rect class="box" x="20" y="76" width="200" height="70" rx="8" />
+  <text class="t t-axis" x="120" y="104" text-anchor="middle" font-weight="600">推断</text>
+  <text class="t t-sub" x="120" y="126" text-anchor="middle">哪些信息源含有所需证据</text>
+
+  <rect class="box" x="260" y="76" width="200" height="70" rx="8" />
+  <text class="t t-axis" x="360" y="104" text-anchor="middle" font-weight="600">分配</text>
+  <text class="t t-sub" x="360" y="126" text-anchor="middle">选低成本代理覆盖它们</text>
+
+  <rect class="box" x="500" y="76" width="200" height="70" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="600" y="104" text-anchor="middle" font-weight="600">联合优化</text>
+  <text class="t t-sub" x="600" y="126" text-anchor="middle">覆盖 + 成本一起看</text>
+
+  <text class="t t-panel" x="20" y="186">基准</text>
+  <text class="t t-axis" x="20" y="212">178 个双源查询</text>
+  <text class="t t-axis" x="20" y="238">8 个访问范围受限的代理</text>
+  <text class="t t-axis" x="20" y="264">两种基于检索的参与成本</text>
+
+  <text class="t t-panel" x="380" y="186">两派行为（八个模型配置）</text>
+  <text class="t t-axis" x="380" y="212">窄承诺：省成本，但常漏信息源</text>
+  <text class="t t-axis" x="380" y="238">宽对冲：覆盖高，但明显过度参与</text>
+  <text class="t t-sub" x="380" y="264">给足必需信息源能解决前者，解决不了后者</text>
+
+  <text class="t t-sub" x="20" y="306">数据：arXiv 2612.43082，ICLR 2027 接收，2026-12-26 提交。</text>
+</svg>

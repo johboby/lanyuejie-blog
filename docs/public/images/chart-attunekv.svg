@@ -1,0 +1,38 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">AttuneKV 的结果：把 TTFT 和显存一起压到稠密预填充以下</text>
+  <text class="t t-sub" x="20" y="54">多代理消息交接，12,288 个输入 token</text>
+
+  <text class="t t-panel" x="20" y="92">① TTFT 加速比</text>
+  <text class="t t-axis" x="20" y="122">相对稠密预填充</text>
+  <rect x="230" y="110" width="300" height="14" fill="var(--accent, #4c48e5)" opacity="0.35" />
+  <text class="t t-val" x="540" y="122">2.92×</text>
+
+  <text class="t t-axis" x="20" y="150">相对 RelayCaching</text>
+  <rect x="230" y="138" width="149" height="14" fill="var(--accent, #4c48e5)" opacity="0.25" />
+  <text class="t t-val" x="390" y="150">1.45×</text>
+
+  <text class="t t-axis" x="20" y="178">相对 CacheBlend</text>
+  <rect x="230" y="166" width="115" height="14" fill="var(--accent, #4c48e5)" opacity="0.15" />
+  <text class="t t-val" x="355" y="178">1.12×</text>
+
+  <text class="t t-panel" x="20" y="216">② KV 交接显存（GiB）</text>
+  <text class="t t-axis" x="20" y="244">AttuneKV</text>
+  <rect x="230" y="232" width="75" height="14" fill="var(--accent, #4c48e5)" opacity="0.35" />
+  <text class="t t-val" x="315" y="244">0.75</text>
+  <text class="t t-axis" x="20" y="272">稠密预填充 / CacheBlend / RelayCaching</text>
+  <rect x="230" y="260" width="150" height="14" fill="var(--text, #47465c)" opacity="0.35" />
+  <text class="t t-val" x="390" y="272">1.50</text>
+
+  <text class="t t-sub" x="20" y="308">长消息工作负载（约 10K 输入）：准确率 76.95% vs 稠密预填充 77.10%；最大差距 3.56 个百分点。</text>
+</svg>

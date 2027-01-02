@@ -17,6 +17,38 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2027-01-02-nara-bench-agent-safety": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐",
+      "智能体框架与编排"
+    ]
+  },
+  "2027-01-02-rewriting-own-rules-verifier-signals": {
+    "domain": "治理安全与伦理",
+    "topics": [
+      "AI安全与对齐",
+      "模型评测与对齐",
+      "大模型与前沿模型"
+    ]
+  },
+  "2027-01-02-attunekv-kv-cache-handoff": {
+    "domain": "芯片与算力",
+    "topics": [
+      "AI芯片与推理优化",
+      "推理优化与端侧部署",
+      "智能体框架与编排"
+    ]
+  },
+  "2027-01-02-cost-or-coverage-agent-orchestration": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "工具调用与MCP",
+      "模型评测与对齐"
+    ]
+  },
   "why-i-keep-writing-tech-blog-2026": {
     "domain": "人文社会与成长",
     "topics": [

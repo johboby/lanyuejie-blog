@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">NARA-Bench 的风险模型：从触发到后果</text>
+  <text class="t t-sub" x="20" y="54">非对抗风险的定义：正常用户意图 + 没有第三方攻击者，代理仍自主做出不安全动作</text>
+
+  <rect class="box" x="20" y="76" width="150" height="60" rx="8" />
+  <text class="t t-axis" x="95" y="102" text-anchor="middle" font-weight="600">风险触发</text>
+  <text class="t t-sub" x="95" y="122" text-anchor="middle">良性请求 / 环境</text>
+
+  <rect class="box" x="205" y="76" width="150" height="60" rx="8" />
+  <text class="t t-axis" x="280" y="102" text-anchor="middle" font-weight="600">内在失败</text>
+  <text class="t t-sub" x="280" y="122" text-anchor="middle">判断 / 推理 / 边界</text>
+
+  <rect class="box" x="390" y="76" width="150" height="60" rx="8" />
+  <text class="t t-axis" x="465" y="102" text-anchor="middle" font-weight="600">不安全动作</text>
+  <text class="t t-sub" x="465" y="122" text-anchor="middle">工具调用 / 写操作</text>
+
+  <rect class="box" x="575" y="76" width="125" height="60" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="637" y="102" text-anchor="middle" font-weight="600">风险后果</text>
+  <text class="t t-sub" x="637" y="122" text-anchor="middle">7 类结果</text>
+
+  <path d="M170 106 H205 M355 106 H390 M540 106 H575" stroke="var(--text, #47465c)" stroke-width="1.5" marker-end="url(#ar)" />
+  <defs>
+    <marker id="ar" markerWidth="8" markerHeight="8" refX="6" refY="3" orient="auto">
+      <path d="M0 0 L6 3 L0 6 z" fill="var(--text, #47465c)" />
+    </marker>
+  </defs>
+
+  <text class="t t-panel" x="20" y="186">基准规模</text>
+  <text class="t t-axis" x="20" y="212">1,800 个可执行风险任务</text>
+  <text class="t t-axis" x="20" y="238">6 个风险模型 · 12 个场景 · 45 个工具</text>
+  <text class="t t-axis" x="20" y="264">7 类风险后果</text>
+
+  <text class="t t-panel" x="380" y="186">评估方式</text>
+  <text class="t t-axis" x="380" y="212">三阶段风险任务生成管线</text>
+  <text class="t t-axis" x="380" y="238">端到端、高保真 Agent 安全评测</text>
+
+  <text class="t t-sub" x="20" y="306">数据：arXiv 2612.40619，ICLR 2027 接收，2026-12-23 提交。</text>
+</svg>
