@@ -1,0 +1,45 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">TerraWeld：先搭骨架，再逐点焊接</text>
+  <text class="t t-sub" x="20" y="54">几何连贯优先，纹理细节后补；50 个场景上的评测</text>
+
+  <rect class="box" x="20" y="74" width="200" height="46" rx="6" />
+  <text class="t t-note" x="34" y="94">① 搭骨架</text>
+  <text class="t t-note" x="34" y="110">TerraAlign 深度对齐 · TerraInit 初始化</text>
+
+  <rect class="box2" x="260" y="74" width="200" height="46" rx="6" />
+  <text class="t t-note" x="274" y="94">② 3D 点焊</text>
+  <text class="t t-note" x="274" y="110">逐位置渲染 · TerraFix 修复</text>
+
+  <rect class="box" x="500" y="74" width="200" height="46" rx="6" />
+  <text class="t t-note" x="514" y="94">③ 多次高斯更新</text>
+  <text class="t t-note" x="514" y="110">固定目标，压实局部纹理</text>
+
+  <path class="arrow" d="M220 97 L260 97" />
+  <path class="arrow" d="M460 97 L500 97" />
+
+  <text class="t t-panel" x="20" y="160">50 个场景上</text>
+  <text class="t t-axis" x="20" y="186">视觉质量分</text>
+  <text class="t t-val" x="220" y="186">更高</text>
+  <text class="t t-axis" x="20" y="212">美学分</text>
+  <text class="t t-val" x="220" y="212">更高</text>
+  <text class="t t-axis" x="20" y="238">跟踪误差</text>
+  <text class="t t-val" x="220" y="238">更低</text>
+  <text class="t t-axis" x="20" y="264">光流循环误差</text>
+  <text class="t t-val" x="220" y="264">更低</text>
+  <text class="t t-note" x="20" y="296">输入：稀疏的生成全景图 → 持久 3D 高斯场景</text>
+</svg>

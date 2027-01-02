@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">ManyWorlds：动作不变，场景翻倍</text>
+  <text class="t t-sub" x="20" y="54">保留录下来的动作当标签，只检查编辑是否生效、轨迹是否对得上</text>
+
+  <rect class="box" x="20" y="78" width="150" height="46" rx="6" />
+  <text class="t t-note" x="34" y="98">录下来的抓取</text>
+  <text class="t t-note" x="34" y="114">动作保留为标签</text>
+
+  <rect class="box2" x="200" y="78" width="160" height="46" rx="6" />
+  <text class="t t-note" x="214" y="98">重渲染到新场景</text>
+  <text class="t t-note" x="214" y="114">换光照 / 换厨房</text>
+
+  <rect class="box" x="390" y="78" width="170" height="46" rx="6" />
+  <text class="t t-note" x="404" y="98">两项检查</text>
+  <text class="t t-note" x="404" y="114">编辑生效 · 轨迹一致</text>
+
+  <path class="arrow" d="M170 101 L200 101" />
+  <path class="arrow" d="M360 101 L390 101" />
+
+  <text class="t t-panel" x="20" y="164">动作不相容视频的估计占比</text>
+  <text class="t t-axis" x="20" y="190">未筛选</text>
+  <rect x="230" y="178" width="358" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-val" x="598" y="190">23.9%</text>
+  <text class="t t-axis" x="20" y="216">筛选后</text>
+  <rect x="230" y="204" width="50" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="290" y="216">3.3%</text>
+
+  <text class="t t-panel" x="20" y="256">RoboTwin 平均成功率（同变体数）</text>
+  <text class="t t-axis" x="20" y="282">随机选择</text>
+  <text class="t t-val" x="230" y="282">29.2%</text>
+  <text class="t t-axis" x="350" y="282">筛选后</text>
+  <text class="t t-val" x="430" y="282">38.3%</text>
+  <text class="t t-note" x="20" y="310">公开数据：80,894 条视频-动作对，覆盖 25 种本体</text>
+</svg>

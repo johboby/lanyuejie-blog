@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">SteerGen：判定动作是否保留合法完成</text>
+  <text class="t t-sub" x="20" y="54">WO-TDL 策略语言 + 可判定的检查 + 被拒时的可操作反馈</text>
+
+  <rect class="box" x="20" y="76" width="150" height="46" rx="6" />
+  <text class="t t-note" x="34" y="96">WO-TDL 策略</text>
+  <text class="t t-note" x="34" y="112">顺序 + 数据关系</text>
+
+  <rect class="box2" x="200" y="76" width="170" height="46" rx="6" />
+  <text class="t t-note" x="214" y="96">预先计算检查</text>
+  <text class="t t-note" x="214" y="112">在线监控高效</text>
+
+  <rect class="box" x="400" y="76" width="170" height="46" rx="6" />
+  <text class="t t-note" x="414" y="96">判定</text>
+  <text class="t t-note" x="414" y="112">是否保留合法完成</text>
+
+  <rect class="box2" x="600" y="76" width="100" height="46" rx="6" />
+  <text class="t t-note" x="614" y="96">反馈</text>
+  <text class="t t-note" x="614" y="112">替代 · 前置 · 解释</text>
+
+  <path class="arrow" d="M170 99 L200 99" />
+  <path class="arrow" d="M370 99 L400 99" />
+  <path class="arrow" d="M570 99 L600 99" />
+
+  <text class="t t-panel" x="20" y="162">被拒时给什么</text>
+  <text class="t t-axis" x="20" y="188">替代参数</text>
+  <text class="t t-note" x="200" y="188">换成什么参数能过</text>
+  <text class="t t-axis" x="20" y="214">前置动作序列</text>
+  <text class="t t-note" x="200" y="214">短的、必须先做的那几步</text>
+  <text class="t t-axis" x="20" y="240">解释</text>
+  <text class="t t-note" x="200" y="240">什么时候这个动作不可能</text>
+
+  <text class="t t-panel" x="20" y="280">成绩</text>
+  <text class="t t-val" x="20" y="304">任务完成准确率最多比最强基线高 18.4 个百分点</text>
+</svg>

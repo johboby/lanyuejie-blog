@@ -17,6 +17,30 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2027-01-02-manyworlds-generative-rerendering": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "机器人学习与操作",
+      "AI视频与图像",
+      "多模态与视觉"
+    ]
+  },
+  "2027-01-02-terraweld-persistent-3d-worlds": {
+    "domain": "多模态与创作",
+    "topics": [
+      "3D生成与重建",
+      "世界模型",
+      "多模态与视觉"
+    ]
+  },
+  "2027-01-02-steergen-data-temporal-policies": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "工具调用与MCP",
+      "AI安全与对抗"
+    ]
+  },
   "2027-01-02-codeworld-bench-code-to-video": {
     "domain": "多模态与创作",
     "topics": [
