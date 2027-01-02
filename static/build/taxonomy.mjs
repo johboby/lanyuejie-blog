@@ -17,6 +17,30 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2027-01-02-llada3-live-full-duplex": {
+    "domain": "多模态与创作",
+    "topics": [
+      "语音与多模态",
+      "多模态与视觉",
+      "推理优化与端侧部署"
+    ]
+  },
+  "2027-01-02-touch-aoe-tactile-geometry": {
+    "domain": "具身智能与机器人",
+    "topics": [
+      "机器人学习与操作",
+      "多模态与视觉",
+      "世界模型"
+    ]
+  },
+  "2027-01-02-handcrafter-monocular-3d-hand": {
+    "domain": "多模态与创作",
+    "topics": [
+      "3D生成与重建",
+      "多模态与视觉",
+      "具身智能与机器人"
+    ]
+  },
   "2027-01-02-look-ahead-together-act-locally": {
     "domain": "具身智能与机器人",
     "topics": [

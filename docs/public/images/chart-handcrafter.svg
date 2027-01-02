@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">HandCrafter：先补视角，再解手部参数</text>
+  <text class="t t-sub" x="20" y="54">用合成出来的互补视角，压掉遮挡造成的空间歧义</text>
+
+  <rect class="box" x="20" y="80" width="130" height="48" rx="6" />
+  <text class="t t-note" x="34" y="100">单目视频</text>
+  <text class="t t-note" x="34" y="116">手被物体遮挡</text>
+
+  <rect class="box2" x="180" y="80" width="160" height="48" rx="6" />
+  <text class="t t-note" x="194" y="100">warp 到新视角</text>
+  <text class="t t-note" x="194" y="116">空间对齐但不完整</text>
+
+  <rect class="box2" x="370" y="80" width="170" height="48" rx="6" />
+  <text class="t t-note" x="384" y="100">视频扩散补全</text>
+  <text class="t t-note" x="384" y="116">多视角扩散表征</text>
+
+  <rect class="box" x="570" y="80" width="130" height="48" rx="6" />
+  <text class="t t-note" x="584" y="100">解出动作</text>
+  <text class="t t-note" x="584" y="116">统一 MANO 参数</text>
+
+  <path class="arrow" d="M150 104 L180 104" />
+  <path class="arrow" d="M340 104 L370 104" />
+  <path class="arrow" d="M540 104 L570 104" />
+
+  <text class="t t-panel" x="20" y="168">三个设计选择</text>
+  <text class="t t-axis" x="20" y="194">定位</text>
+  <text class="t t-note" x="180" y="194">稀疏 2D 关节点锚，不做手部检测与裁剪</text>
+  <text class="t t-axis" x="20" y="220">训练数据</text>
+  <text class="t t-note" x="180" y="220">多视角数据 + 可规模化的单目监督混合训练</text>
+  <text class="t t-axis" x="20" y="246">依赖</text>
+  <text class="t t-note" x="180" y="246">现成几何基础模型 warp，视频扩散模型补全</text>
+
+  <text class="t t-panel" x="20" y="286">效果</text>
+  <text class="t t-val" x="120" y="286">严重遮挡下更好，野外场景泛化强</text>
+</svg>

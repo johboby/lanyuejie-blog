@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">Touch-AoE：四种量共享同一张手部网格</text>
+  <text class="t t-sub" x="20" y="54">Ego Hand Interface（EHI）+ FeelFormer，输入为连续四帧 RGB 与相机内参</text>
+
+  <rect class="box" x="20" y="76" width="180" height="54" rx="6" />
+  <text class="t t-note" x="34" y="96">输入</text>
+  <text class="t t-note" x="34" y="112">四帧 RGB + 内参</text>
+
+  <rect class="box2" x="230" y="76" width="180" height="54" rx="6" />
+  <text class="t t-note" x="244" y="96">FeelFormer</text>
+  <text class="t t-note" x="244" y="112">同时预测双手</text>
+
+  <rect class="box" x="440" y="76" width="260" height="54" rx="6" />
+  <text class="t t-note" x="454" y="96">输出（同一张手部网格）</text>
+  <text class="t t-note" x="454" y="112">手部位姿 · SIF · 接触 · 触觉响应</text>
+
+  <text class="t t-panel" x="20" y="180">两个训练技巧的效果</text>
+  <text class="t t-axis" x="20" y="206">真实手套视频</text>
+  <text class="t t-val" x="300" y="206">对齐关节误差 -2.0 mm</text>
+  <text class="t t-axis" x="20" y="232">编辑过的裸手视频</text>
+  <text class="t t-val" x="300" y="232">响应 cIoU +9.0 个百分点</text>
+  <text class="t t-axis" x="20" y="258">评测范围</text>
+  <text class="t t-val" x="300" y="258">14 个数据集</text>
+
+  <text class="t t-panel" x="20" y="296">公开产物</text>
+  <text class="t t-note" x="140" y="296">FeelFormer · Touch-AoE GT · FeelFormer Annotations</text>
+</svg>

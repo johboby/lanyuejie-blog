@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-note { font-size: 11px; fill: var(--text, #47465c); }
+      .box { fill: var(--accent, #4c48e5); opacity: 0.28; }
+      .box2 { fill: var(--text, #47465c); opacity: 0.22; }
+      .arrow { stroke: var(--text, #47465c); stroke-width: 1.5; fill: none; }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">LLaDA3.0-Live：三层结构与关键延迟</text>
+  <text class="t t-sub" x="20" y="54">全双工语音到语音，感知 / 生成 / 委派对齐在同一条因果时间轴</text>
+
+  <rect class="box" x="20" y="78" width="170" height="42" rx="6" />
+  <text class="t t-note" x="34" y="96">流式音频编码器</text>
+  <text class="t t-note" x="34" y="112">持续到达的语音流</text>
+
+  <rect class="box2" x="270" y="78" width="190" height="42" rx="6" />
+  <text class="t t-note" x="284" y="96">Thinker 7.9B MoE</text>
+  <text class="t t-note" x="284" y="112">激活 1.3B，自回归 + 块扩散</text>
+
+  <rect class="box" x="540" y="78" width="160" height="42" rx="6" />
+  <text class="t t-note" x="554" y="96">Talker</text>
+  <text class="t t-note" x="554" y="112">流式音频解码</text>
+
+  <path class="arrow" d="M190 99 L270 99" />
+  <path class="arrow" d="M460 99 L540 99" />
+
+  <text class="t t-panel" x="20" y="166">关键数字</text>
+  <text class="t t-axis" x="20" y="192">首帧延迟</text>
+  <text class="t t-val" x="240" y="192">约 10 ms</text>
+  <text class="t t-axis" x="20" y="218">打断延迟</text>
+  <text class="t t-val" x="240" y="218">600 ms</text>
+  <text class="t t-axis" x="20" y="244">恢复延迟</text>
+  <text class="t t-val" x="240" y="244">990 ms</text>
+  <text class="t t-axis" x="20" y="270">对话动态指数</text>
+  <text class="t t-val" x="240" y="270">94.3</text>
+  <text class="t t-axis" x="20" y="296">Full-Duplex-Bench v3</text>
+  <text class="t t-val" x="240" y="296">53</text>
+</svg>
