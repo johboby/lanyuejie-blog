@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">角度调度 Muon：把「隐式步长衰减」摊到台面上</text>
+  <text class="t t-sub" x="20" y="54">角度步长 = 更新范数 ÷ 当前权重范数，衡量一次更新对权重的实际移动比例</text>
+
+  <rect class="box" x="20" y="76" width="200" height="64" rx="8" />
+  <text class="t t-axis" x="120" y="102" text-anchor="middle" font-weight="600">Muon 的更新</text>
+  <text class="t t-sub" x="120" y="122" text-anchor="middle">更新范数几乎恒定</text>
+
+  <rect class="box" x="260" y="76" width="200" height="64" rx="8" />
+  <text class="t t-axis" x="360" y="102" text-anchor="middle" font-weight="600">权重范数持续增长</text>
+  <text class="t t-sub" x="360" y="122" text-anchor="middle">学习率没降，步长却变小了</text>
+
+  <rect class="box" x="500" y="76" width="200" height="64" rx="8" stroke="var(--accent, #4c48e5)" />
+  <text class="t t-axis" x="600" y="102" text-anchor="middle" font-weight="600">ASM 显式调度</text>
+  <text class="t t-sub" x="600" y="122" text-anchor="middle">每次更新 = 当前权重范数 × 规定比例</text>
+
+  <path d="M220 108 H260 M460 108 H500" stroke="var(--text, #47465c)" stroke-width="1.5" />
+
+  <text class="t t-panel" x="20" y="178">改了什么</text>
+  <text class="t t-axis" x="20" y="206">保留 Muon 的正交化更新方向</text>
+  <text class="t t-axis" x="20" y="232">只改更新长度，按当前权重范数缩放</text>
+  <text class="t t-axis" x="20" y="258">只增加范数计算，不增加正交化或梯度评估</text>
+
+  <text class="t t-panel" x="380" y="178">适用性</text>
+  <text class="t t-axis" x="380" y="206">Muon 的直接替换，无需重参数化</text>
+  <text class="t t-axis" x="380" y="232">与现有 Muon 变体兼容</text>
+  <text class="t t-axis" x="380" y="258">语言建模与图像分类上持续优于 Muon 及其变体</text>
+
+  <text class="t t-sub" x="20" y="306">数据：arXiv 2612.34357（2026-12 提交）。</text>
+</svg>

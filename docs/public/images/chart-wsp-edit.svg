@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">权重空间编程（WSP）：编辑模型决定结果</text>
+  <text class="t t-sub" x="20" y="54">在 Qwen3.5 检查点上，四个 agent 做 48 次匹配编辑会话；分数随编辑模型代际上升</text>
+
+  <text class="t t-panel" x="20" y="94">① 训练失败后的平均恢复率</text>
+  <text class="t t-axis" x="20" y="124">GPT-5.6</text>
+  <rect x="230" y="112" width="112" height="14" fill="var(--text, #47465c)" opacity="0.30" />
+  <text class="t t-val" x="352" y="124">18.8%</text>
+
+  <text class="t t-axis" x="20" y="152">GPT-6</text>
+  <rect x="230" y="140" width="277" height="14" fill="var(--text, #47465c)" opacity="0.45" />
+  <text class="t t-val" x="517" y="152">46.2%</text>
+
+  <text class="t t-axis" x="20" y="180">GPT-6.3</text>
+  <rect x="230" y="168" width="469" height="14" fill="var(--accent, #4c48e5)" opacity="0.45" />
+  <text class="t t-val" x="709" y="180" text-anchor="end">78.2%</text>
+
+  <text class="t t-axis" x="20" y="208">固定脚本</text>
+  <rect x="230" y="196" width="141" height="14" fill="var(--text, #47465c)" opacity="0.20" />
+  <text class="t t-val" x="381" y="208">23.5%</text>
+
+  <text class="t t-panel" x="20" y="246">② 定向编辑的价值</text>
+  <text class="t t-axis" x="20" y="274">单次输出行编辑：抑制重复，保留 96.6% 新增正确答案</text>
+  <text class="t t-axis" x="20" y="300">回滚同样能消除重复，但会丢掉全部新增正确答案</text>
+</svg>

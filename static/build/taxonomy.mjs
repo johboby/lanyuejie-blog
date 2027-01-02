@@ -17,6 +17,30 @@ export const DOMAIN_META = {
 }
 
 export const TAXONOMY = {
+  "2027-01-02-when-agents-edit-weights": {
+    "domain": "智能体与工程",
+    "topics": [
+      "智能体框架与编排",
+      "大模型与前沿模型",
+      "模型评测与对齐"
+    ]
+  },
+  "2027-01-02-resink-hybrid-kv-eviction": {
+    "domain": "模型与算法",
+    "topics": [
+      "大模型与前沿模型",
+      "推理优化与端侧部署",
+      "长上下文与记忆"
+    ]
+  },
+  "2027-01-02-asm-angle-scheduled-muon": {
+    "domain": "模型与算法",
+    "topics": [
+      "大模型与前沿模型",
+      "推理优化与端侧部署",
+      "模型评测与对齐"
+    ]
+  },
   "2027-01-02-nara-bench-agent-safety": {
     "domain": "治理安全与伦理",
     "topics": [

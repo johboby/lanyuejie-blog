@@ -1,0 +1,42 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="330" viewBox="0 0 720 330">
+  <defs>
+    <style>
+      .t { font-family: -apple-system, "Segoe UI", sans-serif; }
+      .t-title { font-size: 18px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .t-sub { font-size: 12px; fill: var(--text, #47465c); }
+      .t-axis { font-size: 13px; fill: var(--text, #47465c); }
+      .t-val { font-size: 12px; font-weight: 700; fill: var(--text-heading, #3d4449); }
+      .t-panel { font-size: 13px; font-weight: 600; fill: var(--text-heading, #3d4449); }
+      .box { fill: var(--bg-card, #ffffff); stroke: var(--table-border, #d9d8ea); }
+    </style>
+  </defs>
+  <rect width="720" height="330" fill="transparent" />
+  <text class="t t-title" x="20" y="34">RESINK：为什么混合 LLM 驱逐 KV 后会重复</text>
+  <text class="t t-sub" x="20" y="54">线性层 + 全注意力层交错（常见 3:1）；驱逐历史 KV 但保留循环状态时，注意力汇被擦除</text>
+
+  <rect class="box" x="20" y="76" width="200" height="64" rx="8" />
+  <text class="t t-axis" x="120" y="102" text-anchor="middle" font-weight="600">正常边界</text>
+  <text class="t t-sub" x="120" y="122" text-anchor="middle">零线性状态 → 形成共享 sink</text>
+
+  <rect class="box" x="260" y="76" width="200" height="64" rx="8" />
+  <text class="t t-axis" x="360" y="102" text-anchor="middle" font-weight="600">携带状态</text>
+  <text class="t t-sub" x="360" y="122" text-anchor="middle">卷积 + 循环状态抹掉触发条件</text>
+
+  <rect class="box" x="500" y="76" width="200" height="64" rx="8" />
+  <text class="t t-axis" x="600" y="102" text-anchor="middle" font-weight="600">sink 被擦除</text>
+  <text class="t t-sub" x="600" y="122" text-anchor="middle">重复循环 + 输出损坏</text>
+
+  <path d="M220 108 H260 M460 108 H500" stroke="var(--text, #47465c)" stroke-width="1.5" />
+
+  <text class="t t-panel" x="20" y="178">RESINK 的做法</text>
+  <text class="t t-axis" x="20" y="206">只在零线性状态下评估边界 token</text>
+  <text class="t t-axis" x="20" y="232">前缀状态照常传给后续 token</text>
+  <text class="t t-axis" x="20" y="258">不额外占 KV 槽位，不用特殊 token</text>
+
+  <text class="t t-panel" x="380" y="178">结果</text>
+  <text class="t t-axis" x="380" y="206">延迟开销 &lt; 0.7%</text>
+  <text class="t t-axis" x="380" y="232">1M token 内困惑度稳定、无循环</text>
+  <text class="t t-axis" x="380" y="258">七种 KV 驱逐策略上均优于旧 sink 补救</text>
+
+  <text class="t t-sub" x="20" y="306">数据：arXiv 2612.32186，18 个混合模型 / 9 个家族；可直接集成 vLLM 与 SGLang。</text>
+</svg>
