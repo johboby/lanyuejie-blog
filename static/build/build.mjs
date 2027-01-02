@@ -538,6 +538,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
     tags = [],
     extraHead = '',
     bodyAttrs = '',
+    robots = 'index, follow',
   } = seo
   const canonical = (path === 'index.html' || !path) ? SITE.url : SITE.url + path
   const ogImage = SITE.url + image
@@ -561,7 +562,7 @@ function headOpen(title, desc, prefix, withPostCss, jsonLd, seo = {}) {
 		<meta name="description" content="${escHtml(desc || SITE.description)}" />
 		<meta name="author" content="${escHtml(SITE.author)}" />
 		<meta name="keywords" content="${escHtml(keywords)}" />
-		<meta name="robots" content="index, follow" />
+		<meta name="robots" content="${robots}" />
 		<meta name="theme-color" content="#ffffff" />
 		<meta name="theme-color" media="(prefers-color-scheme: dark)" content="#12121c" />
 		<script>
@@ -1055,6 +1056,7 @@ function build404(posts) {
   let html = headOpen('页面未找到 — ' + SITE.nameZh, `您访问的页面不存在或已移除。请返回首页或搜索关键词，从 ${posts.length} 篇文章中找到内容。`, P, false, null, {
     path: '404.html',
     keywords: '404, 页面未找到, ' + SITE.nameZh,
+    robots: 'noindex, follow',
   })
   html += headerOpen(P)
   html += `
